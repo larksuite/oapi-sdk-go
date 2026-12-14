@@ -276,7 +276,7 @@ cli := larkws.NewClient(os.Getenv("APP_ID"), os.Getenv("APP_SECRET"),
 
 ## 使用 Tenant Access Token 建立长连接
 
-`ws.WithTenantAccessTokenProvider` 支持使用外部提供的 TAT 申请建连地址，无需配置 AppSecret：
+`ws.WithTenantAccessTokenProvider` 支持使用外部提供的 TAT 申请建连地址。AppID 必填，AppSecret 可留空。
 
 ```go
 type tenantAccessTokenProvider struct{}

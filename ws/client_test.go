@@ -268,7 +268,7 @@ func TestFetchEndpointWithTenantAccessToken(t *testing.T) {
 				requests++
 				return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(`{"code":0,"data":{"URL":"wss://example.com/ws"}}`))}, nil
 			})}
-			client := NewClient("unused-app-id", secret,
+			client := NewClient("app-id", secret,
 				WithTenantAccessTokenProvider(provider), WithDomain("https://example.com/"), WithHttpClient(httpClient),
 				WithHeaders(http.Header{"Authorization": {"unused-authorization", "another-unused-authorization"}, "X-Tt-Env": {"ppe_test"}}),
 				WithSource("tat-test"),
@@ -283,6 +283,20 @@ func TestFetchEndpointWithTenantAccessToken(t *testing.T) {
 				t.Fatal("each bootstrap must retrieve a current TAT without SDK caching")
 			}
 		})
+	}
+}
+
+func TestTenantAccessTokenRequiresAppID(t *testing.T) {
+	provider := wsTenantAccessTokenProviderFunc(func(context.Context) (string, error) {
+		t.Fatal("missing appID must be rejected before retrieving a token")
+		return "", errors.New("unexpected provider call")
+	})
+	for _, appID := range []string{"", "  "} {
+		client := NewClient(appID, "", WithTenantAccessTokenProvider(provider))
+		_, _, err := client.fetchEndpoint(context.Background())
+		if clientErr, ok := err.(*ClientError); !ok || clientErr.Code != http.StatusBadRequest {
+			t.Fatalf("expected a client error for missing appID, got %v", err)
+		}
 	}
 }
 
@@ -345,7 +359,7 @@ func TestFetchEndpointTenantAccessTokenUsesExistingErrorHandling(t *testing.T) {
 		{name: "missing endpoint", status: 200, body: `{"code":0}`, code: 500},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			client := NewClient("", "", WithTenantAccessTokenProvider(wsTenantAccessTokenProviderFunc(func(context.Context) (string, error) {
+			client := NewClient("app-id", "", WithTenantAccessTokenProvider(wsTenantAccessTokenProviderFunc(func(context.Context) (string, error) {
 				return "test-tenant-token", nil
 			})))
 			client.httpClient = &http.Client{Transport: wsRoundTripperFunc(func(*http.Request) (*http.Response, error) {
@@ -368,7 +382,7 @@ func TestFetchEndpointTenantAccessTokenUsesExistingErrorHandling(t *testing.T) {
 }
 
 func TestTenantAccessTokenUsesExistingReconnectConfig(t *testing.T) {
-	client := NewClient("", "", WithTenantAccessTokenProvider(wsTenantAccessTokenProviderFunc(func(context.Context) (string, error) {
+	client := NewClient("app-id", "", WithTenantAccessTokenProvider(wsTenantAccessTokenProviderFunc(func(context.Context) (string, error) {
 		return "test-tenant-token", nil
 	})))
 	if client.reconnectCount != -1 {

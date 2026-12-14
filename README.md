@@ -276,7 +276,7 @@ Handshake headers are copied at initialization and for each handshake, including
 
 ## WebSocket authentication with a tenant access token
 
-Use `ws.WithTenantAccessTokenProvider` to bootstrap WebSocket connections with an externally supplied tenant access token (TAT), without AppSecret:
+Use `ws.WithTenantAccessTokenProvider` to bootstrap WebSocket connections with an externally supplied tenant access token (TAT). AppID is required. AppSecret can be empty.
 
 ```go
 type tenantAccessTokenProvider struct{}

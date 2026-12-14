@@ -96,6 +96,9 @@ func (c *Client) fetchEndpoint(ctx context.Context) (endpointURL string, conf *C
 	}
 
 	if c.tenantAccessTokenProvider != nil {
+		if strings.TrimSpace(c.appID) == "" {
+			return "", nil, NewClientError(http.StatusBadRequest, "appID is required")
+		}
 		if c.clientAssertionProvider != nil {
 			return "", nil, NewClientError(http.StatusBadRequest, "tenantAccessTokenProvider and clientAssertionProvider cannot be combined")
 		}
