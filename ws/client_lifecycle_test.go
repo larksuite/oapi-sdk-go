@@ -649,7 +649,7 @@ func TestTenantAccessTokenReconnectRetrievesCurrentToken(t *testing.T) {
 	})
 	ready := make(chan struct{}, 1)
 	reconnected := make(chan struct{}, 1)
-	client := NewClient("", "", WithTenantAccessTokenProvider(provider), WithDomain(bootstrap.URL),
+	client := NewClient("app-id", "", WithTenantAccessTokenProvider(provider), WithDomain(bootstrap.URL),
 		WithOnReady(func() { ready <- struct{}{} }), WithOnReconnected(func() { reconnected <- struct{}{} }))
 	defer client.Close()
 	result := startLifecycleClient(client, ctx)
@@ -682,7 +682,7 @@ func TestTenantAccessTokenReconnectRetrievesCurrentToken(t *testing.T) {
 
 func TestTenantAccessTokenHTTPFailureUsesExistingRetries(t *testing.T) {
 	var requests int32
-	client := NewClient("", "", WithTenantAccessTokenProvider(wsTenantAccessTokenProviderFunc(func(context.Context) (string, error) {
+	client := NewClient("app-id", "", WithTenantAccessTokenProvider(wsTenantAccessTokenProviderFunc(func(context.Context) (string, error) {
 		return "test-tenant-token", nil
 	})))
 	client.reconnectCount = 1

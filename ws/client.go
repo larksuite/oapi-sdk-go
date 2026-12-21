@@ -163,7 +163,7 @@ func WithClientAssertionProvider(provider larkcore.ClientAssertionProvider) Clie
 
 // WithTenantAccessTokenProvider uses TAT authentication for endpoint requests.
 // The provider is called before every bootstrap, including reconnects. It cannot
-// be combined with WithClientAssertionProvider; AppSecret is unused in TAT mode.
+// be combined with WithClientAssertionProvider. TAT mode requires AppID and ignores AppSecret.
 func WithTenantAccessTokenProvider(provider TenantAccessTokenProvider) ClientOption {
 	return func(cli *Client) {
 		cli.tenantAccessTokenProvider = provider
