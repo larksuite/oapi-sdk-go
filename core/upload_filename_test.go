@@ -15,7 +15,11 @@ func TestUploadFilenameOverride(t *testing.T) {
 				File     io.Reader `json:"file,omitempty" filename:"Filename"`
 				Filename *string   `json:"filename,omitempty"`
 			}{File: bytes.NewBufferString("contents"), Filename: &name}
-			contentType, content, err := toFormdata(&body).content()
+			form, err := toFormdata(&body)
+			if err != nil {
+				t.Fatal(err)
+			}
+			contentType, content, err := form.content()
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -53,13 +57,13 @@ func TestUploadFilenameOverride(t *testing.T) {
 }
 
 func TestUploadFilenameRejectsPathsAndControlCharacters(t *testing.T) {
-	for _, name := range []string{"../report.txt", "sub/report.txt", "sub\\report.txt", "bad\r\nname", "bad\x00name"} {
+	for _, name := range []string{".", "..", "../report.txt", "sub/report.txt", "sub\\report.txt", "bad\r\nname", "bad\x00name"} {
 		body := struct {
 			File     io.Reader `json:"file,omitempty" filename:"Filename"`
 			Filename *string   `json:"filename,omitempty"`
 		}{File: bytes.NewBufferString("contents"), Filename: &name}
-		if _, _, err := toFormdata(&body).content(); err == nil {
-			t.Fatal("expected unsafe upload filename rejection")
+		if _, err := toFormdata(&body); err == nil {
+			t.Fatalf("expected unsafe upload filename %q to be rejected", name)
 		}
 	}
 }
@@ -70,8 +74,11 @@ func TestUnmappedFilenameDoesNotOverrideFile(t *testing.T) {
 		File     io.Reader `json:"file,omitempty"`
 		Filename *string   `json:"filename,omitempty"`
 	}{File: bytes.NewBufferString("contents"), Filename: &name}
-	fields := toFormdata(&body).fields
-	if formdataFilename(fields["file"]) != "unknown-file" {
+	form, err := toFormdata(&body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if formdataFilename(form.fields["file"]) != "unknown-file" {
 		t.Fatal("unmapped filename changed file name")
 	}
 }
@@ -83,7 +90,11 @@ func TestUploadFilenameUnsetKeepsReaderName(t *testing.T) {
 			File     io.Reader `json:"file,omitempty" filename:"Filename"`
 			Filename *string   `json:"filename,omitempty"`
 		}{File: &testNamedReader{Reader: bytes.NewReader([]byte("data")), name: "original.txt"}, Filename: name}
-		if got := formdataFilename(toFormdata(&body).fields["file"]); got != "original.txt" {
+		form, err := toFormdata(&body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := formdataFilename(form.fields["file"]); got != "original.txt" {
 			t.Fatalf("filename = %q", got)
 		}
 	}
