@@ -18,6 +18,9 @@ import (
 // establishConnectionOnce performs exactly one bootstrap and websocket dial.
 // Retry policy belongs to the lifecycle coordinator, not the transport layer.
 func (c *Client) establishConnectionOnce(run *clientRun) (*clientConn, error) {
+	if err := c.validateConnectionConfig(); err != nil {
+		return nil, err
+	}
 	rawEndpoint, conf, err := c.fetchEndpoint(run.ctx)
 	if err != nil {
 		return nil, err
@@ -34,7 +37,14 @@ func (c *Client) establishConnectionOnce(run *clientRun) (*clientConn, error) {
 		return nil, errors.New("websocket endpoint is invalid")
 	}
 
-	socket, resp, dialErr := c.websocketDialer.DialContext(run.ctx, rawEndpoint, nil)
+	if c.connectionHost != nil {
+		u, err = buildConnectionURL(rawEndpoint, c.connectionHost)
+		if err != nil {
+			return nil, err
+		}
+		rawEndpoint = u.String()
+	}
+	socket, resp, dialErr := c.websocketDialer.DialContext(run.ctx, rawEndpoint, c.connectionHeaders.Clone())
 	if resp != nil && resp.Body != nil {
 		defer func() {
 			if closeErr := resp.Body.Close(); closeErr != nil {
@@ -78,13 +88,31 @@ func (c *Client) establishConnectionOnce(run *clientRun) (*clientConn, error) {
 func (c *Client) fetchEndpoint(ctx context.Context) (endpointURL string, conf *ClientConfig, err error) {
 	requestURL := strings.TrimRight(c.domain, "/") + GenEndpointUri
 	body := &BootstrapRequest{AppID: c.appID}
+	var payload interface{} = body
 	headers := make(http.Header)
 
-	if c.clientAssertionProvider == nil && c.appSecret == "" {
+	if c.tenantAccessTokenProvider == nil && c.clientAssertionProvider == nil && c.appSecret == "" {
 		return "", nil, NewClientError(larkcore.ErrCodeAppSecretAndClientAssertionEmpty, "appSecret and clientAssertionProvider cannot be nil")
 	}
 
-	if c.clientAssertionProvider != nil {
+	if c.tenantAccessTokenProvider != nil {
+		if strings.TrimSpace(c.appID) == "" {
+			return "", nil, NewClientError(http.StatusBadRequest, "appID is required")
+		}
+		if c.clientAssertionProvider != nil {
+			return "", nil, NewClientError(http.StatusBadRequest, "tenantAccessTokenProvider and clientAssertionProvider cannot be combined")
+		}
+		token, retrieveErr := c.tenantAccessTokenProvider.RetrieveToken(ctx)
+		if retrieveErr != nil {
+			return "", nil, retrieveErr
+		}
+		if token == "" {
+			return "", nil, NewClientError(http.StatusBadRequest, "tenant access token is empty")
+		}
+		requestURL = strings.TrimRight(c.domain, "/") + GenEndpointByTenantAccessTokenUri
+		headers.Set("Authorization", "Bearer "+token)
+		payload = struct{}{}
+	} else if c.clientAssertionProvider != nil {
 		aud, extractErr := extractAudFromWSURL(c.domain)
 		if extractErr != nil {
 			return "", nil, extractErr
@@ -106,7 +134,7 @@ func (c *Client) fetchEndpoint(ctx context.Context) (endpointURL string, conf *C
 		body.AppSecret = c.appSecret
 	}
 
-	bs, marshalErr := json.Marshal(body)
+	bs, marshalErr := json.Marshal(payload)
 	if marshalErr != nil {
 		return "", nil, marshalErr
 	}

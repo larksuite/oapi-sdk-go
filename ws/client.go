@@ -1,6 +1,7 @@
 package ws
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"sync"
@@ -14,7 +15,16 @@ import (
 	"github.com/larksuite/oapi-sdk-go/v3/event/dispatcher"
 )
 
+// TenantAccessTokenProvider supplies a current tenant access token without the
+// Bearer prefix. The provider owns caching and refresh and must not include
+// credentials in errors.
+type TenantAccessTokenProvider interface {
+	RetrieveToken(ctx context.Context) (string, error)
+}
+
 type Client struct {
+	tenantAccessTokenProvider TenantAccessTokenProvider
+
 	appID                   string
 	appSecret               string
 	clientAssertionProvider larkcore.ClientAssertionProvider
@@ -24,6 +34,8 @@ type Client struct {
 	cardHandler             *larkcard.CardActionHandler
 	domain                  string
 	headers                 http.Header
+	connectionHost          *string
+	connectionHeaders       http.Header
 	source                  string
 	autoReconnect           bool          // 是否自动重连，默认开启
 	reconnectNonce          int           // 首次重连抖动，单位秒
@@ -120,6 +132,23 @@ func WithHeaders(header http.Header) ClientOption {
 	}
 }
 
+// WithConnectionHost overrides only the websocket URL host[:port]. Path and
+// query are retained; TLS verification uses the resulting host unless the
+// existing dialer explicitly overrides it. Invalid configuration fails Start.
+func WithConnectionHost(host string) ClientOption {
+	return func(cli *Client) {
+		value := host
+		cli.connectionHost = &value
+	}
+}
+
+// WithConnectionHeaders sets headers used only for websocket handshakes,
+// including reconnects. It copies header values. Protocol-owned headers
+// (Host, Connection, Upgrade and Sec-WebSocket-*) are rejected at Start.
+func WithConnectionHeaders(headers http.Header) ClientOption {
+	return func(cli *Client) { cli.connectionHeaders = headers.Clone() }
+}
+
 func WithSource(source string) ClientOption {
 	return func(cli *Client) {
 		cli.source = source
@@ -129,6 +158,15 @@ func WithSource(source string) ClientOption {
 func WithClientAssertionProvider(provider larkcore.ClientAssertionProvider) ClientOption {
 	return func(cli *Client) {
 		cli.clientAssertionProvider = provider
+	}
+}
+
+// WithTenantAccessTokenProvider uses TAT authentication for endpoint requests.
+// The provider is called before every bootstrap, including reconnects. It cannot
+// be combined with WithClientAssertionProvider. TAT mode requires AppID and ignores AppSecret.
+func WithTenantAccessTokenProvider(provider TenantAccessTokenProvider) ClientOption {
+	return func(cli *Client) {
+		cli.tenantAccessTokenProvider = provider
 	}
 }
 

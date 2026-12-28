@@ -19,6 +19,7 @@ Agent v1 完整调用示例（对话、SSE、文件上传、续读与打断）�
 - [处理事件订阅](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/server-side-sdk/golang-sdk-guide/handle-events)
 - [处理卡片回调](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/server-side-sdk/golang-sdk-guide/handle-callback)
 - [常见问题](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/server-side-sdk/faq)
+- [商店应用 ClientAssertion 认证](./doc/isv-client-assertion.md)
 
 ## 高级封装 Channel 模块
 
@@ -223,3 +224,78 @@ if err != nil {
 ## License
 
 MIT
+
+## Webhook 来源校验
+
+未配置 EncryptKey 且显式配置非空 VerificationToken 时，SDK 会在分发普通事件和回调前严格校验 token：v1 使用顶层 `token`，v2 使用 `header.token`；缺失、null、空字符串、非字符串或不匹配均拒绝。显式配置 VerificationToken 后，challenge 请求同样必须通过校验。
+
+两个凭证都为空时保留原有行为。加密事件继续使用现有解密和签名校验；长连接继续通过内部可信分发路径处理。
+
+回滚：撤销本次修复会恢复已配置 VerificationToken 却未严格校验的缺口；回滚前应确保 Webhook 入口已有独立来源校验。
+
+### 运行中更新 Webhook 凭证
+
+初始化时注册一个成组的 Provider，即可在运行中更新凭证，无需重新创建 dispatcher。建议将从配置系统或 KMS 获取的凭证缓存在本地 `sync/atomic.Value` 中：
+
+```go
+var currentCredentials atomic.Value
+currentCredentials.Store(initialCredentials) // 启动时加载的 dispatcher.WebhookCredentials
+
+eventDispatcher := dispatcher.NewEventDispatcher("", "").
+    WithWebhookCredentialsProvider(func(ctx context.Context) (dispatcher.WebhookCredentials, error) {
+        if err := ctx.Err(); err != nil {
+            return dispatcher.WebhookCredentials{}, err
+        }
+        return currentCredentials.Load().(dispatcher.WebhookCredentials), nil
+    })
+
+// 配置监听器获取完整的新 EncryptKey / VerificationToken 后：
+currentCredentials.Store(updatedCredentials) // 必须同为 WebhookCredentials 类型
+```
+
+示例使用 `context`、`sync/atomic` 和 `github.com/larksuite/oapi-sdk-go/v3/event/dispatcher`。接收请求前初始化缓存，更新时原子替换包含 EncryptKey 和 VerificationToken 的完整结构体，禁止记录凭证日志。
+
+注册时不调用 Provider。`Handle` 每次处理普通事件、卡片回调或 challenge 请求时，在解析和解密前调用一次，后续所有步骤使用同一个请求快照。在途请求继续使用已读取的快照，后续请求读取新配置。可信长连接 `Do` 分发不调用 Provider。未注册 Provider（或注册 nil）时使用构造参数。
+
+Provider 成功返回两个空字符串时保留静态空配置的历史行为，包括 challenge 原有的 token 比较。Provider 返回错误、发生 panic 或请求已取消时拒绝请求，不进入 handler、不回退到静态凭证，响应和日志不包含原始错误或 panic 内容。Provider 必须线程安全，建议快速读取本地缓存；如需外部 I/O，必须响应请求 context 并自行设置超时。SDK 不增加重试或后台任务，无法强制中断忽略取消信号的 Provider。
+
+`WithWebhookCredentialsProvider` 与 handler 注册一样，仅在初始化阶段调用，不可在处理请求时并发修改 Provider 或 dispatcher 配置。回滚时移除 Provider 注册并恢复静态构造参数，保留 token 校验修复。灰度接入时观察 Provider 失败次数、耗时及 Webhook 错误率，避免敏感信息和高基数标签。
+
+## WebSocket 连接 Host 与握手 Header
+
+`domain` 用于 HTTP 获取连接地址。新增的连接 Host 只改写 WebSocket URL 的 `host[:port]`，保留协议、路径和查询参数；默认 DNS、TLS/SNI 跟随最终域名，已有自定义传输配置仍然生效。以下域名仅为占位示例。
+
+```go
+cli := larkws.NewClient(os.Getenv("APP_ID"), os.Getenv("APP_SECRET"),
+    larkws.WithDomain("https://bootstrap.example.com"),
+    larkws.WithConnectionHost("websocket.example.com:443"),
+    larkws.WithConnectionHeaders(http.Header{"X-Route": []string{"events"}}),
+    larkws.WithEventHandler(eventHandler),
+)
+```
+
+握手 Header 在初始化时复制，每次连接再使用独立副本，首次连接和重连均生效，不发送到 HTTP 获取连接地址的请求。未配置时保留原行为。Host、Connection、Upgrade、Sec-WebSocket-* 不允许通过 Header 覆盖。Host 只检查空值、协议/路径和查询参数；其他地址及 Header 配置直接传入底层库，不增加 SDK 格式校验。上述基础 Host 和保留 Header 检查在网络调用前执行（Go 在 Start 返回错误，其他语言在构造或 build 时抛错）。只使用开发者可信配置，不直接透传终端请求中的 Host/Header。
+
+## 使用 Tenant Access Token 建立长连接
+
+`ws.WithTenantAccessTokenProvider` 支持使用外部提供的 TAT 申请建连地址。AppID 必填，AppSecret 可留空。
+
+```go
+type tenantAccessTokenProvider struct{}
+
+func (p *tenantAccessTokenProvider) RetrieveToken(ctx context.Context) (string, error) {
+    return os.Getenv("TENANT_ACCESS_TOKEN"), nil
+}
+
+client := larkws.NewClient(appID, "",
+    larkws.WithTenantAccessTokenProvider(&tenantAccessTokenProvider{}),
+    larkws.WithEventHandler(eventHandler),
+)
+err := client.Start(ctx)
+```
+
+Provider 返回不带 `Bearer ` 前缀的当前 TAT，负责缓存和刷新。SDK 在每次申请地址时调用 Provider，包括断线重连；环境变量仅用于演示接入方式，完整示例见 `sample/ws/sample.go` 的 `startWithTenantAccessToken`。
+
+目标环境需要提供 `POST /callback/ws/v2/endpoint` 并安装 TAT 鉴权。SDK 发送 `Authorization: Bearer <TAT>` 和空 JSON `{}`，应用身份由 TAT 决定，不发送构造参数中的 appID、AppSecret 或 Client Assertion。`WithDomain`、`WithHttpClient` 和路由 Header 继续生效；Authorization 由 Provider 覆盖。
+
+TAT Provider 不能与 Client Assertion Provider 同时配置。Provider 为 nil 时沿用原认证方式；TAT 失败不回退到其他凭证。HTTP 响应、业务错误及重连均沿用原有处理和配置，不增加 TAT 专属的 HTTP 错误分类或重试上限。

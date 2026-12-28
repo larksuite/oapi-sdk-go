@@ -191,6 +191,14 @@ func WithOAuthBaseUrl(oauthBaseUrl string) ClientOptionFunc {
 	}
 }
 
+// WithOAuthAudience sets the audience passed to the client assertion provider.
+// An empty audience uses the OAuth base URL's host.
+func WithOAuthAudience(audience string) ClientOptionFunc {
+	return func(config *larkcore.Config) {
+		config.OAuthAudience = audience
+	}
+}
+
 func WithLogLevel(logLevel larkcore.LogLevel) ClientOptionFunc {
 	return func(config *larkcore.Config) {
 		config.LogLevel = logLevel
@@ -366,7 +374,6 @@ func resendAppTicketIfNeed(client *Client) {
 
 	if client.config.AppType == larkcore.AppTypeMarketplace {
 		if client.config.ClientAssertionProvider != nil {
-			client.config.Logger.Error(context.Background(), (&larkcore.CodeError{Code: larkcore.ErrCodeClientAssertionProviderNotConfigured, Msg: "ClientAssertion mode is not supported for marketplace apps"}).Error())
 			return
 		}
 		ctx := context.Background()

@@ -19,6 +19,7 @@ To address these issues, Feishu Open Platform has developed the Open Interface S
 - [Handle Events](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/server-side-sdk/golang-sdk-guide/handle-events)
 - [Handle Card Callbacks](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/server-side-sdk/golang-sdk-guide/handle-callback)
 - [SDK FAQs](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/server-side-sdk/faq)
+- [Marketplace ClientAssertion authentication (Chinese)](./doc/isv-client-assertion.md)
 
 ## Channel Module
 
@@ -223,3 +224,78 @@ For more examples, see https://github.com/larksuite/oapi-sdk-go-demo
 ## License
 
 MIT
+
+## Webhook authentication
+
+When no EncryptKey is configured and a nonempty VerificationToken is explicitly supplied, the SDK validates the token before invoking event or callback handlers: top-level `token` for v1 and `header.token` for v2. Missing, null, empty, non-string, or mismatched tokens are rejected. Challenge responses also validate explicitly configured verification tokens.
+
+Leaving both credentials empty retains the previous behavior. Encrypted events retain existing decryption and signature checks, and WebSocket clients continue using trusted internal dispatch.
+
+Rollback: reverting this change restores the validation gap for explicitly configured VerificationTokens. Keep independent webhook authentication in place before rolling back.
+
+### Runtime webhook credentials
+
+Register a combined provider during initialization to update webhook credentials without rebuilding the dispatcher. For example, keep credentials obtained from your configuration system or KMS in a local `sync/atomic.Value`:
+
+```go
+var currentCredentials atomic.Value
+currentCredentials.Store(initialCredentials) // dispatcher.WebhookCredentials loaded at startup
+
+eventDispatcher := dispatcher.NewEventDispatcher("", "").
+    WithWebhookCredentialsProvider(func(ctx context.Context) (dispatcher.WebhookCredentials, error) {
+        if err := ctx.Err(); err != nil {
+            return dispatcher.WebhookCredentials{}, err
+        }
+        return currentCredentials.Load().(dispatcher.WebhookCredentials), nil
+    })
+
+// When your configuration watcher obtains a complete new key/token pair:
+currentCredentials.Store(updatedCredentials) // same concrete WebhookCredentials type
+```
+
+The example uses `context`, `sync/atomic`, and `github.com/larksuite/oapi-sdk-go/v3/event/dispatcher`. Initialize the value before receiving requests and atomically replace the complete `WebhookCredentials{EncryptKey, VerificationToken}` snapshot when configuration changes. Do not log credentials.
+
+Registration does not invoke the provider. `Handle` calls it once per ordinary event, card callback, or challenge request before parsing/decryption, then uses that request's snapshot for every step. In-flight requests keep their snapshot; later requests see the updated value. Trusted WebSocket `Do` dispatch does not call the provider. No provider (or a nil provider) uses constructor credentials.
+
+A successful empty snapshot preserves static-empty behavior, including the existing challenge token comparison. Provider errors, panics, or request cancellation reject the request without invoking handlers or falling back to static credentials; original error/panic details are not returned or logged. Providers must be thread safe and promptly read local cached configuration. If a provider performs I/O, it must honor the request context and configure its own timeout. The SDK adds no retries or background workers and cannot interrupt a callback that ignores cancellation.
+
+Call `WithWebhookCredentialsProvider` only during initialization, alongside handler registration; do not change the provider or other dispatcher configuration concurrently with requests. To roll back the opt-in behavior, remove provider registration and restore your static constructor credentials, retaining the token validation fix. Observe provider failures/latency and webhook error rates during rollout without secret or high-cardinality labels.
+
+## WebSocket connection host and handshake headers
+
+`domain` controls HTTP endpoint discovery. The optional connection host replaces only the WebSocket URL `host[:port]`, preserving scheme, path and query. Default DNS and TLS/SNI follow the resulting hostname; existing custom transport settings still apply. Domains below are placeholders.
+
+```go
+cli := larkws.NewClient(os.Getenv("APP_ID"), os.Getenv("APP_SECRET"),
+    larkws.WithDomain("https://bootstrap.example.com"),
+    larkws.WithConnectionHost("websocket.example.com:443"),
+    larkws.WithConnectionHeaders(http.Header{"X-Route": []string{"events"}}),
+    larkws.WithEventHandler(eventHandler),
+)
+```
+
+Handshake headers are copied at initialization and for each handshake, including reconnects, and are never forwarded to endpoint discovery. Omitting both settings preserves existing behavior. Host, Connection, Upgrade and Sec-WebSocket-* cannot be overridden through headers. Basic host checks reject empty values, schemes/paths and query parameters; other address and header settings are passed to the underlying libraries without additional SDK format checks. These basic host and reserved-header checks run before network I/O (Start returns an error in Go; construction/build throws in other SDKs). Use trusted developer configuration, not headers/hosts supplied by an end-user request.
+
+## WebSocket authentication with a tenant access token
+
+Use `ws.WithTenantAccessTokenProvider` to bootstrap WebSocket connections with an externally supplied tenant access token (TAT). AppID is required. AppSecret can be empty.
+
+```go
+type tenantAccessTokenProvider struct{}
+
+func (p *tenantAccessTokenProvider) RetrieveToken(ctx context.Context) (string, error) {
+    return os.Getenv("TENANT_ACCESS_TOKEN"), nil
+}
+
+client := larkws.NewClient(appID, "",
+    larkws.WithTenantAccessTokenProvider(&tenantAccessTokenProvider{}),
+    larkws.WithEventHandler(eventHandler),
+)
+err := client.Start(ctx)
+```
+
+The provider returns a current token without the `Bearer ` prefix and owns caching and refresh. The SDK calls it before each bootstrap, including reconnects. The environment variable above only demonstrates integration; see `startWithTenantAccessToken` in `sample/ws/sample.go`.
+
+The target environment must expose `POST /callback/ws/v2/endpoint` with TAT authentication. The SDK sends `Authorization: Bearer <TAT>` and `{}`. The token determines application identity; the configured appID, AppSecret and Client Assertion are not sent. `WithDomain`, `WithHttpClient` and routing headers still apply. The provider owns Authorization.
+
+TAT and Client Assertion providers cannot be configured together. A nil TAT provider preserves existing authentication. TAT failures never fall back to other credentials. HTTP responses, business errors and reconnects use the existing handling and configuration. TAT authentication does not introduce separate HTTP error classification or retry limits.
