@@ -32,14 +32,16 @@ type ReqTranslator struct {
 
 func (translator *ReqTranslator) translate(ctx context.Context, req *ApiReq, accessTokenType AccessTokenType, config *Config, option *RequestOption) (*http.Request, error) {
 	body := req.Body
-	if _, ok := body.(*Formdata); ok {
-		option.FileUpload = true
-	} else if option.FileUpload {
-		var err error
-		body, err = toFormdata(body)
-		if err != nil {
-			return nil, err
+	if _, ok := body.(*Formdata); !ok {
+		if option.FileUpload {
+			var err error
+			body, err = toFormdata(body)
+			if err != nil {
+				return nil, err
+			}
 		}
+	} else {
+		option.FileUpload = true
 	}
 
 	contentType, rawBody, err := translator.payload(body, config.Serializable)
@@ -392,14 +394,20 @@ func (translator *ReqTranslator) parseInput(input interface{}, option *RequestOp
 			body = fieldValue.Interface()
 		}
 	}
+	var err error
 	if !hasHTTPTag {
-		paths, queries, body = nil, nil, input
+		body = input
+		if option.FileUpload {
+			body, err = toFormdata(input)
+		}
+		return nil, nil, body, err
 	}
-	if body != nil && option.FileUpload {
-		form, err := toFormdata(body)
-		return paths, queries, form, err
+	if body != nil {
+		if option.FileUpload {
+			body, err = toFormdata(body)
+		}
 	}
-	return paths, queries, body, nil
+	return paths, queries, body, err
 }
 
 func toFormdata(body interface{}) (*Formdata, error) {
