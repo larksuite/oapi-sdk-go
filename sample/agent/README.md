@@ -6,7 +6,7 @@
 
 Go 1.17 或更高版本。`sample/go.mod` 的 replace 已指向当前仓库，直接使用本地 SDK，无需另建模块。
 
-本示例要求 SDK 源码包含 Agent v1、SSE 及文件名覆盖能力。当前说明不承诺某个已经发布的包版本包含这些能力；先使用当前 checkout，发布后再切换到实际包含这些能力的版本。
+本示例要求 SDK 源码包含 Agent v1 和 SSE。当前说明不承诺某个已经发布的包版本包含这些能力；先使用当前 checkout，发布后再切换到实际包含这些能力的版本。
 
 应用须开通 Agent 能力，用户能够正常使用 Agent，并提供有效的用户 access token。应用接口权限及用户授权须覆盖：
 
@@ -56,7 +56,7 @@ export AGENT_FILENAME='开发者报告.txt'
 go run ./agent upload
 ```
 
-显式 `AGENT_FILENAME` 决定实际上传名，不修改磁盘文件名。文件名应带匹配内容的扩展名，不能包含目录、换行或 NUL。读取输入文件后由示例关闭资源；Java 内存示例创建的临时文件会删除。未设置覆盖名称的通用 SDK 规则仍可从文件对象推断名称。
+`AGENT_FILENAME` 作为独立的 `filename` 表单字段发送，SDK 保留 `file` 部分原有的文件名。文件名应带匹配内容的扩展名，不能包含目录、换行或 NUL。读取输入文件后由示例关闭资源。
 
 上传成功输出 `AGENT_FILE_URI`。将这个值原样设置，再运行 chat；示例会在 contents 中添加文件引用：
 
