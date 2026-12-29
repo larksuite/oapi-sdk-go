@@ -34,7 +34,11 @@ func (translator *ReqTranslator) translate(ctx context.Context, req *ApiReq, acc
 	body := req.Body
 	if _, ok := body.(*Formdata); !ok {
 		if option.FileUpload {
-			body = toFormdata(body)
+			var err error
+			body, err = toFormdata(body)
+			if err != nil {
+				return nil, err
+			}
 		}
 	} else {
 		option.FileUpload = true
@@ -82,7 +86,10 @@ func (translator *ReqTranslator) translate(ctx context.Context, req *ApiReq, acc
 }
 
 func (translator *ReqTranslator) translateOld(ctx context.Context, input interface{}, tokenType AccessTokenType, config *Config, httpMethod, httpPath string, option *RequestOption) (*http.Request, error) {
-	paths, queries, body := translator.parseInput(input, option)
+	paths, queries, body, err := translator.parseInput(input, option)
+	if err != nil {
+		return nil, err
+	}
 	if _, ok := body.(*Formdata); ok {
 		option.FileUpload = true
 	}
@@ -346,12 +353,12 @@ type Formdata struct {
 	}
 }
 
-func (translator *ReqTranslator) parseInput(input interface{}, option *RequestOption) (map[string]interface{}, map[string]interface{}, interface{}) {
+func (translator *ReqTranslator) parseInput(input interface{}, option *RequestOption) (map[string]interface{}, map[string]interface{}, interface{}, error) {
 	if input == nil {
-		return nil, nil, nil
+		return nil, nil, nil, nil
 	}
 	if _, ok := input.(*Formdata); ok {
-		return nil, nil, input
+		return nil, nil, input, nil
 	}
 	var hasHTTPTag bool
 	paths, queries := map[string]interface{}{}, map[string]interface{}{}
@@ -362,7 +369,7 @@ func (translator *ReqTranslator) parseInput(input interface{}, option *RequestOp
 		vt = vt.Elem()
 	}
 	if vt.Kind() != reflect.Struct {
-		return nil, nil, input
+		return nil, nil, input, nil
 	}
 	var body interface{}
 	for i := 0; i < vt.NumField(); i++ {
@@ -387,22 +394,23 @@ func (translator *ReqTranslator) parseInput(input interface{}, option *RequestOp
 			body = fieldValue.Interface()
 		}
 	}
+	var err error
 	if !hasHTTPTag {
 		body = input
 		if option.FileUpload {
-			body = toFormdata(input)
+			body, err = toFormdata(input)
 		}
-		return nil, nil, body
+		return nil, nil, body, err
 	}
 	if body != nil {
 		if option.FileUpload {
-			body = toFormdata(body)
+			body, err = toFormdata(body)
 		}
 	}
-	return paths, queries, body
+	return paths, queries, body, err
 }
 
-func toFormdata(body interface{}) *Formdata {
+func toFormdata(body interface{}) (*Formdata, error) {
 	formdata := &Formdata{}
 	v := reflect.ValueOf(body)
 	t := reflect.TypeOf(body)
@@ -418,8 +426,25 @@ func toFormdata(body interface{}) *Formdata {
 		}
 		if fieldName := fieldType.Tag.Get("json"); fieldName != "" {
 			fieldName = strings.TrimSuffix(fieldName, ",omitempty")
+			if filenameField := fieldType.Tag.Get("filename"); filenameField != "" {
+				filename := reflect.Indirect(v.FieldByName(filenameField))
+				if reader, ok := fieldValue.Interface().(io.Reader); ok && filename.Kind() == reflect.String && filename.String() != "" {
+					if err := validateUploadFilename(filename.String()); err != nil {
+						return nil, err
+					}
+					formdata.AddFileWithName(fieldName, filename.String(), reader)
+					continue
+				}
+			}
 			formdata.AddField(fieldName, reflect.Indirect(fieldValue).Interface())
 		}
 	}
-	return formdata
+	return formdata, nil
+}
+
+func validateUploadFilename(filename string) error {
+	if filename == "." || filename == ".." || strings.ContainsAny(filename, "/\\\r\n\x00") {
+		return fmt.Errorf("upload filename must be a file name without path or control characters")
+	}
+	return nil
 }
