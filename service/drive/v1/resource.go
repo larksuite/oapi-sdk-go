@@ -240,7 +240,7 @@ func (f *file) CreateFolder(ctx context.Context, req *CreateFolderFileReq, optio
 //
 // - 创建指定文件的快捷方式到云空间的其它文件夹中。
 //
-// - ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS，10000 次/天。否则会返回 1061045 错误码，可通过稍后重试解决。
+// - ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS。否则会返回 1061045 错误码，可通过稍后重试解决。
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_shortcut&project=drive&resource=file&version=v1
 //
@@ -410,7 +410,7 @@ func (f *file) List(ctx context.Context, req *ListFileReq, options ...larkcore.R
 //
 // - 将文件或者文件夹移动到用户云空间的其他位置。
 //
-// - ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS 且 10000次/天。否则会返回 1061045 错误码，可通过稍后重试解决。
+// - ## 使用限制;;该接口不支持并发调用，且调用频率上限为 5 QPS。否则会返回 1061045 错误码，可通过稍后重试解决。
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=move&project=drive&resource=file&version=v1
 //

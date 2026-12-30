@@ -269,6 +269,407 @@ func (builder *AdminLogBuilder) Build() *AdminLog {
 	return req
 }
 
+type AgentAuditEventDetail struct {
+	Key *string `json:"key,omitempty"` // 日志字段Key
+
+	Value *string `json:"value,omitempty"` // 日志字段Value
+}
+
+type AgentAuditEventDetailBuilder struct {
+	key    string // 日志字段Key
+	keySet bool
+
+	value    string // 日志字段Value
+	valueSet bool
+}
+
+func NewAgentAuditEventDetailBuilder() *AgentAuditEventDetailBuilder {
+	builder := &AgentAuditEventDetailBuilder{}
+	return builder
+}
+
+// 日志字段Key
+//
+// 示例值：method
+func (builder *AgentAuditEventDetailBuilder) Key(key string) *AgentAuditEventDetailBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 日志字段Value
+//
+// 示例值：GET
+func (builder *AgentAuditEventDetailBuilder) Value(value string) *AgentAuditEventDetailBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+func (builder *AgentAuditEventDetailBuilder) Build() *AgentAuditEventDetail {
+	req := &AgentAuditEventDetail{}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.valueSet {
+		req.Value = &builder.value
+
+	}
+	return req
+}
+
+type AgentAuditInfo struct {
+	Id *string `json:"id,omitempty"` // 日志ID
+
+	EventName *string `json:"event_name,omitempty"` // 日志事件名
+
+	EventTime *string `json:"event_time,omitempty"` // 日志时间
+
+	AppId *string `json:"app_id,omitempty"` // 智能体APP ID
+
+	Ip *string `json:"ip,omitempty"` // IP
+
+	RunType *string `json:"run_type,omitempty"` // 事件类型
+
+	OperatorValue *string `json:"operator_value,omitempty"` // 触发人ID
+
+	LogDetails []*AgentAuditEventDetail `json:"log_details,omitempty"` // 日志细节
+}
+
+type AgentAuditInfoBuilder struct {
+	id    string // 日志ID
+	idSet bool
+
+	eventName    string // 日志事件名
+	eventNameSet bool
+
+	eventTime    string // 日志时间
+	eventTimeSet bool
+
+	appId    string // 智能体APP ID
+	appIdSet bool
+
+	ip    string // IP
+	ipSet bool
+
+	runType    string // 事件类型
+	runTypeSet bool
+
+	operatorValue    string // 触发人ID
+	operatorValueSet bool
+
+	logDetails    []*AgentAuditEventDetail // 日志细节
+	logDetailsSet bool
+}
+
+func NewAgentAuditInfoBuilder() *AgentAuditInfoBuilder {
+	builder := &AgentAuditInfoBuilder{}
+	return builder
+}
+
+// 日志ID
+//
+// 示例值：72458293457292934
+func (builder *AgentAuditInfoBuilder) Id(id string) *AgentAuditInfoBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 日志事件名
+//
+// 示例值：bash
+func (builder *AgentAuditInfoBuilder) EventName(eventName string) *AgentAuditInfoBuilder {
+	builder.eventName = eventName
+	builder.eventNameSet = true
+	return builder
+}
+
+// 日志时间
+//
+// 示例值：1735756865
+func (builder *AgentAuditInfoBuilder) EventTime(eventTime string) *AgentAuditInfoBuilder {
+	builder.eventTime = eventTime
+	builder.eventTimeSet = true
+	return builder
+}
+
+// 智能体APP ID
+//
+// 示例值：72458293457292934
+func (builder *AgentAuditInfoBuilder) AppId(appId string) *AgentAuditInfoBuilder {
+	builder.appId = appId
+	builder.appIdSet = true
+	return builder
+}
+
+// IP
+//
+// 示例值：1.1.1.1
+func (builder *AgentAuditInfoBuilder) Ip(ip string) *AgentAuditInfoBuilder {
+	builder.ip = ip
+	builder.ipSet = true
+	return builder
+}
+
+// 事件类型
+//
+// 示例值：ToolCall
+func (builder *AgentAuditInfoBuilder) RunType(runType string) *AgentAuditInfoBuilder {
+	builder.runType = runType
+	builder.runTypeSet = true
+	return builder
+}
+
+// 触发人ID
+//
+// 示例值：72458293457292934
+func (builder *AgentAuditInfoBuilder) OperatorValue(operatorValue string) *AgentAuditInfoBuilder {
+	builder.operatorValue = operatorValue
+	builder.operatorValueSet = true
+	return builder
+}
+
+// 日志细节
+//
+// 示例值：
+func (builder *AgentAuditInfoBuilder) LogDetails(logDetails []*AgentAuditEventDetail) *AgentAuditInfoBuilder {
+	builder.logDetails = logDetails
+	builder.logDetailsSet = true
+	return builder
+}
+
+func (builder *AgentAuditInfoBuilder) Build() *AgentAuditInfo {
+	req := &AgentAuditInfo{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.eventNameSet {
+		req.EventName = &builder.eventName
+
+	}
+	if builder.eventTimeSet {
+		req.EventTime = &builder.eventTime
+
+	}
+	if builder.appIdSet {
+		req.AppId = &builder.appId
+
+	}
+	if builder.ipSet {
+		req.Ip = &builder.ip
+
+	}
+	if builder.runTypeSet {
+		req.RunType = &builder.runType
+
+	}
+	if builder.operatorValueSet {
+		req.OperatorValue = &builder.operatorValue
+
+	}
+	if builder.logDetailsSet {
+		req.LogDetails = builder.logDetails
+	}
+	return req
+}
+
+type AgentAuditInfoGroupItem struct {
+	Count *int `json:"count,omitempty"` // 审计事件的发生次数，用于统计同维度下的事件触发频次
+
+	EventName *string `json:"event_name,omitempty"` // 审计事件的名称，标识具体发生的安全审计事件类型
+
+	AppId *string `json:"app_id,omitempty"` // 触发审计事件的应用唯一标识，用于关联具体应用
+
+	RunType *string `json:"run_type,omitempty"` // 审计事件的执行类型，区分是主动触发还是被动触发等场景
+
+	OperatorValue *string `json:"operator_value,omitempty"` // 审计事件的操作主体标识，根据operator_type的类型存储对应主体的具体值
+
+	OperatorType *int `json:"operator_type,omitempty"` // 操作主体的类型，标识operator_value对应的主体类型，如用户、应用等
+
+	Ip *string `json:"ip,omitempty"` // 触发审计事件的客户端IP地址，用于溯源访问来源
+
+	Method *string `json:"method,omitempty"` // 触发审计事件的HTTP请求方法，如GET、POST等
+
+	Path *string `json:"path,omitempty"` // 触发审计事件的请求路径，用于定位具体操作接口
+
+	StatusCode *int `json:"status_code,omitempty"` // 审计事件对应的HTTP响应状态码，标识事件处理结果
+}
+
+type AgentAuditInfoGroupItemBuilder struct {
+	count    int // 审计事件的发生次数，用于统计同维度下的事件触发频次
+	countSet bool
+
+	eventName    string // 审计事件的名称，标识具体发生的安全审计事件类型
+	eventNameSet bool
+
+	appId    string // 触发审计事件的应用唯一标识，用于关联具体应用
+	appIdSet bool
+
+	runType    string // 审计事件的执行类型，区分是主动触发还是被动触发等场景
+	runTypeSet bool
+
+	operatorValue    string // 审计事件的操作主体标识，根据operator_type的类型存储对应主体的具体值
+	operatorValueSet bool
+
+	operatorType    int // 操作主体的类型，标识operator_value对应的主体类型，如用户、应用等
+	operatorTypeSet bool
+
+	ip    string // 触发审计事件的客户端IP地址，用于溯源访问来源
+	ipSet bool
+
+	method    string // 触发审计事件的HTTP请求方法，如GET、POST等
+	methodSet bool
+
+	path    string // 触发审计事件的请求路径，用于定位具体操作接口
+	pathSet bool
+
+	statusCode    int // 审计事件对应的HTTP响应状态码，标识事件处理结果
+	statusCodeSet bool
+}
+
+func NewAgentAuditInfoGroupItemBuilder() *AgentAuditInfoGroupItemBuilder {
+	builder := &AgentAuditInfoGroupItemBuilder{}
+	return builder
+}
+
+// 审计事件的发生次数，用于统计同维度下的事件触发频次
+//
+// 示例值：15
+func (builder *AgentAuditInfoGroupItemBuilder) Count(count int) *AgentAuditInfoGroupItemBuilder {
+	builder.count = count
+	builder.countSet = true
+	return builder
+}
+
+// 审计事件的名称，标识具体发生的安全审计事件类型
+//
+// 示例值：敏感数据下载
+func (builder *AgentAuditInfoGroupItemBuilder) EventName(eventName string) *AgentAuditInfoGroupItemBuilder {
+	builder.eventName = eventName
+	builder.eventNameSet = true
+	return builder
+}
+
+// 触发审计事件的应用唯一标识，用于关联具体应用
+//
+// 示例值：cli_***
+func (builder *AgentAuditInfoGroupItemBuilder) AppId(appId string) *AgentAuditInfoGroupItemBuilder {
+	builder.appId = appId
+	builder.appIdSet = true
+	return builder
+}
+
+// 审计事件的执行类型，区分是主动触发还是被动触发等场景
+//
+// 示例值：主动调用
+func (builder *AgentAuditInfoGroupItemBuilder) RunType(runType string) *AgentAuditInfoGroupItemBuilder {
+	builder.runType = runType
+	builder.runTypeSet = true
+	return builder
+}
+
+// 审计事件的操作主体标识，根据operator_type的类型存储对应主体的具体值
+//
+// 示例值：user_abcdef123456
+func (builder *AgentAuditInfoGroupItemBuilder) OperatorValue(operatorValue string) *AgentAuditInfoGroupItemBuilder {
+	builder.operatorValue = operatorValue
+	builder.operatorValueSet = true
+	return builder
+}
+
+// 操作主体的类型，标识operator_value对应的主体类型，如用户、应用等
+//
+// 示例值：0
+func (builder *AgentAuditInfoGroupItemBuilder) OperatorType(operatorType int) *AgentAuditInfoGroupItemBuilder {
+	builder.operatorType = operatorType
+	builder.operatorTypeSet = true
+	return builder
+}
+
+// 触发审计事件的客户端IP地址，用于溯源访问来源
+//
+// 示例值：192.168.1.100
+func (builder *AgentAuditInfoGroupItemBuilder) Ip(ip string) *AgentAuditInfoGroupItemBuilder {
+	builder.ip = ip
+	builder.ipSet = true
+	return builder
+}
+
+// 触发审计事件的HTTP请求方法，如GET、POST等
+//
+// 示例值：POST
+func (builder *AgentAuditInfoGroupItemBuilder) Method(method string) *AgentAuditInfoGroupItemBuilder {
+	builder.method = method
+	builder.methodSet = true
+	return builder
+}
+
+// 触发审计事件的请求路径，用于定位具体操作接口
+//
+// 示例值：/api/v1/data/download
+func (builder *AgentAuditInfoGroupItemBuilder) Path(path string) *AgentAuditInfoGroupItemBuilder {
+	builder.path = path
+	builder.pathSet = true
+	return builder
+}
+
+// 审计事件对应的HTTP响应状态码，标识事件处理结果
+//
+// 示例值：200
+func (builder *AgentAuditInfoGroupItemBuilder) StatusCode(statusCode int) *AgentAuditInfoGroupItemBuilder {
+	builder.statusCode = statusCode
+	builder.statusCodeSet = true
+	return builder
+}
+
+func (builder *AgentAuditInfoGroupItemBuilder) Build() *AgentAuditInfoGroupItem {
+	req := &AgentAuditInfoGroupItem{}
+	if builder.countSet {
+		req.Count = &builder.count
+
+	}
+	if builder.eventNameSet {
+		req.EventName = &builder.eventName
+
+	}
+	if builder.appIdSet {
+		req.AppId = &builder.appId
+
+	}
+	if builder.runTypeSet {
+		req.RunType = &builder.runType
+
+	}
+	if builder.operatorValueSet {
+		req.OperatorValue = &builder.operatorValue
+
+	}
+	if builder.operatorTypeSet {
+		req.OperatorType = &builder.operatorType
+
+	}
+	if builder.ipSet {
+		req.Ip = &builder.ip
+
+	}
+	if builder.methodSet {
+		req.Method = &builder.method
+
+	}
+	if builder.pathSet {
+		req.Path = &builder.path
+
+	}
+	if builder.statusCodeSet {
+		req.StatusCode = &builder.statusCode
+
+	}
+	return req
+}
+
 type AgentLogItem struct {
 	Id *string `json:"id,omitempty"` // 智能体日志唯一标识
 
@@ -3158,6 +3559,553 @@ func (builder *AuditWebContextBuilder) Build() *AuditWebContext {
 	}
 	if builder.iPSet {
 		req.IP = &builder.iP
+
+	}
+	return req
+}
+
+type AutoLabelDetectModeProofContext struct {
+	DetectMode *int `json:"detect_mode,omitempty"` // 检测方式
+
+	DetectName *string `json:"detect_name,omitempty"` // 检测方式或检测项展示名称
+
+	ProofContexts []*AutoLabelProofContext `json:"proof_contexts,omitempty"` // 该检测方式下的命中上下文列表
+}
+
+type AutoLabelDetectModeProofContextBuilder struct {
+	detectMode    int // 检测方式
+	detectModeSet bool
+
+	detectName    string // 检测方式或检测项展示名称
+	detectNameSet bool
+
+	proofContexts    []*AutoLabelProofContext // 该检测方式下的命中上下文列表
+	proofContextsSet bool
+}
+
+func NewAutoLabelDetectModeProofContextBuilder() *AutoLabelDetectModeProofContextBuilder {
+	builder := &AutoLabelDetectModeProofContextBuilder{}
+	return builder
+}
+
+// 检测方式
+//
+// 示例值：10
+func (builder *AutoLabelDetectModeProofContextBuilder) DetectMode(detectMode int) *AutoLabelDetectModeProofContextBuilder {
+	builder.detectMode = detectMode
+	builder.detectModeSet = true
+	return builder
+}
+
+// 检测方式或检测项展示名称
+//
+// 示例值：算法 - 个人位置信息
+func (builder *AutoLabelDetectModeProofContextBuilder) DetectName(detectName string) *AutoLabelDetectModeProofContextBuilder {
+	builder.detectName = detectName
+	builder.detectNameSet = true
+	return builder
+}
+
+// 该检测方式下的命中上下文列表
+//
+// 示例值：
+func (builder *AutoLabelDetectModeProofContextBuilder) ProofContexts(proofContexts []*AutoLabelProofContext) *AutoLabelDetectModeProofContextBuilder {
+	builder.proofContexts = proofContexts
+	builder.proofContextsSet = true
+	return builder
+}
+
+func (builder *AutoLabelDetectModeProofContextBuilder) Build() *AutoLabelDetectModeProofContext {
+	req := &AutoLabelDetectModeProofContext{}
+	if builder.detectModeSet {
+		req.DetectMode = &builder.detectMode
+
+	}
+	if builder.detectNameSet {
+		req.DetectName = &builder.detectName
+
+	}
+	if builder.proofContextsSet {
+		req.ProofContexts = builder.proofContexts
+	}
+	return req
+}
+
+type AutoLabelDocObject struct {
+	DocName *string `json:"doc_name,omitempty"` // 云文档名称
+
+	DocOwnerId *string `json:"doc_owner_id,omitempty"` // 云文档所有者用户 ID
+
+	DocOwnerName *string `json:"doc_owner_name,omitempty"` // 云文档所有者名称
+
+	DocToken *string `json:"doc_token,omitempty"` // 云文档 token
+
+	DocType *string `json:"doc_type,omitempty"` // 云文档类型
+
+	DocLink *string `json:"doc_link,omitempty"` // 云文档链接
+}
+
+type AutoLabelDocObjectBuilder struct {
+	docName    string // 云文档名称
+	docNameSet bool
+
+	docOwnerId    string // 云文档所有者用户 ID
+	docOwnerIdSet bool
+
+	docOwnerName    string // 云文档所有者名称
+	docOwnerNameSet bool
+
+	docToken    string // 云文档 token
+	docTokenSet bool
+
+	docType    string // 云文档类型
+	docTypeSet bool
+
+	docLink    string // 云文档链接
+	docLinkSet bool
+}
+
+func NewAutoLabelDocObjectBuilder() *AutoLabelDocObjectBuilder {
+	builder := &AutoLabelDocObjectBuilder{}
+	return builder
+}
+
+// 云文档名称
+//
+// 示例值：研发项目复盘
+func (builder *AutoLabelDocObjectBuilder) DocName(docName string) *AutoLabelDocObjectBuilder {
+	builder.docName = docName
+	builder.docNameSet = true
+	return builder
+}
+
+// 云文档所有者用户 ID
+//
+// 示例值：7347917349180000001
+func (builder *AutoLabelDocObjectBuilder) DocOwnerId(docOwnerId string) *AutoLabelDocObjectBuilder {
+	builder.docOwnerId = docOwnerId
+	builder.docOwnerIdSet = true
+	return builder
+}
+
+// 云文档所有者名称
+//
+// 示例值：示例用户
+func (builder *AutoLabelDocObjectBuilder) DocOwnerName(docOwnerName string) *AutoLabelDocObjectBuilder {
+	builder.docOwnerName = docOwnerName
+	builder.docOwnerNameSet = true
+	return builder
+}
+
+// 云文档 token
+//
+// 示例值：Kz5hdxxxxxxxxxxxx
+func (builder *AutoLabelDocObjectBuilder) DocToken(docToken string) *AutoLabelDocObjectBuilder {
+	builder.docToken = docToken
+	builder.docTokenSet = true
+	return builder
+}
+
+// 云文档类型
+//
+// 示例值：docx
+func (builder *AutoLabelDocObjectBuilder) DocType(docType string) *AutoLabelDocObjectBuilder {
+	builder.docType = docType
+	builder.docTypeSet = true
+	return builder
+}
+
+// 云文档链接
+//
+// 示例值：https://example.com/docx/sample
+func (builder *AutoLabelDocObjectBuilder) DocLink(docLink string) *AutoLabelDocObjectBuilder {
+	builder.docLink = docLink
+	builder.docLinkSet = true
+	return builder
+}
+
+func (builder *AutoLabelDocObjectBuilder) Build() *AutoLabelDocObject {
+	req := &AutoLabelDocObject{}
+	if builder.docNameSet {
+		req.DocName = &builder.docName
+
+	}
+	if builder.docOwnerIdSet {
+		req.DocOwnerId = &builder.docOwnerId
+
+	}
+	if builder.docOwnerNameSet {
+		req.DocOwnerName = &builder.docOwnerName
+
+	}
+	if builder.docTokenSet {
+		req.DocToken = &builder.docToken
+
+	}
+	if builder.docTypeSet {
+		req.DocType = &builder.docType
+
+	}
+	if builder.docLinkSet {
+		req.DocLink = &builder.docLink
+
+	}
+	return req
+}
+
+type AutoLabelEntityObject struct {
+	DocObject *AutoLabelDocObject `json:"doc_object,omitempty"` // 云文档实体对象
+}
+
+type AutoLabelEntityObjectBuilder struct {
+	docObject    *AutoLabelDocObject // 云文档实体对象
+	docObjectSet bool
+}
+
+func NewAutoLabelEntityObjectBuilder() *AutoLabelEntityObjectBuilder {
+	builder := &AutoLabelEntityObjectBuilder{}
+	return builder
+}
+
+// 云文档实体对象
+//
+// 示例值：
+func (builder *AutoLabelEntityObjectBuilder) DocObject(docObject *AutoLabelDocObject) *AutoLabelEntityObjectBuilder {
+	builder.docObject = docObject
+	builder.docObjectSet = true
+	return builder
+}
+
+func (builder *AutoLabelEntityObjectBuilder) Build() *AutoLabelEntityObject {
+	req := &AutoLabelEntityObject{}
+	if builder.docObjectSet {
+		req.DocObject = builder.docObject
+	}
+	return req
+}
+
+type AutoLabelEventLog struct {
+	EventId *string `json:"event_id,omitempty"` // 日志唯一标识
+
+	HitTime *string `json:"hit_time,omitempty"` // 策略命中时间，Unix 毫秒时间戳
+
+	Module *int `json:"module,omitempty"` // 应用场景
+
+	Action *int `json:"action,omitempty"` // 打标动作
+
+	EntityObject *AutoLabelEntityObject `json:"entity_object,omitempty"` // 命中实体对象容器；同一条日志只返回与 module 对应的一个实体子对象
+
+	OriginLabelName *string `json:"origin_label_name,omitempty"` // 命中前标签名称
+
+	PolicyLabelName *string `json:"policy_label_name,omitempty"` // 策略配置的目标标签名称
+
+	CurrentLabelName *string `json:"current_label_name,omitempty"` // 当前时刻实体的标签名称
+
+	PolicyName *string `json:"policy_name,omitempty"` // 命中策略快照名称
+
+	PolicyStatus *int `json:"policy_status,omitempty"` // 策略状态
+
+	HitRules []*AutoLabelHitRule `json:"hit_rules,omitempty"` // 命中规则与证据列表
+}
+
+type AutoLabelEventLogBuilder struct {
+	eventId    string // 日志唯一标识
+	eventIdSet bool
+
+	hitTime    string // 策略命中时间，Unix 毫秒时间戳
+	hitTimeSet bool
+
+	module    int // 应用场景
+	moduleSet bool
+
+	action    int // 打标动作
+	actionSet bool
+
+	entityObject    *AutoLabelEntityObject // 命中实体对象容器；同一条日志只返回与 module 对应的一个实体子对象
+	entityObjectSet bool
+
+	originLabelName    string // 命中前标签名称
+	originLabelNameSet bool
+
+	policyLabelName    string // 策略配置的目标标签名称
+	policyLabelNameSet bool
+
+	currentLabelName    string // 当前时刻实体的标签名称
+	currentLabelNameSet bool
+
+	policyName    string // 命中策略快照名称
+	policyNameSet bool
+
+	policyStatus    int // 策略状态
+	policyStatusSet bool
+
+	hitRules    []*AutoLabelHitRule // 命中规则与证据列表
+	hitRulesSet bool
+}
+
+func NewAutoLabelEventLogBuilder() *AutoLabelEventLogBuilder {
+	builder := &AutoLabelEventLogBuilder{}
+	return builder
+}
+
+// 日志唯一标识
+//
+// 示例值：1800000000000000001
+func (builder *AutoLabelEventLogBuilder) EventId(eventId string) *AutoLabelEventLogBuilder {
+	builder.eventId = eventId
+	builder.eventIdSet = true
+	return builder
+}
+
+// 策略命中时间，Unix 毫秒时间戳
+//
+// 示例值：1785902400123
+func (builder *AutoLabelEventLogBuilder) HitTime(hitTime string) *AutoLabelEventLogBuilder {
+	builder.hitTime = hitTime
+	builder.hitTimeSet = true
+	return builder
+}
+
+// 应用场景
+//
+// 示例值：1
+func (builder *AutoLabelEventLogBuilder) Module(module int) *AutoLabelEventLogBuilder {
+	builder.module = module
+	builder.moduleSet = true
+	return builder
+}
+
+// 打标动作
+//
+// 示例值：1
+func (builder *AutoLabelEventLogBuilder) Action(action int) *AutoLabelEventLogBuilder {
+	builder.action = action
+	builder.actionSet = true
+	return builder
+}
+
+// 命中实体对象容器；同一条日志只返回与 module 对应的一个实体子对象
+//
+// 示例值：
+func (builder *AutoLabelEventLogBuilder) EntityObject(entityObject *AutoLabelEntityObject) *AutoLabelEventLogBuilder {
+	builder.entityObject = entityObject
+	builder.entityObjectSet = true
+	return builder
+}
+
+// 命中前标签名称
+//
+// 示例值：L2-内部
+func (builder *AutoLabelEventLogBuilder) OriginLabelName(originLabelName string) *AutoLabelEventLogBuilder {
+	builder.originLabelName = originLabelName
+	builder.originLabelNameSet = true
+	return builder
+}
+
+// 策略配置的目标标签名称
+//
+// 示例值：L4-USDS
+func (builder *AutoLabelEventLogBuilder) PolicyLabelName(policyLabelName string) *AutoLabelEventLogBuilder {
+	builder.policyLabelName = policyLabelName
+	builder.policyLabelNameSet = true
+	return builder
+}
+
+// 当前时刻实体的标签名称
+//
+// 示例值：L4-USDS
+func (builder *AutoLabelEventLogBuilder) CurrentLabelName(currentLabelName string) *AutoLabelEventLogBuilder {
+	builder.currentLabelName = currentLabelName
+	builder.currentLabelNameSet = true
+	return builder
+}
+
+// 命中策略快照名称
+//
+// 示例值：密级测试0324
+func (builder *AutoLabelEventLogBuilder) PolicyName(policyName string) *AutoLabelEventLogBuilder {
+	builder.policyName = policyName
+	builder.policyNameSet = true
+	return builder
+}
+
+// 策略状态
+//
+// 示例值：2
+func (builder *AutoLabelEventLogBuilder) PolicyStatus(policyStatus int) *AutoLabelEventLogBuilder {
+	builder.policyStatus = policyStatus
+	builder.policyStatusSet = true
+	return builder
+}
+
+// 命中规则与证据列表
+//
+// 示例值：
+func (builder *AutoLabelEventLogBuilder) HitRules(hitRules []*AutoLabelHitRule) *AutoLabelEventLogBuilder {
+	builder.hitRules = hitRules
+	builder.hitRulesSet = true
+	return builder
+}
+
+func (builder *AutoLabelEventLogBuilder) Build() *AutoLabelEventLog {
+	req := &AutoLabelEventLog{}
+	if builder.eventIdSet {
+		req.EventId = &builder.eventId
+
+	}
+	if builder.hitTimeSet {
+		req.HitTime = &builder.hitTime
+
+	}
+	if builder.moduleSet {
+		req.Module = &builder.module
+
+	}
+	if builder.actionSet {
+		req.Action = &builder.action
+
+	}
+	if builder.entityObjectSet {
+		req.EntityObject = builder.entityObject
+	}
+	if builder.originLabelNameSet {
+		req.OriginLabelName = &builder.originLabelName
+
+	}
+	if builder.policyLabelNameSet {
+		req.PolicyLabelName = &builder.policyLabelName
+
+	}
+	if builder.currentLabelNameSet {
+		req.CurrentLabelName = &builder.currentLabelName
+
+	}
+	if builder.policyNameSet {
+		req.PolicyName = &builder.policyName
+
+	}
+	if builder.policyStatusSet {
+		req.PolicyStatus = &builder.policyStatus
+
+	}
+	if builder.hitRulesSet {
+		req.HitRules = builder.hitRules
+	}
+	return req
+}
+
+type AutoLabelHitRule struct {
+	HitRuleName *string `json:"hit_rule_name,omitempty"` // 命中规则快照名称
+
+	MatchContents []*AutoLabelDetectModeProofContext `json:"match_contents,omitempty"` // 按检测方式分组的结构化命中证据
+}
+
+type AutoLabelHitRuleBuilder struct {
+	hitRuleName    string // 命中规则快照名称
+	hitRuleNameSet bool
+
+	matchContents    []*AutoLabelDetectModeProofContext // 按检测方式分组的结构化命中证据
+	matchContentsSet bool
+}
+
+func NewAutoLabelHitRuleBuilder() *AutoLabelHitRuleBuilder {
+	builder := &AutoLabelHitRuleBuilder{}
+	return builder
+}
+
+// 命中规则快照名称
+//
+// 示例值：测试密级
+func (builder *AutoLabelHitRuleBuilder) HitRuleName(hitRuleName string) *AutoLabelHitRuleBuilder {
+	builder.hitRuleName = hitRuleName
+	builder.hitRuleNameSet = true
+	return builder
+}
+
+// 按检测方式分组的结构化命中证据
+//
+// 示例值：
+func (builder *AutoLabelHitRuleBuilder) MatchContents(matchContents []*AutoLabelDetectModeProofContext) *AutoLabelHitRuleBuilder {
+	builder.matchContents = matchContents
+	builder.matchContentsSet = true
+	return builder
+}
+
+func (builder *AutoLabelHitRuleBuilder) Build() *AutoLabelHitRule {
+	req := &AutoLabelHitRule{}
+	if builder.hitRuleNameSet {
+		req.HitRuleName = &builder.hitRuleName
+
+	}
+	if builder.matchContentsSet {
+		req.MatchContents = builder.matchContents
+	}
+	return req
+}
+
+type AutoLabelProofContext struct {
+	HitContent *string `json:"hit_content,omitempty"` // 实际命中的内容
+
+	Prefix *string `json:"prefix,omitempty"` // 命中内容前文
+
+	Suffix *string `json:"suffix,omitempty"` // 命中内容后文
+}
+
+type AutoLabelProofContextBuilder struct {
+	hitContent    string // 实际命中的内容
+	hitContentSet bool
+
+	prefix    string // 命中内容前文
+	prefixSet bool
+
+	suffix    string // 命中内容后文
+	suffixSet bool
+}
+
+func NewAutoLabelProofContextBuilder() *AutoLabelProofContextBuilder {
+	builder := &AutoLabelProofContextBuilder{}
+	return builder
+}
+
+// 实际命中的内容
+//
+// 示例值：出发地点漕河泾。目标地点徐家汇。
+func (builder *AutoLabelProofContextBuilder) HitContent(hitContent string) *AutoLabelProofContextBuilder {
+	builder.hitContent = hitContent
+	builder.hitContentSet = true
+	return builder
+}
+
+// 命中内容前文
+//
+// 示例值：打标个人位置L3
+func (builder *AutoLabelProofContextBuilder) Prefix(prefix string) *AutoLabelProofContextBuilder {
+	builder.prefix = prefix
+	builder.prefixSet = true
+	return builder
+}
+
+// 命中内容后文
+//
+// 示例值：南北高架 2公里
+func (builder *AutoLabelProofContextBuilder) Suffix(suffix string) *AutoLabelProofContextBuilder {
+	builder.suffix = suffix
+	builder.suffixSet = true
+	return builder
+}
+
+func (builder *AutoLabelProofContextBuilder) Build() *AutoLabelProofContext {
+	req := &AutoLabelProofContext{}
+	if builder.hitContentSet {
+		req.HitContent = &builder.hitContent
+
+	}
+	if builder.prefixSet {
+		req.Prefix = &builder.prefix
+
+	}
+	if builder.suffixSet {
+		req.Suffix = &builder.suffix
 
 	}
 	return req
@@ -7984,6 +8932,8 @@ type PolicyEntity struct {
 	PolicyId *string `json:"policy_id,omitempty"` // 策略快照ID
 
 	PolicyName *string `json:"policy_name,omitempty"` // 策略名称
+
+	PolicyMainId *string `json:"policy_main_id,omitempty"` // 策略主键ID
 }
 
 type PolicyEntityBuilder struct {
@@ -7992,6 +8942,9 @@ type PolicyEntityBuilder struct {
 
 	policyName    string // 策略名称
 	policyNameSet bool
+
+	policyMainId    string // 策略主键ID
+	policyMainIdSet bool
 }
 
 func NewPolicyEntityBuilder() *PolicyEntityBuilder {
@@ -8017,6 +8970,15 @@ func (builder *PolicyEntityBuilder) PolicyName(policyName string) *PolicyEntityB
 	return builder
 }
 
+// 策略主键ID
+//
+// 示例值：123456
+func (builder *PolicyEntityBuilder) PolicyMainId(policyMainId string) *PolicyEntityBuilder {
+	builder.policyMainId = policyMainId
+	builder.policyMainIdSet = true
+	return builder
+}
+
 func (builder *PolicyEntityBuilder) Build() *PolicyEntity {
 	req := &PolicyEntity{}
 	if builder.policyIdSet {
@@ -8025,6 +8987,10 @@ func (builder *PolicyEntityBuilder) Build() *PolicyEntity {
 	}
 	if builder.policyNameSet {
 		req.PolicyName = &builder.policyName
+
+	}
+	if builder.policyMainIdSet {
+		req.PolicyMainId = &builder.policyMainId
 
 	}
 	return req

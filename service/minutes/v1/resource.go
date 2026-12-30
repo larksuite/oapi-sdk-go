@@ -40,7 +40,7 @@ type minuteTranscript struct {
 
 // Artifacts 获取妙记AI产物
 //
-// - 通过妙记唯一标识minute_token获取AI产物
+// - 通过妙记唯一标识minute_token获取妙记总结、章节、待办、关键词、逐字稿等AI产物
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=artifacts&project=minutes&resource=minute&version=v1
 //
@@ -57,6 +57,34 @@ func (m *minute) Artifacts(ctx context.Context, req *ArtifactsMinuteReq, options
 	}
 	// 反序列响应结果
 	resp := &ArtifactsMinuteResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, m.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// Clip 创建妙记片段
+//
+// - 基于一篇已完成的妙记及指定的时间范围，创建一篇新的妙记片段。接口成功响应表示妙记片段已提交创建，不代表文字记录和媒体文件已生成完成，文字记录和媒体文件将在后台异步生成。
+//
+// - - 妙记必须存在、已生成完成、不在回收站中且不能处于审核失败状态。;- 妙记片段不能继续创建子片段。;- 调用用户必须拥有创建该妙记片段的权限，并通过数据访问控制检查。;- 妙记所有者必须有足够的存储空间。;- 每个时间范围必须大于 1000 毫秒；重叠或相邻范围会被合并。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=clip&project=minutes&resource=minute&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/minutesv1/clip_minute.go
+func (m *minute) Clip(ctx context.Context, req *ClipMinuteReq, options ...larkcore.RequestOptionFunc) (*ClipMinuteResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/minutes/v1/minutes/:minute_token/clip"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, m.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &ClipMinuteResp{ApiResp: apiResp}
 	err = apiResp.JSONUnmarshalBody(resp, m.config)
 	if err != nil {
 		return nil, err
@@ -169,6 +197,34 @@ func (m *minute) Unsubscription(ctx context.Context, req *UnsubscriptionMinuteRe
 	}
 	// 反序列响应结果
 	resp := &UnsubscriptionMinuteResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, m.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// Upload 云空间文件生成妙记
+//
+// - 先获取云空间文件的token，再根据给定的云空间文件token生成妙记。云空间文件token的获取方式请参考[云空间文件概述](https://open.feishu.cn/document/docs/drive-v1/file/file-overview)
+//
+// - - 以user_access_token（用户身份访问令牌）发起请求时，用户需要对云空间文件具有下载权限。你可以使用[获取云文档权限设置](https://open.feishu.cn/document/server-docs/docs/permission/permission-public/get-2)或在云文档页面->分享->权限设置中检查“谁可以创建副本、打印和下载”。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=upload&project=minutes&resource=minute&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/minutesv1/upload_minute.go
+func (m *minute) Upload(ctx context.Context, req *UploadMinuteReq, options ...larkcore.RequestOptionFunc) (*UploadMinuteResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/minutes/v1/minutes/upload"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, m.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &UploadMinuteResp{ApiResp: apiResp}
 	err = apiResp.JSONUnmarshalBody(resp, m.config)
 	if err != nil {
 		return nil, err

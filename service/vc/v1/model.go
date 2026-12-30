@@ -42,6 +42,12 @@ const (
 )
 
 const (
+	UserIdTypeEventsBotUserId  = "user_id"  // 以user_id来识别用户
+	UserIdTypeEventsBotUnionId = "union_id" // 以union_id来识别用户
+	UserIdTypeEventsBotOpenId  = "open_id"  // 以open_id来识别用户
+)
+
+const (
 	BotJoinActionJOINONLY     = 1 // 仅加入已存在会议
 	BotJoinActionSTARTANDJOIN = 2 // 发起并加入日程会议；会议已存在时加入同一会议
 
@@ -857,6 +863,600 @@ func (builder *ApprovalConfigEventBuilder) Build() *ApprovalConfigEvent {
 	return req
 }
 
+type BitableContextItem struct {
+	Operator *MeetingAgentEventUser `json:"operator,omitempty"` // 邀请人
+
+	ShareId *string `json:"share_id,omitempty"` // 共享会话 ID。
+
+	Time *string `json:"time,omitempty"` // 事件发生时间，十进制毫秒级时间戳字符串。
+
+	Action *string `json:"action,omitempty"` // Base 上下文动作：switch_view / record_panel / scroll。
+
+	TableId *string `json:"table_id,omitempty"` // Base 数据表 ID。
+
+	ViewId *string `json:"view_id,omitempty"` // Base 视图 ID。
+
+	RecordPanelOpen *bool `json:"record_panel_open,omitempty"` // 记录详情面板开关；仅记录面板变化时返回。
+
+	RecordId *string `json:"record_id,omitempty"` // Base 记录 ID；打开记录详情面板时返回。
+
+	FieldId *string `json:"field_id,omitempty"` // Base 字段 ID；源事件包含时返回。
+
+	ScrollX *float64 `json:"scroll_x,omitempty"` // 水平滚动位置；与 scroll_x_ratio 不同时返回。
+
+	ScrollY *float64 `json:"scroll_y,omitempty"` // 垂直滚动位置；滚动事件返回。
+
+	ScrollXRatio *float64 `json:"scroll_x_ratio,omitempty"` // 水平滚动比例，范围为 0 至 1；与 scroll_x 不同时返回。
+}
+
+type BitableContextItemBuilder struct {
+	operator    *MeetingAgentEventUser // 邀请人
+	operatorSet bool
+
+	shareId    string // 共享会话 ID。
+	shareIdSet bool
+
+	time    string // 事件发生时间，十进制毫秒级时间戳字符串。
+	timeSet bool
+
+	action    string // Base 上下文动作：switch_view / record_panel / scroll。
+	actionSet bool
+
+	tableId    string // Base 数据表 ID。
+	tableIdSet bool
+
+	viewId    string // Base 视图 ID。
+	viewIdSet bool
+
+	recordPanelOpen    bool // 记录详情面板开关；仅记录面板变化时返回。
+	recordPanelOpenSet bool
+
+	recordId    string // Base 记录 ID；打开记录详情面板时返回。
+	recordIdSet bool
+
+	fieldId    string // Base 字段 ID；源事件包含时返回。
+	fieldIdSet bool
+
+	scrollX    float64 // 水平滚动位置；与 scroll_x_ratio 不同时返回。
+	scrollXSet bool
+
+	scrollY    float64 // 垂直滚动位置；滚动事件返回。
+	scrollYSet bool
+
+	scrollXRatio    float64 // 水平滚动比例，范围为 0 至 1；与 scroll_x 不同时返回。
+	scrollXRatioSet bool
+}
+
+func NewBitableContextItemBuilder() *BitableContextItemBuilder {
+	builder := &BitableContextItemBuilder{}
+	return builder
+}
+
+// 邀请人
+//
+// 示例值：
+func (builder *BitableContextItemBuilder) Operator(operator *MeetingAgentEventUser) *BitableContextItemBuilder {
+	builder.operator = operator
+	builder.operatorSet = true
+	return builder
+}
+
+// 共享会话 ID。
+//
+// 示例值：7694862671664909855
+func (builder *BitableContextItemBuilder) ShareId(shareId string) *BitableContextItemBuilder {
+	builder.shareId = shareId
+	builder.shareIdSet = true
+	return builder
+}
+
+// 事件发生时间，十进制毫秒级时间戳字符串。
+//
+// 示例值：1717171234567
+func (builder *BitableContextItemBuilder) Time(time string) *BitableContextItemBuilder {
+	builder.time = time
+	builder.timeSet = true
+	return builder
+}
+
+// Base 上下文动作：switch_view / record_panel / scroll。
+//
+// 示例值：switch_view
+func (builder *BitableContextItemBuilder) Action(action string) *BitableContextItemBuilder {
+	builder.action = action
+	builder.actionSet = true
+	return builder
+}
+
+// Base 数据表 ID。
+//
+// 示例值：tblProject
+func (builder *BitableContextItemBuilder) TableId(tableId string) *BitableContextItemBuilder {
+	builder.tableId = tableId
+	builder.tableIdSet = true
+	return builder
+}
+
+// Base 视图 ID。
+//
+// 示例值：vewTimeline
+func (builder *BitableContextItemBuilder) ViewId(viewId string) *BitableContextItemBuilder {
+	builder.viewId = viewId
+	builder.viewIdSet = true
+	return builder
+}
+
+// 记录详情面板开关；仅记录面板变化时返回。
+//
+// 示例值：true
+func (builder *BitableContextItemBuilder) RecordPanelOpen(recordPanelOpen bool) *BitableContextItemBuilder {
+	builder.recordPanelOpen = recordPanelOpen
+	builder.recordPanelOpenSet = true
+	return builder
+}
+
+// Base 记录 ID；打开记录详情面板时返回。
+//
+// 示例值：recProject
+func (builder *BitableContextItemBuilder) RecordId(recordId string) *BitableContextItemBuilder {
+	builder.recordId = recordId
+	builder.recordIdSet = true
+	return builder
+}
+
+// Base 字段 ID；源事件包含时返回。
+//
+// 示例值：fldProject
+func (builder *BitableContextItemBuilder) FieldId(fieldId string) *BitableContextItemBuilder {
+	builder.fieldId = fieldId
+	builder.fieldIdSet = true
+	return builder
+}
+
+// 水平滚动位置；与 scroll_x_ratio 不同时返回。
+//
+// 示例值：0
+func (builder *BitableContextItemBuilder) ScrollX(scrollX float64) *BitableContextItemBuilder {
+	builder.scrollX = scrollX
+	builder.scrollXSet = true
+	return builder
+}
+
+// 垂直滚动位置；滚动事件返回。
+//
+// 示例值：600
+func (builder *BitableContextItemBuilder) ScrollY(scrollY float64) *BitableContextItemBuilder {
+	builder.scrollY = scrollY
+	builder.scrollYSet = true
+	return builder
+}
+
+// 水平滚动比例，范围为 0 至 1；与 scroll_x 不同时返回。
+//
+// 示例值：0.5
+func (builder *BitableContextItemBuilder) ScrollXRatio(scrollXRatio float64) *BitableContextItemBuilder {
+	builder.scrollXRatio = scrollXRatio
+	builder.scrollXRatioSet = true
+	return builder
+}
+
+func (builder *BitableContextItemBuilder) Build() *BitableContextItem {
+	req := &BitableContextItem{}
+	if builder.operatorSet {
+		req.Operator = builder.operator
+	}
+	if builder.shareIdSet {
+		req.ShareId = &builder.shareId
+
+	}
+	if builder.timeSet {
+		req.Time = &builder.time
+
+	}
+	if builder.actionSet {
+		req.Action = &builder.action
+
+	}
+	if builder.tableIdSet {
+		req.TableId = &builder.tableId
+
+	}
+	if builder.viewIdSet {
+		req.ViewId = &builder.viewId
+
+	}
+	if builder.recordPanelOpenSet {
+		req.RecordPanelOpen = &builder.recordPanelOpen
+
+	}
+	if builder.recordIdSet {
+		req.RecordId = &builder.recordId
+
+	}
+	if builder.fieldIdSet {
+		req.FieldId = &builder.fieldId
+
+	}
+	if builder.scrollXSet {
+		req.ScrollX = &builder.scrollX
+
+	}
+	if builder.scrollYSet {
+		req.ScrollY = &builder.scrollY
+
+	}
+	if builder.scrollXRatioSet {
+		req.ScrollXRatio = &builder.scrollXRatio
+
+	}
+	return req
+}
+
+type BitableContextItemQuery struct {
+	Operator *MeetingAgentEventUserQuery `json:"operator,omitempty"` // 操作人，无法识别时不返回。
+
+	ShareId *string `json:"share_id,omitempty"` // 共享会话 ID。
+
+	Time *string `json:"time,omitempty"` // 事件发生时间，十进制毫秒级时间戳字符串。
+
+	Action *string `json:"action,omitempty"` // Base 上下文动作：switch_view / record_panel / scroll。
+
+	TableId *string `json:"table_id,omitempty"` // Base 数据表 ID。
+
+	ViewId *string `json:"view_id,omitempty"` // Base 视图 ID。
+
+	RecordPanelOpen *bool `json:"record_panel_open,omitempty"` // 记录详情面板开关；仅记录面板变化时返回。
+
+	RecordId *string `json:"record_id,omitempty"` // Base 记录 ID；打开记录详情面板时返回。
+
+	FieldId *string `json:"field_id,omitempty"` // Base 字段 ID；源事件包含时返回。
+
+	ScrollX *float64 `json:"scroll_x,omitempty"` // 水平滚动位置；与 scroll_x_ratio 不同时返回。
+
+	ScrollY *float64 `json:"scroll_y,omitempty"` // 垂直滚动位置；滚动事件返回。
+
+	ScrollXRatio *float64 `json:"scroll_x_ratio,omitempty"` // 水平滚动比例，范围为 0 至 1；与 scroll_x 不同时返回。
+}
+
+type BitableContextItemQueryBuilder struct {
+	operator    *MeetingAgentEventUserQuery // 操作人，无法识别时不返回。
+	operatorSet bool
+
+	shareId    string // 共享会话 ID。
+	shareIdSet bool
+
+	time    string // 事件发生时间，十进制毫秒级时间戳字符串。
+	timeSet bool
+
+	action    string // Base 上下文动作：switch_view / record_panel / scroll。
+	actionSet bool
+
+	tableId    string // Base 数据表 ID。
+	tableIdSet bool
+
+	viewId    string // Base 视图 ID。
+	viewIdSet bool
+
+	recordPanelOpen    bool // 记录详情面板开关；仅记录面板变化时返回。
+	recordPanelOpenSet bool
+
+	recordId    string // Base 记录 ID；打开记录详情面板时返回。
+	recordIdSet bool
+
+	fieldId    string // Base 字段 ID；源事件包含时返回。
+	fieldIdSet bool
+
+	scrollX    float64 // 水平滚动位置；与 scroll_x_ratio 不同时返回。
+	scrollXSet bool
+
+	scrollY    float64 // 垂直滚动位置；滚动事件返回。
+	scrollYSet bool
+
+	scrollXRatio    float64 // 水平滚动比例，范围为 0 至 1；与 scroll_x 不同时返回。
+	scrollXRatioSet bool
+}
+
+func NewBitableContextItemQueryBuilder() *BitableContextItemQueryBuilder {
+	builder := &BitableContextItemQueryBuilder{}
+	return builder
+}
+
+// 操作人，无法识别时不返回。
+//
+// 示例值：
+func (builder *BitableContextItemQueryBuilder) Operator(operator *MeetingAgentEventUserQuery) *BitableContextItemQueryBuilder {
+	builder.operator = operator
+	builder.operatorSet = true
+	return builder
+}
+
+// 共享会话 ID。
+//
+// 示例值：7694862671664909855
+func (builder *BitableContextItemQueryBuilder) ShareId(shareId string) *BitableContextItemQueryBuilder {
+	builder.shareId = shareId
+	builder.shareIdSet = true
+	return builder
+}
+
+// 事件发生时间，十进制毫秒级时间戳字符串。
+//
+// 示例值：1717171234567
+func (builder *BitableContextItemQueryBuilder) Time(time string) *BitableContextItemQueryBuilder {
+	builder.time = time
+	builder.timeSet = true
+	return builder
+}
+
+// Base 上下文动作：switch_view / record_panel / scroll。
+//
+// 示例值：switch_view
+func (builder *BitableContextItemQueryBuilder) Action(action string) *BitableContextItemQueryBuilder {
+	builder.action = action
+	builder.actionSet = true
+	return builder
+}
+
+// Base 数据表 ID。
+//
+// 示例值：tblProject
+func (builder *BitableContextItemQueryBuilder) TableId(tableId string) *BitableContextItemQueryBuilder {
+	builder.tableId = tableId
+	builder.tableIdSet = true
+	return builder
+}
+
+// Base 视图 ID。
+//
+// 示例值：vewTimeline
+func (builder *BitableContextItemQueryBuilder) ViewId(viewId string) *BitableContextItemQueryBuilder {
+	builder.viewId = viewId
+	builder.viewIdSet = true
+	return builder
+}
+
+// 记录详情面板开关；仅记录面板变化时返回。
+//
+// 示例值：true
+func (builder *BitableContextItemQueryBuilder) RecordPanelOpen(recordPanelOpen bool) *BitableContextItemQueryBuilder {
+	builder.recordPanelOpen = recordPanelOpen
+	builder.recordPanelOpenSet = true
+	return builder
+}
+
+// Base 记录 ID；打开记录详情面板时返回。
+//
+// 示例值：recProject
+func (builder *BitableContextItemQueryBuilder) RecordId(recordId string) *BitableContextItemQueryBuilder {
+	builder.recordId = recordId
+	builder.recordIdSet = true
+	return builder
+}
+
+// Base 字段 ID；源事件包含时返回。
+//
+// 示例值：fldProject
+func (builder *BitableContextItemQueryBuilder) FieldId(fieldId string) *BitableContextItemQueryBuilder {
+	builder.fieldId = fieldId
+	builder.fieldIdSet = true
+	return builder
+}
+
+// 水平滚动位置；与 scroll_x_ratio 不同时返回。
+//
+// 示例值：0
+func (builder *BitableContextItemQueryBuilder) ScrollX(scrollX float64) *BitableContextItemQueryBuilder {
+	builder.scrollX = scrollX
+	builder.scrollXSet = true
+	return builder
+}
+
+// 垂直滚动位置；滚动事件返回。
+//
+// 示例值：600
+func (builder *BitableContextItemQueryBuilder) ScrollY(scrollY float64) *BitableContextItemQueryBuilder {
+	builder.scrollY = scrollY
+	builder.scrollYSet = true
+	return builder
+}
+
+// 水平滚动比例，范围为 0 至 1；与 scroll_x 不同时返回。
+//
+// 示例值：0.5
+func (builder *BitableContextItemQueryBuilder) ScrollXRatio(scrollXRatio float64) *BitableContextItemQueryBuilder {
+	builder.scrollXRatio = scrollXRatio
+	builder.scrollXRatioSet = true
+	return builder
+}
+
+func (builder *BitableContextItemQueryBuilder) Build() *BitableContextItemQuery {
+	req := &BitableContextItemQuery{}
+	if builder.operatorSet {
+		req.Operator = builder.operator
+	}
+	if builder.shareIdSet {
+		req.ShareId = &builder.shareId
+
+	}
+	if builder.timeSet {
+		req.Time = &builder.time
+
+	}
+	if builder.actionSet {
+		req.Action = &builder.action
+
+	}
+	if builder.tableIdSet {
+		req.TableId = &builder.tableId
+
+	}
+	if builder.viewIdSet {
+		req.ViewId = &builder.viewId
+
+	}
+	if builder.recordPanelOpenSet {
+		req.RecordPanelOpen = &builder.recordPanelOpen
+
+	}
+	if builder.recordIdSet {
+		req.RecordId = &builder.recordId
+
+	}
+	if builder.fieldIdSet {
+		req.FieldId = &builder.fieldId
+
+	}
+	if builder.scrollXSet {
+		req.ScrollX = &builder.scrollX
+
+	}
+	if builder.scrollYSet {
+		req.ScrollY = &builder.scrollY
+
+	}
+	if builder.scrollXRatioSet {
+		req.ScrollXRatio = &builder.scrollXRatio
+
+	}
+	return req
+}
+
+type BitableDocumentState struct {
+	TableId *string `json:"table_id,omitempty"` // 当前 Base 表 ID。
+
+	ViewId *string `json:"view_id,omitempty"` // 当前 Base 视图 ID。
+
+	RecordId *string `json:"record_id,omitempty"` // 当前打开的记录 ID。
+
+	OpenStatus *string `json:"open_status,omitempty"` // 记录详情面板状态，取值为 open 或 close；为空表示未知。
+
+	UpdatedAt *int `json:"updated_at,omitempty"` // Base 上下文更新时间，毫秒级 Unix 时间戳。
+}
+
+type BitableDocumentStateBuilder struct {
+	tableId    string // 当前 Base 表 ID。
+	tableIdSet bool
+
+	viewId    string // 当前 Base 视图 ID。
+	viewIdSet bool
+
+	recordId    string // 当前打开的记录 ID。
+	recordIdSet bool
+
+	openStatus    string // 记录详情面板状态，取值为 open 或 close；为空表示未知。
+	openStatusSet bool
+
+	updatedAt    int // Base 上下文更新时间，毫秒级 Unix 时间戳。
+	updatedAtSet bool
+}
+
+func NewBitableDocumentStateBuilder() *BitableDocumentStateBuilder {
+	builder := &BitableDocumentStateBuilder{}
+	return builder
+}
+
+// 当前 Base 表 ID。
+//
+// 示例值：tblxxxxxxxx
+func (builder *BitableDocumentStateBuilder) TableId(tableId string) *BitableDocumentStateBuilder {
+	builder.tableId = tableId
+	builder.tableIdSet = true
+	return builder
+}
+
+// 当前 Base 视图 ID。
+//
+// 示例值：vewxxxxxxxx
+func (builder *BitableDocumentStateBuilder) ViewId(viewId string) *BitableDocumentStateBuilder {
+	builder.viewId = viewId
+	builder.viewIdSet = true
+	return builder
+}
+
+// 当前打开的记录 ID。
+//
+// 示例值：recxxxxxxxx
+func (builder *BitableDocumentStateBuilder) RecordId(recordId string) *BitableDocumentStateBuilder {
+	builder.recordId = recordId
+	builder.recordIdSet = true
+	return builder
+}
+
+// 记录详情面板状态，取值为 open 或 close；为空表示未知。
+//
+// 示例值：open
+func (builder *BitableDocumentStateBuilder) OpenStatus(openStatus string) *BitableDocumentStateBuilder {
+	builder.openStatus = openStatus
+	builder.openStatusSet = true
+	return builder
+}
+
+// Base 上下文更新时间，毫秒级 Unix 时间戳。
+//
+// 示例值：1760000000000
+func (builder *BitableDocumentStateBuilder) UpdatedAt(updatedAt int) *BitableDocumentStateBuilder {
+	builder.updatedAt = updatedAt
+	builder.updatedAtSet = true
+	return builder
+}
+
+func (builder *BitableDocumentStateBuilder) Build() *BitableDocumentState {
+	req := &BitableDocumentState{}
+	if builder.tableIdSet {
+		req.TableId = &builder.tableId
+
+	}
+	if builder.viewIdSet {
+		req.ViewId = &builder.viewId
+
+	}
+	if builder.recordIdSet {
+		req.RecordId = &builder.recordId
+
+	}
+	if builder.openStatusSet {
+		req.OpenStatus = &builder.openStatus
+
+	}
+	if builder.updatedAtSet {
+		req.UpdatedAt = &builder.updatedAt
+
+	}
+	return req
+}
+
+type BotLobbyMeetingInfo struct {
+	MeetingId *string `json:"meeting_id,omitempty"` // 当前会中等候室所属的会议 ID。
+}
+
+type BotLobbyMeetingInfoBuilder struct {
+	meetingId    string // 当前会中等候室所属的会议 ID。
+	meetingIdSet bool
+}
+
+func NewBotLobbyMeetingInfoBuilder() *BotLobbyMeetingInfoBuilder {
+	builder := &BotLobbyMeetingInfoBuilder{}
+	return builder
+}
+
+// 当前会中等候室所属的会议 ID。
+//
+// 示例值：7340000000000000001
+func (builder *BotLobbyMeetingInfoBuilder) MeetingId(meetingId string) *BotLobbyMeetingInfoBuilder {
+	builder.meetingId = meetingId
+	builder.meetingIdSet = true
+	return builder
+}
+
+func (builder *BotLobbyMeetingInfoBuilder) Build() *BotLobbyMeetingInfo {
+	req := &BotLobbyMeetingInfo{}
+	if builder.meetingIdSet {
+		req.MeetingId = &builder.meetingId
+
+	}
+	return req
+}
+
 type BotMeetingInfo struct {
 	Id *string `json:"id,omitempty"` // 会议唯一标识ID，系统自动生成，全局唯一。可通过会议创建接口或会议列表查询接口获取
 
@@ -953,6 +1553,10 @@ type ChatMessageItem struct {
 	Content *string `json:"content,omitempty"` // 消息内容
 
 	SendTime *string `json:"send_time,omitempty"` // 发送时间（毫秒级时间戳）
+
+	Count *int `json:"count,omitempty"` // 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+
+	EmojiSummary *string `json:"emoji_summary,omitempty"` // 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如 +1）；无法获取、表情已删除或非表情消息时不返回。
 }
 
 type ChatMessageItemBuilder struct {
@@ -970,6 +1574,12 @@ type ChatMessageItemBuilder struct {
 
 	sendTime    string // 发送时间（毫秒级时间戳）
 	sendTimeSet bool
+
+	count    int // 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+	countSet bool
+
+	emojiSummary    string // 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如 +1）；无法获取、表情已删除或非表情消息时不返回。
+	emojiSummarySet bool
 }
 
 func NewChatMessageItemBuilder() *ChatMessageItemBuilder {
@@ -1022,6 +1632,24 @@ func (builder *ChatMessageItemBuilder) SendTime(sendTime string) *ChatMessageIte
 	return builder
 }
 
+// 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+//
+// 示例值：1
+func (builder *ChatMessageItemBuilder) Count(count int) *ChatMessageItemBuilder {
+	builder.count = count
+	builder.countSet = true
+	return builder
+}
+
+// 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如 +1）；无法获取、表情已删除或非表情消息时不返回。
+//
+// 示例值：{"zh-CN":"加一","en-US":"Plus one"}
+func (builder *ChatMessageItemBuilder) EmojiSummary(emojiSummary string) *ChatMessageItemBuilder {
+	builder.emojiSummary = emojiSummary
+	builder.emojiSummarySet = true
+	return builder
+}
+
 func (builder *ChatMessageItemBuilder) Build() *ChatMessageItem {
 	req := &ChatMessageItem{}
 	if builder.operatorSet {
@@ -1043,6 +1671,14 @@ func (builder *ChatMessageItemBuilder) Build() *ChatMessageItem {
 		req.SendTime = &builder.sendTime
 
 	}
+	if builder.countSet {
+		req.Count = &builder.count
+
+	}
+	if builder.emojiSummarySet {
+		req.EmojiSummary = &builder.emojiSummary
+
+	}
 	return req
 }
 
@@ -1056,6 +1692,10 @@ type ChatMessageItemQuery struct {
 	Content *string `json:"content,omitempty"` // 消息内容
 
 	SendTime *string `json:"send_time,omitempty"` // 发送时间（毫秒级时间戳）
+
+	Count *int `json:"count,omitempty"` // 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+
+	EmojiSummary *string `json:"emoji_summary,omitempty"` // 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如 +1）；无法获取、表情已删除或非表情消息时不返回。
 }
 
 type ChatMessageItemQueryBuilder struct {
@@ -1073,6 +1713,12 @@ type ChatMessageItemQueryBuilder struct {
 
 	sendTime    string // 发送时间（毫秒级时间戳）
 	sendTimeSet bool
+
+	count    int // 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+	countSet bool
+
+	emojiSummary    string // 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如 +1）；无法获取、表情已删除或非表情消息时不返回。
+	emojiSummarySet bool
 }
 
 func NewChatMessageItemQueryBuilder() *ChatMessageItemQueryBuilder {
@@ -1125,6 +1771,24 @@ func (builder *ChatMessageItemQueryBuilder) SendTime(sendTime string) *ChatMessa
 	return builder
 }
 
+// 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+//
+// 示例值：1
+func (builder *ChatMessageItemQueryBuilder) Count(count int) *ChatMessageItemQueryBuilder {
+	builder.count = count
+	builder.countSet = true
+	return builder
+}
+
+// 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如 +1）；无法获取、表情已删除或非表情消息时不返回。
+//
+// 示例值：{"zh-CN":"加一","en-US":"Plus one"}
+func (builder *ChatMessageItemQueryBuilder) EmojiSummary(emojiSummary string) *ChatMessageItemQueryBuilder {
+	builder.emojiSummary = emojiSummary
+	builder.emojiSummarySet = true
+	return builder
+}
+
 func (builder *ChatMessageItemQueryBuilder) Build() *ChatMessageItemQuery {
 	req := &ChatMessageItemQuery{}
 	if builder.operatorSet {
@@ -1144,6 +1808,14 @@ func (builder *ChatMessageItemQueryBuilder) Build() *ChatMessageItemQuery {
 	}
 	if builder.sendTimeSet {
 		req.SendTime = &builder.sendTime
+
+	}
+	if builder.countSet {
+		req.Count = &builder.count
+
+	}
+	if builder.emojiSummarySet {
+		req.EmojiSummary = &builder.emojiSummary
 
 	}
 	return req
@@ -1293,6 +1965,144 @@ func (builder *ContactBuilder) Build() *Contact {
 	}
 	if builder.contactNameSet {
 		req.ContactName = &builder.contactName
+
+	}
+	return req
+}
+
+type CountDownInfo struct {
+	EndTime *string `json:"end_time,omitempty"` // 倒计时状态中记录的结束时间，毫秒级 Unix 时间戳，以字符串返回。未设置时为字符串 0；按会议查询结果原值返回。
+
+	SeqId *string `json:"seq_id,omitempty"` // 倒计时序列 ID，以字符串返回。未设置倒计时时为字符串 0。
+
+	LastAction *string `json:"last_action,omitempty"` // 倒计时状态中记录的最近一次动作。取值为 UNKNOWN、SET、PROLONG、END_IN_ADVANCE、CLOSE_WINDOW、ENDED、REMIND；UNKNOWN 表示未知或未设置。未取得倒计时状态时不返回。
+
+	NeedPlayAudioAtEnd *bool `json:"need_play_audio_at_end,omitempty"` // 倒计时结束时是否播放提示音。
+
+	Operator *MeetingAgentEventUserQuery `json:"operator,omitempty"` // 倒计时状态中记录的操作人，提供用户 ID 和用户类型；未记录操作人时不返回。
+
+	RemindersBeforeEndInSeconds []int `json:"reminders_before_end_in_seconds,omitempty"` // 倒计时结束前提醒时间列表，单位为秒；没有提醒时不返回。
+
+	CountdownSetTime *string `json:"countdown_set_time,omitempty"` // 倒计时设置时间，毫秒级 Unix 时间戳，以字符串返回。
+}
+
+type CountDownInfoBuilder struct {
+	endTime    string // 倒计时状态中记录的结束时间，毫秒级 Unix 时间戳，以字符串返回。未设置时为字符串 0；按会议查询结果原值返回。
+	endTimeSet bool
+
+	seqId    string // 倒计时序列 ID，以字符串返回。未设置倒计时时为字符串 0。
+	seqIdSet bool
+
+	lastAction    string // 倒计时状态中记录的最近一次动作。取值为 UNKNOWN、SET、PROLONG、END_IN_ADVANCE、CLOSE_WINDOW、ENDED、REMIND；UNKNOWN 表示未知或未设置。未取得倒计时状态时不返回。
+	lastActionSet bool
+
+	needPlayAudioAtEnd    bool // 倒计时结束时是否播放提示音。
+	needPlayAudioAtEndSet bool
+
+	operator    *MeetingAgentEventUserQuery // 倒计时状态中记录的操作人，提供用户 ID 和用户类型；未记录操作人时不返回。
+	operatorSet bool
+
+	remindersBeforeEndInSeconds    []int // 倒计时结束前提醒时间列表，单位为秒；没有提醒时不返回。
+	remindersBeforeEndInSecondsSet bool
+
+	countdownSetTime    string // 倒计时设置时间，毫秒级 Unix 时间戳，以字符串返回。
+	countdownSetTimeSet bool
+}
+
+func NewCountDownInfoBuilder() *CountDownInfoBuilder {
+	builder := &CountDownInfoBuilder{}
+	return builder
+}
+
+// 倒计时状态中记录的结束时间，毫秒级 Unix 时间戳，以字符串返回。未设置时为字符串 0；按会议查询结果原值返回。
+//
+// 示例值：1712349200000
+func (builder *CountDownInfoBuilder) EndTime(endTime string) *CountDownInfoBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+// 倒计时序列 ID，以字符串返回。未设置倒计时时为字符串 0。
+//
+// 示例值：12345
+func (builder *CountDownInfoBuilder) SeqId(seqId string) *CountDownInfoBuilder {
+	builder.seqId = seqId
+	builder.seqIdSet = true
+	return builder
+}
+
+// 倒计时状态中记录的最近一次动作。取值为 UNKNOWN、SET、PROLONG、END_IN_ADVANCE、CLOSE_WINDOW、ENDED、REMIND；UNKNOWN 表示未知或未设置。未取得倒计时状态时不返回。
+//
+// 示例值：SET
+func (builder *CountDownInfoBuilder) LastAction(lastAction string) *CountDownInfoBuilder {
+	builder.lastAction = lastAction
+	builder.lastActionSet = true
+	return builder
+}
+
+// 倒计时结束时是否播放提示音。
+//
+// 示例值：true
+func (builder *CountDownInfoBuilder) NeedPlayAudioAtEnd(needPlayAudioAtEnd bool) *CountDownInfoBuilder {
+	builder.needPlayAudioAtEnd = needPlayAudioAtEnd
+	builder.needPlayAudioAtEndSet = true
+	return builder
+}
+
+// 倒计时状态中记录的操作人，提供用户 ID 和用户类型；未记录操作人时不返回。
+//
+// 示例值：
+func (builder *CountDownInfoBuilder) Operator(operator *MeetingAgentEventUserQuery) *CountDownInfoBuilder {
+	builder.operator = operator
+	builder.operatorSet = true
+	return builder
+}
+
+// 倒计时结束前提醒时间列表，单位为秒；没有提醒时不返回。
+//
+// 示例值：[60, 300]
+func (builder *CountDownInfoBuilder) RemindersBeforeEndInSeconds(remindersBeforeEndInSeconds []int) *CountDownInfoBuilder {
+	builder.remindersBeforeEndInSeconds = remindersBeforeEndInSeconds
+	builder.remindersBeforeEndInSecondsSet = true
+	return builder
+}
+
+// 倒计时设置时间，毫秒级 Unix 时间戳，以字符串返回。
+//
+// 示例值：1712348600000
+func (builder *CountDownInfoBuilder) CountdownSetTime(countdownSetTime string) *CountDownInfoBuilder {
+	builder.countdownSetTime = countdownSetTime
+	builder.countdownSetTimeSet = true
+	return builder
+}
+
+func (builder *CountDownInfoBuilder) Build() *CountDownInfo {
+	req := &CountDownInfo{}
+	if builder.endTimeSet {
+		req.EndTime = &builder.endTime
+
+	}
+	if builder.seqIdSet {
+		req.SeqId = &builder.seqId
+
+	}
+	if builder.lastActionSet {
+		req.LastAction = &builder.lastAction
+
+	}
+	if builder.needPlayAudioAtEndSet {
+		req.NeedPlayAudioAtEnd = &builder.needPlayAudioAtEnd
+
+	}
+	if builder.operatorSet {
+		req.Operator = builder.operator
+	}
+	if builder.remindersBeforeEndInSecondsSet {
+		req.RemindersBeforeEndInSeconds = builder.remindersBeforeEndInSeconds
+	}
+	if builder.countdownSetTimeSet {
+		req.CountdownSetTime = &builder.countdownSetTime
 
 	}
 	return req
@@ -1960,6 +2770,12 @@ type DocumentContextChangedItem struct {
 	SectionLocation *SectionLocation `json:"section_location,omitempty"` // 章节位置变化，仅章节定位变化时返回
 
 	ElementPreview *ElementPreview `json:"element_preview,omitempty"` // 元素预览变化，仅图片或白板预览变化时返回
+
+	Position *DocumentPosition `json:"position,omitempty"` // 正文位置变化，仅正文位置变化时返回；不代表端侧实时自由浏览视口。
+
+	BitableContext *SubscriptionBitableContext `json:"bitable_context,omitempty"` // Base 当前上下文
+
+	SheetContext *SubscriptionSheetContext `json:"sheet_context,omitempty"` // Sheet 源报告中的页签、选区、滚动或缩放状态。 每条事件只包含一种变化子对象；不返回此字段不表示清空状态。 评论激活仍使用现有 comment_focus。
 }
 
 type DocumentContextChangedItemBuilder struct {
@@ -1983,6 +2799,15 @@ type DocumentContextChangedItemBuilder struct {
 
 	elementPreview    *ElementPreview // 元素预览变化，仅图片或白板预览变化时返回
 	elementPreviewSet bool
+
+	position    *DocumentPosition // 正文位置变化，仅正文位置变化时返回；不代表端侧实时自由浏览视口。
+	positionSet bool
+
+	bitableContext    *SubscriptionBitableContext // Base 当前上下文
+	bitableContextSet bool
+
+	sheetContext    *SubscriptionSheetContext // Sheet 源报告中的页签、选区、滚动或缩放状态。 每条事件只包含一种变化子对象；不返回此字段不表示清空状态。 评论激活仍使用现有 comment_focus。
+	sheetContextSet bool
 }
 
 func NewDocumentContextChangedItemBuilder() *DocumentContextChangedItemBuilder {
@@ -2053,6 +2878,33 @@ func (builder *DocumentContextChangedItemBuilder) ElementPreview(elementPreview 
 	return builder
 }
 
+// 正文位置变化，仅正文位置变化时返回；不代表端侧实时自由浏览视口。
+//
+// 示例值：
+func (builder *DocumentContextChangedItemBuilder) Position(position *DocumentPosition) *DocumentContextChangedItemBuilder {
+	builder.position = position
+	builder.positionSet = true
+	return builder
+}
+
+// Base 当前上下文
+//
+// 示例值：
+func (builder *DocumentContextChangedItemBuilder) BitableContext(bitableContext *SubscriptionBitableContext) *DocumentContextChangedItemBuilder {
+	builder.bitableContext = bitableContext
+	builder.bitableContextSet = true
+	return builder
+}
+
+// Sheet 源报告中的页签、选区、滚动或缩放状态。 每条事件只包含一种变化子对象；不返回此字段不表示清空状态。 评论激活仍使用现有 comment_focus。
+//
+// 示例值：
+func (builder *DocumentContextChangedItemBuilder) SheetContext(sheetContext *SubscriptionSheetContext) *DocumentContextChangedItemBuilder {
+	builder.sheetContext = sheetContext
+	builder.sheetContextSet = true
+	return builder
+}
+
 func (builder *DocumentContextChangedItemBuilder) Build() *DocumentContextChangedItem {
 	req := &DocumentContextChangedItem{}
 	if builder.operatorSet {
@@ -2078,6 +2930,15 @@ func (builder *DocumentContextChangedItemBuilder) Build() *DocumentContextChange
 	if builder.elementPreviewSet {
 		req.ElementPreview = builder.elementPreview
 	}
+	if builder.positionSet {
+		req.Position = builder.position
+	}
+	if builder.bitableContextSet {
+		req.BitableContext = builder.bitableContext
+	}
+	if builder.sheetContextSet {
+		req.SheetContext = builder.sheetContext
+	}
 	return req
 }
 
@@ -2095,6 +2956,12 @@ type DocumentContextChangedItemQuery struct {
 	SectionLocation *SectionLocation `json:"section_location,omitempty"` // 章节位置变化，仅章节定位变化时返回
 
 	ElementPreview *ElementPreview `json:"element_preview,omitempty"` // 元素预览变化，仅图片或白板预览变化时返回
+
+	Position *DocumentPosition `json:"position,omitempty"` // 正文位置变化，仅正文位置变化时返回；不代表端侧实时自由浏览视口。
+
+	BitableContext *SubscriptionBitableContext `json:"bitable_context,omitempty"` // Base 当前上下文
+
+	SheetContext *SubscriptionSheetContext `json:"sheet_context,omitempty"` // Sheet 源报告中的页签、选区、滚动或缩放状态。 每条事件只包含一种变化子对象；不返回此字段不表示清空状态。 评论激活仍使用现有 comment_focus。
 }
 
 type DocumentContextChangedItemQueryBuilder struct {
@@ -2118,6 +2985,15 @@ type DocumentContextChangedItemQueryBuilder struct {
 
 	elementPreview    *ElementPreview // 元素预览变化，仅图片或白板预览变化时返回
 	elementPreviewSet bool
+
+	position    *DocumentPosition // 正文位置变化，仅正文位置变化时返回；不代表端侧实时自由浏览视口。
+	positionSet bool
+
+	bitableContext    *SubscriptionBitableContext // Base 当前上下文
+	bitableContextSet bool
+
+	sheetContext    *SubscriptionSheetContext // Sheet 源报告中的页签、选区、滚动或缩放状态。 每条事件只包含一种变化子对象；不返回此字段不表示清空状态。 评论激活仍使用现有 comment_focus。
+	sheetContextSet bool
 }
 
 func NewDocumentContextChangedItemQueryBuilder() *DocumentContextChangedItemQueryBuilder {
@@ -2188,6 +3064,33 @@ func (builder *DocumentContextChangedItemQueryBuilder) ElementPreview(elementPre
 	return builder
 }
 
+// 正文位置变化，仅正文位置变化时返回；不代表端侧实时自由浏览视口。
+//
+// 示例值：
+func (builder *DocumentContextChangedItemQueryBuilder) Position(position *DocumentPosition) *DocumentContextChangedItemQueryBuilder {
+	builder.position = position
+	builder.positionSet = true
+	return builder
+}
+
+// Base 当前上下文
+//
+// 示例值：
+func (builder *DocumentContextChangedItemQueryBuilder) BitableContext(bitableContext *SubscriptionBitableContext) *DocumentContextChangedItemQueryBuilder {
+	builder.bitableContext = bitableContext
+	builder.bitableContextSet = true
+	return builder
+}
+
+// Sheet 源报告中的页签、选区、滚动或缩放状态。 每条事件只包含一种变化子对象；不返回此字段不表示清空状态。 评论激活仍使用现有 comment_focus。
+//
+// 示例值：
+func (builder *DocumentContextChangedItemQueryBuilder) SheetContext(sheetContext *SubscriptionSheetContext) *DocumentContextChangedItemQueryBuilder {
+	builder.sheetContext = sheetContext
+	builder.sheetContextSet = true
+	return builder
+}
+
 func (builder *DocumentContextChangedItemQueryBuilder) Build() *DocumentContextChangedItemQuery {
 	req := &DocumentContextChangedItemQuery{}
 	if builder.operatorSet {
@@ -2212,6 +3115,83 @@ func (builder *DocumentContextChangedItemQueryBuilder) Build() *DocumentContextC
 	}
 	if builder.elementPreviewSet {
 		req.ElementPreview = builder.elementPreview
+	}
+	if builder.positionSet {
+		req.Position = builder.position
+	}
+	if builder.bitableContextSet {
+		req.BitableContext = builder.bitableContext
+	}
+	if builder.sheetContextSet {
+		req.SheetContext = builder.sheetContext
+	}
+	return req
+}
+
+type DocumentPosition struct {
+	BlockId *string `json:"block_id,omitempty"` // 最近持久化的正文 Block ID。
+
+	BlockYRatio *float64 `json:"block_y_ratio,omitempty"` // Block 内位置比例，范围为 0 至 1。
+
+	UpdatedAt *int `json:"updated_at,omitempty"` // 位置持久化时间，毫秒级 Unix 时间戳；不代表端侧实时视口。
+}
+
+type DocumentPositionBuilder struct {
+	blockId    string // 最近持久化的正文 Block ID。
+	blockIdSet bool
+
+	blockYRatio    float64 // Block 内位置比例，范围为 0 至 1。
+	blockYRatioSet bool
+
+	updatedAt    int // 位置持久化时间，毫秒级 Unix 时间戳；不代表端侧实时视口。
+	updatedAtSet bool
+}
+
+func NewDocumentPositionBuilder() *DocumentPositionBuilder {
+	builder := &DocumentPositionBuilder{}
+	return builder
+}
+
+// 最近持久化的正文 Block ID。
+//
+// 示例值：doxbcxxxxxxxx
+func (builder *DocumentPositionBuilder) BlockId(blockId string) *DocumentPositionBuilder {
+	builder.blockId = blockId
+	builder.blockIdSet = true
+	return builder
+}
+
+// Block 内位置比例，范围为 0 至 1。
+//
+// 示例值：0.35
+func (builder *DocumentPositionBuilder) BlockYRatio(blockYRatio float64) *DocumentPositionBuilder {
+	builder.blockYRatio = blockYRatio
+	builder.blockYRatioSet = true
+	return builder
+}
+
+// 位置持久化时间，毫秒级 Unix 时间戳；不代表端侧实时视口。
+//
+// 示例值：1760000000000
+func (builder *DocumentPositionBuilder) UpdatedAt(updatedAt int) *DocumentPositionBuilder {
+	builder.updatedAt = updatedAt
+	builder.updatedAtSet = true
+	return builder
+}
+
+func (builder *DocumentPositionBuilder) Build() *DocumentPosition {
+	req := &DocumentPosition{}
+	if builder.blockIdSet {
+		req.BlockId = &builder.blockId
+
+	}
+	if builder.blockYRatioSet {
+		req.BlockYRatio = &builder.blockYRatio
+
+	}
+	if builder.updatedAtSet {
+		req.UpdatedAt = &builder.updatedAt
+
 	}
 	return req
 }
@@ -3264,6 +4244,10 @@ type Meeting struct {
 	AppLink *string `json:"app_link,omitempty"` // 会议详情页链接
 
 	CalendarEventId *string `json:"calendar_event_id,omitempty"` // 日程id
+
+	ChatId *string `json:"chat_id,omitempty"` // 会议已绑定的聊天 ID（oc_ 格式）。未绑定时不返回；仅查询已存储绑定，不创建聊天、不修改成员、不校验 IM 访问权限，会后仍可查询。
+
+	IsExternalToOperator *bool `json:"is_external_to_operator,omitempty"` // 是否存在相对当前请求操作者的外部参会实体
 }
 
 type MeetingBuilder struct {
@@ -3320,6 +4304,12 @@ type MeetingBuilder struct {
 
 	calendarEventId    string // 日程id
 	calendarEventIdSet bool
+
+	chatId    string // 会议已绑定的聊天 ID（oc_ 格式）。未绑定时不返回；仅查询已存储绑定，不创建聊天、不修改成员、不校验 IM 访问权限，会后仍可查询。
+	chatIdSet bool
+
+	isExternalToOperator    bool // 是否存在相对当前请求操作者的外部参会实体
+	isExternalToOperatorSet bool
 }
 
 func NewMeetingBuilder() *MeetingBuilder {
@@ -3489,6 +4479,24 @@ func (builder *MeetingBuilder) CalendarEventId(calendarEventId string) *MeetingB
 	return builder
 }
 
+// 会议已绑定的聊天 ID（oc_ 格式）。未绑定时不返回；仅查询已存储绑定，不创建聊天、不修改成员、不校验 IM 访问权限，会后仍可查询。
+//
+// 示例值：oc_xxx
+func (builder *MeetingBuilder) ChatId(chatId string) *MeetingBuilder {
+	builder.chatId = chatId
+	builder.chatIdSet = true
+	return builder
+}
+
+// 是否存在相对当前请求操作者的外部参会实体
+//
+// 示例值：
+func (builder *MeetingBuilder) IsExternalToOperator(isExternalToOperator bool) *MeetingBuilder {
+	builder.isExternalToOperator = isExternalToOperator
+	builder.isExternalToOperatorSet = true
+	return builder
+}
+
 func (builder *MeetingBuilder) Build() *Meeting {
 	req := &Meeting{}
 	if builder.idSet {
@@ -3558,6 +4566,14 @@ func (builder *MeetingBuilder) Build() *Meeting {
 	}
 	if builder.calendarEventIdSet {
 		req.CalendarEventId = &builder.calendarEventId
+
+	}
+	if builder.chatIdSet {
+		req.ChatId = &builder.chatId
+
+	}
+	if builder.isExternalToOperatorSet {
+		req.IsExternalToOperator = &builder.isExternalToOperator
 
 	}
 	return req
@@ -3973,7 +4989,7 @@ type MeetingActivityItemQuery struct {
 
 	MagicShareEndedItems []*MagicShareEndedItemQuery `json:"magic_share_ended_items,omitempty"` // 妙享结束内容（activity_event_type = magic_share_ended 时填充）
 
-	DocumentContextChangedItems []*DocumentContextChangedItemQuery `json:"document_context_changed_items,omitempty"` // 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位或元素预览中的一种变化
+	DocumentContextChangedItems []*DocumentContextChangedItemQuery `json:"document_context_changed_items,omitempty"` // 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位、元素预览、正文位置或 Base 上下文中的一种变化。
 
 	CountdownItems []*CountdownItemQuery `json:"countdown_items,omitempty"` // 倒计时状态变化内容（activity_event_type = countdown_changed 时填充）
 }
@@ -4003,7 +5019,7 @@ type MeetingActivityItemQueryBuilder struct {
 	magicShareEndedItems    []*MagicShareEndedItemQuery // 妙享结束内容（activity_event_type = magic_share_ended 时填充）
 	magicShareEndedItemsSet bool
 
-	documentContextChangedItems    []*DocumentContextChangedItemQuery // 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位或元素预览中的一种变化
+	documentContextChangedItems    []*DocumentContextChangedItemQuery // 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位、元素预览、正文位置或 Base 上下文中的一种变化。
 	documentContextChangedItemsSet bool
 
 	countdownItems    []*CountdownItemQuery // 倒计时状态变化内容（activity_event_type = countdown_changed 时填充）
@@ -4087,7 +5103,7 @@ func (builder *MeetingActivityItemQueryBuilder) MagicShareEndedItems(magicShareE
 	return builder
 }
 
-// 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位或元素预览中的一种变化
+// 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位、元素预览、正文位置或 Base 上下文中的一种变化。
 //
 // 示例值：
 func (builder *MeetingActivityItemQueryBuilder) DocumentContextChangedItems(documentContextChangedItems []*DocumentContextChangedItemQuery) *MeetingActivityItemQueryBuilder {
@@ -6155,6 +7171,785 @@ func (builder *MeetingSecuritySettingBuilder) Build() *MeetingSecuritySetting {
 	}
 	if builder.hasSetSecurityContactsAndGroupSet {
 		req.HasSetSecurityContactsAndGroup = &builder.hasSetSecurityContactsAndGroup
+
+	}
+	return req
+}
+
+type MeetingShareBitableContext struct {
+	Action *string `json:"action,omitempty"` // Base 上下文动作。switch_view 切换表和视图；record_panel 打开或关闭记录详情面板；scroll 更新视图滚动位置。
+
+	TableId *string `json:"table_id,omitempty"` // Base 数据表 ID。所有动作必填。
+
+	ViewId *string `json:"view_id,omitempty"` // Base 视图 ID。所有动作必填。
+
+	RecordPanelOpen *bool `json:"record_panel_open,omitempty"` // 是否展开记录详情面板。仅 action=record_panel 时必填；true 时必须传 record_id，false 时不传 record_id。
+
+	RecordId *string `json:"record_id,omitempty"` // Base 记录 ID。仅 action=record_panel 且 record_panel_open=true 时必填。
+
+	ScrollX *float64 `json:"scroll_x,omitempty"` // 水平滚动位置，范围为 0 至 10000000。仅 action=scroll 时使用；与 scroll_x_ratio 必须且只能传一个，并同时传 scroll_y。
+
+	ScrollY *float64 `json:"scroll_y,omitempty"` // 垂直滚动位置。仅 action=scroll 时必填，范围为 0 至 10000000。
+
+	ScrollXRatio *float64 `json:"scroll_x_ratio,omitempty"` // 水平滚动比例，范围为 0 至 1。仅 action=scroll 时使用；与 scroll_x 必须且只能传一个，并同时传 scroll_y。
+}
+
+type MeetingShareBitableContextBuilder struct {
+	action    string // Base 上下文动作。switch_view 切换表和视图；record_panel 打开或关闭记录详情面板；scroll 更新视图滚动位置。
+	actionSet bool
+
+	tableId    string // Base 数据表 ID。所有动作必填。
+	tableIdSet bool
+
+	viewId    string // Base 视图 ID。所有动作必填。
+	viewIdSet bool
+
+	recordPanelOpen    bool // 是否展开记录详情面板。仅 action=record_panel 时必填；true 时必须传 record_id，false 时不传 record_id。
+	recordPanelOpenSet bool
+
+	recordId    string // Base 记录 ID。仅 action=record_panel 且 record_panel_open=true 时必填。
+	recordIdSet bool
+
+	scrollX    float64 // 水平滚动位置，范围为 0 至 10000000。仅 action=scroll 时使用；与 scroll_x_ratio 必须且只能传一个，并同时传 scroll_y。
+	scrollXSet bool
+
+	scrollY    float64 // 垂直滚动位置。仅 action=scroll 时必填，范围为 0 至 10000000。
+	scrollYSet bool
+
+	scrollXRatio    float64 // 水平滚动比例，范围为 0 至 1。仅 action=scroll 时使用；与 scroll_x 必须且只能传一个，并同时传 scroll_y。
+	scrollXRatioSet bool
+}
+
+func NewMeetingShareBitableContextBuilder() *MeetingShareBitableContextBuilder {
+	builder := &MeetingShareBitableContextBuilder{}
+	return builder
+}
+
+// Base 上下文动作。switch_view 切换表和视图；record_panel 打开或关闭记录详情面板；scroll 更新视图滚动位置。
+//
+// 示例值：switch_view
+func (builder *MeetingShareBitableContextBuilder) Action(action string) *MeetingShareBitableContextBuilder {
+	builder.action = action
+	builder.actionSet = true
+	return builder
+}
+
+// Base 数据表 ID。所有动作必填。
+//
+// 示例值：tblProject
+func (builder *MeetingShareBitableContextBuilder) TableId(tableId string) *MeetingShareBitableContextBuilder {
+	builder.tableId = tableId
+	builder.tableIdSet = true
+	return builder
+}
+
+// Base 视图 ID。所有动作必填。
+//
+// 示例值：vewTimeline
+func (builder *MeetingShareBitableContextBuilder) ViewId(viewId string) *MeetingShareBitableContextBuilder {
+	builder.viewId = viewId
+	builder.viewIdSet = true
+	return builder
+}
+
+// 是否展开记录详情面板。仅 action=record_panel 时必填；true 时必须传 record_id，false 时不传 record_id。
+//
+// 示例值：true
+func (builder *MeetingShareBitableContextBuilder) RecordPanelOpen(recordPanelOpen bool) *MeetingShareBitableContextBuilder {
+	builder.recordPanelOpen = recordPanelOpen
+	builder.recordPanelOpenSet = true
+	return builder
+}
+
+// Base 记录 ID。仅 action=record_panel 且 record_panel_open=true 时必填。
+//
+// 示例值：recProject
+func (builder *MeetingShareBitableContextBuilder) RecordId(recordId string) *MeetingShareBitableContextBuilder {
+	builder.recordId = recordId
+	builder.recordIdSet = true
+	return builder
+}
+
+// 水平滚动位置，范围为 0 至 10000000。仅 action=scroll 时使用；与 scroll_x_ratio 必须且只能传一个，并同时传 scroll_y。
+//
+// 示例值：0
+func (builder *MeetingShareBitableContextBuilder) ScrollX(scrollX float64) *MeetingShareBitableContextBuilder {
+	builder.scrollX = scrollX
+	builder.scrollXSet = true
+	return builder
+}
+
+// 垂直滚动位置。仅 action=scroll 时必填，范围为 0 至 10000000。
+//
+// 示例值：600
+func (builder *MeetingShareBitableContextBuilder) ScrollY(scrollY float64) *MeetingShareBitableContextBuilder {
+	builder.scrollY = scrollY
+	builder.scrollYSet = true
+	return builder
+}
+
+// 水平滚动比例，范围为 0 至 1。仅 action=scroll 时使用；与 scroll_x 必须且只能传一个，并同时传 scroll_y。
+//
+// 示例值：0.5
+func (builder *MeetingShareBitableContextBuilder) ScrollXRatio(scrollXRatio float64) *MeetingShareBitableContextBuilder {
+	builder.scrollXRatio = scrollXRatio
+	builder.scrollXRatioSet = true
+	return builder
+}
+
+func (builder *MeetingShareBitableContextBuilder) Build() *MeetingShareBitableContext {
+	req := &MeetingShareBitableContext{}
+	if builder.actionSet {
+		req.Action = &builder.action
+
+	}
+	if builder.tableIdSet {
+		req.TableId = &builder.tableId
+
+	}
+	if builder.viewIdSet {
+		req.ViewId = &builder.viewId
+
+	}
+	if builder.recordPanelOpenSet {
+		req.RecordPanelOpen = &builder.recordPanelOpen
+
+	}
+	if builder.recordIdSet {
+		req.RecordId = &builder.recordId
+
+	}
+	if builder.scrollXSet {
+		req.ScrollX = &builder.scrollX
+
+	}
+	if builder.scrollYSet {
+		req.ScrollY = &builder.scrollY
+
+	}
+	if builder.scrollXRatioSet {
+		req.ScrollXRatio = &builder.scrollXRatio
+
+	}
+	return req
+}
+
+type MeetingShareDocument struct {
+	DocUrl *string `json:"doc_url,omitempty"` // 共享文档 HTTPS URL。仅 action=start 时必填。
+
+	BlockId *string `json:"block_id,omitempty"` // 正文 Block ID。仅 update_context 的正文定位场景填写；不能与评论上下文或元素预览同时填写。
+
+	BlockYRatio *float64 `json:"block_y_ratio,omitempty"` // Block 内位置比例，范围为 0 至 1。仅与 block_id 一起用于正文定位。
+
+	CommentFocusShown *bool `json:"comment_focus_shown,omitempty"` // Docx 评论聚焦模式开关，含指向 Docx 的 Wiki。仅 action=update_context 时填写。;true 开启聚焦，必须同时传 comment_id 和 comment_anchor_id；false 退出聚焦模式。;保留 Docx 原有行为：false 与 comment_id 同传时，激活指定评论并退出聚焦，不表示取消评论高亮。;Sheet 新调用使用 comment_activate 控制评论激活，不使用此聚焦字段。;未传 comment_activate 的旧调用保留原有评论处理规则。
+
+	CommentId *string `json:"comment_id,omitempty"` // 要激活的评论 ID。;Sheet：comment_activate=true 时必填；comment_activate=false 时可省略，若传入则忽略，不触发激活。;Sheet 新调用应显式传 comment_activate，不再靠 ID 是否存在表达激活或取消。;未传 comment_activate 时保留旧调用的处理规则。;Docx：保留既有规则，必须显式传 comment_focus_shown；true 表示聚焦指定评论，false 表示普通激活并退出聚焦。
+
+	CommentAnchorId *string `json:"comment_anchor_id,omitempty"` // Docx 中 comment_id 所在的正文 Block ID。;comment_focus_shown=true 时必填，用于正文跳转与评论聚焦；其余评论操作不填写。;Sheet 新评论调用不填写此字段，激活评论不需要 Docx 正文锚点。;未传 comment_activate 时保留既有 anchor 校验。
+
+	ElementPreview *ElementPreview `json:"element_preview,omitempty"` // 文档内元素预览。仅 update_context 时填写；不能与正文位置或评论上下文同时填写。
+
+	CommentPanelOpen *bool `json:"comment_panel_open,omitempty"` // 是否展开普通评论面板，支持 Docx（含指向 Docx 的 Wiki）和 Sheet。;action=start 时可选：true 展开，false 关闭；不传时沿用既有默认行为。;action=comment_panel 时必填：true 展开，false 关闭；同时必须传 share_id。;关闭面板会取消当前激活评论；取消激活不等于关闭面板。;Docx 处于聚焦模式时，应先退出聚焦，再操作评论面板。;不能与正文位置、comment_focus_shown、comment_activate、comment_id、comment_anchor_id 或 element_preview 同时填写。;action=update_context 和 stop 不接受此字段。
+
+	CommentActivate *bool `json:"comment_activate,omitempty"` // Sheet 评论激活开关，可选字段，仅 action=update_context 时填写，同时必须传 share_id。true 激活并高亮指定评论，必须传 comment_id；必要时打开评论侧栏。false 取消评论激活并清除高亮；comment_id 可省略，若传入则忽略。false 保留评论侧栏原有开关状态；关闭侧栏使用 action=comment_panel。Sheet 新调用使用此字段明确表达激活或取消，不根据 comment_id 是否存在猜测操作。不设置默认值；省略此字段时沿用既有评论逻辑。不能与正文位置、comment_focus_shown、comment_anchor_id、comment_panel_open、element_preview、sheet_context 或 base_context 同时填写。Docx 不支持此字段，保留既有评论激活与聚焦规则。
+}
+
+type MeetingShareDocumentBuilder struct {
+	docUrl    string // 共享文档 HTTPS URL。仅 action=start 时必填。
+	docUrlSet bool
+
+	blockId    string // 正文 Block ID。仅 update_context 的正文定位场景填写；不能与评论上下文或元素预览同时填写。
+	blockIdSet bool
+
+	blockYRatio    float64 // Block 内位置比例，范围为 0 至 1。仅与 block_id 一起用于正文定位。
+	blockYRatioSet bool
+
+	commentFocusShown    bool // Docx 评论聚焦模式开关，含指向 Docx 的 Wiki。仅 action=update_context 时填写。;true 开启聚焦，必须同时传 comment_id 和 comment_anchor_id；false 退出聚焦模式。;保留 Docx 原有行为：false 与 comment_id 同传时，激活指定评论并退出聚焦，不表示取消评论高亮。;Sheet 新调用使用 comment_activate 控制评论激活，不使用此聚焦字段。;未传 comment_activate 的旧调用保留原有评论处理规则。
+	commentFocusShownSet bool
+
+	commentId    string // 要激活的评论 ID。;Sheet：comment_activate=true 时必填；comment_activate=false 时可省略，若传入则忽略，不触发激活。;Sheet 新调用应显式传 comment_activate，不再靠 ID 是否存在表达激活或取消。;未传 comment_activate 时保留旧调用的处理规则。;Docx：保留既有规则，必须显式传 comment_focus_shown；true 表示聚焦指定评论，false 表示普通激活并退出聚焦。
+	commentIdSet bool
+
+	commentAnchorId    string // Docx 中 comment_id 所在的正文 Block ID。;comment_focus_shown=true 时必填，用于正文跳转与评论聚焦；其余评论操作不填写。;Sheet 新评论调用不填写此字段，激活评论不需要 Docx 正文锚点。;未传 comment_activate 时保留既有 anchor 校验。
+	commentAnchorIdSet bool
+
+	elementPreview    *ElementPreview // 文档内元素预览。仅 update_context 时填写；不能与正文位置或评论上下文同时填写。
+	elementPreviewSet bool
+
+	commentPanelOpen    bool // 是否展开普通评论面板，支持 Docx（含指向 Docx 的 Wiki）和 Sheet。;action=start 时可选：true 展开，false 关闭；不传时沿用既有默认行为。;action=comment_panel 时必填：true 展开，false 关闭；同时必须传 share_id。;关闭面板会取消当前激活评论；取消激活不等于关闭面板。;Docx 处于聚焦模式时，应先退出聚焦，再操作评论面板。;不能与正文位置、comment_focus_shown、comment_activate、comment_id、comment_anchor_id 或 element_preview 同时填写。;action=update_context 和 stop 不接受此字段。
+	commentPanelOpenSet bool
+
+	commentActivate    bool // Sheet 评论激活开关，可选字段，仅 action=update_context 时填写，同时必须传 share_id。true 激活并高亮指定评论，必须传 comment_id；必要时打开评论侧栏。false 取消评论激活并清除高亮；comment_id 可省略，若传入则忽略。false 保留评论侧栏原有开关状态；关闭侧栏使用 action=comment_panel。Sheet 新调用使用此字段明确表达激活或取消，不根据 comment_id 是否存在猜测操作。不设置默认值；省略此字段时沿用既有评论逻辑。不能与正文位置、comment_focus_shown、comment_anchor_id、comment_panel_open、element_preview、sheet_context 或 base_context 同时填写。Docx 不支持此字段，保留既有评论激活与聚焦规则。
+	commentActivateSet bool
+}
+
+func NewMeetingShareDocumentBuilder() *MeetingShareDocumentBuilder {
+	builder := &MeetingShareDocumentBuilder{}
+	return builder
+}
+
+// 共享文档 HTTPS URL。仅 action=start 时必填。
+//
+// 示例值：https://example.feishu.cn/docx/SQBmdCz98on0TxxppuAbCeQWcPb
+func (builder *MeetingShareDocumentBuilder) DocUrl(docUrl string) *MeetingShareDocumentBuilder {
+	builder.docUrl = docUrl
+	builder.docUrlSet = true
+	return builder
+}
+
+// 正文 Block ID。仅 update_context 的正文定位场景填写；不能与评论上下文或元素预览同时填写。
+//
+// 示例值：doxbcxxxxxxxx
+func (builder *MeetingShareDocumentBuilder) BlockId(blockId string) *MeetingShareDocumentBuilder {
+	builder.blockId = blockId
+	builder.blockIdSet = true
+	return builder
+}
+
+// Block 内位置比例，范围为 0 至 1。仅与 block_id 一起用于正文定位。
+//
+// 示例值：0.35
+func (builder *MeetingShareDocumentBuilder) BlockYRatio(blockYRatio float64) *MeetingShareDocumentBuilder {
+	builder.blockYRatio = blockYRatio
+	builder.blockYRatioSet = true
+	return builder
+}
+
+// Docx 评论聚焦模式开关，含指向 Docx 的 Wiki。仅 action=update_context 时填写。;true 开启聚焦，必须同时传 comment_id 和 comment_anchor_id；false 退出聚焦模式。;保留 Docx 原有行为：false 与 comment_id 同传时，激活指定评论并退出聚焦，不表示取消评论高亮。;Sheet 新调用使用 comment_activate 控制评论激活，不使用此聚焦字段。;未传 comment_activate 的旧调用保留原有评论处理规则。
+//
+// 示例值：true
+func (builder *MeetingShareDocumentBuilder) CommentFocusShown(commentFocusShown bool) *MeetingShareDocumentBuilder {
+	builder.commentFocusShown = commentFocusShown
+	builder.commentFocusShownSet = true
+	return builder
+}
+
+// 要激活的评论 ID。;Sheet：comment_activate=true 时必填；comment_activate=false 时可省略，若传入则忽略，不触发激活。;Sheet 新调用应显式传 comment_activate，不再靠 ID 是否存在表达激活或取消。;未传 comment_activate 时保留旧调用的处理规则。;Docx：保留既有规则，必须显式传 comment_focus_shown；true 表示聚焦指定评论，false 表示普通激活并退出聚焦。
+//
+// 示例值：7380000000000000000
+func (builder *MeetingShareDocumentBuilder) CommentId(commentId string) *MeetingShareDocumentBuilder {
+	builder.commentId = commentId
+	builder.commentIdSet = true
+	return builder
+}
+
+// Docx 中 comment_id 所在的正文 Block ID。;comment_focus_shown=true 时必填，用于正文跳转与评论聚焦；其余评论操作不填写。;Sheet 新评论调用不填写此字段，激活评论不需要 Docx 正文锚点。;未传 comment_activate 时保留既有 anchor 校验。
+//
+// 示例值：doxbcxxxxxxxx
+func (builder *MeetingShareDocumentBuilder) CommentAnchorId(commentAnchorId string) *MeetingShareDocumentBuilder {
+	builder.commentAnchorId = commentAnchorId
+	builder.commentAnchorIdSet = true
+	return builder
+}
+
+// 文档内元素预览。仅 update_context 时填写；不能与正文位置或评论上下文同时填写。
+//
+// 示例值：
+func (builder *MeetingShareDocumentBuilder) ElementPreview(elementPreview *ElementPreview) *MeetingShareDocumentBuilder {
+	builder.elementPreview = elementPreview
+	builder.elementPreviewSet = true
+	return builder
+}
+
+// 是否展开普通评论面板，支持 Docx（含指向 Docx 的 Wiki）和 Sheet。;action=start 时可选：true 展开，false 关闭；不传时沿用既有默认行为。;action=comment_panel 时必填：true 展开，false 关闭；同时必须传 share_id。;关闭面板会取消当前激活评论；取消激活不等于关闭面板。;Docx 处于聚焦模式时，应先退出聚焦，再操作评论面板。;不能与正文位置、comment_focus_shown、comment_activate、comment_id、comment_anchor_id 或 element_preview 同时填写。;action=update_context 和 stop 不接受此字段。
+//
+// 示例值：false
+func (builder *MeetingShareDocumentBuilder) CommentPanelOpen(commentPanelOpen bool) *MeetingShareDocumentBuilder {
+	builder.commentPanelOpen = commentPanelOpen
+	builder.commentPanelOpenSet = true
+	return builder
+}
+
+// Sheet 评论激活开关，可选字段，仅 action=update_context 时填写，同时必须传 share_id。true 激活并高亮指定评论，必须传 comment_id；必要时打开评论侧栏。false 取消评论激活并清除高亮；comment_id 可省略，若传入则忽略。false 保留评论侧栏原有开关状态；关闭侧栏使用 action=comment_panel。Sheet 新调用使用此字段明确表达激活或取消，不根据 comment_id 是否存在猜测操作。不设置默认值；省略此字段时沿用既有评论逻辑。不能与正文位置、comment_focus_shown、comment_anchor_id、comment_panel_open、element_preview、sheet_context 或 base_context 同时填写。Docx 不支持此字段，保留既有评论激活与聚焦规则。
+//
+// 示例值：false
+func (builder *MeetingShareDocumentBuilder) CommentActivate(commentActivate bool) *MeetingShareDocumentBuilder {
+	builder.commentActivate = commentActivate
+	builder.commentActivateSet = true
+	return builder
+}
+
+func (builder *MeetingShareDocumentBuilder) Build() *MeetingShareDocument {
+	req := &MeetingShareDocument{}
+	if builder.docUrlSet {
+		req.DocUrl = &builder.docUrl
+
+	}
+	if builder.blockIdSet {
+		req.BlockId = &builder.blockId
+
+	}
+	if builder.blockYRatioSet {
+		req.BlockYRatio = &builder.blockYRatio
+
+	}
+	if builder.commentFocusShownSet {
+		req.CommentFocusShown = &builder.commentFocusShown
+
+	}
+	if builder.commentIdSet {
+		req.CommentId = &builder.commentId
+
+	}
+	if builder.commentAnchorIdSet {
+		req.CommentAnchorId = &builder.commentAnchorId
+
+	}
+	if builder.elementPreviewSet {
+		req.ElementPreview = builder.elementPreview
+	}
+	if builder.commentPanelOpenSet {
+		req.CommentPanelOpen = &builder.commentPanelOpen
+
+	}
+	if builder.commentActivateSet {
+		req.CommentActivate = &builder.commentActivate
+
+	}
+	return req
+}
+
+type MeetingShareDocumentContext struct {
+	RecentPosition *DocumentPosition `json:"recent_position,omitempty"` // 当前共享最近持久化的正文位置。为空表示尚无可用位置记录或位置查询降级。
+
+	BitableContext *BitableDocumentState `json:"bitable_context,omitempty"` // 当前共享 Base 的上下文快照。为空表示当前不是 Base 共享或尚无可用状态。
+
+	SheetContext *SheetDocumentState `json:"sheet_context,omitempty"` // 当前共享 Sheet 主讲人的已保存状态。为空表示当前不是 Sheet 共享或尚无可用状态。
+}
+
+type MeetingShareDocumentContextBuilder struct {
+	recentPosition    *DocumentPosition // 当前共享最近持久化的正文位置。为空表示尚无可用位置记录或位置查询降级。
+	recentPositionSet bool
+
+	bitableContext    *BitableDocumentState // 当前共享 Base 的上下文快照。为空表示当前不是 Base 共享或尚无可用状态。
+	bitableContextSet bool
+
+	sheetContext    *SheetDocumentState // 当前共享 Sheet 主讲人的已保存状态。为空表示当前不是 Sheet 共享或尚无可用状态。
+	sheetContextSet bool
+}
+
+func NewMeetingShareDocumentContextBuilder() *MeetingShareDocumentContextBuilder {
+	builder := &MeetingShareDocumentContextBuilder{}
+	return builder
+}
+
+// 当前共享最近持久化的正文位置。为空表示尚无可用位置记录或位置查询降级。
+//
+// 示例值：
+func (builder *MeetingShareDocumentContextBuilder) RecentPosition(recentPosition *DocumentPosition) *MeetingShareDocumentContextBuilder {
+	builder.recentPosition = recentPosition
+	builder.recentPositionSet = true
+	return builder
+}
+
+// 当前共享 Base 的上下文快照。为空表示当前不是 Base 共享或尚无可用状态。
+//
+// 示例值：
+func (builder *MeetingShareDocumentContextBuilder) BitableContext(bitableContext *BitableDocumentState) *MeetingShareDocumentContextBuilder {
+	builder.bitableContext = bitableContext
+	builder.bitableContextSet = true
+	return builder
+}
+
+// 当前共享 Sheet 主讲人的已保存状态。为空表示当前不是 Sheet 共享或尚无可用状态。
+//
+// 示例值：
+func (builder *MeetingShareDocumentContextBuilder) SheetContext(sheetContext *SheetDocumentState) *MeetingShareDocumentContextBuilder {
+	builder.sheetContext = sheetContext
+	builder.sheetContextSet = true
+	return builder
+}
+
+func (builder *MeetingShareDocumentContextBuilder) Build() *MeetingShareDocumentContext {
+	req := &MeetingShareDocumentContext{}
+	if builder.recentPositionSet {
+		req.RecentPosition = builder.recentPosition
+	}
+	if builder.bitableContextSet {
+		req.BitableContext = builder.bitableContext
+	}
+	if builder.sheetContextSet {
+		req.SheetContext = builder.sheetContext
+	}
+	return req
+}
+
+type MeetingShareSheetContext struct {
+	Action *string `json:"action,omitempty"` // 动作为 switch_sheet、scroll、select_cell 或 zoom，每次仅传一种操作的参数。
+
+	SheetId *string `json:"sheet_id,omitempty"` // 目标页签 ID，所有动作必填。
+
+	ScrollX *float64 `json:"scroll_x,omitempty"` // 水平像素偏移；按像素滚动时与 scroll_y 一起传入，按区域滚动时可省略。
+
+	ScrollY *float64 `json:"scroll_y,omitempty"` // 垂直像素偏移；按像素滚动时与 scroll_x 一起传入，按区域滚动时可省略。
+
+	Row *int `json:"row,omitempty"` // 行索引，select_cell 时与 col 一起传入，允许为 0。
+
+	Col *int `json:"col,omitempty"` // 列索引，select_cell 时与 row 一起传入，允许为 0。
+
+	Zoom *float64 `json:"zoom,omitempty"` // zoom 时必填的正有限比例；1 为 100%，1.25 为 125%，与滚动和选格参数互斥。
+
+	TargetRange *MeetingShareSheetRange `json:"target_range,omitempty"` // 仅 scroll 使用的目标单元格或区域，坐标从 0 开始。按区域滚动时传入，且必须提供 start_row、start_col；省略结束坐标表示单格。与像素坐标同时合法时优先使用此区域。需要支持 targetRange 的 Sheet 前端。
+}
+
+type MeetingShareSheetContextBuilder struct {
+	action    string // 动作为 switch_sheet、scroll、select_cell 或 zoom，每次仅传一种操作的参数。
+	actionSet bool
+
+	sheetId    string // 目标页签 ID，所有动作必填。
+	sheetIdSet bool
+
+	scrollX    float64 // 水平像素偏移；按像素滚动时与 scroll_y 一起传入，按区域滚动时可省略。
+	scrollXSet bool
+
+	scrollY    float64 // 垂直像素偏移；按像素滚动时与 scroll_x 一起传入，按区域滚动时可省略。
+	scrollYSet bool
+
+	row    int // 行索引，select_cell 时与 col 一起传入，允许为 0。
+	rowSet bool
+
+	col    int // 列索引，select_cell 时与 row 一起传入，允许为 0。
+	colSet bool
+
+	zoom    float64 // zoom 时必填的正有限比例；1 为 100%，1.25 为 125%，与滚动和选格参数互斥。
+	zoomSet bool
+
+	targetRange    *MeetingShareSheetRange // 仅 scroll 使用的目标单元格或区域，坐标从 0 开始。按区域滚动时传入，且必须提供 start_row、start_col；省略结束坐标表示单格。与像素坐标同时合法时优先使用此区域。需要支持 targetRange 的 Sheet 前端。
+	targetRangeSet bool
+}
+
+func NewMeetingShareSheetContextBuilder() *MeetingShareSheetContextBuilder {
+	builder := &MeetingShareSheetContextBuilder{}
+	return builder
+}
+
+// 动作为 switch_sheet、scroll、select_cell 或 zoom，每次仅传一种操作的参数。
+//
+// 示例值：zoom
+func (builder *MeetingShareSheetContextBuilder) Action(action string) *MeetingShareSheetContextBuilder {
+	builder.action = action
+	builder.actionSet = true
+	return builder
+}
+
+// 目标页签 ID，所有动作必填。
+//
+// 示例值：069hii
+func (builder *MeetingShareSheetContextBuilder) SheetId(sheetId string) *MeetingShareSheetContextBuilder {
+	builder.sheetId = sheetId
+	builder.sheetIdSet = true
+	return builder
+}
+
+// 水平像素偏移；按像素滚动时与 scroll_y 一起传入，按区域滚动时可省略。
+//
+// 示例值：100
+func (builder *MeetingShareSheetContextBuilder) ScrollX(scrollX float64) *MeetingShareSheetContextBuilder {
+	builder.scrollX = scrollX
+	builder.scrollXSet = true
+	return builder
+}
+
+// 垂直像素偏移；按像素滚动时与 scroll_x 一起传入，按区域滚动时可省略。
+//
+// 示例值：600
+func (builder *MeetingShareSheetContextBuilder) ScrollY(scrollY float64) *MeetingShareSheetContextBuilder {
+	builder.scrollY = scrollY
+	builder.scrollYSet = true
+	return builder
+}
+
+// 行索引，select_cell 时与 col 一起传入，允许为 0。
+//
+// 示例值：6
+func (builder *MeetingShareSheetContextBuilder) Row(row int) *MeetingShareSheetContextBuilder {
+	builder.row = row
+	builder.rowSet = true
+	return builder
+}
+
+// 列索引，select_cell 时与 row 一起传入，允许为 0。
+//
+// 示例值：3
+func (builder *MeetingShareSheetContextBuilder) Col(col int) *MeetingShareSheetContextBuilder {
+	builder.col = col
+	builder.colSet = true
+	return builder
+}
+
+// zoom 时必填的正有限比例；1 为 100%，1.25 为 125%，与滚动和选格参数互斥。
+//
+// 示例值：1.25
+func (builder *MeetingShareSheetContextBuilder) Zoom(zoom float64) *MeetingShareSheetContextBuilder {
+	builder.zoom = zoom
+	builder.zoomSet = true
+	return builder
+}
+
+// 仅 scroll 使用的目标单元格或区域，坐标从 0 开始。按区域滚动时传入，且必须提供 start_row、start_col；省略结束坐标表示单格。与像素坐标同时合法时优先使用此区域。需要支持 targetRange 的 Sheet 前端。
+//
+// 示例值：
+func (builder *MeetingShareSheetContextBuilder) TargetRange(targetRange *MeetingShareSheetRange) *MeetingShareSheetContextBuilder {
+	builder.targetRange = targetRange
+	builder.targetRangeSet = true
+	return builder
+}
+
+func (builder *MeetingShareSheetContextBuilder) Build() *MeetingShareSheetContext {
+	req := &MeetingShareSheetContext{}
+	if builder.actionSet {
+		req.Action = &builder.action
+
+	}
+	if builder.sheetIdSet {
+		req.SheetId = &builder.sheetId
+
+	}
+	if builder.scrollXSet {
+		req.ScrollX = &builder.scrollX
+
+	}
+	if builder.scrollYSet {
+		req.ScrollY = &builder.scrollY
+
+	}
+	if builder.rowSet {
+		req.Row = &builder.row
+
+	}
+	if builder.colSet {
+		req.Col = &builder.col
+
+	}
+	if builder.zoomSet {
+		req.Zoom = &builder.zoom
+
+	}
+	if builder.targetRangeSet {
+		req.TargetRange = builder.targetRange
+	}
+	return req
+}
+
+type MeetingShareSheetRange struct {
+	StartRow *int `json:"start_row,omitempty"` // 起始行索引，使用 target_range 时必填，从 0 开始。
+
+	StartCol *int `json:"start_col,omitempty"` // 起始列索引，使用 target_range 时必填，从 0 开始。
+
+	EndRow *int `json:"end_row,omitempty"` // 结束行索引，不能小于 start_row；省略时采用 start_row。
+
+	EndCol *int `json:"end_col,omitempty"` // 结束列索引，不能小于 start_col；省略时采用 start_col。
+}
+
+type MeetingShareSheetRangeBuilder struct {
+	startRow    int // 起始行索引，使用 target_range 时必填，从 0 开始。
+	startRowSet bool
+
+	startCol    int // 起始列索引，使用 target_range 时必填，从 0 开始。
+	startColSet bool
+
+	endRow    int // 结束行索引，不能小于 start_row；省略时采用 start_row。
+	endRowSet bool
+
+	endCol    int // 结束列索引，不能小于 start_col；省略时采用 start_col。
+	endColSet bool
+}
+
+func NewMeetingShareSheetRangeBuilder() *MeetingShareSheetRangeBuilder {
+	builder := &MeetingShareSheetRangeBuilder{}
+	return builder
+}
+
+// 起始行索引，使用 target_range 时必填，从 0 开始。
+//
+// 示例值：49
+func (builder *MeetingShareSheetRangeBuilder) StartRow(startRow int) *MeetingShareSheetRangeBuilder {
+	builder.startRow = startRow
+	builder.startRowSet = true
+	return builder
+}
+
+// 起始列索引，使用 target_range 时必填，从 0 开始。
+//
+// 示例值：3
+func (builder *MeetingShareSheetRangeBuilder) StartCol(startCol int) *MeetingShareSheetRangeBuilder {
+	builder.startCol = startCol
+	builder.startColSet = true
+	return builder
+}
+
+// 结束行索引，不能小于 start_row；省略时采用 start_row。
+//
+// 示例值：52
+func (builder *MeetingShareSheetRangeBuilder) EndRow(endRow int) *MeetingShareSheetRangeBuilder {
+	builder.endRow = endRow
+	builder.endRowSet = true
+	return builder
+}
+
+// 结束列索引，不能小于 start_col；省略时采用 start_col。
+//
+// 示例值：5
+func (builder *MeetingShareSheetRangeBuilder) EndCol(endCol int) *MeetingShareSheetRangeBuilder {
+	builder.endCol = endCol
+	builder.endColSet = true
+	return builder
+}
+
+func (builder *MeetingShareSheetRangeBuilder) Build() *MeetingShareSheetRange {
+	req := &MeetingShareSheetRange{}
+	if builder.startRowSet {
+		req.StartRow = &builder.startRow
+
+	}
+	if builder.startColSet {
+		req.StartCol = &builder.startCol
+
+	}
+	if builder.endRowSet {
+		req.EndRow = &builder.endRow
+
+	}
+	if builder.endColSet {
+		req.EndCol = &builder.endCol
+
+	}
+	return req
+}
+
+type MeetingShareStatus struct {
+	ShareId *string `json:"share_id,omitempty"` // 当前共享会话 ID。
+
+	DocUrl *string `json:"doc_url,omitempty"` // 当前共享文档 URL。
+
+	DocToken *string `json:"doc_token,omitempty"` // 当前共享文档 Token。
+
+	Title *string `json:"title,omitempty"` // 当前共享文档标题。
+
+	Presenter *MeetingAgentEventUserQuery `json:"presenter,omitempty"` // 当前共享主讲人。
+
+	DocumentContext *MeetingShareDocumentContext `json:"document_context,omitempty"` // 当前共享文档的上下文快照。
+
+	DocType *string `json:"doc_type,omitempty"` // 当前共享文档类型。
+}
+
+type MeetingShareStatusBuilder struct {
+	shareId    string // 当前共享会话 ID。
+	shareIdSet bool
+
+	docUrl    string // 当前共享文档 URL。
+	docUrlSet bool
+
+	docToken    string // 当前共享文档 Token。
+	docTokenSet bool
+
+	title    string // 当前共享文档标题。
+	titleSet bool
+
+	presenter    *MeetingAgentEventUserQuery // 当前共享主讲人。
+	presenterSet bool
+
+	documentContext    *MeetingShareDocumentContext // 当前共享文档的上下文快照。
+	documentContextSet bool
+
+	docType    string // 当前共享文档类型。
+	docTypeSet bool
+}
+
+func NewMeetingShareStatusBuilder() *MeetingShareStatusBuilder {
+	builder := &MeetingShareStatusBuilder{}
+	return builder
+}
+
+// 当前共享会话 ID。
+//
+// 示例值：7694862671664909855
+func (builder *MeetingShareStatusBuilder) ShareId(shareId string) *MeetingShareStatusBuilder {
+	builder.shareId = shareId
+	builder.shareIdSet = true
+	return builder
+}
+
+// 当前共享文档 URL。
+//
+// 示例值：https://example.feishu.cn/docx/SQBmdCz98on0TxxppuAbCeQWcPb
+func (builder *MeetingShareStatusBuilder) DocUrl(docUrl string) *MeetingShareStatusBuilder {
+	builder.docUrl = docUrl
+	builder.docUrlSet = true
+	return builder
+}
+
+// 当前共享文档 Token。
+//
+// 示例值：SQBmdCz98on0TxxppuAbCeQWcPb
+func (builder *MeetingShareStatusBuilder) DocToken(docToken string) *MeetingShareStatusBuilder {
+	builder.docToken = docToken
+	builder.docTokenSet = true
+	return builder
+}
+
+// 当前共享文档标题。
+//
+// 示例值：会议讨论稿
+func (builder *MeetingShareStatusBuilder) Title(title string) *MeetingShareStatusBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+// 当前共享主讲人。
+//
+// 示例值：
+func (builder *MeetingShareStatusBuilder) Presenter(presenter *MeetingAgentEventUserQuery) *MeetingShareStatusBuilder {
+	builder.presenter = presenter
+	builder.presenterSet = true
+	return builder
+}
+
+// 当前共享文档的上下文快照。
+//
+// 示例值：
+func (builder *MeetingShareStatusBuilder) DocumentContext(documentContext *MeetingShareDocumentContext) *MeetingShareStatusBuilder {
+	builder.documentContext = documentContext
+	builder.documentContextSet = true
+	return builder
+}
+
+// 当前共享文档类型。
+//
+// 示例值：bitable
+func (builder *MeetingShareStatusBuilder) DocType(docType string) *MeetingShareStatusBuilder {
+	builder.docType = docType
+	builder.docTypeSet = true
+	return builder
+}
+
+func (builder *MeetingShareStatusBuilder) Build() *MeetingShareStatus {
+	req := &MeetingShareStatus{}
+	if builder.shareIdSet {
+		req.ShareId = &builder.shareId
+
+	}
+	if builder.docUrlSet {
+		req.DocUrl = &builder.docUrl
+
+	}
+	if builder.docTokenSet {
+		req.DocToken = &builder.docToken
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	if builder.presenterSet {
+		req.Presenter = builder.presenter
+	}
+	if builder.documentContextSet {
+		req.DocumentContext = builder.documentContext
+	}
+	if builder.docTypeSet {
+		req.DocType = &builder.docType
 
 	}
 	return req
@@ -10621,6 +12416,258 @@ func (builder *RecordingPermissionObjectBuilder) Build() *RecordingPermissionObj
 	return req
 }
 
+type RecordingSpeaker struct {
+	SpeakerId *string `json:"speaker_id,omitempty"` // 仅识别到真实飞书 UserID 时返回对应的应用 open_id；匿名、自动说话人或仅有姓名时不返回；不生成哈希或其他占位 ID
+
+	SpeakerType *int `json:"speaker_type,omitempty"` // 复用逐字稿说话人类型语义：0 Unknown，1 LarkUser，2 ManualUser，3 SSD，4 RoomSSD，5 Room，6 SIP，7 PSTN，8 H323，9 OnlyUserName。内部类型需按语义映射，不直接透传数值
+
+	SpeakerName *string `json:"speaker_name,omitempty"` // 说话人显示名，复用 Memory 的姓名映射；可以为“说话人 N”
+}
+
+type RecordingSpeakerBuilder struct {
+	speakerId    string // 仅识别到真实飞书 UserID 时返回对应的应用 open_id；匿名、自动说话人或仅有姓名时不返回；不生成哈希或其他占位 ID
+	speakerIdSet bool
+
+	speakerType    int // 复用逐字稿说话人类型语义：0 Unknown，1 LarkUser，2 ManualUser，3 SSD，4 RoomSSD，5 Room，6 SIP，7 PSTN，8 H323，9 OnlyUserName。内部类型需按语义映射，不直接透传数值
+	speakerTypeSet bool
+
+	speakerName    string // 说话人显示名，复用 Memory 的姓名映射；可以为“说话人 N”
+	speakerNameSet bool
+}
+
+func NewRecordingSpeakerBuilder() *RecordingSpeakerBuilder {
+	builder := &RecordingSpeakerBuilder{}
+	return builder
+}
+
+// 仅识别到真实飞书 UserID 时返回对应的应用 open_id；匿名、自动说话人或仅有姓名时不返回；不生成哈希或其他占位 ID
+//
+// 示例值：ou_3ec3f6a28a0d08c45d895276e8e5e19b
+func (builder *RecordingSpeakerBuilder) SpeakerId(speakerId string) *RecordingSpeakerBuilder {
+	builder.speakerId = speakerId
+	builder.speakerIdSet = true
+	return builder
+}
+
+// 复用逐字稿说话人类型语义：0 Unknown，1 LarkUser，2 ManualUser，3 SSD，4 RoomSSD，5 Room，6 SIP，7 PSTN，8 H323，9 OnlyUserName。内部类型需按语义映射，不直接透传数值
+//
+// 示例值：1
+func (builder *RecordingSpeakerBuilder) SpeakerType(speakerType int) *RecordingSpeakerBuilder {
+	builder.speakerType = speakerType
+	builder.speakerTypeSet = true
+	return builder
+}
+
+// 说话人显示名，复用 Memory 的姓名映射；可以为“说话人 N”
+//
+// 示例值：说话人 1
+func (builder *RecordingSpeakerBuilder) SpeakerName(speakerName string) *RecordingSpeakerBuilder {
+	builder.speakerName = speakerName
+	builder.speakerNameSet = true
+	return builder
+}
+
+func (builder *RecordingSpeakerBuilder) Build() *RecordingSpeaker {
+	req := &RecordingSpeaker{}
+	if builder.speakerIdSet {
+		req.SpeakerId = &builder.speakerId
+
+	}
+	if builder.speakerTypeSet {
+		req.SpeakerType = &builder.speakerType
+
+	}
+	if builder.speakerNameSet {
+		req.SpeakerName = &builder.speakerName
+
+	}
+	return req
+}
+
+type RecordingSubtitleSentence struct {
+	Speaker *RecordingSpeaker `json:"speaker,omitempty"` // 说话人；未识别为飞书账号时不返回 id
+
+	Text *string `json:"text,omitempty"` // 字幕纯文本
+
+	Language *string `json:"language,omitempty"` // 字幕语言
+
+	StartTimeMs *string `json:"start_time_ms,omitempty"` // 句子绝对开始时间，RFC3339 字符串，与 meeting-events 实际格式一致；上游缺失时不返回
+
+	EndTimeMs *string `json:"end_time_ms,omitempty"` // 句子绝对结束时间，RFC3339 字符串；上游缺失时不返回
+
+	SentenceId *string `json:"sentence_id,omitempty"` // 句子 ID，字符串格式避免精度损失
+}
+
+type RecordingSubtitleSentenceBuilder struct {
+	speaker    *RecordingSpeaker // 说话人；未识别为飞书账号时不返回 id
+	speakerSet bool
+
+	text    string // 字幕纯文本
+	textSet bool
+
+	language    string // 字幕语言
+	languageSet bool
+
+	startTimeMs    string // 句子绝对开始时间，RFC3339 字符串，与 meeting-events 实际格式一致；上游缺失时不返回
+	startTimeMsSet bool
+
+	endTimeMs    string // 句子绝对结束时间，RFC3339 字符串；上游缺失时不返回
+	endTimeMsSet bool
+
+	sentenceId    string // 句子 ID，字符串格式避免精度损失
+	sentenceIdSet bool
+}
+
+func NewRecordingSubtitleSentenceBuilder() *RecordingSubtitleSentenceBuilder {
+	builder := &RecordingSubtitleSentenceBuilder{}
+	return builder
+}
+
+// 说话人；未识别为飞书账号时不返回 id
+//
+// 示例值：
+func (builder *RecordingSubtitleSentenceBuilder) Speaker(speaker *RecordingSpeaker) *RecordingSubtitleSentenceBuilder {
+	builder.speaker = speaker
+	builder.speakerSet = true
+	return builder
+}
+
+// 字幕纯文本
+//
+// 示例值：今天讨论录音接口
+func (builder *RecordingSubtitleSentenceBuilder) Text(text string) *RecordingSubtitleSentenceBuilder {
+	builder.text = text
+	builder.textSet = true
+	return builder
+}
+
+// 字幕语言
+//
+// 示例值：zh
+func (builder *RecordingSubtitleSentenceBuilder) Language(language string) *RecordingSubtitleSentenceBuilder {
+	builder.language = language
+	builder.languageSet = true
+	return builder
+}
+
+// 句子绝对开始时间，RFC3339 字符串，与 meeting-events 实际格式一致；上游缺失时不返回
+//
+// 示例值：2026-11-30T12:00:00+08:00
+func (builder *RecordingSubtitleSentenceBuilder) StartTimeMs(startTimeMs string) *RecordingSubtitleSentenceBuilder {
+	builder.startTimeMs = startTimeMs
+	builder.startTimeMsSet = true
+	return builder
+}
+
+// 句子绝对结束时间，RFC3339 字符串；上游缺失时不返回
+//
+// 示例值：2026-11-30T12:00:03+08:00
+func (builder *RecordingSubtitleSentenceBuilder) EndTimeMs(endTimeMs string) *RecordingSubtitleSentenceBuilder {
+	builder.endTimeMs = endTimeMs
+	builder.endTimeMsSet = true
+	return builder
+}
+
+// 句子 ID，字符串格式避免精度损失
+//
+// 示例值：1001
+func (builder *RecordingSubtitleSentenceBuilder) SentenceId(sentenceId string) *RecordingSubtitleSentenceBuilder {
+	builder.sentenceId = sentenceId
+	builder.sentenceIdSet = true
+	return builder
+}
+
+func (builder *RecordingSubtitleSentenceBuilder) Build() *RecordingSubtitleSentence {
+	req := &RecordingSubtitleSentence{}
+	if builder.speakerSet {
+		req.Speaker = builder.speaker
+	}
+	if builder.textSet {
+		req.Text = &builder.text
+
+	}
+	if builder.languageSet {
+		req.Language = &builder.language
+
+	}
+	if builder.startTimeMsSet {
+		req.StartTimeMs = &builder.startTimeMs
+
+	}
+	if builder.endTimeMsSet {
+		req.EndTimeMs = &builder.endTimeMs
+
+	}
+	if builder.sentenceIdSet {
+		req.SentenceId = &builder.sentenceId
+
+	}
+	return req
+}
+
+type RecordingSubtitles struct {
+	Sentences []*RecordingSubtitleSentence `json:"sentences,omitempty"` // 字幕句子列表
+}
+
+type RecordingSubtitlesBuilder struct {
+	sentences    []*RecordingSubtitleSentence // 字幕句子列表
+	sentencesSet bool
+}
+
+func NewRecordingSubtitlesBuilder() *RecordingSubtitlesBuilder {
+	builder := &RecordingSubtitlesBuilder{}
+	return builder
+}
+
+// 字幕句子列表
+//
+// 示例值：
+func (builder *RecordingSubtitlesBuilder) Sentences(sentences []*RecordingSubtitleSentence) *RecordingSubtitlesBuilder {
+	builder.sentences = sentences
+	builder.sentencesSet = true
+	return builder
+}
+
+func (builder *RecordingSubtitlesBuilder) Build() *RecordingSubtitles {
+	req := &RecordingSubtitles{}
+	if builder.sentencesSet {
+		req.Sentences = builder.sentences
+	}
+	return req
+}
+
+type RecordingTextSummary struct {
+	Summary *string `json:"summary,omitempty"` // 录音文本总结
+}
+
+type RecordingTextSummaryBuilder struct {
+	summary    string // 录音文本总结
+	summarySet bool
+}
+
+func NewRecordingTextSummaryBuilder() *RecordingTextSummaryBuilder {
+	builder := &RecordingTextSummaryBuilder{}
+	return builder
+}
+
+// 录音文本总结
+//
+// 示例值：示例总结
+func (builder *RecordingTextSummaryBuilder) Summary(summary string) *RecordingTextSummaryBuilder {
+	builder.summary = summary
+	builder.summarySet = true
+	return builder
+}
+
+func (builder *RecordingTextSummaryBuilder) Build() *RecordingTextSummary {
+	req := &RecordingTextSummary{}
+	if builder.summarySet {
+		req.Summary = &builder.summary
+
+	}
+	return req
+}
+
 type Report struct {
 	TotalMeetingCount *string `json:"total_meeting_count,omitempty"` // 总会议数量
 
@@ -13644,6 +15691,146 @@ func (builder *ShareDocBuilder) Build() *ShareDoc {
 	return req
 }
 
+type SheetDocumentState struct {
+	SheetId *string `json:"sheet_id,omitempty"` // 当前主讲人的已保存页签 ID。
+
+	ScrollX *float64 `json:"scroll_x,omitempty"` // 水平偏移；缺省表示未知。
+
+	ScrollY *float64 `json:"scroll_y,omitempty"` // 垂直偏移；缺省表示未知。
+
+	Row *int `json:"row,omitempty"` // 已保存活跃单元格的行索引；缺省表示未知。
+
+	Col *int `json:"col,omitempty"` // 已保存活跃单元格的列索引；缺省表示未知。
+
+	UpdatedAt *int `json:"updated_at,omitempty"` // 纳入此快照的最新状态时间，毫秒级 Unix 时间戳。
+
+	Zoom *float64 `json:"zoom,omitempty"` // 当前页签已保存的缩放比例，1 为 100%；缺省表示未知。
+}
+
+type SheetDocumentStateBuilder struct {
+	sheetId    string // 当前主讲人的已保存页签 ID。
+	sheetIdSet bool
+
+	scrollX    float64 // 水平偏移；缺省表示未知。
+	scrollXSet bool
+
+	scrollY    float64 // 垂直偏移；缺省表示未知。
+	scrollYSet bool
+
+	row    int // 已保存活跃单元格的行索引；缺省表示未知。
+	rowSet bool
+
+	col    int // 已保存活跃单元格的列索引；缺省表示未知。
+	colSet bool
+
+	updatedAt    int // 纳入此快照的最新状态时间，毫秒级 Unix 时间戳。
+	updatedAtSet bool
+
+	zoom    float64 // 当前页签已保存的缩放比例，1 为 100%；缺省表示未知。
+	zoomSet bool
+}
+
+func NewSheetDocumentStateBuilder() *SheetDocumentStateBuilder {
+	builder := &SheetDocumentStateBuilder{}
+	return builder
+}
+
+// 当前主讲人的已保存页签 ID。
+//
+// 示例值：069hii
+func (builder *SheetDocumentStateBuilder) SheetId(sheetId string) *SheetDocumentStateBuilder {
+	builder.sheetId = sheetId
+	builder.sheetIdSet = true
+	return builder
+}
+
+// 水平偏移；缺省表示未知。
+//
+// 示例值：100
+func (builder *SheetDocumentStateBuilder) ScrollX(scrollX float64) *SheetDocumentStateBuilder {
+	builder.scrollX = scrollX
+	builder.scrollXSet = true
+	return builder
+}
+
+// 垂直偏移；缺省表示未知。
+//
+// 示例值：600
+func (builder *SheetDocumentStateBuilder) ScrollY(scrollY float64) *SheetDocumentStateBuilder {
+	builder.scrollY = scrollY
+	builder.scrollYSet = true
+	return builder
+}
+
+// 已保存活跃单元格的行索引；缺省表示未知。
+//
+// 示例值：6
+func (builder *SheetDocumentStateBuilder) Row(row int) *SheetDocumentStateBuilder {
+	builder.row = row
+	builder.rowSet = true
+	return builder
+}
+
+// 已保存活跃单元格的列索引；缺省表示未知。
+//
+// 示例值：3
+func (builder *SheetDocumentStateBuilder) Col(col int) *SheetDocumentStateBuilder {
+	builder.col = col
+	builder.colSet = true
+	return builder
+}
+
+// 纳入此快照的最新状态时间，毫秒级 Unix 时间戳。
+//
+// 示例值：1795586400000
+func (builder *SheetDocumentStateBuilder) UpdatedAt(updatedAt int) *SheetDocumentStateBuilder {
+	builder.updatedAt = updatedAt
+	builder.updatedAtSet = true
+	return builder
+}
+
+// 当前页签已保存的缩放比例，1 为 100%；缺省表示未知。
+//
+// 示例值：1.25
+func (builder *SheetDocumentStateBuilder) Zoom(zoom float64) *SheetDocumentStateBuilder {
+	builder.zoom = zoom
+	builder.zoomSet = true
+	return builder
+}
+
+func (builder *SheetDocumentStateBuilder) Build() *SheetDocumentState {
+	req := &SheetDocumentState{}
+	if builder.sheetIdSet {
+		req.SheetId = &builder.sheetId
+
+	}
+	if builder.scrollXSet {
+		req.ScrollX = &builder.scrollX
+
+	}
+	if builder.scrollYSet {
+		req.ScrollY = &builder.scrollY
+
+	}
+	if builder.rowSet {
+		req.Row = &builder.row
+
+	}
+	if builder.colSet {
+		req.Col = &builder.col
+
+	}
+	if builder.updatedAtSet {
+		req.UpdatedAt = &builder.updatedAt
+
+	}
+	if builder.zoomSet {
+		req.Zoom = &builder.zoom
+
+	}
+	return req
+}
+
 type StructuredTranscriptContent struct {
 	Paragraphs []*TranscriptParagraph `json:"paragraphs,omitempty"` // 段落列表
 }
@@ -13937,6 +16124,164 @@ func (builder *SubscribeUserEventBuilder) Build() *SubscribeUserEvent {
 	return req
 }
 
+type SubscriptionBitableContext struct {
+	TableId *string `json:"table_id,omitempty"` // 当前数据表 ID
+
+	ViewId *string `json:"view_id,omitempty"` // 当前视图 ID
+
+	OpenStatus *string `json:"open_status,omitempty"` // 记录详情面板状态
+
+	RecordId *string `json:"record_id,omitempty"` // 打开面板时的记录 ID；关闭时不返回
+
+	ScrollX *float64 `json:"scroll_x,omitempty"` // 横向滚动位置原始值
+
+	ScrollY *float64 `json:"scroll_y,omitempty"` // 纵向滚动位置
+
+	ScrollXRatio *float64 `json:"scroll_x_ratio,omitempty"` // 横向滚动位置比例，范围 0 至 1
+
+	ChangeType *string `json:"change_type,omitempty"` // Base 状态类型
+}
+
+type SubscriptionBitableContextBuilder struct {
+	tableId    string // 当前数据表 ID
+	tableIdSet bool
+
+	viewId    string // 当前视图 ID
+	viewIdSet bool
+
+	openStatus    string // 记录详情面板状态
+	openStatusSet bool
+
+	recordId    string // 打开面板时的记录 ID；关闭时不返回
+	recordIdSet bool
+
+	scrollX    float64 // 横向滚动位置原始值
+	scrollXSet bool
+
+	scrollY    float64 // 纵向滚动位置
+	scrollYSet bool
+
+	scrollXRatio    float64 // 横向滚动位置比例，范围 0 至 1
+	scrollXRatioSet bool
+
+	changeType    string // Base 状态类型
+	changeTypeSet bool
+}
+
+func NewSubscriptionBitableContextBuilder() *SubscriptionBitableContextBuilder {
+	builder := &SubscriptionBitableContextBuilder{}
+	return builder
+}
+
+// 当前数据表 ID
+//
+// 示例值：tbl_demo
+func (builder *SubscriptionBitableContextBuilder) TableId(tableId string) *SubscriptionBitableContextBuilder {
+	builder.tableId = tableId
+	builder.tableIdSet = true
+	return builder
+}
+
+// 当前视图 ID
+//
+// 示例值：vew_demo
+func (builder *SubscriptionBitableContextBuilder) ViewId(viewId string) *SubscriptionBitableContextBuilder {
+	builder.viewId = viewId
+	builder.viewIdSet = true
+	return builder
+}
+
+// 记录详情面板状态
+//
+// 示例值：open
+func (builder *SubscriptionBitableContextBuilder) OpenStatus(openStatus string) *SubscriptionBitableContextBuilder {
+	builder.openStatus = openStatus
+	builder.openStatusSet = true
+	return builder
+}
+
+// 打开面板时的记录 ID；关闭时不返回
+//
+// 示例值：rec_demo
+func (builder *SubscriptionBitableContextBuilder) RecordId(recordId string) *SubscriptionBitableContextBuilder {
+	builder.recordId = recordId
+	builder.recordIdSet = true
+	return builder
+}
+
+// 横向滚动位置原始值
+//
+// 示例值：200
+func (builder *SubscriptionBitableContextBuilder) ScrollX(scrollX float64) *SubscriptionBitableContextBuilder {
+	builder.scrollX = scrollX
+	builder.scrollXSet = true
+	return builder
+}
+
+// 纵向滚动位置
+//
+// 示例值：0
+func (builder *SubscriptionBitableContextBuilder) ScrollY(scrollY float64) *SubscriptionBitableContextBuilder {
+	builder.scrollY = scrollY
+	builder.scrollYSet = true
+	return builder
+}
+
+// 横向滚动位置比例，范围 0 至 1
+//
+// 示例值：0.25
+func (builder *SubscriptionBitableContextBuilder) ScrollXRatio(scrollXRatio float64) *SubscriptionBitableContextBuilder {
+	builder.scrollXRatio = scrollXRatio
+	builder.scrollXRatioSet = true
+	return builder
+}
+
+// Base 状态类型
+//
+// 示例值：switch_view
+func (builder *SubscriptionBitableContextBuilder) ChangeType(changeType string) *SubscriptionBitableContextBuilder {
+	builder.changeType = changeType
+	builder.changeTypeSet = true
+	return builder
+}
+
+func (builder *SubscriptionBitableContextBuilder) Build() *SubscriptionBitableContext {
+	req := &SubscriptionBitableContext{}
+	if builder.tableIdSet {
+		req.TableId = &builder.tableId
+
+	}
+	if builder.viewIdSet {
+		req.ViewId = &builder.viewId
+
+	}
+	if builder.openStatusSet {
+		req.OpenStatus = &builder.openStatus
+
+	}
+	if builder.recordIdSet {
+		req.RecordId = &builder.recordId
+
+	}
+	if builder.scrollXSet {
+		req.ScrollX = &builder.scrollX
+
+	}
+	if builder.scrollYSet {
+		req.ScrollY = &builder.scrollY
+
+	}
+	if builder.scrollXRatioSet {
+		req.ScrollXRatio = &builder.scrollXRatio
+
+	}
+	if builder.changeTypeSet {
+		req.ChangeType = &builder.changeType
+
+	}
+	return req
+}
+
 type SubscriptionChatMessage struct {
 	Sender *SubscriptionUser `json:"sender,omitempty"` // 发送人
 
@@ -13947,6 +16292,10 @@ type SubscriptionChatMessage struct {
 	Content *string `json:"content,omitempty"` // 消息内容
 
 	SendTime *string `json:"send_time,omitempty"` // 发送时间（毫秒级时间戳）
+
+	Count *int `json:"count,omitempty"` // 本条消息对应的表情次数，仅在 message_type 为 reaction 时返回。例如，count 为 3 表示本条消息包含 3 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+
+	EmojiSummary *string `json:"emoji_summary,omitempty"` // 表情描述字符串，仅在 message_type 为 reaction 且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如 +1）；无法获取、表情已删除或非表情消息时不返回。
 }
 
 type SubscriptionChatMessageBuilder struct {
@@ -13964,6 +16313,12 @@ type SubscriptionChatMessageBuilder struct {
 
 	sendTime    string // 发送时间（毫秒级时间戳）
 	sendTimeSet bool
+
+	count    int // 本条消息对应的表情次数，仅在 message_type 为 reaction 时返回。例如，count 为 3 表示本条消息包含 3 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+	countSet bool
+
+	emojiSummary    string // 表情描述字符串，仅在 message_type 为 reaction 且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如 +1）；无法获取、表情已删除或非表情消息时不返回。
+	emojiSummarySet bool
 }
 
 func NewSubscriptionChatMessageBuilder() *SubscriptionChatMessageBuilder {
@@ -14016,6 +16371,24 @@ func (builder *SubscriptionChatMessageBuilder) SendTime(sendTime string) *Subscr
 	return builder
 }
 
+// 本条消息对应的表情次数，仅在 message_type 为 reaction 时返回。例如，count 为 3 表示本条消息包含 3 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+//
+// 示例值：1
+func (builder *SubscriptionChatMessageBuilder) Count(count int) *SubscriptionChatMessageBuilder {
+	builder.count = count
+	builder.countSet = true
+	return builder
+}
+
+// 表情描述字符串，仅在 message_type 为 reaction 且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如 +1）；无法获取、表情已删除或非表情消息时不返回。
+//
+// 示例值：{"zh-CN":"加一","en-US":"Plus one"}
+func (builder *SubscriptionChatMessageBuilder) EmojiSummary(emojiSummary string) *SubscriptionChatMessageBuilder {
+	builder.emojiSummary = emojiSummary
+	builder.emojiSummarySet = true
+	return builder
+}
+
 func (builder *SubscriptionChatMessageBuilder) Build() *SubscriptionChatMessage {
 	req := &SubscriptionChatMessage{}
 	if builder.senderSet {
@@ -14035,6 +16408,188 @@ func (builder *SubscriptionChatMessageBuilder) Build() *SubscriptionChatMessage 
 	}
 	if builder.sendTimeSet {
 		req.SendTime = &builder.sendTime
+
+	}
+	if builder.countSet {
+		req.Count = &builder.count
+
+	}
+	if builder.emojiSummarySet {
+		req.EmojiSummary = &builder.emojiSummary
+
+	}
+	return req
+}
+
+type SubscriptionCountdown struct {
+	Action *string `json:"action,omitempty"` // 倒计时动作。SET 表示设置，PROLONG 表示延长，END_IN_ADVANCE 表示提前结束，CLOSE_WINDOW 表示关闭倒计时窗口，ENDED 表示自然结束，REMIND 表示结束前提醒。
+
+	Operator *SubscriptionUser `json:"operator,omitempty"` // 操作倒计时的用户；action 为 ENDED 或 REMIND 时不返回。
+
+	EndTime *string `json:"end_time,omitempty"` // 倒计时结束时间，毫秒级 Unix 时间戳，以字符串返回。
+
+	EventTime *string `json:"event_time,omitempty"` // 倒计时事件发生时间，毫秒级 Unix 时间戳，以字符串返回。
+
+	NeedPlayAudioAtEnd *bool `json:"need_play_audio_at_end,omitempty"` // 倒计时结束时是否播放提示音。
+
+	RemindersBeforeEndInSeconds []int `json:"reminders_before_end_in_seconds,omitempty"` // 倒计时结束前提醒时间列表，单位为秒；没有提醒时不返回。
+
+	SeqId *string `json:"seq_id,omitempty"` // 倒计时序列 ID，以字符串返回。
+
+	CountdownSetTime *string `json:"countdown_set_time,omitempty"` // 倒计时设置时间，毫秒级 Unix 时间戳，以字符串返回。
+
+	RemainMinutes *int `json:"remain_minutes,omitempty"` // 距离倒计时结束的剩余分钟数；仅 action 为 REMIND 时返回。
+}
+
+type SubscriptionCountdownBuilder struct {
+	action    string // 倒计时动作。SET 表示设置，PROLONG 表示延长，END_IN_ADVANCE 表示提前结束，CLOSE_WINDOW 表示关闭倒计时窗口，ENDED 表示自然结束，REMIND 表示结束前提醒。
+	actionSet bool
+
+	operator    *SubscriptionUser // 操作倒计时的用户；action 为 ENDED 或 REMIND 时不返回。
+	operatorSet bool
+
+	endTime    string // 倒计时结束时间，毫秒级 Unix 时间戳，以字符串返回。
+	endTimeSet bool
+
+	eventTime    string // 倒计时事件发生时间，毫秒级 Unix 时间戳，以字符串返回。
+	eventTimeSet bool
+
+	needPlayAudioAtEnd    bool // 倒计时结束时是否播放提示音。
+	needPlayAudioAtEndSet bool
+
+	remindersBeforeEndInSeconds    []int // 倒计时结束前提醒时间列表，单位为秒；没有提醒时不返回。
+	remindersBeforeEndInSecondsSet bool
+
+	seqId    string // 倒计时序列 ID，以字符串返回。
+	seqIdSet bool
+
+	countdownSetTime    string // 倒计时设置时间，毫秒级 Unix 时间戳，以字符串返回。
+	countdownSetTimeSet bool
+
+	remainMinutes    int // 距离倒计时结束的剩余分钟数；仅 action 为 REMIND 时返回。
+	remainMinutesSet bool
+}
+
+func NewSubscriptionCountdownBuilder() *SubscriptionCountdownBuilder {
+	builder := &SubscriptionCountdownBuilder{}
+	return builder
+}
+
+// 倒计时动作。SET 表示设置，PROLONG 表示延长，END_IN_ADVANCE 表示提前结束，CLOSE_WINDOW 表示关闭倒计时窗口，ENDED 表示自然结束，REMIND 表示结束前提醒。
+//
+// 示例值：SET
+func (builder *SubscriptionCountdownBuilder) Action(action string) *SubscriptionCountdownBuilder {
+	builder.action = action
+	builder.actionSet = true
+	return builder
+}
+
+// 操作倒计时的用户；action 为 ENDED 或 REMIND 时不返回。
+//
+// 示例值：
+func (builder *SubscriptionCountdownBuilder) Operator(operator *SubscriptionUser) *SubscriptionCountdownBuilder {
+	builder.operator = operator
+	builder.operatorSet = true
+	return builder
+}
+
+// 倒计时结束时间，毫秒级 Unix 时间戳，以字符串返回。
+//
+// 示例值：1712349200000
+func (builder *SubscriptionCountdownBuilder) EndTime(endTime string) *SubscriptionCountdownBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+// 倒计时事件发生时间，毫秒级 Unix 时间戳，以字符串返回。
+//
+// 示例值：1712348600000
+func (builder *SubscriptionCountdownBuilder) EventTime(eventTime string) *SubscriptionCountdownBuilder {
+	builder.eventTime = eventTime
+	builder.eventTimeSet = true
+	return builder
+}
+
+// 倒计时结束时是否播放提示音。
+//
+// 示例值：true
+func (builder *SubscriptionCountdownBuilder) NeedPlayAudioAtEnd(needPlayAudioAtEnd bool) *SubscriptionCountdownBuilder {
+	builder.needPlayAudioAtEnd = needPlayAudioAtEnd
+	builder.needPlayAudioAtEndSet = true
+	return builder
+}
+
+// 倒计时结束前提醒时间列表，单位为秒；没有提醒时不返回。
+//
+// 示例值：[60, 300]
+func (builder *SubscriptionCountdownBuilder) RemindersBeforeEndInSeconds(remindersBeforeEndInSeconds []int) *SubscriptionCountdownBuilder {
+	builder.remindersBeforeEndInSeconds = remindersBeforeEndInSeconds
+	builder.remindersBeforeEndInSecondsSet = true
+	return builder
+}
+
+// 倒计时序列 ID，以字符串返回。
+//
+// 示例值：12345
+func (builder *SubscriptionCountdownBuilder) SeqId(seqId string) *SubscriptionCountdownBuilder {
+	builder.seqId = seqId
+	builder.seqIdSet = true
+	return builder
+}
+
+// 倒计时设置时间，毫秒级 Unix 时间戳，以字符串返回。
+//
+// 示例值：1712348600000
+func (builder *SubscriptionCountdownBuilder) CountdownSetTime(countdownSetTime string) *SubscriptionCountdownBuilder {
+	builder.countdownSetTime = countdownSetTime
+	builder.countdownSetTimeSet = true
+	return builder
+}
+
+// 距离倒计时结束的剩余分钟数；仅 action 为 REMIND 时返回。
+//
+// 示例值：5
+func (builder *SubscriptionCountdownBuilder) RemainMinutes(remainMinutes int) *SubscriptionCountdownBuilder {
+	builder.remainMinutes = remainMinutes
+	builder.remainMinutesSet = true
+	return builder
+}
+
+func (builder *SubscriptionCountdownBuilder) Build() *SubscriptionCountdown {
+	req := &SubscriptionCountdown{}
+	if builder.actionSet {
+		req.Action = &builder.action
+
+	}
+	if builder.operatorSet {
+		req.Operator = builder.operator
+	}
+	if builder.endTimeSet {
+		req.EndTime = &builder.endTime
+
+	}
+	if builder.eventTimeSet {
+		req.EventTime = &builder.eventTime
+
+	}
+	if builder.needPlayAudioAtEndSet {
+		req.NeedPlayAudioAtEnd = &builder.needPlayAudioAtEnd
+
+	}
+	if builder.remindersBeforeEndInSecondsSet {
+		req.RemindersBeforeEndInSeconds = builder.remindersBeforeEndInSeconds
+	}
+	if builder.seqIdSet {
+		req.SeqId = &builder.seqId
+
+	}
+	if builder.countdownSetTimeSet {
+		req.CountdownSetTime = &builder.countdownSetTime
+
+	}
+	if builder.remainMinutesSet {
+		req.RemainMinutes = &builder.remainMinutes
 
 	}
 	return req
@@ -14144,6 +16699,403 @@ func (builder *SubscriptionMeetingBuilder) Build() *SubscriptionMeeting {
 	return req
 }
 
+type SubscriptionShareDoc struct {
+	Token *string `json:"token,omitempty"` // 共享文档 Token
+
+	Url *string `json:"url,omitempty"` // 当前共享文档完整链接：Doc 由文档服务查询，Base 透传源链接。
+}
+
+type SubscriptionShareDocBuilder struct {
+	token    string // 共享文档 Token
+	tokenSet bool
+
+	url    string // 当前共享文档完整链接：Doc 由文档服务查询，Base 透传源链接。
+	urlSet bool
+}
+
+func NewSubscriptionShareDocBuilder() *SubscriptionShareDocBuilder {
+	builder := &SubscriptionShareDocBuilder{}
+	return builder
+}
+
+// 共享文档 Token
+//
+// 示例值：doccnxxxxxxxxxxxxxxxxxxxxxx
+func (builder *SubscriptionShareDocBuilder) Token(token string) *SubscriptionShareDocBuilder {
+	builder.token = token
+	builder.tokenSet = true
+	return builder
+}
+
+// 当前共享文档完整链接：Doc 由文档服务查询，Base 透传源链接。
+//
+// 示例值：https:xxxxx
+func (builder *SubscriptionShareDocBuilder) Url(url string) *SubscriptionShareDocBuilder {
+	builder.url = url
+	builder.urlSet = true
+	return builder
+}
+
+func (builder *SubscriptionShareDocBuilder) Build() *SubscriptionShareDoc {
+	req := &SubscriptionShareDoc{}
+	if builder.tokenSet {
+		req.Token = &builder.token
+
+	}
+	if builder.urlSet {
+		req.Url = &builder.url
+
+	}
+	return req
+}
+
+type SubscriptionShareStatus struct {
+	ShareType *string `json:"share_type,omitempty"` // 共享类型
+
+	ShareDocToken *string `json:"share_doc_token,omitempty"` // 共享的文档 token
+
+	ShareDocTitle *string `json:"share_doc_title,omitempty"` // 共享的文档标题
+
+	ShareId *string `json:"share_id,omitempty"` // 本条共享快照的共享 ID。文档共享取 FollowInfo.ShareID， 屏幕共享取正数 ScreenInfo.ShareScreenID 的十进制字符串； 缺失时不返回。共享人移交时该 ID 可以保持不变， 不应作为事件去重 ID。
+
+	ShareDocUrl *string `json:"share_doc_url,omitempty"` // 本条共享快照对应的文档 URL。文档共享优先返回原始 RawURL， 缺失时返回 URL；屏幕共享返回 CCMInfo.URL。 缺失时不返回，且不依赖 share_doc_token 或 share_doc_title 非空。 结束事件返回结束前快照的 URL。
+}
+
+type SubscriptionShareStatusBuilder struct {
+	shareType    string // 共享类型
+	shareTypeSet bool
+
+	shareDocToken    string // 共享的文档 token
+	shareDocTokenSet bool
+
+	shareDocTitle    string // 共享的文档标题
+	shareDocTitleSet bool
+
+	shareId    string // 本条共享快照的共享 ID。文档共享取 FollowInfo.ShareID， 屏幕共享取正数 ScreenInfo.ShareScreenID 的十进制字符串； 缺失时不返回。共享人移交时该 ID 可以保持不变， 不应作为事件去重 ID。
+	shareIdSet bool
+
+	shareDocUrl    string // 本条共享快照对应的文档 URL。文档共享优先返回原始 RawURL， 缺失时返回 URL；屏幕共享返回 CCMInfo.URL。 缺失时不返回，且不依赖 share_doc_token 或 share_doc_title 非空。 结束事件返回结束前快照的 URL。
+	shareDocUrlSet bool
+}
+
+func NewSubscriptionShareStatusBuilder() *SubscriptionShareStatusBuilder {
+	builder := &SubscriptionShareStatusBuilder{}
+	return builder
+}
+
+// 共享类型
+//
+// 示例值：screen
+func (builder *SubscriptionShareStatusBuilder) ShareType(shareType string) *SubscriptionShareStatusBuilder {
+	builder.shareType = shareType
+	builder.shareTypeSet = true
+	return builder
+}
+
+// 共享的文档 token
+//
+// 示例值：SQBmdCz98on0TxxppuAbCeQWcPb
+func (builder *SubscriptionShareStatusBuilder) ShareDocToken(shareDocToken string) *SubscriptionShareStatusBuilder {
+	builder.shareDocToken = shareDocToken
+	builder.shareDocTokenSet = true
+	return builder
+}
+
+// 共享的文档标题
+//
+// 示例值：会议讨论稿
+func (builder *SubscriptionShareStatusBuilder) ShareDocTitle(shareDocTitle string) *SubscriptionShareStatusBuilder {
+	builder.shareDocTitle = shareDocTitle
+	builder.shareDocTitleSet = true
+	return builder
+}
+
+// 本条共享快照的共享 ID。文档共享取 FollowInfo.ShareID， 屏幕共享取正数 ScreenInfo.ShareScreenID 的十进制字符串； 缺失时不返回。共享人移交时该 ID 可以保持不变， 不应作为事件去重 ID。
+//
+// 示例值：7709745968028667423
+func (builder *SubscriptionShareStatusBuilder) ShareId(shareId string) *SubscriptionShareStatusBuilder {
+	builder.shareId = shareId
+	builder.shareIdSet = true
+	return builder
+}
+
+// 本条共享快照对应的文档 URL。文档共享优先返回原始 RawURL， 缺失时返回 URL；屏幕共享返回 CCMInfo.URL。 缺失时不返回，且不依赖 share_doc_token 或 share_doc_title 非空。 结束事件返回结束前快照的 URL。
+//
+// 示例值：https://example.test/wiki/shared-document
+func (builder *SubscriptionShareStatusBuilder) ShareDocUrl(shareDocUrl string) *SubscriptionShareStatusBuilder {
+	builder.shareDocUrl = shareDocUrl
+	builder.shareDocUrlSet = true
+	return builder
+}
+
+func (builder *SubscriptionShareStatusBuilder) Build() *SubscriptionShareStatus {
+	req := &SubscriptionShareStatus{}
+	if builder.shareTypeSet {
+		req.ShareType = &builder.shareType
+
+	}
+	if builder.shareDocTokenSet {
+		req.ShareDocToken = &builder.shareDocToken
+
+	}
+	if builder.shareDocTitleSet {
+		req.ShareDocTitle = &builder.shareDocTitle
+
+	}
+	if builder.shareIdSet {
+		req.ShareId = &builder.shareId
+
+	}
+	if builder.shareDocUrlSet {
+		req.ShareDocUrl = &builder.shareDocUrl
+
+	}
+	return req
+}
+
+type SubscriptionSheetContext struct {
+	ChangeType *string `json:"change_type,omitempty"` // 本条源报告的状态类型。
+
+	SheetId *string `json:"sheet_id,omitempty"` // Sheet 页签 ID。
+
+	Row *int `json:"row,omitempty"` // select_cell 的行索引，从 0 开始。
+
+	Col *int `json:"col,omitempty"` // select_cell 的列索引，从 0 开始。
+
+	ScrollX *float64 `json:"scroll_x,omitempty"` // scroll 的水平像素偏移；源报告未提供时不返回。
+
+	ScrollY *float64 `json:"scroll_y,omitempty"` // scroll 的垂直像素偏移；源报告未提供时不返回。
+
+	Zoom *float64 `json:"zoom,omitempty"` // 正有限缩放比例；1 为 100%，1.25 为 125%。
+
+	TargetRange *SubscriptionSheetRange `json:"target_range,omitempty"` // scroll 的目标区域，从 0 开始；缺省结束坐标表示单格。
+}
+
+type SubscriptionSheetContextBuilder struct {
+	changeType    string // 本条源报告的状态类型。
+	changeTypeSet bool
+
+	sheetId    string // Sheet 页签 ID。
+	sheetIdSet bool
+
+	row    int // select_cell 的行索引，从 0 开始。
+	rowSet bool
+
+	col    int // select_cell 的列索引，从 0 开始。
+	colSet bool
+
+	scrollX    float64 // scroll 的水平像素偏移；源报告未提供时不返回。
+	scrollXSet bool
+
+	scrollY    float64 // scroll 的垂直像素偏移；源报告未提供时不返回。
+	scrollYSet bool
+
+	zoom    float64 // 正有限缩放比例；1 为 100%，1.25 为 125%。
+	zoomSet bool
+
+	targetRange    *SubscriptionSheetRange // scroll 的目标区域，从 0 开始；缺省结束坐标表示单格。
+	targetRangeSet bool
+}
+
+func NewSubscriptionSheetContextBuilder() *SubscriptionSheetContextBuilder {
+	builder := &SubscriptionSheetContextBuilder{}
+	return builder
+}
+
+// 本条源报告的状态类型。
+//
+// 示例值：scroll
+func (builder *SubscriptionSheetContextBuilder) ChangeType(changeType string) *SubscriptionSheetContextBuilder {
+	builder.changeType = changeType
+	builder.changeTypeSet = true
+	return builder
+}
+
+// Sheet 页签 ID。
+//
+// 示例值：e0fcd5
+func (builder *SubscriptionSheetContextBuilder) SheetId(sheetId string) *SubscriptionSheetContextBuilder {
+	builder.sheetId = sheetId
+	builder.sheetIdSet = true
+	return builder
+}
+
+// select_cell 的行索引，从 0 开始。
+//
+// 示例值：24
+func (builder *SubscriptionSheetContextBuilder) Row(row int) *SubscriptionSheetContextBuilder {
+	builder.row = row
+	builder.rowSet = true
+	return builder
+}
+
+// select_cell 的列索引，从 0 开始。
+//
+// 示例值：2
+func (builder *SubscriptionSheetContextBuilder) Col(col int) *SubscriptionSheetContextBuilder {
+	builder.col = col
+	builder.colSet = true
+	return builder
+}
+
+// scroll 的水平像素偏移；源报告未提供时不返回。
+//
+// 示例值：0
+func (builder *SubscriptionSheetContextBuilder) ScrollX(scrollX float64) *SubscriptionSheetContextBuilder {
+	builder.scrollX = scrollX
+	builder.scrollXSet = true
+	return builder
+}
+
+// scroll 的垂直像素偏移；源报告未提供时不返回。
+//
+// 示例值：600
+func (builder *SubscriptionSheetContextBuilder) ScrollY(scrollY float64) *SubscriptionSheetContextBuilder {
+	builder.scrollY = scrollY
+	builder.scrollYSet = true
+	return builder
+}
+
+// 正有限缩放比例；1 为 100%，1.25 为 125%。
+//
+// 示例值：1.25
+func (builder *SubscriptionSheetContextBuilder) Zoom(zoom float64) *SubscriptionSheetContextBuilder {
+	builder.zoom = zoom
+	builder.zoomSet = true
+	return builder
+}
+
+// scroll 的目标区域，从 0 开始；缺省结束坐标表示单格。
+//
+// 示例值：
+func (builder *SubscriptionSheetContextBuilder) TargetRange(targetRange *SubscriptionSheetRange) *SubscriptionSheetContextBuilder {
+	builder.targetRange = targetRange
+	builder.targetRangeSet = true
+	return builder
+}
+
+func (builder *SubscriptionSheetContextBuilder) Build() *SubscriptionSheetContext {
+	req := &SubscriptionSheetContext{}
+	if builder.changeTypeSet {
+		req.ChangeType = &builder.changeType
+
+	}
+	if builder.sheetIdSet {
+		req.SheetId = &builder.sheetId
+
+	}
+	if builder.rowSet {
+		req.Row = &builder.row
+
+	}
+	if builder.colSet {
+		req.Col = &builder.col
+
+	}
+	if builder.scrollXSet {
+		req.ScrollX = &builder.scrollX
+
+	}
+	if builder.scrollYSet {
+		req.ScrollY = &builder.scrollY
+
+	}
+	if builder.zoomSet {
+		req.Zoom = &builder.zoom
+
+	}
+	if builder.targetRangeSet {
+		req.TargetRange = builder.targetRange
+	}
+	return req
+}
+
+type SubscriptionSheetRange struct {
+	StartRow *int `json:"start_row,omitempty"` // 起始行索引。
+
+	StartCol *int `json:"start_col,omitempty"` // 起始列索引。
+
+	EndRow *int `json:"end_row,omitempty"` // 结束行索引；缺省采用 start_row。
+
+	EndCol *int `json:"end_col,omitempty"` // 结束列索引；缺省采用 start_col。
+}
+
+type SubscriptionSheetRangeBuilder struct {
+	startRow    int // 起始行索引。
+	startRowSet bool
+
+	startCol    int // 起始列索引。
+	startColSet bool
+
+	endRow    int // 结束行索引；缺省采用 start_row。
+	endRowSet bool
+
+	endCol    int // 结束列索引；缺省采用 start_col。
+	endColSet bool
+}
+
+func NewSubscriptionSheetRangeBuilder() *SubscriptionSheetRangeBuilder {
+	builder := &SubscriptionSheetRangeBuilder{}
+	return builder
+}
+
+// 起始行索引。
+//
+// 示例值：49
+func (builder *SubscriptionSheetRangeBuilder) StartRow(startRow int) *SubscriptionSheetRangeBuilder {
+	builder.startRow = startRow
+	builder.startRowSet = true
+	return builder
+}
+
+// 起始列索引。
+//
+// 示例值：3
+func (builder *SubscriptionSheetRangeBuilder) StartCol(startCol int) *SubscriptionSheetRangeBuilder {
+	builder.startCol = startCol
+	builder.startColSet = true
+	return builder
+}
+
+// 结束行索引；缺省采用 start_row。
+//
+// 示例值：52
+func (builder *SubscriptionSheetRangeBuilder) EndRow(endRow int) *SubscriptionSheetRangeBuilder {
+	builder.endRow = endRow
+	builder.endRowSet = true
+	return builder
+}
+
+// 结束列索引；缺省采用 start_col。
+//
+// 示例值：5
+func (builder *SubscriptionSheetRangeBuilder) EndCol(endCol int) *SubscriptionSheetRangeBuilder {
+	builder.endCol = endCol
+	builder.endColSet = true
+	return builder
+}
+
+func (builder *SubscriptionSheetRangeBuilder) Build() *SubscriptionSheetRange {
+	req := &SubscriptionSheetRange{}
+	if builder.startRowSet {
+		req.StartRow = &builder.startRow
+
+	}
+	if builder.startColSet {
+		req.StartCol = &builder.startCol
+
+	}
+	if builder.endRowSet {
+		req.EndRow = &builder.endRow
+
+	}
+	if builder.endColSet {
+		req.EndCol = &builder.endCol
+
+	}
+	return req
+}
+
 type SubscriptionSubtitle struct {
 	Speaker *SubscriptionUser `json:"speaker,omitempty"` // 发言人
 
@@ -14156,6 +17108,10 @@ type SubscriptionSubtitle struct {
 	EndTimeMs *string `json:"end_time_ms,omitempty"` // 句子结束时间（毫秒级时间戳）
 
 	SentenceId *string `json:"sentence_id,omitempty"` // 句子 ID（用于去重和排序）
+
+	OriginSentenceId *string `json:"origin_sentence_id,omitempty"` // 原始 ASR 句子 ID；同一句的多次更新保持相同值，可结合 meeting_id 关联更新和去重。上游未提供时省略。
+
+	IsOriginFinal *bool `json:"is_origin_final,omitempty"` // 是否为满足原始 Agent 字幕出口条件的原始 final 事件；true 包含 Lark 用户一刷 final 及 Rooms 等待声纹后通过原有门禁的字幕，false 为补充加速快照。不代表声纹终态、实际用户身份或正文定稿。上游未提供时省略。
 }
 
 type SubscriptionSubtitleBuilder struct {
@@ -14176,6 +17132,12 @@ type SubscriptionSubtitleBuilder struct {
 
 	sentenceId    string // 句子 ID（用于去重和排序）
 	sentenceIdSet bool
+
+	originSentenceId    string // 原始 ASR 句子 ID；同一句的多次更新保持相同值，可结合 meeting_id 关联更新和去重。上游未提供时省略。
+	originSentenceIdSet bool
+
+	isOriginFinal    bool // 是否为满足原始 Agent 字幕出口条件的原始 final 事件；true 包含 Lark 用户一刷 final 及 Rooms 等待声纹后通过原有门禁的字幕，false 为补充加速快照。不代表声纹终态、实际用户身份或正文定稿。上游未提供时省略。
+	isOriginFinalSet bool
 }
 
 func NewSubscriptionSubtitleBuilder() *SubscriptionSubtitleBuilder {
@@ -14237,6 +17199,24 @@ func (builder *SubscriptionSubtitleBuilder) SentenceId(sentenceId string) *Subsc
 	return builder
 }
 
+// 原始 ASR 句子 ID；同一句的多次更新保持相同值，可结合 meeting_id 关联更新和去重。上游未提供时省略。
+//
+// 示例值：1001
+func (builder *SubscriptionSubtitleBuilder) OriginSentenceId(originSentenceId string) *SubscriptionSubtitleBuilder {
+	builder.originSentenceId = originSentenceId
+	builder.originSentenceIdSet = true
+	return builder
+}
+
+// 是否为满足原始 Agent 字幕出口条件的原始 final 事件；true 包含 Lark 用户一刷 final 及 Rooms 等待声纹后通过原有门禁的字幕，false 为补充加速快照。不代表声纹终态、实际用户身份或正文定稿。上游未提供时省略。
+//
+// 示例值：false
+func (builder *SubscriptionSubtitleBuilder) IsOriginFinal(isOriginFinal bool) *SubscriptionSubtitleBuilder {
+	builder.isOriginFinal = isOriginFinal
+	builder.isOriginFinalSet = true
+	return builder
+}
+
 func (builder *SubscriptionSubtitleBuilder) Build() *SubscriptionSubtitle {
 	req := &SubscriptionSubtitle{}
 	if builder.speakerSet {
@@ -14262,6 +17242,14 @@ func (builder *SubscriptionSubtitleBuilder) Build() *SubscriptionSubtitle {
 		req.SentenceId = &builder.sentenceId
 
 	}
+	if builder.originSentenceIdSet {
+		req.OriginSentenceId = &builder.originSentenceId
+
+	}
+	if builder.isOriginFinalSet {
+		req.IsOriginFinal = &builder.isOriginFinal
+
+	}
 	return req
 }
 
@@ -14271,6 +17259,12 @@ type SubscriptionUser struct {
 	UserRole *string `json:"user_role,omitempty"` // 用户会中角色
 
 	UserName *string `json:"user_name,omitempty"` // 用户默认名称
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 是否是Agent
+
+	TenantKey *string `json:"tenant_key,omitempty"` // 租户 Key
+
+	UserType *string `json:"user_type,omitempty"` // 用户类型
 }
 
 type SubscriptionUserBuilder struct {
@@ -14282,6 +17276,15 @@ type SubscriptionUserBuilder struct {
 
 	userName    string // 用户默认名称
 	userNameSet bool
+
+	isAgent    bool // 是否是Agent
+	isAgentSet bool
+
+	tenantKey    string // 租户 Key
+	tenantKeySet bool
+
+	userType    string // 用户类型
+	userTypeSet bool
 }
 
 func NewSubscriptionUserBuilder() *SubscriptionUserBuilder {
@@ -14316,6 +17319,33 @@ func (builder *SubscriptionUserBuilder) UserName(userName string) *SubscriptionU
 	return builder
 }
 
+// 是否是Agent
+//
+// 示例值：true
+func (builder *SubscriptionUserBuilder) IsAgent(isAgent bool) *SubscriptionUserBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
+// 租户 Key
+//
+// 示例值：2ca1d211f64f6438
+func (builder *SubscriptionUserBuilder) TenantKey(tenantKey string) *SubscriptionUserBuilder {
+	builder.tenantKey = tenantKey
+	builder.tenantKeySet = true
+	return builder
+}
+
+// 用户类型
+//
+// 示例值：user
+func (builder *SubscriptionUserBuilder) UserType(userType string) *SubscriptionUserBuilder {
+	builder.userType = userType
+	builder.userTypeSet = true
+	return builder
+}
+
 func (builder *SubscriptionUserBuilder) Build() *SubscriptionUser {
 	req := &SubscriptionUser{}
 	if builder.idSet {
@@ -14327,6 +17357,18 @@ func (builder *SubscriptionUserBuilder) Build() *SubscriptionUser {
 	}
 	if builder.userNameSet {
 		req.UserName = &builder.userName
+
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
+
+	}
+	if builder.tenantKeySet {
+		req.TenantKey = &builder.tenantKey
+
+	}
+	if builder.userTypeSet {
+		req.UserType = &builder.userType
 
 	}
 	return req
@@ -15388,7 +18430,7 @@ type CountdownBotReqBodyBuilder struct {
 	meetingId    string // 会议唯一标识，必须传入长数字 meeting_id，不是 9 位会议号。可通过创建会议接口或会议列表查询接口获取。;
 	meetingIdSet bool
 
-	action    string // 倒计时操作类型。可选值：set、prolong、end_in_advance、close_window。set 表示设置倒计时，prolong 表示延长倒计时，end_in_advance 表示提前结束，close_window 表示关闭会中倒计时窗口。
+	action    string // 倒计时操作类型。可选值：set、prolong、end_in_advance、close_window、get。set 表示设置倒计时，prolong 表示延长倒计时，end_in_advance 表示提前结束，close_window 表示关闭会中倒计时窗口，get 表示查询当前倒计时状态。
 	actionSet bool
 
 	duration    string // 倒计时时长，单位为分钟。action 为 set 或 prolong 时必填；set 时超过 24 小时会报错，prolong 时超过 24 小时会按 24 小时处理。
@@ -15415,7 +18457,7 @@ func (builder *CountdownBotReqBodyBuilder) MeetingId(meetingId string) *Countdow
 	return builder
 }
 
-// 倒计时操作类型。可选值：set、prolong、end_in_advance、close_window。set 表示设置倒计时，prolong 表示延长倒计时，end_in_advance 表示提前结束，close_window 表示关闭会中倒计时窗口。
+// 倒计时操作类型。可选值：set、prolong、end_in_advance、close_window、get。set 表示设置倒计时，prolong 表示延长倒计时，end_in_advance 表示提前结束，close_window 表示关闭会中倒计时窗口，get 表示查询当前倒计时状态。
 //
 // 示例值：set
 func (builder *CountdownBotReqBodyBuilder) Action(action string) *CountdownBotReqBodyBuilder {
@@ -15498,7 +18540,7 @@ func (builder *CountdownBotPathReqBodyBuilder) MeetingId(meetingId string) *Coun
 	return builder
 }
 
-// 倒计时操作类型。可选值：set、prolong、end_in_advance、close_window。set 表示设置倒计时，prolong 表示延长倒计时，end_in_advance 表示提前结束，close_window 表示关闭会中倒计时窗口。
+// 倒计时操作类型。可选值：set、prolong、end_in_advance、close_window、get。set 表示设置倒计时，prolong 表示延长倒计时，end_in_advance 表示提前结束，close_window 表示关闭会中倒计时窗口，get 表示查询当前倒计时状态。
 //
 // 示例值：set
 func (builder *CountdownBotPathReqBodyBuilder) Action(action string) *CountdownBotPathReqBodyBuilder {
@@ -15568,6 +18610,14 @@ func NewCountdownBotReqBuilder() *CountdownBotReqBuilder {
 	return builder
 }
 
+// 此次调用中使用的用户ID的类型
+//
+// 示例值：
+func (builder *CountdownBotReqBuilder) UserIdType(userIdType string) *CountdownBotReqBuilder {
+	builder.apiReq.QueryParams.Set("user_id_type", fmt.Sprint(userIdType))
+	return builder
+}
+
 // 该接口用于会中操作倒计时，支持自定义时长、设置/延长/提前结束倒计时、关闭倒计时窗口。适用于会议控场场景
 func (builder *CountdownBotReqBuilder) Body(body *CountdownBotReqBody) *CountdownBotReqBuilder {
 	builder.body = body
@@ -15577,6 +18627,7 @@ func (builder *CountdownBotReqBuilder) Body(body *CountdownBotReqBody) *Countdow
 func (builder *CountdownBotReqBuilder) Build() *CountdownBotReq {
 	req := &CountdownBotReq{}
 	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
 	req.apiReq.Body = builder.body
 	return req
 }
@@ -15584,7 +18635,7 @@ func (builder *CountdownBotReqBuilder) Build() *CountdownBotReq {
 type CountdownBotReqBody struct {
 	MeetingId *string `json:"meeting_id,omitempty"` // 会议唯一标识，必须传入长数字 meeting_id，不是 9 位会议号。可通过创建会议接口或会议列表查询接口获取。;
 
-	Action *string `json:"action,omitempty"` // 倒计时操作类型。可选值：set、prolong、end_in_advance、close_window。set 表示设置倒计时，prolong 表示延长倒计时，end_in_advance 表示提前结束，close_window 表示关闭会中倒计时窗口。
+	Action *string `json:"action,omitempty"` // 倒计时操作类型。可选值：set、prolong、end_in_advance、close_window、get。set 表示设置倒计时，prolong 表示延长倒计时，end_in_advance 表示提前结束，close_window 表示关闭会中倒计时窗口，get 表示查询当前倒计时状态。
 
 	Duration *string `json:"duration,omitempty"` // 倒计时时长，单位为分钟。action 为 set 或 prolong 时必填；set 时超过 24 小时会报错，prolong 时超过 24 小时会按 24 小时处理。
 
@@ -15598,9 +18649,14 @@ type CountdownBotReq struct {
 	Body   *CountdownBotReqBody `body:""`
 }
 
+type CountdownBotRespData struct {
+	Countdown *CountDownInfo `json:"countdown,omitempty"` // 当前倒计时状态及详情，仅 action=get 时返回；set、prolong、end_in_advance、close_window 成功时 data 为空对象。
+}
+
 type CountdownBotResp struct {
 	*larkcore.ApiResp `json:"-"`
 	larkcore.CodeError
+	Data *CountdownBotRespData `json:"data"` // 业务数据
 }
 
 func (resp *CountdownBotResp) Success() bool {
@@ -15717,11 +18773,14 @@ type JoinBotReqBodyBuilder struct {
 	password    string // 会议密码。目标会议未设置密码时无需传入；若会议设置了密码，未传入或传入错误密码将无法入会。可通过会议创建接口或会议详情查询接口获取。
 	passwordSet bool
 
-	callId    string // 邀请-入会链路的关联标识。从[邀请机器人入会](https://open.feishu.cn/document/server-docs/vc-v1/supportEventsList/meeting_invited)事件获取；仅在响应邀请入会时原样回传。未传入时按普通入会链路处理，不进行邀请关联。
+	callId    string // 邀请入会链路的可选关联标识。仅在已取得该标识并响应对应邀请入会时原样回传；主动通过会议号入会时无需传入。未传入时按普通入会链路处理，不进行邀请关联。
 	callIdSet bool
 
 	action    int // 机器人入会动作。不传或传 1 表示仅加入已存在会议；传 2 表示发起并加入日程会议。仅支持日程 VC 会议，非日程会议不支持发起。;
 	actionSet bool
+
+	enableLobby    bool // 是否允许 Agent Employee 进入会中等候室，默认 false。;- 不传或为 false：保持原有入会行为和响应，不返回 join_status 和 lobby_meeting。;- 为 true：仅对使用 AAT 的 Agent Employee 普通入会场景生效，根据会议策略直接入会或进入会中等候室。;- 不扩展 TAT 机器人、发起会议或会前等候室能力。
+	enableLobbySet bool
 }
 
 func NewJoinBotReqBodyBuilder() *JoinBotReqBodyBuilder {
@@ -15756,7 +18815,7 @@ func (builder *JoinBotReqBodyBuilder) Password(password string) *JoinBotReqBodyB
 	return builder
 }
 
-// 邀请-入会链路的关联标识。从[邀请机器人入会](https://open.feishu.cn/document/server-docs/vc-v1/supportEventsList/meeting_invited)事件获取；仅在响应邀请入会时原样回传。未传入时按普通入会链路处理，不进行邀请关联。
+// 邀请入会链路的可选关联标识。仅在已取得该标识并响应对应邀请入会时原样回传；主动通过会议号入会时无需传入。未传入时按普通入会链路处理，不进行邀请关联。
 //
 // 示例值：7c9e6679-7425-40de-944b-e07fc1f90ae7
 func (builder *JoinBotReqBodyBuilder) CallId(callId string) *JoinBotReqBodyBuilder {
@@ -15771,6 +18830,15 @@ func (builder *JoinBotReqBodyBuilder) CallId(callId string) *JoinBotReqBodyBuild
 func (builder *JoinBotReqBodyBuilder) Action(action int) *JoinBotReqBodyBuilder {
 	builder.action = action
 	builder.actionSet = true
+	return builder
+}
+
+// 是否允许 Agent Employee 进入会中等候室，默认 false。;- 不传或为 false：保持原有入会行为和响应，不返回 join_status 和 lobby_meeting。;- 为 true：仅对使用 AAT 的 Agent Employee 普通入会场景生效，根据会议策略直接入会或进入会中等候室。;- 不扩展 TAT 机器人、发起会议或会前等候室能力。
+//
+// 示例值：true
+func (builder *JoinBotReqBodyBuilder) EnableLobby(enableLobby bool) *JoinBotReqBodyBuilder {
+	builder.enableLobby = enableLobby
+	builder.enableLobbySet = true
 	return builder
 }
 
@@ -15791,6 +18859,9 @@ func (builder *JoinBotReqBodyBuilder) Build() *JoinBotReqBody {
 	if builder.actionSet {
 		req.Action = &builder.action
 	}
+	if builder.enableLobbySet {
+		req.EnableLobby = &builder.enableLobby
+	}
 	return req
 }
 
@@ -15805,6 +18876,8 @@ type JoinBotPathReqBodyBuilder struct {
 	callIdSet       bool
 	action          int
 	actionSet       bool
+	enableLobby     bool
+	enableLobbySet  bool
 }
 
 func NewJoinBotPathReqBodyBuilder() *JoinBotPathReqBodyBuilder {
@@ -15839,7 +18912,7 @@ func (builder *JoinBotPathReqBodyBuilder) Password(password string) *JoinBotPath
 	return builder
 }
 
-// 邀请-入会链路的关联标识。从[邀请机器人入会](https://open.feishu.cn/document/server-docs/vc-v1/supportEventsList/meeting_invited)事件获取；仅在响应邀请入会时原样回传。未传入时按普通入会链路处理，不进行邀请关联。
+// 邀请入会链路的可选关联标识。仅在已取得该标识并响应对应邀请入会时原样回传；主动通过会议号入会时无需传入。未传入时按普通入会链路处理，不进行邀请关联。
 //
 // 示例值：7c9e6679-7425-40de-944b-e07fc1f90ae7
 func (builder *JoinBotPathReqBodyBuilder) CallId(callId string) *JoinBotPathReqBodyBuilder {
@@ -15854,6 +18927,15 @@ func (builder *JoinBotPathReqBodyBuilder) CallId(callId string) *JoinBotPathReqB
 func (builder *JoinBotPathReqBodyBuilder) Action(action int) *JoinBotPathReqBodyBuilder {
 	builder.action = action
 	builder.actionSet = true
+	return builder
+}
+
+// 是否允许 Agent Employee 进入会中等候室，默认 false。;- 不传或为 false：保持原有入会行为和响应，不返回 join_status 和 lobby_meeting。;- 为 true：仅对使用 AAT 的 Agent Employee 普通入会场景生效，根据会议策略直接入会或进入会中等候室。;- 不扩展 TAT 机器人、发起会议或会前等候室能力。
+//
+// 示例值：true
+func (builder *JoinBotPathReqBodyBuilder) EnableLobby(enableLobby bool) *JoinBotPathReqBodyBuilder {
+	builder.enableLobby = enableLobby
+	builder.enableLobbySet = true
 	return builder
 }
 
@@ -15873,6 +18955,9 @@ func (builder *JoinBotPathReqBodyBuilder) Build() (*JoinBotReqBody, error) {
 	}
 	if builder.actionSet {
 		req.Action = &builder.action
+	}
+	if builder.enableLobbySet {
+		req.EnableLobby = &builder.enableLobby
 	}
 	return req, nil
 }
@@ -15911,9 +18996,11 @@ type JoinBotReqBody struct {
 
 	Password *string `json:"password,omitempty"` // 会议密码。目标会议未设置密码时无需传入；若会议设置了密码，未传入或传入错误密码将无法入会。可通过会议创建接口或会议详情查询接口获取。
 
-	CallId *string `json:"call_id,omitempty"` // 邀请-入会链路的关联标识。从[邀请机器人入会](https://open.feishu.cn/document/server-docs/vc-v1/supportEventsList/meeting_invited)事件获取；仅在响应邀请入会时原样回传。未传入时按普通入会链路处理，不进行邀请关联。
+	CallId *string `json:"call_id,omitempty"` // 邀请入会链路的可选关联标识。仅在已取得该标识并响应对应邀请入会时原样回传；主动通过会议号入会时无需传入。未传入时按普通入会链路处理，不进行邀请关联。
 
 	Action *int `json:"action,omitempty"` // 机器人入会动作。不传或传 1 表示仅加入已存在会议；传 2 表示发起并加入日程会议。仅支持日程 VC 会议，非日程会议不支持发起。;
+
+	EnableLobby *bool `json:"enable_lobby,omitempty"` // 是否允许 Agent Employee 进入会中等候室，默认 false。;- 不传或为 false：保持原有入会行为和响应，不返回 join_status 和 lobby_meeting。;- 为 true：仅对使用 AAT 的 Agent Employee 普通入会场景生效，根据会议策略直接入会或进入会中等候室。;- 不扩展 TAT 机器人、发起会议或会前等候室能力。
 }
 
 type JoinBotReq struct {
@@ -15924,7 +19011,11 @@ type JoinBotReq struct {
 type JoinBotRespData struct {
 	Meeting *BotMeetingInfo `json:"meeting,omitempty"` //
 
-	JoinUser *MeetingUser `json:"join_user,omitempty"` // 成功入会的机器人用户信息，包含用户唯一标识及用户类型
+	JoinUser *MeetingUser `json:"join_user,omitempty"` // 本次入会请求对应的机器人或 Agent 用户身份。AE 正式入会和进入会中等候室时均返回；该字段本身不代表已正式入会。
+
+	JoinStatus *int `json:"join_status,omitempty"` // 本次入会请求成功后的状态。仅对开启 enable_lobby 的 AE 普通入会请求返回；未开启时保持原有响应，不返回该字段。;- 1：已正式进入会议，返回 meeting。;- 2：已进入会中等候室，尚未正式入会，返回 lobby_meeting。;主持人准入后由服务端自动入会，调用方无需再次调用本接口，正式入会后通过 vc.meeting.joined_v1 通知。
+
+	LobbyMeeting *BotLobbyMeetingInfo `json:"lobby_meeting,omitempty"` // 已进入会中等候室时返回的会议标识信息，仅包含 meeting_id。正式入会时不返回，与 meeting 互斥。
 }
 
 type JoinBotResp struct {
@@ -15938,7 +19029,7 @@ func (resp *JoinBotResp) Success() bool {
 }
 
 type LeaveBotReqBodyBuilder struct {
-	meetingId    string // 会议唯一标识，用于指定机器人需要退出的目标会议。请传入[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
+	meetingId    string // 会议唯一标识，用于指定机器人需要退出的目标会议。请传入[加入会议](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
 	meetingIdSet bool
 }
 
@@ -15947,7 +19038,7 @@ func NewLeaveBotReqBodyBuilder() *LeaveBotReqBodyBuilder {
 	return builder
 }
 
-// 会议唯一标识，用于指定机器人需要退出的目标会议。请传入[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
+// 会议唯一标识，用于指定机器人需要退出的目标会议。请传入[加入会议](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
 //
 // 示例值：mtg_202405201430_001
 func (builder *LeaveBotReqBodyBuilder) MeetingId(meetingId string) *LeaveBotReqBodyBuilder {
@@ -15974,7 +19065,7 @@ func NewLeaveBotPathReqBodyBuilder() *LeaveBotPathReqBodyBuilder {
 	return builder
 }
 
-// 会议唯一标识，用于指定机器人需要退出的目标会议。请传入[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
+// 会议唯一标识，用于指定机器人需要退出的目标会议。请传入[加入会议](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
 //
 // 示例值：mtg_202405201430_001
 func (builder *LeaveBotPathReqBodyBuilder) MeetingId(meetingId string) *LeaveBotPathReqBodyBuilder {
@@ -16019,7 +19110,7 @@ func (builder *LeaveBotReqBuilder) Build() *LeaveBotReq {
 }
 
 type LeaveBotReqBody struct {
-	MeetingId *string `json:"meeting_id,omitempty"` // 会议唯一标识，用于指定机器人需要退出的目标会议。请传入[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
+	MeetingId *string `json:"meeting_id,omitempty"` // 会议唯一标识，用于指定机器人需要退出的目标会议。请传入[加入会议](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
 }
 
 type LeaveBotReq struct {

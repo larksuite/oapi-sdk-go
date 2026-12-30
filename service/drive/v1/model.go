@@ -70,15 +70,17 @@ const (
 )
 
 const (
-	TypeDeleteFileFile     = "file"     // 文件类型
-	TypeDeleteFileDocx     = "docx"     // 新版文档类型
-	TypeDeleteFileBitable  = "bitable"  // 多维表格类型
-	TypeDeleteFileFolder   = "folder"   // 文件夹类型
-	TypeDeleteFileDoc      = "doc"      // 文档类型
-	TypeDeleteFileSheet    = "sheet"    // 电子表格类型
-	TypeDeleteFileMindnote = "mindnote" // 思维笔记类型
-	TypeDeleteFileShortcut = "shortcut" // 快捷方式类型
-	TypeDeleteFileSlides   = "slides"   // 幻灯片
+	TypeDeleteFileFile       = "file"        // 文件类型
+	TypeDeleteFileDocx       = "docx"        // 新版文档类型
+	TypeDeleteFileBitable    = "bitable"     // 多维表格类型
+	TypeDeleteFileFolder     = "folder"      // 文件夹类型
+	TypeDeleteFileDoc        = "doc"         // 文档类型
+	TypeDeleteFileSheet      = "sheet"       // 电子表格类型
+	TypeDeleteFileMindnote   = "mindnote"    // 思维笔记类型
+	TypeDeleteFileShortcut   = "shortcut"    // 快捷方式类型
+	TypeDeleteFileSlides     = "slides"      // 幻灯片
+	TypeDeleteFileApps       = "apps"        // 妙搭创意设计
+	TypeDeleteFileMiaodaApps = "miaoda_apps" // 妙搭应用开发
 )
 
 const (
@@ -118,14 +120,16 @@ const (
 )
 
 const (
-	TypeMoveFileFile     = "file"     // 普通文件类型
-	TypeMoveFileDocx     = "docx"     // 新版文档类型
-	TypeMoveFileBitable  = "bitable"  // 多维表格类型
-	TypeMoveFileDoc      = "doc"      // 文档类型
-	TypeMoveFileSheet    = "sheet"    // 电子表格类型
-	TypeMoveFileMindnote = "mindnote" // 思维笔记类型
-	TypeMoveFileFolder   = "folder"   // 文件夹类型
-	TypeMoveFileSlides   = "slides"   // 幻灯片类型
+	TypeMoveFileFile       = "file"        // 普通文件类型
+	TypeMoveFileDocx       = "docx"        // 新版文档类型
+	TypeMoveFileBitable    = "bitable"     // 多维表格类型
+	TypeMoveFileDoc        = "doc"         // 文档类型
+	TypeMoveFileSheet      = "sheet"       // 电子表格类型
+	TypeMoveFileMindnote   = "mindnote"    // 思维笔记类型
+	TypeMoveFileFolder     = "folder"      // 文件夹类型
+	TypeMoveFileSlides     = "slides"      // 幻灯片类型
+	TypeMoveFileApps       = "apps"        // 妙搭创意设计
+	TypeMoveFileMiaodaApps = "miaoda_apps" // 妙搭应用开发
 )
 
 const (
@@ -149,13 +153,15 @@ const (
 )
 
 const (
-	FileTypeBatchQueryFileCommentDoc     = "doc"     // 旧版文档类型，已不推荐使用
-	FileTypeBatchQueryFileCommentDocx    = "docx"    // 新版文档类型
-	FileTypeBatchQueryFileCommentSheet   = "sheet"   // 电子表格类型
-	FileTypeBatchQueryFileCommentFile    = "file"    // 文件类型
-	FileTypeBatchQueryFileCommentSlides  = "slides"  // 幻灯片
-	FileTypeBatchQueryFileCommentBitable = "bitable" // 多维表格
-	FileTypeBatchQueryFileCommentApps    = "apps"    // 妙搭应用
+	FileTypeBatchQueryFileCommentDoc        = "doc"        // 旧版文档类型，已不推荐使用
+	FileTypeBatchQueryFileCommentDocx       = "docx"       // 新版文档类型
+	FileTypeBatchQueryFileCommentSheet      = "sheet"      // 电子表格类型
+	FileTypeBatchQueryFileCommentFile       = "file"       // 文件类型
+	FileTypeBatchQueryFileCommentSlides     = "slides"     // 幻灯片
+	FileTypeBatchQueryFileCommentBitable    = "bitable"    // 多维表格
+	FileTypeBatchQueryFileCommentApps       = "apps"       // 妙搭应用
+	FileTypeBatchQueryFileCommentHtml       = "html"       // HTML 文档
+	FileTypeBatchQueryFileCommentWhiteboard = "whiteboard" // 画板
 )
 
 const (
@@ -176,13 +182,15 @@ const (
 )
 
 const (
-	FileTypeGetFileCommentDoc     = "doc"     // 旧版文档，已不推荐使用
-	FileTypeGetFileCommentSheet   = "sheet"   // 表格
-	FileTypeGetFileCommentFile    = "file"    // 文件
-	FileTypeGetFileCommentDocx    = "docx"    // 新版文档
-	FileTypeGetFileCommentSlides  = "slides"  // 幻灯片
-	FileTypeGetFileCommentBitable = "bitable" // 多维表格
-	FileTypeGetFileCommentApps    = "apps"    // 妙搭应用
+	FileTypeGetFileCommentDoc        = "doc"        // 旧版文档，已不推荐使用
+	FileTypeGetFileCommentSheet      = "sheet"      // 表格
+	FileTypeGetFileCommentFile       = "file"       // 文件
+	FileTypeGetFileCommentDocx       = "docx"       // 新版文档
+	FileTypeGetFileCommentSlides     = "slides"     // 幻灯片
+	FileTypeGetFileCommentBitable    = "bitable"    // 多维表格
+	FileTypeGetFileCommentApps       = "apps"       // 妙搭应用
+	FileTypeGetFileCommentHtml       = "html"       // HTML 文档
+	FileTypeGetFileCommentWhiteboard = "whiteboard" // 画板
 )
 
 const (
@@ -192,13 +200,15 @@ const (
 )
 
 const (
-	FileTypeListFileCommentDoc     = "doc"     // 旧版文档类型，已不推荐使用
-	FileTypeListFileCommentDocx    = "docx"    // 新版文档类型
-	FileTypeListFileCommentSheet   = "sheet"   // 电子表格类型
-	FileTypeListFileCommentFile    = "file"    // 文件类型
-	FileTypeListFileCommentSlides  = "slides"  // 幻灯片
-	FileTypeListFileCommentBitable = "bitable" // 多维表格
-	FileTypeListFileCommentApps    = "apps"    // 妙搭应用
+	FileTypeListFileCommentDoc        = "doc"        // 旧版文档类型，已不推荐使用
+	FileTypeListFileCommentDocx       = "docx"       // 新版文档类型
+	FileTypeListFileCommentSheet      = "sheet"      // 电子表格类型
+	FileTypeListFileCommentFile       = "file"       // 文件类型
+	FileTypeListFileCommentSlides     = "slides"     // 幻灯片
+	FileTypeListFileCommentBitable    = "bitable"    // 多维表格
+	FileTypeListFileCommentApps       = "apps"       // 妙搭应用
+	FileTypeListFileCommentHtml       = "html"       // HTML 文档
+	FileTypeListFileCommentWhiteboard = "whiteboard" // 画板
 )
 
 const (
@@ -208,23 +218,32 @@ const (
 )
 
 const (
-	FileTypePatchFileCommentDoc     = "doc"     // 旧版文档，已不推荐使用
-	FileTypePatchFileCommentDocx    = "docx"    // 新版文档
-	FileTypePatchFileCommentSheet   = "sheet"   // 表格
-	FileTypePatchFileCommentFile    = "file"    // 文件
-	FileTypePatchFileCommentSlides  = "slides"  // 幻灯片
-	FileTypePatchFileCommentBitable = "bitable" // 多维表格
-	FileTypePatchFileCommentApps    = "apps"    // 妙搭应用
+	OrderCommentIdAsc  = "comment_id_asc"  // 按评论 ID 升序
+	OrderCommentIdDesc = "comment_id_desc" // 按评论 ID 降序，优先返回最新评论
 )
 
 const (
-	FileTypeCreateFileCommentReplyDoc     = "doc"     // 文档
-	FileTypeCreateFileCommentReplySheet   = "sheet"   // 表格
-	FileTypeCreateFileCommentReplyFile    = "file"    // 文件
-	FileTypeCreateFileCommentReplyDocx    = "docx"    // 新版文档
-	FileTypeCreateFileCommentReplySlides  = "slides"  // 幻灯片
-	FileTypeCreateFileCommentReplyBitable = "bitable" // 多维表格
-	FileTypeCreateFileCommentReplyApps    = "apps"    // 妙搭应用
+	FileTypePatchFileCommentDoc        = "doc"        // 旧版文档，已不推荐使用
+	FileTypePatchFileCommentDocx       = "docx"       // 新版文档
+	FileTypePatchFileCommentSheet      = "sheet"      // 表格
+	FileTypePatchFileCommentFile       = "file"       // 文件
+	FileTypePatchFileCommentSlides     = "slides"     // 幻灯片
+	FileTypePatchFileCommentBitable    = "bitable"    // 多维表格
+	FileTypePatchFileCommentApps       = "apps"       // 妙搭应用
+	FileTypePatchFileCommentHtml       = "html"       // HTML 文档
+	FileTypePatchFileCommentWhiteboard = "whiteboard" // 画板
+)
+
+const (
+	FileTypeCreateFileCommentReplyDoc        = "doc"        // 文档
+	FileTypeCreateFileCommentReplySheet      = "sheet"      // 表格
+	FileTypeCreateFileCommentReplyFile       = "file"       // 文件
+	FileTypeCreateFileCommentReplyDocx       = "docx"       // 新版文档
+	FileTypeCreateFileCommentReplySlides     = "slides"     // 幻灯片
+	FileTypeCreateFileCommentReplyBitable    = "bitable"    // 多维表格
+	FileTypeCreateFileCommentReplyApps       = "apps"       // 妙搭应用
+	FileTypeCreateFileCommentReplyHtml       = "html"       // HTML 文档
+	FileTypeCreateFileCommentReplyWhiteboard = "whiteboard" // 画板
 )
 
 const (
@@ -234,23 +253,27 @@ const (
 )
 
 const (
-	FileTypeDeleteFileCommentReplyDoc     = "doc"     // 旧版文档，已不推荐使用
-	FileTypeDeleteFileCommentReplyDocx    = "docx"    // 新版文档
-	FileTypeDeleteFileCommentReplySheet   = "sheet"   // 表格
-	FileTypeDeleteFileCommentReplyFile    = "file"    // 文件
-	FileTypeDeleteFileCommentReplySlides  = "slides"  // 幻灯片
-	FileTypeDeleteFileCommentReplyBitable = "bitable" // 多维表格
-	FileTypeDeleteFileCommentReplyApps    = "apps"    // 妙搭应用
+	FileTypeDeleteFileCommentReplyDoc        = "doc"        // 旧版文档，已不推荐使用
+	FileTypeDeleteFileCommentReplyDocx       = "docx"       // 新版文档
+	FileTypeDeleteFileCommentReplySheet      = "sheet"      // 表格
+	FileTypeDeleteFileCommentReplyFile       = "file"       // 文件
+	FileTypeDeleteFileCommentReplySlides     = "slides"     // 幻灯片
+	FileTypeDeleteFileCommentReplyBitable    = "bitable"    // 多维表格
+	FileTypeDeleteFileCommentReplyApps       = "apps"       // 妙搭应用
+	FileTypeDeleteFileCommentReplyHtml       = "html"       // HTML 文档
+	FileTypeDeleteFileCommentReplyWhiteboard = "whiteboard" // 画板
 )
 
 const (
-	FileTypeListFileCommentReplyDoc     = "doc"     // 旧版文档，已不推荐使用
-	FileTypeListFileCommentReplyDocx    = "docx"    // 新版文档类型
-	FileTypeListFileCommentReplySheet   = "sheet"   // 电子表格类型
-	FileTypeListFileCommentReplyFile    = "file"    // 文件夹类型
-	FileTypeListFileCommentReplySlides  = "slides"  // 幻灯片
-	FileTypeListFileCommentReplyBitable = "bitable" // 多维表格
-	FileTypeListFileCommentReplyApps    = "apps"    // 妙搭应用
+	FileTypeListFileCommentReplyDoc        = "doc"        // 旧版文档，已不推荐使用
+	FileTypeListFileCommentReplyDocx       = "docx"       // 新版文档类型
+	FileTypeListFileCommentReplySheet      = "sheet"      // 电子表格类型
+	FileTypeListFileCommentReplyFile       = "file"       // 文件夹类型
+	FileTypeListFileCommentReplySlides     = "slides"     // 幻灯片
+	FileTypeListFileCommentReplyBitable    = "bitable"    // 多维表格
+	FileTypeListFileCommentReplyApps       = "apps"       // 妙搭应用
+	FileTypeListFileCommentReplyHtml       = "html"       // HTML 文档
+	FileTypeListFileCommentReplyWhiteboard = "whiteboard" // 画板
 )
 
 const (
@@ -260,13 +283,15 @@ const (
 )
 
 const (
-	FileTypeUpdateFileCommentReplyDoc     = "doc"     // 旧版文档，已不推荐使用
-	FileTypeUpdateFileCommentReplyDocx    = "docx"    // 新版文档
-	FileTypeUpdateFileCommentReplySheet   = "sheet"   // 表格
-	FileTypeUpdateFileCommentReplyFile    = "file"    // 文件
-	FileTypeUpdateFileCommentReplySlides  = "slides"  // 幻灯片
-	FileTypeUpdateFileCommentReplyBitable = "bitable" // 多维表格
-	FileTypeUpdateFileCommentReplyApps    = "apps"    // 妙搭应用
+	FileTypeUpdateFileCommentReplyDoc        = "doc"        // 旧版文档，已不推荐使用
+	FileTypeUpdateFileCommentReplyDocx       = "docx"       // 新版文档
+	FileTypeUpdateFileCommentReplySheet      = "sheet"      // 表格
+	FileTypeUpdateFileCommentReplyFile       = "file"       // 文件
+	FileTypeUpdateFileCommentReplySlides     = "slides"     // 幻灯片
+	FileTypeUpdateFileCommentReplyBitable    = "bitable"    // 多维表格
+	FileTypeUpdateFileCommentReplyApps       = "apps"       // 妙搭应用
+	FileTypeUpdateFileCommentReplyHtml       = "html"       // HTML 文档
+	FileTypeUpdateFileCommentReplyWhiteboard = "whiteboard" // 画板
 )
 
 const (
@@ -276,13 +301,15 @@ const (
 )
 
 const (
-	FileTypeGetFileStatisticsDoc      = "doc"      // 旧版文档
-	FileTypeGetFileStatisticsSheet    = "sheet"    // 电子表格
-	FileTypeGetFileStatisticsMindnote = "mindnote" // 思维笔记
-	FileTypeGetFileStatisticsBitable  = "bitable"  // 多维表格
-	FileTypeGetFileStatisticsWiki     = "wiki"     // 知识库文档
-	FileTypeGetFileStatisticsFile     = "file"     // 文件
-	FileTypeGetFileStatisticsDocx     = "docx"     // 新版文档
+	FileTypeGetFileStatisticsDoc        = "doc"        // 旧版文档
+	FileTypeGetFileStatisticsSheet      = "sheet"      // 电子表格
+	FileTypeGetFileStatisticsMindnote   = "mindnote"   // 思维笔记
+	FileTypeGetFileStatisticsBitable    = "bitable"    // 多维表格
+	FileTypeGetFileStatisticsWiki       = "wiki"       // 知识库文档
+	FileTypeGetFileStatisticsFile       = "file"       // 文件
+	FileTypeGetFileStatisticsDocx       = "docx"       // 新版文档
+	FileTypeGetFileStatisticsHtml       = "html"       // HTML 网页
+	FileTypeGetFileStatisticsWhiteboard = "whiteboard" // 画板
 )
 
 const (
@@ -313,14 +340,14 @@ const (
 )
 
 const (
-	ParentTypeCreateFileVersionObjTypeDocx  = "docx"  //
-	ParentTypeCreateFileVersionObjTypeSheet = "sheet" //
+	ParentTypeCreateFileVersionObjTypeDocx  = "docx"  // 新版文档
+	ParentTypeCreateFileVersionObjTypeSheet = "sheet" // 电子表格
 )
 
 const (
-	StatusStatusExist   = "0" //
-	StatusStatusDeleted = "1" //
-	StatusStatusTrash   = "2" //
+	StatusStatusExist   = "0" // 正常状态
+	StatusStatusDeleted = "1" // 删除状态
+	StatusStatusTrash   = "2" // 回收站状态
 )
 
 const (
@@ -363,13 +390,15 @@ const (
 )
 
 const (
-	FileTypeListFileViewRecordDoc      = "doc"      // 旧版文档
-	FileTypeListFileViewRecordDocx     = "docx"     // 新版文档
-	FileTypeListFileViewRecordSheet    = "sheet"    // 电子表格
-	FileTypeListFileViewRecordBitable  = "bitable"  // 多维表格
-	FileTypeListFileViewRecordMindnote = "mindnote" // 思维笔记
-	FileTypeListFileViewRecordWiki     = "wiki"     // 知识库文档
-	FileTypeListFileViewRecordFile     = "file"     // 文件
+	FileTypeListFileViewRecordDoc        = "doc"        // 旧版文档
+	FileTypeListFileViewRecordDocx       = "docx"       // 新版文档
+	FileTypeListFileViewRecordSheet      = "sheet"      // 电子表格
+	FileTypeListFileViewRecordBitable    = "bitable"    // 多维表格
+	FileTypeListFileViewRecordMindnote   = "mindnote"   // 思维笔记
+	FileTypeListFileViewRecordWiki       = "wiki"       // 知识库文档
+	FileTypeListFileViewRecordFile       = "file"       // 文件
+	FileTypeListFileViewRecordHtml       = "html"       // HTML 网页
+	FileTypeListFileViewRecordWhiteboard = "whiteboard" // 画板
 )
 
 const (
@@ -406,6 +435,9 @@ const (
 	ParentTypeUploadAllMediaVcRecording         = "vc_recording"           // 妙记壁纸功能
 	ParentTypeUploadAllMediaOfficeDocxFile      = "office_docx_file"       // 豆包docx文件本地打开AI编辑需求
 	ParentTypeUploadAllMediaMmMeetingAudio      = "mm_meeting_audio"       // 妙记面试会议支持录制音频
+	ParentTypeUploadAllMediaDoubaoAttachment    = "doubao_attachment"      // 豆包html和md附件图片
+	ParentTypeUploadAllMediaSiteFile            = "site_file"              // Base site业务图标场景
+	ParentTypeUploadAllMediaCcmRollout          = "ccm_rollout"            // 豆包 ccm文件离线训练
 )
 
 const (
@@ -436,6 +468,9 @@ const (
 	ParentTypeUploadPrepareMediaVcRecording         = "vc_recording"           // 妙记壁纸功能
 	ParentTypeUploadPrepareMediaOfficeDocxFile      = "office_docx_file"       // 豆包docx文件本地打开AI编辑需求
 	ParentTypeUploadPrepareMediaMmMeetingAudio      = "mm_meeting_audio"       // 妙记面试会议支持录制音频
+	ParentTypeUploadPrepareMediaDoubaoAttachment    = "doubao_attachment"      // 豆包html和md附件图片
+	ParentTypeUploadPrepareMediaSiteFile            = "site_file"              // Base site业务图标场景
+	ParentTypeUploadPrepareMediaCcmRollout          = "ccm_rollout"            // 豆包 ccm文件离线训练
 )
 
 const (
@@ -445,16 +480,19 @@ const (
 )
 
 const (
-	TokenTypeDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeSheet    = "sheet"    // 电子表格
-	TokenTypeFile     = "file"     // 云空间文件
-	TokenTypeWiki     = "wiki"     // 知识库节点
-	TokenTypeBitable  = "bitable"  // 多维表格
-	TokenTypeDocx     = "docx"     // 新版文档
-	TokenTypeMindnote = "mindnote" // 思维笔记
-	TokenTypeMinutes  = "minutes"  // 妙记
-	TokenTypeSlides   = "slides"   // 幻灯片
-	TokenTypeApps     = "apps"     // 妙搭应用
+	TokenTypeDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeSheet      = "sheet"       // 电子表格
+	TokenTypeFile       = "file"        // 云空间文件
+	TokenTypeWiki       = "wiki"        // 知识库节点
+	TokenTypeBitable    = "bitable"     // 多维表格
+	TokenTypeDocx       = "docx"        // 新版文档
+	TokenTypeMindnote   = "mindnote"    // 思维笔记
+	TokenTypeMinutes    = "minutes"     // 妙记
+	TokenTypeSlides     = "slides"      // 幻灯片
+	TokenTypeWhiteboard = "whiteboard"  // 画板
+	TokenTypeApps       = "apps"        // 妙搭创意模式
+	TokenTypeMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeHtml       = "html"        // HTML 网页
 )
 
 const (
@@ -469,17 +507,26 @@ const (
 )
 
 const (
-	TokenTypeV2Doc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeV2Sheet    = "sheet"    // 电子表格
-	TokenTypeV2File     = "file"     // 云空间文件
-	TokenTypeV2Wiki     = "wiki"     // 知识库节点
-	TokenTypeV2Bitable  = "bitable"  // 多维表格
-	TokenTypeV2Docx     = "docx"     // 新版文档
-	TokenTypeV2Folder   = "folder"   // 文件夹。使用 <md-tag mode="inline" type="token-tenant">tenant_access_token</md-tag> 调用时，需确保文件夹所有者为应用或应用拥有文件夹的可管理权限，你需要将应用作为群机器人添加至群内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)
-	TokenTypeV2Mindnote = "mindnote" // 思维笔记
-	TokenTypeV2Minutes  = "minutes"  // 妙记。目前妙记还不支持 full_access 权限角色
-	TokenTypeV2Slides   = "slides"   // 幻灯片
-	TokenTypeV2Apps     = "apps"     // 妙搭应用
+	UserIdTypeAuthPermissionMemberOpenId  = "open_id"  // 应用内用户的唯一标识
+	UserIdTypeAuthPermissionMemberUnionId = "union_id" // 同一开发者下用户的唯一标识
+	UserIdTypeAuthPermissionMemberUserId  = "user_id"  // 租户内用户的唯一标识
+)
+
+const (
+	TokenTypeV2Doc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeV2Sheet      = "sheet"       // 电子表格
+	TokenTypeV2File       = "file"        // 云空间文件
+	TokenTypeV2Wiki       = "wiki"        // 知识库节点
+	TokenTypeV2Bitable    = "bitable"     // 多维表格
+	TokenTypeV2Docx       = "docx"        // 新版文档
+	TokenTypeV2Folder     = "folder"      // 文件夹。使用 <md-tag mode="inline" type="token-tenant">tenant_access_token</md-tag> 调用时，需确保文件夹所有者为应用或应用拥有文件夹的可管理权限，你需要将应用作为群机器人添加至群内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)
+	TokenTypeV2Mindnote   = "mindnote"    // 思维笔记
+	TokenTypeV2Minutes    = "minutes"     // 妙记。目前妙记还不支持 full_access 权限角色
+	TokenTypeV2Slides     = "slides"      // 幻灯片
+	TokenTypeV2Whiteboard = "whiteboard"  // 画板
+	TokenTypeV2Apps       = "apps"        // 妙搭创意模式
+	TokenTypeV2MiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeV2Html       = "html"        // HTML 网页
 )
 
 const (
@@ -513,20 +560,24 @@ const (
 	TypeCreatePermissionMemberWikiSpaceMember = "wiki_space_member" // 知识库成员。在知识库启用了成员分组功能后不支持该参数
 	TypeCreatePermissionMemberWikiSpaceViewer = "wiki_space_viewer" // 知识库可阅读成员。仅在知识库启用了成员分组功能后才支持该参数
 	TypeCreatePermissionMemberWikiSpaceEditor = "wiki_space_editor" // 知识库可编辑成员。仅在知识库启用了成员分组功能后才支持该参数
+	TypeCreatePermissionMemberApp             = "app"               // 应用
 )
 
 const (
-	TokenTypeV2CreatePermissionMemberDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeV2CreatePermissionMemberSheet    = "sheet"    // 电子表格
-	TokenTypeV2CreatePermissionMemberFile     = "file"     // 云空间文件
-	TokenTypeV2CreatePermissionMemberWiki     = "wiki"     // 知识库节点
-	TokenTypeV2CreatePermissionMemberBitable  = "bitable"  // 多维表格
-	TokenTypeV2CreatePermissionMemberDocx     = "docx"     // 新版文档
-	TokenTypeV2CreatePermissionMemberFolder   = "folder"   // 文件夹。使用 <md-tag mode="inline" type="token-tenant">tenant_access_token</md-tag> 调用时，需确保文件夹所有者为应用或应用拥有文件夹的可管理权限，你需要将应用作为群机器人添加至群内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)
-	TokenTypeV2CreatePermissionMemberMindnote = "mindnote" // 思维笔记
-	TokenTypeV2CreatePermissionMemberMinutes  = "minutes"  // 妙记。目前妙记还不支持 full_access 权限角色
-	TokenTypeV2CreatePermissionMemberSlides   = "slides"   // 幻灯片
-	TokenTypeV2CreatePermissionMemberApps     = "apps"     // 妙搭应用
+	TokenTypeV2CreatePermissionMemberDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeV2CreatePermissionMemberSheet      = "sheet"       // 电子表格
+	TokenTypeV2CreatePermissionMemberFile       = "file"        // 云空间文件
+	TokenTypeV2CreatePermissionMemberWiki       = "wiki"        // 知识库节点
+	TokenTypeV2CreatePermissionMemberBitable    = "bitable"     // 多维表格
+	TokenTypeV2CreatePermissionMemberDocx       = "docx"        // 新版文档
+	TokenTypeV2CreatePermissionMemberFolder     = "folder"      // 文件夹。使用 <md-tag mode="inline" type="token-tenant">tenant_access_token</md-tag> 调用时，需确保文件夹所有者为应用或应用拥有文件夹的可管理权限，你需要将应用作为群机器人添加至群内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)
+	TokenTypeV2CreatePermissionMemberMindnote   = "mindnote"    // 思维笔记
+	TokenTypeV2CreatePermissionMemberMinutes    = "minutes"     // 妙记。目前妙记还不支持 full_access 权限角色
+	TokenTypeV2CreatePermissionMemberSlides     = "slides"      // 幻灯片
+	TokenTypeV2CreatePermissionMemberWhiteboard = "whiteboard"  // 画板
+	TokenTypeV2CreatePermissionMemberApps       = "apps"        // 妙搭创意模式
+	TokenTypeV2CreatePermissionMemberMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeV2CreatePermissionMemberHtml       = "html"        // HTML 网页
 )
 
 const (
@@ -546,17 +597,20 @@ const (
 )
 
 const (
-	TokenTypeV2DeletePermissionMemberDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeV2DeletePermissionMemberSheet    = "sheet"    // 电子表格
-	TokenTypeV2DeletePermissionMemberFile     = "file"     // 云空间文件
-	TokenTypeV2DeletePermissionMemberWiki     = "wiki"     // 知识库节点
-	TokenTypeV2DeletePermissionMemberBitable  = "bitable"  // 多维表格
-	TokenTypeV2DeletePermissionMemberDocx     = "docx"     // 新版文档
-	TokenTypeV2DeletePermissionMemberFolder   = "folder"   // 文件夹。使用 <md-tag mode="inline" type="token-tenant">tenant_access_token</md-tag> 调用时，需确保文件夹所有者为应用或应用拥有文件夹的可管理权限，你需要将应用作为群机器人添加至群内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)
-	TokenTypeV2DeletePermissionMemberMindnote = "mindnote" // 思维笔记
-	TokenTypeV2DeletePermissionMemberMinutes  = "minutes"  // 妙记
-	TokenTypeV2DeletePermissionMemberSlides   = "slides"   // 幻灯片
-	TokenTypeV2DeletePermissionMemberApps     = "apps"     // 妙搭应用
+	TokenTypeV2DeletePermissionMemberDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeV2DeletePermissionMemberSheet      = "sheet"       // 电子表格
+	TokenTypeV2DeletePermissionMemberFile       = "file"        // 云空间文件
+	TokenTypeV2DeletePermissionMemberWiki       = "wiki"        // 知识库节点
+	TokenTypeV2DeletePermissionMemberBitable    = "bitable"     // 多维表格
+	TokenTypeV2DeletePermissionMemberDocx       = "docx"        // 新版文档
+	TokenTypeV2DeletePermissionMemberFolder     = "folder"      // 文件夹。使用 <md-tag mode="inline" type="token-tenant">tenant_access_token</md-tag> 调用时，需确保文件夹所有者为应用或应用拥有文件夹的可管理权限，你需要将应用作为群机器人添加至群内，然后授予该群组可管理权限。详细步骤参考[如何为应用开通云文档相关资源的权限](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-add-permissions-to-app)
+	TokenTypeV2DeletePermissionMemberMindnote   = "mindnote"    // 思维笔记
+	TokenTypeV2DeletePermissionMemberMinutes    = "minutes"     // 妙记
+	TokenTypeV2DeletePermissionMemberSlides     = "slides"      // 幻灯片
+	TokenTypeV2DeletePermissionMemberWhiteboard = "whiteboard"  // 画板
+	TokenTypeV2DeletePermissionMemberApps       = "apps"        // 妙搭创意模式
+	TokenTypeV2DeletePermissionMemberMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeV2DeletePermissionMemberHtml       = "html"        // HTML 网页
 )
 
 const (
@@ -572,17 +626,20 @@ const (
 )
 
 const (
-	TokenTypeListPermissionMemberDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeListPermissionMemberSheet    = "sheet"    // 电子表格
-	TokenTypeListPermissionMemberFile     = "file"     // 云空间文件
-	TokenTypeListPermissionMemberWiki     = "wiki"     // 知识库节点
-	TokenTypeListPermissionMemberBitable  = "bitable"  // 多维表格
-	TokenTypeListPermissionMemberDocx     = "docx"     // 新版文档
-	TokenTypeListPermissionMemberMindnote = "mindnote" // 思维笔记
-	TokenTypeListPermissionMemberMinutes  = "minutes"  // 妙记
-	TokenTypeListPermissionMemberSlides   = "slides"   // 幻灯片
-	TokenTypeListPermissionMemberFolder   = "folder"   // 文件夹
-	TokenTypeListPermissionMemberApps     = "apps"     // 妙搭应用
+	TokenTypeListPermissionMemberDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeListPermissionMemberSheet      = "sheet"       // 电子表格
+	TokenTypeListPermissionMemberFile       = "file"        // 云空间文件
+	TokenTypeListPermissionMemberWiki       = "wiki"        // 知识库节点
+	TokenTypeListPermissionMemberBitable    = "bitable"     // 多维表格
+	TokenTypeListPermissionMemberDocx       = "docx"        // 新版文档
+	TokenTypeListPermissionMemberMindnote   = "mindnote"    // 思维笔记
+	TokenTypeListPermissionMemberMinutes    = "minutes"     // 妙记
+	TokenTypeListPermissionMemberSlides     = "slides"      // 幻灯片
+	TokenTypeListPermissionMemberWhiteboard = "whiteboard"  // 画板
+	TokenTypeListPermissionMemberFolder     = "folder"      // 文件夹
+	TokenTypeListPermissionMemberApps       = "apps"        // 妙搭创意模式
+	TokenTypeListPermissionMemberMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeListPermissionMemberHtml       = "html"        // HTML 网页
 )
 
 const (
@@ -598,17 +655,20 @@ const (
 )
 
 const (
-	TokenTypeTransferOwnerPermissionMemberDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeTransferOwnerPermissionMemberSheet    = "sheet"    // 电子表格
-	TokenTypeTransferOwnerPermissionMemberFile     = "file"     // 云空间文件
-	TokenTypeTransferOwnerPermissionMemberWiki     = "wiki"     // 知识库节点
-	TokenTypeTransferOwnerPermissionMemberBitable  = "bitable"  // 多维表格
-	TokenTypeTransferOwnerPermissionMemberDocx     = "docx"     // 新版文档
-	TokenTypeTransferOwnerPermissionMemberMindnote = "mindnote" // 思维笔记
-	TokenTypeTransferOwnerPermissionMemberMinutes  = "minutes"  // 妙记
-	TokenTypeTransferOwnerPermissionMemberSlides   = "slides"   // 幻灯片
-	TokenTypeTransferOwnerPermissionMemberFolder   = "folder"   // 文件夹
-	TokenTypeTransferOwnerPermissionMemberApps     = "apps"     // 妙搭应用
+	TokenTypeTransferOwnerPermissionMemberDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeTransferOwnerPermissionMemberSheet      = "sheet"       // 电子表格
+	TokenTypeTransferOwnerPermissionMemberFile       = "file"        // 云空间文件
+	TokenTypeTransferOwnerPermissionMemberWiki       = "wiki"        // 知识库节点
+	TokenTypeTransferOwnerPermissionMemberBitable    = "bitable"     // 多维表格
+	TokenTypeTransferOwnerPermissionMemberDocx       = "docx"        // 新版文档
+	TokenTypeTransferOwnerPermissionMemberMindnote   = "mindnote"    // 思维笔记
+	TokenTypeTransferOwnerPermissionMemberMinutes    = "minutes"     // 妙记
+	TokenTypeTransferOwnerPermissionMemberSlides     = "slides"      // 幻灯片
+	TokenTypeTransferOwnerPermissionMemberWhiteboard = "whiteboard"  // 画板
+	TokenTypeTransferOwnerPermissionMemberFolder     = "folder"      // 文件夹
+	TokenTypeTransferOwnerPermissionMemberApps       = "apps"        // 妙搭创意模式
+	TokenTypeTransferOwnerPermissionMemberMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeTransferOwnerPermissionMemberHtml       = "html"        // HTML 网页
 )
 
 const (
@@ -642,31 +702,39 @@ const (
 	TypeUpdatePermissionMemberWikiSpaceMember = "wiki_space_member" // 知识库成员。在知识库启用了成员分组功能后不支持该参数
 	TypeUpdatePermissionMemberWikiSpaceViewer = "wiki_space_viewer" // 知识库可阅读成员。仅在知识库启用了成员分组功能后才支持该参数
 	TypeUpdatePermissionMemberWikiSpaceEditor = "wiki_space_editor" // 知识库可编辑成员。仅在知识库启用了成员分组功能后才支持该参数
+	TypeUpdatePermissionMemberApp             = "app"               // 应用
 )
 
 const (
-	TokenTypeUpdatePermissionMemberDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeUpdatePermissionMemberSheet    = "sheet"    // 电子表格
-	TokenTypeUpdatePermissionMemberFile     = "file"     // 云空间文件
-	TokenTypeUpdatePermissionMemberWiki     = "wiki"     // 知识库节点
-	TokenTypeUpdatePermissionMemberBitable  = "bitable"  // 多维表格
-	TokenTypeUpdatePermissionMemberDocx     = "docx"     // 新版文档
-	TokenTypeUpdatePermissionMemberMindnote = "mindnote" // 思维笔记
-	TokenTypeUpdatePermissionMemberMinutes  = "minutes"  // 妙记
-	TokenTypeUpdatePermissionMemberSlides   = "slides"   // 幻灯片
-	TokenTypeUpdatePermissionMemberApps     = "apps"     // 妙搭应用
+	TokenTypeUpdatePermissionMemberDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeUpdatePermissionMemberSheet      = "sheet"       // 电子表格
+	TokenTypeUpdatePermissionMemberFile       = "file"        // 云空间文件
+	TokenTypeUpdatePermissionMemberWiki       = "wiki"        // 知识库节点
+	TokenTypeUpdatePermissionMemberBitable    = "bitable"     // 多维表格
+	TokenTypeUpdatePermissionMemberDocx       = "docx"        // 新版文档
+	TokenTypeUpdatePermissionMemberMindnote   = "mindnote"    // 思维笔记
+	TokenTypeUpdatePermissionMemberMinutes    = "minutes"     // 妙记
+	TokenTypeUpdatePermissionMemberSlides     = "slides"      // 幻灯片
+	TokenTypeUpdatePermissionMemberWhiteboard = "whiteboard"  // 画板
+	TokenTypeUpdatePermissionMemberApps       = "apps"        // 妙搭创意模式
+	TokenTypeUpdatePermissionMemberMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeUpdatePermissionMemberHtml       = "html"        // HTML 网页
 )
 
 const (
-	TokenTypeGetPermissionPublicDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeGetPermissionPublicSheet    = "sheet"    // 电子表格
-	TokenTypeGetPermissionPublicFile     = "file"     // 云空间文件
-	TokenTypeGetPermissionPublicWiki     = "wiki"     // 知识库节点
-	TokenTypeGetPermissionPublicBitable  = "bitable"  // 多维表格
-	TokenTypeGetPermissionPublicDocx     = "docx"     // 新版文档
-	TokenTypeGetPermissionPublicMindnote = "mindnote" // 思维笔记
-	TokenTypeGetPermissionPublicMinutes  = "minutes"  // 妙记
-	TokenTypeGetPermissionPublicSlides   = "slides"   // 幻灯片
+	TokenTypeGetPermissionPublicDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeGetPermissionPublicSheet      = "sheet"       // 电子表格
+	TokenTypeGetPermissionPublicFile       = "file"        // 云空间文件
+	TokenTypeGetPermissionPublicWiki       = "wiki"        // 知识库节点
+	TokenTypeGetPermissionPublicBitable    = "bitable"     // 多维表格
+	TokenTypeGetPermissionPublicDocx       = "docx"        // 新版文档
+	TokenTypeGetPermissionPublicMindnote   = "mindnote"    // 思维笔记
+	TokenTypeGetPermissionPublicMinutes    = "minutes"     // 妙记
+	TokenTypeGetPermissionPublicSlides     = "slides"      // 幻灯片
+	TokenTypeGetPermissionPublicWhiteboard = "whiteboard"  // 画板
+	TokenTypeGetPermissionPublicApps       = "apps"        // 妙搭创意模式
+	TokenTypeGetPermissionPublicMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeGetPermissionPublicHtml       = "html"        // HTML 网页
 )
 
 const (
@@ -695,51 +763,67 @@ const (
 )
 
 const (
-	TokenTypePatchPermissionPublicDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypePatchPermissionPublicSheet    = "sheet"    // 电子表格
-	TokenTypePatchPermissionPublicFile     = "file"     // 云空间文件
-	TokenTypePatchPermissionPublicWiki     = "wiki"     // 知识库节点。该枚举值不支持以下设置：; - `external_access`: 允许内容被分享到组织外; - `share_entity`: 谁可以添加协作者; - `invite_external`: 允许非「可管理权限」的人分享到组织外; - `link_share_entity`: 链接分享设置; - `anyone_readable`: 互联网上获得链接的人可阅读; - `anyone_editable`: 互联网上获得链接的人可编辑
-	TokenTypePatchPermissionPublicBitable  = "bitable"  // 多维表格
-	TokenTypePatchPermissionPublicDocx     = "docx"     // 新版文档
-	TokenTypePatchPermissionPublicMindnote = "mindnote" // 思维笔记
-	TokenTypePatchPermissionPublicMinutes  = "minutes"  // 妙记
-	TokenTypePatchPermissionPublicSlides   = "slides"   // 幻灯片;
+	TokenTypePatchPermissionPublicDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypePatchPermissionPublicSheet      = "sheet"       // 电子表格
+	TokenTypePatchPermissionPublicFile       = "file"        // 云空间文件
+	TokenTypePatchPermissionPublicWiki       = "wiki"        // 知识库节点。该枚举值不支持以下设置：; - `external_access`: 允许内容被分享到组织外; - `share_entity`: 谁可以添加协作者; - `invite_external`: 允许非「可管理权限」的人分享到组织外; - `link_share_entity`: 链接分享设置; - `anyone_readable`: 互联网上获得链接的人可阅读; - `anyone_editable`: 互联网上获得链接的人可编辑
+	TokenTypePatchPermissionPublicBitable    = "bitable"     // 多维表格
+	TokenTypePatchPermissionPublicDocx       = "docx"        // 新版文档
+	TokenTypePatchPermissionPublicMindnote   = "mindnote"    // 思维笔记
+	TokenTypePatchPermissionPublicMinutes    = "minutes"     // 妙记
+	TokenTypePatchPermissionPublicSlides     = "slides"      // 幻灯片;
+	TokenTypePatchPermissionPublicWhiteboard = "whiteboard"  // 画板
+	TokenTypePatchPermissionPublicApps       = "apps"        // 妙搭创意模式
+	TokenTypePatchPermissionPublicMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypePatchPermissionPublicHtml       = "html"        // HTML 网页
 )
 
 const (
-	TokenTypeCreatePermissionPublicPasswordDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeCreatePermissionPublicPasswordSheet    = "sheet"    // 电子表格
-	TokenTypeCreatePermissionPublicPasswordFile     = "file"     // 云空间文件
-	TokenTypeCreatePermissionPublicPasswordWiki     = "wiki"     // 知识库节点
-	TokenTypeCreatePermissionPublicPasswordBitable  = "bitable"  // 多维表格
-	TokenTypeCreatePermissionPublicPasswordDocx     = "docx"     // 新版文档
-	TokenTypeCreatePermissionPublicPasswordMindnote = "mindnote" // 思维笔记
-	TokenTypeCreatePermissionPublicPasswordMinutes  = "minutes"  // 妙计（暂不支持）
-	TokenTypeCreatePermissionPublicPasswordSlides   = "slides"   // 幻灯片
+	TokenTypeCreatePermissionPublicPasswordDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeCreatePermissionPublicPasswordSheet      = "sheet"       // 电子表格
+	TokenTypeCreatePermissionPublicPasswordFile       = "file"        // 云空间文件
+	TokenTypeCreatePermissionPublicPasswordWiki       = "wiki"        // 知识库节点
+	TokenTypeCreatePermissionPublicPasswordBitable    = "bitable"     // 多维表格
+	TokenTypeCreatePermissionPublicPasswordDocx       = "docx"        // 新版文档
+	TokenTypeCreatePermissionPublicPasswordMindnote   = "mindnote"    // 思维笔记
+	TokenTypeCreatePermissionPublicPasswordMinutes    = "minutes"     // 妙计（暂不支持）
+	TokenTypeCreatePermissionPublicPasswordSlides     = "slides"      // 幻灯片
+	TokenTypeCreatePermissionPublicPasswordWhiteboard = "whiteboard"  // 画板
+	TokenTypeCreatePermissionPublicPasswordApps       = "apps"        // 妙搭创意模式
+	TokenTypeCreatePermissionPublicPasswordMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeCreatePermissionPublicPasswordHtml       = "html"        // HTML 网页
 )
 
 const (
-	TypeDeletePermissionPublicPasswordDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TypeDeletePermissionPublicPasswordSheet    = "sheet"    // 电子表格
-	TypeDeletePermissionPublicPasswordFile     = "file"     // 云空间文件
-	TypeDeletePermissionPublicPasswordWiki     = "wiki"     // 知识库节点
-	TypeDeletePermissionPublicPasswordBitable  = "bitable"  // 多维表格
-	TypeDeletePermissionPublicPasswordDocx     = "docx"     // 新版文档
-	TypeDeletePermissionPublicPasswordMindnote = "mindnote" // 思维笔记
-	TypeDeletePermissionPublicPasswordMinutes  = "minutes"  // 妙计（暂不支持）
-	TypeDeletePermissionPublicPasswordSlides   = "slides"   // 幻灯片
+	TypeDeletePermissionPublicPasswordDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TypeDeletePermissionPublicPasswordSheet      = "sheet"       // 电子表格
+	TypeDeletePermissionPublicPasswordFile       = "file"        // 云空间文件
+	TypeDeletePermissionPublicPasswordWiki       = "wiki"        // 知识库节点
+	TypeDeletePermissionPublicPasswordBitable    = "bitable"     // 多维表格
+	TypeDeletePermissionPublicPasswordDocx       = "docx"        // 新版文档
+	TypeDeletePermissionPublicPasswordMindnote   = "mindnote"    // 思维笔记
+	TypeDeletePermissionPublicPasswordMinutes    = "minutes"     // 妙计（暂不支持）
+	TypeDeletePermissionPublicPasswordSlides     = "slides"      // 幻灯片
+	TypeDeletePermissionPublicPasswordWhiteboard = "whiteboard"  // 画板
+	TypeDeletePermissionPublicPasswordApps       = "apps"        // 妙搭创意模式
+	TypeDeletePermissionPublicPasswordMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TypeDeletePermissionPublicPasswordHtml       = "html"        // HTML 网页
 )
 
 const (
-	TypeUpdatePermissionPublicPasswordDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TypeUpdatePermissionPublicPasswordSheet    = "sheet"    // 电子表格
-	TypeUpdatePermissionPublicPasswordFile     = "file"     // 云空间文件
-	TypeUpdatePermissionPublicPasswordWiki     = "wiki"     // 知识库节点
-	TypeUpdatePermissionPublicPasswordBitable  = "bitable"  // 多维表格
-	TypeUpdatePermissionPublicPasswordDocx     = "docx"     // 新版文档
-	TypeUpdatePermissionPublicPasswordMindnote = "mindnote" // 思维笔记
-	TypeUpdatePermissionPublicPasswordMinutes  = "minutes"  // 妙计（暂不支持）
-	TypeUpdatePermissionPublicPasswordSlides   = "slides"   // 幻灯片
+	TypeUpdatePermissionPublicPasswordDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TypeUpdatePermissionPublicPasswordSheet      = "sheet"       // 电子表格
+	TypeUpdatePermissionPublicPasswordFile       = "file"        // 云空间文件
+	TypeUpdatePermissionPublicPasswordWiki       = "wiki"        // 知识库节点
+	TypeUpdatePermissionPublicPasswordBitable    = "bitable"     // 多维表格
+	TypeUpdatePermissionPublicPasswordDocx       = "docx"        // 新版文档
+	TypeUpdatePermissionPublicPasswordMindnote   = "mindnote"    // 思维笔记
+	TypeUpdatePermissionPublicPasswordMinutes    = "minutes"     // 妙计（暂不支持）
+	TypeUpdatePermissionPublicPasswordSlides     = "slides"      // 幻灯片
+	TypeUpdatePermissionPublicPasswordWhiteboard = "whiteboard"  // 画板
+	TypeUpdatePermissionPublicPasswordApps       = "apps"        // 妙搭创意模式
+	TypeUpdatePermissionPublicPasswordMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TypeUpdatePermissionPublicPasswordHtml       = "html"        // HTML 网页
 )
 
 type ApiExportJobResult struct {
@@ -5140,6 +5224,8 @@ type FileCommentV2CreateAnchor struct {
 	FileExtra *string `json:"file_extra,omitempty"` // file类型的extra内容
 
 	ContentAnchorId *string `json:"content_anchor_id,omitempty"` // 划线锚点信息
+
+	WhiteboardPosition *FileCommentV2WhiteboardPosition `json:"whiteboard_position,omitempty"` // 画板局部评论的位置。指定节点时可用默认落点或节点局部坐标。省略节点时须提供画布全局坐标。
 }
 
 type FileCommentV2CreateAnchorBuilder struct {
@@ -5175,6 +5261,9 @@ type FileCommentV2CreateAnchorBuilder struct {
 
 	contentAnchorId    string // 划线锚点信息
 	contentAnchorIdSet bool
+
+	whiteboardPosition    *FileCommentV2WhiteboardPosition // 画板局部评论的位置。指定节点时可用默认落点或节点局部坐标。省略节点时须提供画布全局坐标。
+	whiteboardPositionSet bool
 }
 
 func NewFileCommentV2CreateAnchorBuilder() *FileCommentV2CreateAnchorBuilder {
@@ -5281,6 +5370,15 @@ func (builder *FileCommentV2CreateAnchorBuilder) ContentAnchorId(contentAnchorId
 	return builder
 }
 
+// 画板局部评论的位置。指定节点时可用默认落点或节点局部坐标。省略节点时须提供画布全局坐标。
+//
+// 示例值：
+func (builder *FileCommentV2CreateAnchorBuilder) WhiteboardPosition(whiteboardPosition *FileCommentV2WhiteboardPosition) *FileCommentV2CreateAnchorBuilder {
+	builder.whiteboardPosition = whiteboardPosition
+	builder.whiteboardPositionSet = true
+	return builder
+}
+
 func (builder *FileCommentV2CreateAnchorBuilder) Build() *FileCommentV2CreateAnchor {
 	req := &FileCommentV2CreateAnchor{}
 	if builder.blockIdSet {
@@ -5326,6 +5424,9 @@ func (builder *FileCommentV2CreateAnchorBuilder) Build() *FileCommentV2CreateAnc
 	if builder.contentAnchorIdSet {
 		req.ContentAnchorId = &builder.contentAnchorId
 
+	}
+	if builder.whiteboardPositionSet {
+		req.WhiteboardPosition = builder.whiteboardPosition
 	}
 	return req
 }
@@ -5443,6 +5544,74 @@ func (builder *FileCommentV2CreateReplyElementsBuilder) Build() *FileCommentV2Cr
 	req := &FileCommentV2CreateReplyElements{}
 	if builder.elementsSet {
 		req.Elements = builder.elements
+	}
+	return req
+}
+
+type FileCommentV2WhiteboardPosition struct {
+	NodeId *string `json:"node_id,omitempty"` // 画板节点 ID。省略或填空表示定位到画布，此时须同时提供 x 和 y。
+
+	X *float64 `json:"x,omitempty"` // 横坐标，须与 y 成对传入。指定节点时使用以节点左上角为原点的未旋转局部坐标，省略两轴时默认取节点宽度的一半。省略节点时使用画布全局坐标。
+
+	Y *float64 `json:"y,omitempty"` // 纵坐标，须与 x 成对传入。指定节点时使用以节点左上角为原点的未旋转局部坐标，省略两轴时默认取节点高度的 35%。省略节点时使用画布全局坐标。
+}
+
+type FileCommentV2WhiteboardPositionBuilder struct {
+	nodeId    string // 画板节点 ID。省略或填空表示定位到画布，此时须同时提供 x 和 y。
+	nodeIdSet bool
+
+	x    float64 // 横坐标，须与 y 成对传入。指定节点时使用以节点左上角为原点的未旋转局部坐标，省略两轴时默认取节点宽度的一半。省略节点时使用画布全局坐标。
+	xSet bool
+
+	y    float64 // 纵坐标，须与 x 成对传入。指定节点时使用以节点左上角为原点的未旋转局部坐标，省略两轴时默认取节点高度的 35%。省略节点时使用画布全局坐标。
+	ySet bool
+}
+
+func NewFileCommentV2WhiteboardPositionBuilder() *FileCommentV2WhiteboardPositionBuilder {
+	builder := &FileCommentV2WhiteboardPositionBuilder{}
+	return builder
+}
+
+// 画板节点 ID。省略或填空表示定位到画布，此时须同时提供 x 和 y。
+//
+// 示例值：sample_node
+func (builder *FileCommentV2WhiteboardPositionBuilder) NodeId(nodeId string) *FileCommentV2WhiteboardPositionBuilder {
+	builder.nodeId = nodeId
+	builder.nodeIdSet = true
+	return builder
+}
+
+// 横坐标，须与 y 成对传入。指定节点时使用以节点左上角为原点的未旋转局部坐标，省略两轴时默认取节点宽度的一半。省略节点时使用画布全局坐标。
+//
+// 示例值：0.5
+func (builder *FileCommentV2WhiteboardPositionBuilder) X(x float64) *FileCommentV2WhiteboardPositionBuilder {
+	builder.x = x
+	builder.xSet = true
+	return builder
+}
+
+// 纵坐标，须与 x 成对传入。指定节点时使用以节点左上角为原点的未旋转局部坐标，省略两轴时默认取节点高度的 35%。省略节点时使用画布全局坐标。
+//
+// 示例值：100.5
+func (builder *FileCommentV2WhiteboardPositionBuilder) Y(y float64) *FileCommentV2WhiteboardPositionBuilder {
+	builder.y = y
+	builder.ySet = true
+	return builder
+}
+
+func (builder *FileCommentV2WhiteboardPositionBuilder) Build() *FileCommentV2WhiteboardPosition {
+	req := &FileCommentV2WhiteboardPosition{}
+	if builder.nodeIdSet {
+		req.NodeId = &builder.nodeId
+
+	}
+	if builder.xSet {
+		req.X = &builder.x
+
+	}
+	if builder.ySet {
+		req.Y = &builder.y
+
 	}
 	return req
 }
@@ -7591,6 +7760,10 @@ type Notice struct {
 	FromUserType *string `json:"from_user_type,omitempty"` // 发送者类型
 
 	NoticeType *string `json:"notice_type,omitempty"` // 评论操作类型，枚举值：add_comment、add_reply
+
+	IsFromAgent *bool `json:"is_from_agent,omitempty"` // 评论人是否为 Agent 用户
+
+	FromUserTenantKey *string `json:"from_user_tenant_key,omitempty"` // 评论人所属租户的 tenant key
 }
 
 type NoticeBuilder struct {
@@ -7611,6 +7784,12 @@ type NoticeBuilder struct {
 
 	noticeType    string // 评论操作类型，枚举值：add_comment、add_reply
 	noticeTypeSet bool
+
+	isFromAgent    bool // 评论人是否为 Agent 用户
+	isFromAgentSet bool
+
+	fromUserTenantKey    string // 评论人所属租户的 tenant key
+	fromUserTenantKeySet bool
 }
 
 func NewNoticeBuilder() *NoticeBuilder {
@@ -7672,6 +7851,24 @@ func (builder *NoticeBuilder) NoticeType(noticeType string) *NoticeBuilder {
 	return builder
 }
 
+// 评论人是否为 Agent 用户
+//
+// 示例值：
+func (builder *NoticeBuilder) IsFromAgent(isFromAgent bool) *NoticeBuilder {
+	builder.isFromAgent = isFromAgent
+	builder.isFromAgentSet = true
+	return builder
+}
+
+// 评论人所属租户的 tenant key
+//
+// 示例值：tenant_key
+func (builder *NoticeBuilder) FromUserTenantKey(fromUserTenantKey string) *NoticeBuilder {
+	builder.fromUserTenantKey = fromUserTenantKey
+	builder.fromUserTenantKeySet = true
+	return builder
+}
+
 func (builder *NoticeBuilder) Build() *Notice {
 	req := &Notice{}
 	if builder.fileTypeSet {
@@ -7694,6 +7891,14 @@ func (builder *NoticeBuilder) Build() *Notice {
 	}
 	if builder.noticeTypeSet {
 		req.NoticeType = &builder.noticeType
+
+	}
+	if builder.isFromAgentSet {
+		req.IsFromAgent = &builder.isFromAgent
+
+	}
+	if builder.fromUserTenantKeySet {
+		req.FromUserTenantKey = &builder.fromUserTenantKey
 
 	}
 	return req
@@ -11738,6 +11943,14 @@ func (builder *ListFileCommentReqBuilder) NeedRelation(needRelation bool) *ListF
 	return builder
 }
 
+// 评论排序方式；缺省为 comment_id_asc
+//
+// 示例值：
+func (builder *ListFileCommentReqBuilder) Order(order string) *ListFileCommentReqBuilder {
+	builder.apiReq.QueryParams.Set("order", fmt.Sprint(order))
+	return builder
+}
+
 func (builder *ListFileCommentReqBuilder) Build() *ListFileCommentReq {
 	req := &ListFileCommentReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -14598,6 +14811,14 @@ func (builder *AuthPermissionMemberReqBuilder) Action(action string) *AuthPermis
 	return builder
 }
 
+// 返回的用户 ID 类型，默认使用 open_id
+//
+// 示例值：
+func (builder *AuthPermissionMemberReqBuilder) UserIdType(userIdType string) *AuthPermissionMemberReqBuilder {
+	builder.apiReq.QueryParams.Set("user_id_type", fmt.Sprint(userIdType))
+	return builder
+}
+
 func (builder *AuthPermissionMemberReqBuilder) Build() *AuthPermissionMemberReq {
 	req := &AuthPermissionMemberReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -14612,6 +14833,8 @@ type AuthPermissionMemberReq struct {
 
 type AuthPermissionMemberRespData struct {
 	AuthResult *bool `json:"auth_result,omitempty"` // 当前应用或用户是否有指定的权限。可选值：;- true：当前应用或用户具有该权限;- false：当前应用或用户没有该权限
+
+	OwnerId *string `json:"owner_id,omitempty"` // 文档所有者的用户 ID，类型由 user_id_type 指定；仅在无权限场景且满足安全校验条件下返回
 }
 
 type AuthPermissionMemberResp struct {

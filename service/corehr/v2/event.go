@@ -758,6 +758,26 @@ func (h *P2PreHireOnboardingTaskChangedV2Handler) Handle(ctx context.Context, ev
 }
 
 // 消息处理器定义
+type P2PreHireUpdatedV2Handler struct {
+	handler func(context.Context, *P2PreHireUpdatedV2) error
+}
+
+func NewP2PreHireUpdatedV2Handler(handler func(context.Context, *P2PreHireUpdatedV2) error) *P2PreHireUpdatedV2Handler {
+	h := &P2PreHireUpdatedV2Handler{handler: handler}
+	return h
+}
+
+// 返回事件的消息体的实例，用于反序列化用
+func (h *P2PreHireUpdatedV2Handler) Event() interface{} {
+	return &P2PreHireUpdatedV2{}
+}
+
+// 回调开发者注册的handle
+func (h *P2PreHireUpdatedV2Handler) Handle(ctx context.Context, event interface{}) error {
+	return h.handler(ctx, event.(*P2PreHireUpdatedV2))
+}
+
+// 消息处理器定义
 type P2ProbationUpdatedV2Handler struct {
 	handler func(context.Context, *P2ProbationUpdatedV2) error
 }
@@ -895,6 +915,46 @@ func (h *P2ProcessCommentInfoUpdatedV2Handler) Event() interface{} {
 // 回调开发者注册的handle
 func (h *P2ProcessCommentInfoUpdatedV2Handler) Handle(ctx context.Context, event interface{}) error {
 	return h.handler(ctx, event.(*P2ProcessCommentInfoUpdatedV2))
+}
+
+// 消息处理器定义
+type P2SeverancePayCalculateStatusUpdateV2Handler struct {
+	handler func(context.Context, *P2SeverancePayCalculateStatusUpdateV2) error
+}
+
+func NewP2SeverancePayCalculateStatusUpdateV2Handler(handler func(context.Context, *P2SeverancePayCalculateStatusUpdateV2) error) *P2SeverancePayCalculateStatusUpdateV2Handler {
+	h := &P2SeverancePayCalculateStatusUpdateV2Handler{handler: handler}
+	return h
+}
+
+// 返回事件的消息体的实例，用于反序列化用
+func (h *P2SeverancePayCalculateStatusUpdateV2Handler) Event() interface{} {
+	return &P2SeverancePayCalculateStatusUpdateV2{}
+}
+
+// 回调开发者注册的handle
+func (h *P2SeverancePayCalculateStatusUpdateV2Handler) Handle(ctx context.Context, event interface{}) error {
+	return h.handler(ctx, event.(*P2SeverancePayCalculateStatusUpdateV2))
+}
+
+// 消息处理器定义
+type P2SeverancePayStatusUpdateV2Handler struct {
+	handler func(context.Context, *P2SeverancePayStatusUpdateV2) error
+}
+
+func NewP2SeverancePayStatusUpdateV2Handler(handler func(context.Context, *P2SeverancePayStatusUpdateV2) error) *P2SeverancePayStatusUpdateV2Handler {
+	h := &P2SeverancePayStatusUpdateV2Handler{handler: handler}
+	return h
+}
+
+// 返回事件的消息体的实例，用于反序列化用
+func (h *P2SeverancePayStatusUpdateV2Handler) Event() interface{} {
+	return &P2SeverancePayStatusUpdateV2{}
+}
+
+// 回调开发者注册的handle
+func (h *P2SeverancePayStatusUpdateV2Handler) Handle(ctx context.Context, event interface{}) error {
+	return h.handler(ctx, event.(*P2SeverancePayStatusUpdateV2))
 }
 
 // 消息处理器定义

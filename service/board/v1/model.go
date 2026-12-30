@@ -3723,6 +3723,56 @@ func (builder *TrapezoidBuilder) Build() *Trapezoid {
 	return req
 }
 
+type Whiteboard struct {
+	WhiteboardId *string `json:"whiteboard_id,omitempty"` // 画板的唯一标识符
+
+	Title *string `json:"title,omitempty"` // 画板的标题
+}
+
+type WhiteboardBuilder struct {
+	whiteboardId    string // 画板的唯一标识符
+	whiteboardIdSet bool
+
+	title    string // 画板的标题
+	titleSet bool
+}
+
+func NewWhiteboardBuilder() *WhiteboardBuilder {
+	builder := &WhiteboardBuilder{}
+	return builder
+}
+
+// 画板的唯一标识符
+//
+// 示例值：M1Ogbbg6dotkZCxN7flcxLS6nzd
+func (builder *WhiteboardBuilder) WhiteboardId(whiteboardId string) *WhiteboardBuilder {
+	builder.whiteboardId = whiteboardId
+	builder.whiteboardIdSet = true
+	return builder
+}
+
+// 画板的标题
+//
+// 示例值：画板标题
+func (builder *WhiteboardBuilder) Title(title string) *WhiteboardBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+func (builder *WhiteboardBuilder) Build() *Whiteboard {
+	req := &Whiteboard{}
+	if builder.whiteboardIdSet {
+		req.WhiteboardId = &builder.whiteboardId
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	return req
+}
+
 type WhiteboardNode struct {
 	Id *string `json:"id,omitempty"` // 节点 id，用于唯一标识此节点，不能重复，在创建父子节点、关联其它节点做标记使用
 
@@ -4390,9 +4440,14 @@ type UpdateThemeWhiteboardReq struct {
 	Body   *UpdateThemeWhiteboardReqBody `body:""`
 }
 
+type UpdateThemeWhiteboardRespData struct {
+	PreviousRevision *string `json:"previous_revision,omitempty"` // 本次更新写入前的画板版本号
+}
+
 type UpdateThemeWhiteboardResp struct {
 	*larkcore.ApiResp `json:"-"`
 	larkcore.CodeError
+	Data *UpdateThemeWhiteboardRespData `json:"data"` // 业务数据
 }
 
 func (resp *UpdateThemeWhiteboardResp) Success() bool {
@@ -4509,6 +4564,8 @@ type BatchDeleteWhiteboardNodeReq struct {
 
 type BatchDeleteWhiteboardNodeRespData struct {
 	ClientToken *string `json:"client_token,omitempty"` // 操作的唯一标识，更新请求中使用此值表示幂等的进行此次更新
+
+	PreviousRevision *string `json:"previous_revision,omitempty"` // 本次更新写入前的画板版本号
 }
 
 type BatchDeleteWhiteboardNodeResp struct {
@@ -4975,6 +5032,8 @@ type CreatePlantumlWhiteboardNodeRespData struct {
 	NodeId *string `json:"node_id,omitempty"` // 创建生成的plant uml节点id
 
 	Extra map[string][]string `json:"extra,omitempty"` // 额外的解析信息
+
+	PreviousRevision *string `json:"previous_revision,omitempty"` // 本次更新写入前的画板版本号
 }
 
 type CreatePlantumlWhiteboardNodeResp struct {

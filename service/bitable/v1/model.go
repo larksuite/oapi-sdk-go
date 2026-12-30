@@ -1762,7 +1762,7 @@ type AppTableFieldForList struct {
 
 	Property *AppTableFieldProperty `json:"property,omitempty"` // 字段属性，了解如何填写字段，参考[字段编辑指南](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/bitable-v1/app-table-field/guide)。
 
-	Description interface{} `json:"description,omitempty"` // 字段的描述。可能是数组或字符串类型。由请求参数 `text_field_as_array` 决定。
+	Description interface{} `json:"description,omitempty"` // 字段的描述。可能是数组或字符串类型。由请求参数 `text_field_as_array` 决定。 Union candidates: string. Caller supplies business discriminator fields.
 
 	IsPrimary *bool `json:"is_primary,omitempty"` // 是否是索引列
 
@@ -1783,7 +1783,7 @@ type AppTableFieldForListBuilder struct {
 	property    *AppTableFieldProperty // 字段属性，了解如何填写字段，参考[字段编辑指南](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/bitable-v1/app-table-field/guide)。
 	propertySet bool
 
-	description    interface{} // 字段的描述。可能是数组或字符串类型。由请求参数 `text_field_as_array` 决定。
+	description    interface{} // 字段的描述。可能是数组或字符串类型。由请求参数 `text_field_as_array` 决定。 Union candidates: string. Caller supplies business discriminator fields.
 	descriptionSet bool
 
 	isPrimary    bool // 是否是索引列
@@ -2981,7 +2981,7 @@ func (builder *AppTableFormPatchedFieldBuilder) Build() *AppTableFormPatchedFiel
 }
 
 type AppTableRecord struct {
-	Fields map[string]interface{} `json:"fields,omitempty"` // 记录字段
+	Fields map[string]interface{} `json:"fields,omitempty"` // 记录字段 Union candidates: string, int, int64, float, boolean, url, location, list, list, list, list. Caller supplies business discriminator fields.
 
 	RecordId *string `json:"record_id,omitempty"` // 记录Id
 
@@ -2999,7 +2999,7 @@ type AppTableRecord struct {
 }
 
 type AppTableRecordBuilder struct {
-	fields    map[string]interface{} // 记录字段
+	fields    map[string]interface{} // 记录字段 Union candidates: string, int, int64, float, boolean, url, location, list, list, list, list. Caller supplies business discriminator fields.
 	fieldsSet bool
 
 	recordId    string // 记录Id
@@ -5102,6 +5102,8 @@ type Head struct {
 	TenantId *string `json:"tenant_id,omitempty"` // 请求方的组织，在多租户业务中使用
 
 	AppId *string `json:"app_id,omitempty"` // 请求方的 appid
+
+	AuthType *string `json:"auth_type,omitempty"` // appid 对应的 AuthType，UAT/TAT
 }
 
 type HeadBuilder struct {
@@ -5110,6 +5112,9 @@ type HeadBuilder struct {
 
 	appId    string // 请求方的 appid
 	appIdSet bool
+
+	authType    string // appid 对应的 AuthType，UAT/TAT
+	authTypeSet bool
 }
 
 func NewHeadBuilder() *HeadBuilder {
@@ -5135,6 +5140,15 @@ func (builder *HeadBuilder) AppId(appId string) *HeadBuilder {
 	return builder
 }
 
+// appid 对应的 AuthType，UAT/TAT
+//
+// 示例值：
+func (builder *HeadBuilder) AuthType(authType string) *HeadBuilder {
+	builder.authType = authType
+	builder.authTypeSet = true
+	return builder
+}
+
 func (builder *HeadBuilder) Build() *Head {
 	req := &Head{}
 	if builder.tenantIdSet {
@@ -5143,6 +5157,10 @@ func (builder *HeadBuilder) Build() *Head {
 	}
 	if builder.appIdSet {
 		req.AppId = &builder.appId
+
+	}
+	if builder.authTypeSet {
+		req.AuthType = &builder.authType
 
 	}
 	return req

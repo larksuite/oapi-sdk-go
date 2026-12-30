@@ -182,8 +182,6 @@ func (b *bot) Countdown(ctx context.Context, req *CountdownBotReq, options ...la
 //
 // - 获取会议中的事件列表，包括参会人加入或离开、发言、聊天、共享等事件。调用前请根据鉴权身份完成准备：使用 user_access_token 时，授权用户需已在目标会议中，并通过[获取用户活跃会议列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/user_active_meeting)获取 meeting_id；使用 tenant_access_token 时，应用 Bot 需先通过[加入会议](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/vc-v1/bot/join)接口进入目标会议，并使用入会接口返回的 meeting_id。
 //
-// - 当前能力处于灰度开放阶段，暂未全量开放。如需申请开通或确认可用范围，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
-//
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=events&project=vc&resource=bot&version=v1
 //
 // - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/vcv1/events_bot.go
@@ -244,7 +242,7 @@ func (b *bot) Join(ctx context.Context, req *JoinBotReq, options ...larkcore.Req
 //
 // - 机器人可通过会议 ID 主动离开指定的视频会议。调用成功后，将返回该机器人对应的用户信息。
 //
-// - 会议 ID 来源：请使用[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。;;当前能力处于灰度开放阶段，暂未全量开放。如需申请开通或确认可用范围，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// - 会议 ID 来源：请使用[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口调用成功后返回的长数字 `meeting_id`，而不是 9 位会议号。
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=leave&project=vc&resource=bot&version=v1
 //
@@ -272,7 +270,7 @@ func (b *bot) Leave(ctx context.Context, req *LeaveBotReq, options ...larkcore.R
 //
 // - 向指定的视频会议发送会中消息。
 //
-// - 调用前提：机器人需已加入目标会议。请先调用[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口。;;当前能力处于灰度开放阶段，暂未全量开放。如需申请开通或确认可用范围，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// - 调用前提：机器人需已加入目标会议。请先调用[加入会议](https://open.feishu.cn/document/server-docs/vc-v1/bot/join)接口。
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=message&project=vc&resource=bot&version=v1
 //
@@ -299,8 +297,6 @@ func (b *bot) Message(ctx context.Context, req *MessageBotReq, options ...larkco
 // UserActiveMeeting 获取用户活跃会议列表
 //
 // - 查询指定用户当前正在参与的所有会议，返回该用户处于活跃状态的会议列表，包含会议号、会议 ID 及会议标题等核心信息。;;
-//
-// - 当前能力处于灰度开放阶段，暂未全量开放。如需申请开通或确认可用范围，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=user_active_meeting&project=vc&resource=bot&version=v1
 //
@@ -546,7 +542,7 @@ func (m *meeting) Get(ctx context.Context, req *GetMeetingReq, options ...larkco
 //
 // - 邀请参会人进入会议。
 //
-// - 发起邀请的操作者必须具有相应的权限（如果操作者为用户，则必须在会中），如果会议被锁定、或参会人数如果达到上限，则会邀请失败
+// - 发起邀请的操作者必须具有相应的权限并处于会中状态。发起批量邀请时，操作者还须为会议主持人或联席主持人；会议被锁定时，仅主持人可邀请；参会人数达到上限时，邀请失败。
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=invite&project=vc&resource=meeting&version=v1
 //
@@ -582,7 +578,7 @@ func (m *meeting) Kickout(ctx context.Context, req *KickoutMeetingReq, options .
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/vc/v1/meetings/:meeting_id/kickout"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, m.config, options...)
 	if err != nil {
 		return nil, err

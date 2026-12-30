@@ -1099,7 +1099,7 @@ func (f *file) Get(ctx context.Context, req *GetFileReq, options ...larkcore.Req
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/im/v1/files/:file_key"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, f.config, options...)
 	if err != nil {
 		return nil, err
@@ -1162,7 +1162,7 @@ func (i *image) Get(ctx context.Context, req *GetImageReq, options ...larkcore.R
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/im/v1/images/:image_key"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, i.config, options...)
 	if err != nil {
 		return nil, err
@@ -1336,7 +1336,7 @@ func (m *message) MergeForward(ctx context.Context, req *MergeForwardMessageReq,
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/im/v1/messages/merge_forward"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, m.config, options...)
 	if err != nil {
 		return nil, err
@@ -1506,7 +1506,7 @@ func (m *message) Update(ctx context.Context, req *UpdateMessageReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/im/v1/messages/:message_id"
 	apiReq.HttpMethod = http.MethodPut
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, m.config, options...)
 	if err != nil {
 		return nil, err
@@ -1726,7 +1726,7 @@ func (m *messageReaction) ListByIterator(ctx context.Context, req *ListMessageRe
 //
 // - 获取指定消息内包含的资源文件，包括音频、视频、图片和文件。成功调用后，返回二进制文件流下载文件。
 //
-// - ## 前提条件; ;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 机器人和待操作的消息需要在同一会话内。;;## 使用限制;- 仅支持下载 100 MB 以内的资源文件。;- 暂不支持获取表情包资源。;- 暂不支持获取合并转发消息中的子消息、卡片消息中的资源文件。如果请求时传入了合并转发消息或子消息的 ID、卡片消息 ID，则会返回错误码 234043。;- 不支持在当前接口内调整文件格式，你可以获取资源文件后，在本地自行调整。
+// - ## 前提条件; ;- 应用需要开启[机器人能力](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-enable-bot-ability)。;- 机器人和待操作的消息需要在同一会话内。;;## 使用限制;- 当 `type=file` 时，未使用 Range 分片下载仅支持下载小于 100 MB 的资源文件。对于 100 MB 及以上的文件，请在请求头中设置 `Range: bytes=<start>-<end>` 分片下载，并在本地合并；单次请求的分片大小不得超过 32 MB。;- 当 `type=image` 时，不支持 Range 分片下载，仅支持完整下载小于 100 MB 的图片资源。;- 暂不支持获取表情包资源。;- 不支持在当前接口内调整文件格式，你可以获取资源文件后，在本地自行调整。
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=im&resource=message.resource&version=v1
 //

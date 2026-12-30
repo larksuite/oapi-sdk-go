@@ -3141,7 +3141,7 @@ func (j *jobRequirement) Delete(ctx context.Context, req *DeleteJobRequirementRe
 
 // List 获取招聘需求列表
 //
-// - 获取招聘需求列表。若需要获取审批中的招聘需求，以及获取招聘需求的审批实时的状态，请使用「[获取招聘需求列表（新版）](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_v2)」
+// - 获取招聘需求列表。
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=job_requirement&version=v1
 //
@@ -5403,6 +5403,8 @@ func (w *websiteJobPost) SearchByIterator(ctx context.Context, req *SearchWebsit
 // Create 新建招聘官网用户
 //
 // - 注册指定招聘官网的用户，注册完成后，可通过[根据简历附件创建招聘官网投递任务](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/website-delivery/create_by_attachment)创建官网投递任务，或通过[新建招聘官网投递](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/website-delivery/create_by_resume)创建官网投递
+//
+// - 账号自动关联：;;- 对于已开通账号绑定功能的租户，通过本接口首次成功注册官网用户后，系统会根据注册时提供的手机号（mobile）及手机号对应的国家码（mobile_country_code），异步尝试关联当前租户下已有的有效手机号官网账号。此能力仅针对手机号账号；如需确认本租户是否已开通，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)并提供租户名称和租户 ID。;- 自动关联不会修改原手机号账号的登录认证归属。;- 注册成功不代表关联已完成；如需明确取得绑定结果，可调用[绑定招聘官网账号](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/account_binding/bind)接口。
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=hire&resource=website.site_user&version=v1
 //

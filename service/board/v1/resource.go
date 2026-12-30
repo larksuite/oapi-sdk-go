@@ -40,7 +40,7 @@ func (w *whiteboard) DownloadAsImage(ctx context.Context, req *DownloadAsImageWh
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/board/v1/whiteboards/:whiteboard_id/download_as_image"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, w.config, options...)
 	if err != nil {
 		return nil, err
@@ -124,7 +124,7 @@ func (w *whiteboardNode) BatchDelete(ctx context.Context, req *BatchDeleteWhiteb
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes/batch_delete"
 	apiReq.HttpMethod = http.MethodDelete
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, w.config, options...)
 	if err != nil {
 		return nil, err
@@ -150,7 +150,7 @@ func (w *whiteboardNode) Create(ctx context.Context, req *CreateWhiteboardNodeRe
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, w.config, options...)
 	if err != nil {
 		return nil, err
@@ -202,7 +202,7 @@ func (w *whiteboardNode) List(ctx context.Context, req *ListWhiteboardNodeReq, o
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, w.config, options...)
 	if err != nil {
 		return nil, err

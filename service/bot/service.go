@@ -4,15 +4,18 @@ package bot
 
 import (
 	"github.com/larksuite/oapi-sdk-go/v3/core"
+	v3 "github.com/larksuite/oapi-sdk-go/v3/service/bot/v3"
 	v4 "github.com/larksuite/oapi-sdk-go/v3/service/bot/v4"
 )
 
 type Service struct {
+	V3 *v3.V3
 	V4 *v4.V4
 }
 
 func NewService(config *larkcore.Config) *Service {
 	return &Service{
+		V3: v3.New(config),
 		V4: v4.New(config),
 	}
 }

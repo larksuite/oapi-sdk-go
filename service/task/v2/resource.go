@@ -81,7 +81,7 @@ func (a *attachment) Delete(ctx context.Context, req *DeleteAttachmentReq, optio
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/attachments/:attachment_guid"
 	apiReq.HttpMethod = http.MethodDelete
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
 	if err != nil {
 		return nil, err
@@ -109,7 +109,7 @@ func (a *attachment) Get(ctx context.Context, req *GetAttachmentReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/attachments/:attachment_guid"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
 	if err != nil {
 		return nil, err
@@ -137,7 +137,7 @@ func (a *attachment) List(ctx context.Context, req *ListAttachmentReq, options .
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/attachments"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
 	if err != nil {
 		return nil, err
@@ -174,7 +174,7 @@ func (a *attachment) Upload(ctx context.Context, req *UploadAttachmentReq, optio
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/attachments/upload"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
 	if err != nil {
 		return nil, err
@@ -202,7 +202,7 @@ func (c *comment) Create(ctx context.Context, req *CreateCommentReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/comments"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -230,7 +230,7 @@ func (c *comment) Delete(ctx context.Context, req *DeleteCommentReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/comments/:comment_id"
 	apiReq.HttpMethod = http.MethodDelete
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -258,7 +258,7 @@ func (c *comment) Get(ctx context.Context, req *GetCommentReq, options ...larkco
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/comments/:comment_id"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -286,7 +286,7 @@ func (c *comment) List(ctx context.Context, req *ListCommentReq, options ...lark
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/comments"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -322,7 +322,7 @@ func (c *comment) Patch(ctx context.Context, req *PatchCommentReq, options ...la
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/comments/:comment_id"
 	apiReq.HttpMethod = http.MethodPatch
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -350,7 +350,7 @@ func (c *customField) Add(ctx context.Context, req *AddCustomFieldReq, options .
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/custom_fields/:custom_field_guid/add"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -378,7 +378,7 @@ func (c *customField) Create(ctx context.Context, req *CreateCustomFieldReq, opt
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/custom_fields"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -406,7 +406,7 @@ func (c *customField) Get(ctx context.Context, req *GetCustomFieldReq, options .
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/custom_fields/:custom_field_guid"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -432,7 +432,7 @@ func (c *customField) List(ctx context.Context, req *ListCustomFieldReq, options
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/custom_fields"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -468,7 +468,7 @@ func (c *customField) Patch(ctx context.Context, req *PatchCustomFieldReq, optio
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/custom_fields/:custom_field_guid"
 	apiReq.HttpMethod = http.MethodPatch
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -496,7 +496,7 @@ func (c *customField) Remove(ctx context.Context, req *RemoveCustomFieldReq, opt
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/custom_fields/:custom_field_guid/remove"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -524,7 +524,7 @@ func (c *customFieldOption) Create(ctx context.Context, req *CreateCustomFieldOp
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/custom_fields/:custom_field_guid/options"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -552,7 +552,7 @@ func (c *customFieldOption) Patch(ctx context.Context, req *PatchCustomFieldOpti
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/custom_fields/:custom_field_guid/options/:option_guid"
 	apiReq.HttpMethod = http.MethodPatch
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -578,7 +578,7 @@ func (s *section) Create(ctx context.Context, req *CreateSectionReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/sections"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
 	if err != nil {
 		return nil, err
@@ -606,7 +606,7 @@ func (s *section) Delete(ctx context.Context, req *DeleteSectionReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/sections/:section_guid"
 	apiReq.HttpMethod = http.MethodDelete
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
 	if err != nil {
 		return nil, err
@@ -634,7 +634,7 @@ func (s *section) Get(ctx context.Context, req *GetSectionReq, options ...larkco
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/sections/:section_guid"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
 	if err != nil {
 		return nil, err
@@ -662,7 +662,7 @@ func (s *section) List(ctx context.Context, req *ListSectionReq, options ...lark
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/sections"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
 	if err != nil {
 		return nil, err
@@ -698,7 +698,7 @@ func (s *section) Patch(ctx context.Context, req *PatchSectionReq, options ...la
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/sections/:section_guid"
 	apiReq.HttpMethod = http.MethodPatch
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
 	if err != nil {
 		return nil, err
@@ -726,7 +726,7 @@ func (s *section) Tasks(ctx context.Context, req *TasksSectionReq, options ...la
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/sections/:section_guid/tasks"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
 	if err != nil {
 		return nil, err
@@ -762,7 +762,7 @@ func (t *task) AddDependencies(ctx context.Context, req *AddDependenciesTaskReq,
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/add_dependencies"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -790,7 +790,7 @@ func (t *task) AddMembers(ctx context.Context, req *AddMembersTaskReq, options .
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/add_members"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -818,7 +818,7 @@ func (t *task) AddReminders(ctx context.Context, req *AddRemindersTaskReq, optio
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/add_reminders"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -846,7 +846,7 @@ func (t *task) AddTasklist(ctx context.Context, req *AddTasklistTaskReq, options
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/add_tasklist"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -874,7 +874,7 @@ func (t *task) Create(ctx context.Context, req *CreateTaskReq, options ...larkco
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -902,7 +902,7 @@ func (t *task) Delete(ctx context.Context, req *DeleteTaskReq, options ...larkco
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid"
 	apiReq.HttpMethod = http.MethodDelete
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -930,7 +930,7 @@ func (t *task) Get(ctx context.Context, req *GetTaskReq, options ...larkcore.Req
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -992,7 +992,7 @@ func (t *task) Patch(ctx context.Context, req *PatchTaskReq, options ...larkcore
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid"
 	apiReq.HttpMethod = http.MethodPatch
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1020,7 +1020,7 @@ func (t *task) RemoveDependencies(ctx context.Context, req *RemoveDependenciesTa
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/remove_dependencies"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1048,7 +1048,7 @@ func (t *task) RemoveMembers(ctx context.Context, req *RemoveMembersTaskReq, opt
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/remove_members"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1076,7 +1076,7 @@ func (t *task) RemoveReminders(ctx context.Context, req *RemoveRemindersTaskReq,
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/remove_reminders"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1104,7 +1104,7 @@ func (t *task) RemoveTasklist(ctx context.Context, req *RemoveTasklistTaskReq, o
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/remove_tasklist"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1130,7 +1130,7 @@ func (t *task) Search(ctx context.Context, req *SearchTaskReq, options ...larkco
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/search"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1192,7 +1192,7 @@ func (t *task) Tasklists(ctx context.Context, req *TasklistsTaskReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/tasklists"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1220,7 +1220,7 @@ func (t *taskSubtask) Create(ctx context.Context, req *CreateTaskSubtaskReq, opt
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/subtasks"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1248,7 +1248,7 @@ func (t *taskSubtask) List(ctx context.Context, req *ListTaskSubtaskReq, options
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasks/:task_guid/subtasks"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1344,7 +1344,7 @@ func (t *tasklist) AddMembers(ctx context.Context, req *AddMembersTasklistReq, o
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid/add_members"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1370,7 +1370,7 @@ func (t *tasklist) Create(ctx context.Context, req *CreateTasklistReq, options .
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1398,7 +1398,7 @@ func (t *tasklist) Delete(ctx context.Context, req *DeleteTasklistReq, options .
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid"
 	apiReq.HttpMethod = http.MethodDelete
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1426,7 +1426,7 @@ func (t *tasklist) Get(ctx context.Context, req *GetTasklistReq, options ...lark
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1452,7 +1452,7 @@ func (t *tasklist) List(ctx context.Context, req *ListTasklistReq, options ...la
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1488,7 +1488,7 @@ func (t *tasklist) Patch(ctx context.Context, req *PatchTasklistReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid"
 	apiReq.HttpMethod = http.MethodPatch
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1516,7 +1516,7 @@ func (t *tasklist) RemoveMembers(ctx context.Context, req *RemoveMembersTasklist
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid/remove_members"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1542,7 +1542,7 @@ func (t *tasklist) Search(ctx context.Context, req *SearchTasklistReq, options .
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/search"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1578,7 +1578,7 @@ func (t *tasklist) Tasks(ctx context.Context, req *TasksTasklistReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid/tasks"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1606,7 +1606,7 @@ func (t *tasklistActivitySubscription) Create(ctx context.Context, req *CreateTa
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1634,7 +1634,7 @@ func (t *tasklistActivitySubscription) Delete(ctx context.Context, req *DeleteTa
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid"
 	apiReq.HttpMethod = http.MethodDelete
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1662,7 +1662,7 @@ func (t *tasklistActivitySubscription) Get(ctx context.Context, req *GetTasklist
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1690,7 +1690,7 @@ func (t *tasklistActivitySubscription) List(ctx context.Context, req *ListTaskli
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err
@@ -1718,7 +1718,7 @@ func (t *tasklistActivitySubscription) Patch(ctx context.Context, req *PatchTask
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid"
 	apiReq.HttpMethod = http.MethodPatch
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, t.config, options...)
 	if err != nil {
 		return nil, err

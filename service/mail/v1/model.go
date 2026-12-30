@@ -531,7 +531,7 @@ func NewAttachmentDownloadFailedReasonBuilder() *AttachmentDownloadFailedReasonB
 
 // 附件 ID
 //
-// 示例值：YQqYbQHoQoDqXjxWKhJbo8Gicjf
+// 示例值：ZQqYbQHoQoDqXjxWKhJbo8Gicjf
 func (builder *AttachmentDownloadFailedReasonBuilder) AttachmentId(attachmentId string) *AttachmentDownloadFailedReasonBuilder {
 	builder.attachmentId = attachmentId
 	builder.attachmentIdSet = true
@@ -759,6 +759,38 @@ func (builder *BlockedSenderBuilder) Build() *BlockedSender {
 	}
 	if builder.lastUpdatedTimeSet {
 		req.LastUpdatedTime = &builder.lastUpdatedTime
+
+	}
+	return req
+}
+
+type DefaultSender struct {
+	EmailAddress *string `json:"email_address,omitempty"` // 用户当前的默认发信地址。
+}
+
+type DefaultSenderBuilder struct {
+	emailAddress    string // 用户当前的默认发信地址。
+	emailAddressSet bool
+}
+
+func NewDefaultSenderBuilder() *DefaultSenderBuilder {
+	builder := &DefaultSenderBuilder{}
+	return builder
+}
+
+// 用户当前的默认发信地址。
+//
+// 示例值：alex.chen@example.com
+func (builder *DefaultSenderBuilder) EmailAddress(emailAddress string) *DefaultSenderBuilder {
+	builder.emailAddress = emailAddress
+	builder.emailAddressSet = true
+	return builder
+}
+
+func (builder *DefaultSenderBuilder) Build() *DefaultSender {
+	req := &DefaultSender{}
+	if builder.emailAddressSet {
+		req.EmailAddress = &builder.emailAddress
 
 	}
 	return req
@@ -1055,6 +1087,8 @@ type EmailInfo struct {
 	EmailType *string `json:"email_type,omitempty"` // 邮箱地址类型
 
 	Name *string `json:"name,omitempty"` // 邮箱名称
+
+	IsSelectableInLarkMailClient *bool `json:"is_selectable_in_lark_mail_client,omitempty"` // 是否可在 Lark 邮箱客户端写信时选作发件地址。该字段仅表示客户端配置状态，不影响 API 发信；本接口返回的所有地址均可通过 API 发信
 }
 
 type EmailInfoBuilder struct {
@@ -1066,6 +1100,9 @@ type EmailInfoBuilder struct {
 
 	name    string // 邮箱名称
 	nameSet bool
+
+	isSelectableInLarkMailClient    bool // 是否可在 Lark 邮箱客户端写信时选作发件地址。该字段仅表示客户端配置状态，不影响 API 发信；本接口返回的所有地址均可通过 API 发信
+	isSelectableInLarkMailClientSet bool
 }
 
 func NewEmailInfoBuilder() *EmailInfoBuilder {
@@ -1100,6 +1137,15 @@ func (builder *EmailInfoBuilder) Name(name string) *EmailInfoBuilder {
 	return builder
 }
 
+// 是否可在 Lark 邮箱客户端写信时选作发件地址。该字段仅表示客户端配置状态，不影响 API 发信；本接口返回的所有地址均可通过 API 发信
+//
+// 示例值：true
+func (builder *EmailInfoBuilder) IsSelectableInLarkMailClient(isSelectableInLarkMailClient bool) *EmailInfoBuilder {
+	builder.isSelectableInLarkMailClient = isSelectableInLarkMailClient
+	builder.isSelectableInLarkMailClientSet = true
+	return builder
+}
+
 func (builder *EmailInfoBuilder) Build() *EmailInfo {
 	req := &EmailInfo{}
 	if builder.emailAddressSet {
@@ -1112,6 +1158,10 @@ func (builder *EmailInfoBuilder) Build() *EmailInfo {
 	}
 	if builder.nameSet {
 		req.Name = &builder.name
+
+	}
+	if builder.isSelectableInLarkMailClientSet {
+		req.IsSelectableInLarkMailClient = &builder.isSelectableInLarkMailClient
 
 	}
 	return req
@@ -2045,6 +2095,38 @@ func (builder *MailGroupAsSenderPermissionMemberBuilder) Build() *MailGroupAsSen
 	return req
 }
 
+type MailHeader struct {
+	MessageId *string `json:"message_id,omitempty"` // EML Message-ID header
+}
+
+type MailHeaderBuilder struct {
+	messageId    string // EML Message-ID header
+	messageIdSet bool
+}
+
+func NewMailHeaderBuilder() *MailHeaderBuilder {
+	builder := &MailHeaderBuilder{}
+	return builder
+}
+
+// EML Message-ID header
+//
+// 示例值：<custom-message-id@example.com>
+func (builder *MailHeaderBuilder) MessageId(messageId string) *MailHeaderBuilder {
+	builder.messageId = messageId
+	builder.messageIdSet = true
+	return builder
+}
+
+func (builder *MailHeaderBuilder) Build() *MailHeader {
+	req := &MailHeader{}
+	if builder.messageIdSet {
+		req.MessageId = &builder.messageId
+
+	}
+	return req
+}
+
 type MailLog struct {
 	Timestamp *string `json:"timestamp,omitempty"` // 日志时间戳（毫秒）
 
@@ -2609,6 +2691,1342 @@ func (builder *MailLogSearchItemBuilder) Build() *MailLogSearchItem {
 	}
 	if builder.realSenderSet {
 		req.RealSender = &builder.realSender
+
+	}
+	return req
+}
+
+type MailMessageDeletedEventItem struct {
+	Message *MailMessageEventSnapshot `json:"message,omitempty"` // 删除前冻结的邮件快照
+
+	DeletionType *string `json:"deletion_type,omitempty"` // 邮件删除类型，RECALLED 表示邮件被撤回，PERMANENT_DELETE 表示邮件被永久删除
+}
+
+type MailMessageDeletedEventItemBuilder struct {
+	message    *MailMessageEventSnapshot // 删除前冻结的邮件快照
+	messageSet bool
+
+	deletionType    string // 邮件删除类型，RECALLED 表示邮件被撤回，PERMANENT_DELETE 表示邮件被永久删除
+	deletionTypeSet bool
+}
+
+func NewMailMessageDeletedEventItemBuilder() *MailMessageDeletedEventItemBuilder {
+	builder := &MailMessageDeletedEventItemBuilder{}
+	return builder
+}
+
+// 删除前冻结的邮件快照
+//
+// 示例值：
+func (builder *MailMessageDeletedEventItemBuilder) Message(message *MailMessageEventSnapshot) *MailMessageDeletedEventItemBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+// 邮件删除类型，RECALLED 表示邮件被撤回，PERMANENT_DELETE 表示邮件被永久删除
+//
+// 示例值：
+func (builder *MailMessageDeletedEventItemBuilder) DeletionType(deletionType string) *MailMessageDeletedEventItemBuilder {
+	builder.deletionType = deletionType
+	builder.deletionTypeSet = true
+	return builder
+}
+
+func (builder *MailMessageDeletedEventItemBuilder) Build() *MailMessageDeletedEventItem {
+	req := &MailMessageDeletedEventItem{}
+	if builder.messageSet {
+		req.Message = builder.message
+	}
+	if builder.deletionTypeSet {
+		req.DeletionType = &builder.deletionType
+
+	}
+	return req
+}
+
+type MailMessageEventAddress struct {
+	Name *string `json:"name,omitempty"` // 邮件地址展示名
+
+	MailAddress *string `json:"mail_address,omitempty"` // 邮件地址
+}
+
+type MailMessageEventAddressBuilder struct {
+	name    string // 邮件地址展示名
+	nameSet bool
+
+	mailAddress    string // 邮件地址
+	mailAddressSet bool
+}
+
+func NewMailMessageEventAddressBuilder() *MailMessageEventAddressBuilder {
+	builder := &MailMessageEventAddressBuilder{}
+	return builder
+}
+
+// 邮件地址展示名
+//
+// 示例值：Alice
+func (builder *MailMessageEventAddressBuilder) Name(name string) *MailMessageEventAddressBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 邮件地址
+//
+// 示例值：alice@example.com
+func (builder *MailMessageEventAddressBuilder) MailAddress(mailAddress string) *MailMessageEventAddressBuilder {
+	builder.mailAddress = mailAddress
+	builder.mailAddressSet = true
+	return builder
+}
+
+func (builder *MailMessageEventAddressBuilder) Build() *MailMessageEventAddress {
+	req := &MailMessageEventAddress{}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.mailAddressSet {
+		req.MailAddress = &builder.mailAddress
+
+	}
+	return req
+}
+
+type MailMessageEventAttachment struct {
+	Filename *string `json:"filename,omitempty"` // 附件文件名
+
+	Id *string `json:"id,omitempty"` // 附件唯一标识
+
+	AttachmentType *int `json:"attachment_type,omitempty"` // 附件类型
+
+	IsInline *bool `json:"is_inline,omitempty"` // 是否为内联附件
+
+	Cid *string `json:"cid,omitempty"` // 内联附件的 Content-ID
+}
+
+type MailMessageEventAttachmentBuilder struct {
+	filename    string // 附件文件名
+	filenameSet bool
+
+	id    string // 附件唯一标识
+	idSet bool
+
+	attachmentType    int // 附件类型
+	attachmentTypeSet bool
+
+	isInline    bool // 是否为内联附件
+	isInlineSet bool
+
+	cid    string // 内联附件的 Content-ID
+	cidSet bool
+}
+
+func NewMailMessageEventAttachmentBuilder() *MailMessageEventAttachmentBuilder {
+	builder := &MailMessageEventAttachmentBuilder{}
+	return builder
+}
+
+// 附件文件名
+//
+// 示例值：document.pdf
+func (builder *MailMessageEventAttachmentBuilder) Filename(filename string) *MailMessageEventAttachmentBuilder {
+	builder.filename = filename
+	builder.filenameSet = true
+	return builder
+}
+
+// 附件唯一标识
+//
+// 示例值：att_xxxxx
+func (builder *MailMessageEventAttachmentBuilder) Id(id string) *MailMessageEventAttachmentBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 附件类型
+//
+// 示例值：1
+func (builder *MailMessageEventAttachmentBuilder) AttachmentType(attachmentType int) *MailMessageEventAttachmentBuilder {
+	builder.attachmentType = attachmentType
+	builder.attachmentTypeSet = true
+	return builder
+}
+
+// 是否为内联附件
+//
+// 示例值：false
+func (builder *MailMessageEventAttachmentBuilder) IsInline(isInline bool) *MailMessageEventAttachmentBuilder {
+	builder.isInline = isInline
+	builder.isInlineSet = true
+	return builder
+}
+
+// 内联附件的 Content-ID
+//
+// 示例值：image001
+func (builder *MailMessageEventAttachmentBuilder) Cid(cid string) *MailMessageEventAttachmentBuilder {
+	builder.cid = cid
+	builder.cidSet = true
+	return builder
+}
+
+func (builder *MailMessageEventAttachmentBuilder) Build() *MailMessageEventAttachment {
+	req := &MailMessageEventAttachment{}
+	if builder.filenameSet {
+		req.Filename = &builder.filename
+
+	}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.attachmentTypeSet {
+		req.AttachmentType = &builder.attachmentType
+
+	}
+	if builder.isInlineSet {
+		req.IsInline = &builder.isInline
+
+	}
+	if builder.cidSet {
+		req.Cid = &builder.cid
+
+	}
+	return req
+}
+
+type MailMessageEventChange struct {
+	Field *string `json:"field,omitempty"` // 发生变化的字段
+
+	Op *string `json:"op,omitempty"` // 字段变化操作
+
+	Old *string `json:"old,omitempty"` // 变化前的字段值
+
+	New *string `json:"new,omitempty"` // 变化后的字段值
+
+	Values []string `json:"values,omitempty"` // 集合字段的变化值
+}
+
+type MailMessageEventChangeBuilder struct {
+	field    string // 发生变化的字段
+	fieldSet bool
+
+	op    string // 字段变化操作
+	opSet bool
+
+	old    string // 变化前的字段值
+	oldSet bool
+
+	new    string // 变化后的字段值
+	newSet bool
+
+	values    []string // 集合字段的变化值
+	valuesSet bool
+}
+
+func NewMailMessageEventChangeBuilder() *MailMessageEventChangeBuilder {
+	builder := &MailMessageEventChangeBuilder{}
+	return builder
+}
+
+// 发生变化的字段
+//
+// 示例值：folder_id
+func (builder *MailMessageEventChangeBuilder) Field(field string) *MailMessageEventChangeBuilder {
+	builder.field = field
+	builder.fieldSet = true
+	return builder
+}
+
+// 字段变化操作
+//
+// 示例值：replace
+func (builder *MailMessageEventChangeBuilder) Op(op string) *MailMessageEventChangeBuilder {
+	builder.op = op
+	builder.opSet = true
+	return builder
+}
+
+// 变化前的字段值
+//
+// 示例值：INBOX
+func (builder *MailMessageEventChangeBuilder) Old(old string) *MailMessageEventChangeBuilder {
+	builder.old = old
+	builder.oldSet = true
+	return builder
+}
+
+// 变化后的字段值
+//
+// 示例值：TRASH
+func (builder *MailMessageEventChangeBuilder) New(new string) *MailMessageEventChangeBuilder {
+	builder.new = new
+	builder.newSet = true
+	return builder
+}
+
+// 集合字段的变化值
+//
+// 示例值：
+func (builder *MailMessageEventChangeBuilder) Values(values []string) *MailMessageEventChangeBuilder {
+	builder.values = values
+	builder.valuesSet = true
+	return builder
+}
+
+func (builder *MailMessageEventChangeBuilder) Build() *MailMessageEventChange {
+	req := &MailMessageEventChange{}
+	if builder.fieldSet {
+		req.Field = &builder.field
+
+	}
+	if builder.opSet {
+		req.Op = &builder.op
+
+	}
+	if builder.oldSet {
+		req.Old = &builder.old
+
+	}
+	if builder.newSet {
+		req.New = &builder.new
+
+	}
+	if builder.valuesSet {
+		req.Values = builder.values
+	}
+	return req
+}
+
+type MailMessageEventMailbox struct {
+	EmailAddress *string `json:"email_address,omitempty"` // 邮箱地址
+
+	EmailType *string `json:"email_type,omitempty"` // 邮箱地址类型
+}
+
+type MailMessageEventMailboxBuilder struct {
+	emailAddress    string // 邮箱地址
+	emailAddressSet bool
+
+	emailType    string // 邮箱地址类型
+	emailTypeSet bool
+}
+
+func NewMailMessageEventMailboxBuilder() *MailMessageEventMailboxBuilder {
+	builder := &MailMessageEventMailboxBuilder{}
+	return builder
+}
+
+// 邮箱地址
+//
+// 示例值：abc@abc.com
+func (builder *MailMessageEventMailboxBuilder) EmailAddress(emailAddress string) *MailMessageEventMailboxBuilder {
+	builder.emailAddress = emailAddress
+	builder.emailAddressSet = true
+	return builder
+}
+
+// 邮箱地址类型
+//
+// 示例值：USER_PRIMARY
+func (builder *MailMessageEventMailboxBuilder) EmailType(emailType string) *MailMessageEventMailboxBuilder {
+	builder.emailType = emailType
+	builder.emailTypeSet = true
+	return builder
+}
+
+func (builder *MailMessageEventMailboxBuilder) Build() *MailMessageEventMailbox {
+	req := &MailMessageEventMailbox{}
+	if builder.emailAddressSet {
+		req.EmailAddress = &builder.emailAddress
+
+	}
+	if builder.emailTypeSet {
+		req.EmailType = &builder.emailType
+
+	}
+	return req
+}
+
+type MailMessageEventSecurityLevel struct {
+	IsRisk *bool `json:"is_risk,omitempty"` // 是否风险邮件
+
+	RiskBannerLevel *string `json:"risk_banner_level,omitempty"` // 风险邮件等级
+
+	RiskBannerReason *string `json:"risk_banner_reason,omitempty"` // 风险邮件原因
+
+	IsHeaderFromExternal *bool `json:"is_header_from_external,omitempty"` // 发件人是否外部邮件
+
+	ViaDomain *string `json:"via_domain,omitempty"` // 代发或伪造邮件展示SPF或DKIM域名
+
+	SpamBannerType *string `json:"spam_banner_type,omitempty"` // 垃圾邮件原因
+
+	SpamUserRuleId *string `json:"spam_user_rule_id,omitempty"` // 命中的收信规则ID
+
+	SpamBannerInfo *string `json:"spam_banner_info,omitempty"` // 命中用户黑名单的地址或域名信息
+}
+
+type MailMessageEventSecurityLevelBuilder struct {
+	isRisk    bool // 是否风险邮件
+	isRiskSet bool
+
+	riskBannerLevel    string // 风险邮件等级
+	riskBannerLevelSet bool
+
+	riskBannerReason    string // 风险邮件原因
+	riskBannerReasonSet bool
+
+	isHeaderFromExternal    bool // 发件人是否外部邮件
+	isHeaderFromExternalSet bool
+
+	viaDomain    string // 代发或伪造邮件展示SPF或DKIM域名
+	viaDomainSet bool
+
+	spamBannerType    string // 垃圾邮件原因
+	spamBannerTypeSet bool
+
+	spamUserRuleId    string // 命中的收信规则ID
+	spamUserRuleIdSet bool
+
+	spamBannerInfo    string // 命中用户黑名单的地址或域名信息
+	spamBannerInfoSet bool
+}
+
+func NewMailMessageEventSecurityLevelBuilder() *MailMessageEventSecurityLevelBuilder {
+	builder := &MailMessageEventSecurityLevelBuilder{}
+	return builder
+}
+
+// 是否风险邮件
+//
+// 示例值：
+func (builder *MailMessageEventSecurityLevelBuilder) IsRisk(isRisk bool) *MailMessageEventSecurityLevelBuilder {
+	builder.isRisk = isRisk
+	builder.isRiskSet = true
+	return builder
+}
+
+// 风险邮件等级
+//
+// 示例值：WARNING
+func (builder *MailMessageEventSecurityLevelBuilder) RiskBannerLevel(riskBannerLevel string) *MailMessageEventSecurityLevelBuilder {
+	builder.riskBannerLevel = riskBannerLevel
+	builder.riskBannerLevelSet = true
+	return builder
+}
+
+// 风险邮件原因
+//
+// 示例值：IMPERSONATE_DOMAIN
+func (builder *MailMessageEventSecurityLevelBuilder) RiskBannerReason(riskBannerReason string) *MailMessageEventSecurityLevelBuilder {
+	builder.riskBannerReason = riskBannerReason
+	builder.riskBannerReasonSet = true
+	return builder
+}
+
+// 发件人是否外部邮件
+//
+// 示例值：
+func (builder *MailMessageEventSecurityLevelBuilder) IsHeaderFromExternal(isHeaderFromExternal bool) *MailMessageEventSecurityLevelBuilder {
+	builder.isHeaderFromExternal = isHeaderFromExternal
+	builder.isHeaderFromExternalSet = true
+	return builder
+}
+
+// 代发或伪造邮件展示SPF或DKIM域名
+//
+// 示例值：larksuite.com
+func (builder *MailMessageEventSecurityLevelBuilder) ViaDomain(viaDomain string) *MailMessageEventSecurityLevelBuilder {
+	builder.viaDomain = viaDomain
+	builder.viaDomainSet = true
+	return builder
+}
+
+// 垃圾邮件原因
+//
+// 示例值：USER_REPORT
+func (builder *MailMessageEventSecurityLevelBuilder) SpamBannerType(spamBannerType string) *MailMessageEventSecurityLevelBuilder {
+	builder.spamBannerType = spamBannerType
+	builder.spamBannerTypeSet = true
+	return builder
+}
+
+// 命中的收信规则ID
+//
+// 示例值：7618365627924925388
+func (builder *MailMessageEventSecurityLevelBuilder) SpamUserRuleId(spamUserRuleId string) *MailMessageEventSecurityLevelBuilder {
+	builder.spamUserRuleId = spamUserRuleId
+	builder.spamUserRuleIdSet = true
+	return builder
+}
+
+// 命中用户黑名单的地址或域名信息
+//
+// 示例值：larksuite.com
+func (builder *MailMessageEventSecurityLevelBuilder) SpamBannerInfo(spamBannerInfo string) *MailMessageEventSecurityLevelBuilder {
+	builder.spamBannerInfo = spamBannerInfo
+	builder.spamBannerInfoSet = true
+	return builder
+}
+
+func (builder *MailMessageEventSecurityLevelBuilder) Build() *MailMessageEventSecurityLevel {
+	req := &MailMessageEventSecurityLevel{}
+	if builder.isRiskSet {
+		req.IsRisk = &builder.isRisk
+
+	}
+	if builder.riskBannerLevelSet {
+		req.RiskBannerLevel = &builder.riskBannerLevel
+
+	}
+	if builder.riskBannerReasonSet {
+		req.RiskBannerReason = &builder.riskBannerReason
+
+	}
+	if builder.isHeaderFromExternalSet {
+		req.IsHeaderFromExternal = &builder.isHeaderFromExternal
+
+	}
+	if builder.viaDomainSet {
+		req.ViaDomain = &builder.viaDomain
+
+	}
+	if builder.spamBannerTypeSet {
+		req.SpamBannerType = &builder.spamBannerType
+
+	}
+	if builder.spamUserRuleIdSet {
+		req.SpamUserRuleId = &builder.spamUserRuleId
+
+	}
+	if builder.spamBannerInfoSet {
+		req.SpamBannerInfo = &builder.spamBannerInfo
+
+	}
+	return req
+}
+
+type MailMessageEventSnapshot struct {
+	MessageId *string `json:"message_id,omitempty"` // 邮件唯一标识
+
+	ThreadId *string `json:"thread_id,omitempty"` // 邮件所属会话的唯一标识
+
+	FolderId *string `json:"folder_id,omitempty"` // 邮件所属文件夹的唯一标识
+
+	LabelIds []string `json:"label_ids,omitempty"` // 邮件标签唯一标识列表
+
+	InternalDate *string `json:"internal_date,omitempty"` // 邮件内部时间戳
+}
+
+type MailMessageEventSnapshotBuilder struct {
+	messageId    string // 邮件唯一标识
+	messageIdSet bool
+
+	threadId    string // 邮件所属会话的唯一标识
+	threadIdSet bool
+
+	folderId    string // 邮件所属文件夹的唯一标识
+	folderIdSet bool
+
+	labelIds    []string // 邮件标签唯一标识列表
+	labelIdsSet bool
+
+	internalDate    string // 邮件内部时间戳
+	internalDateSet bool
+}
+
+func NewMailMessageEventSnapshotBuilder() *MailMessageEventSnapshotBuilder {
+	builder := &MailMessageEventSnapshotBuilder{}
+	return builder
+}
+
+// 邮件唯一标识
+//
+// 示例值：msg_xxxxx
+func (builder *MailMessageEventSnapshotBuilder) MessageId(messageId string) *MailMessageEventSnapshotBuilder {
+	builder.messageId = messageId
+	builder.messageIdSet = true
+	return builder
+}
+
+// 邮件所属会话的唯一标识
+//
+// 示例值：thread_xxxxx
+func (builder *MailMessageEventSnapshotBuilder) ThreadId(threadId string) *MailMessageEventSnapshotBuilder {
+	builder.threadId = threadId
+	builder.threadIdSet = true
+	return builder
+}
+
+// 邮件所属文件夹的唯一标识
+//
+// 示例值：INBOX
+func (builder *MailMessageEventSnapshotBuilder) FolderId(folderId string) *MailMessageEventSnapshotBuilder {
+	builder.folderId = folderId
+	builder.folderIdSet = true
+	return builder
+}
+
+// 邮件标签唯一标识列表
+//
+// 示例值：
+func (builder *MailMessageEventSnapshotBuilder) LabelIds(labelIds []string) *MailMessageEventSnapshotBuilder {
+	builder.labelIds = labelIds
+	builder.labelIdsSet = true
+	return builder
+}
+
+// 邮件内部时间戳
+//
+// 示例值：1651234567890
+func (builder *MailMessageEventSnapshotBuilder) InternalDate(internalDate string) *MailMessageEventSnapshotBuilder {
+	builder.internalDate = internalDate
+	builder.internalDateSet = true
+	return builder
+}
+
+func (builder *MailMessageEventSnapshotBuilder) Build() *MailMessageEventSnapshot {
+	req := &MailMessageEventSnapshot{}
+	if builder.messageIdSet {
+		req.MessageId = &builder.messageId
+
+	}
+	if builder.threadIdSet {
+		req.ThreadId = &builder.threadId
+
+	}
+	if builder.folderIdSet {
+		req.FolderId = &builder.folderId
+
+	}
+	if builder.labelIdsSet {
+		req.LabelIds = builder.labelIds
+	}
+	if builder.internalDateSet {
+		req.InternalDate = &builder.internalDate
+
+	}
+	return req
+}
+
+type MailMessageModifiedEventItem struct {
+	Message *MailMessageEventSnapshot `json:"message,omitempty"` // 修改提交后的邮件快照
+
+	Changes []*MailMessageEventChange `json:"changes,omitempty"` // 邮件字段变化列表
+}
+
+type MailMessageModifiedEventItemBuilder struct {
+	message    *MailMessageEventSnapshot // 修改提交后的邮件快照
+	messageSet bool
+
+	changes    []*MailMessageEventChange // 邮件字段变化列表
+	changesSet bool
+}
+
+func NewMailMessageModifiedEventItemBuilder() *MailMessageModifiedEventItemBuilder {
+	builder := &MailMessageModifiedEventItemBuilder{}
+	return builder
+}
+
+// 修改提交后的邮件快照
+//
+// 示例值：
+func (builder *MailMessageModifiedEventItemBuilder) Message(message *MailMessageEventSnapshot) *MailMessageModifiedEventItemBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+// 邮件字段变化列表
+//
+// 示例值：
+func (builder *MailMessageModifiedEventItemBuilder) Changes(changes []*MailMessageEventChange) *MailMessageModifiedEventItemBuilder {
+	builder.changes = changes
+	builder.changesSet = true
+	return builder
+}
+
+func (builder *MailMessageModifiedEventItemBuilder) Build() *MailMessageModifiedEventItem {
+	req := &MailMessageModifiedEventItem{}
+	if builder.messageSet {
+		req.Message = builder.message
+	}
+	if builder.changesSet {
+		req.Changes = builder.changes
+	}
+	return req
+}
+
+type MailMessageReceivedEventItem struct {
+	Message *MailMessageReceivedEventSnapshot `json:"message,omitempty"` // 收信提交后的邮件快照
+}
+
+type MailMessageReceivedEventItemBuilder struct {
+	message    *MailMessageReceivedEventSnapshot // 收信提交后的邮件快照
+	messageSet bool
+}
+
+func NewMailMessageReceivedEventItemBuilder() *MailMessageReceivedEventItemBuilder {
+	builder := &MailMessageReceivedEventItemBuilder{}
+	return builder
+}
+
+// 收信提交后的邮件快照
+//
+// 示例值：
+func (builder *MailMessageReceivedEventItemBuilder) Message(message *MailMessageReceivedEventSnapshot) *MailMessageReceivedEventItemBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+func (builder *MailMessageReceivedEventItemBuilder) Build() *MailMessageReceivedEventItem {
+	req := &MailMessageReceivedEventItem{}
+	if builder.messageSet {
+		req.Message = builder.message
+	}
+	return req
+}
+
+type MailMessageReceivedEventSnapshot struct {
+	MessageId *string `json:"message_id,omitempty"` // 邮件唯一标识
+
+	ThreadId *string `json:"thread_id,omitempty"` // 邮件所属会话的唯一标识
+
+	SmtpMessageId *string `json:"smtp_message_id,omitempty"` // SMTP Message-ID
+
+	FolderId *string `json:"folder_id,omitempty"` // 邮件所属文件夹的唯一标识
+
+	LabelIds []string `json:"label_ids,omitempty"` // 邮件标签唯一标识列表
+
+	InternalDate *string `json:"internal_date,omitempty"` // 邮件内部时间戳
+
+	HeadFrom *MailMessageEventAddress `json:"head_from,omitempty"` // 发件人地址
+
+	To []*MailMessageEventAddress `json:"to,omitempty"` // 收件人地址列表
+
+	Cc []*MailMessageEventAddress `json:"cc,omitempty"` // 抄送人地址列表
+
+	Bcc []*MailMessageEventAddress `json:"bcc,omitempty"` // 密送人地址列表
+
+	ReplyTo *string `json:"reply_to,omitempty"` // Reply-To 邮件头
+
+	Subject *string `json:"subject,omitempty"` // 邮件主题
+
+	BodyPreview *string `json:"body_preview,omitempty"` // 邮件正文摘要
+
+	Attachments []*MailMessageEventAttachment `json:"attachments,omitempty"` // 附件列表
+
+	InReplyTo *string `json:"in_reply_to,omitempty"` // In-Reply-To 邮件头
+
+	PriorityType *int `json:"priority_type,omitempty"` // 邮件优先级类型
+
+	SecurityLevel *MailMessageEventSecurityLevel `json:"security_level,omitempty"` // 邮件安全等级信息
+}
+
+type MailMessageReceivedEventSnapshotBuilder struct {
+	messageId    string // 邮件唯一标识
+	messageIdSet bool
+
+	threadId    string // 邮件所属会话的唯一标识
+	threadIdSet bool
+
+	smtpMessageId    string // SMTP Message-ID
+	smtpMessageIdSet bool
+
+	folderId    string // 邮件所属文件夹的唯一标识
+	folderIdSet bool
+
+	labelIds    []string // 邮件标签唯一标识列表
+	labelIdsSet bool
+
+	internalDate    string // 邮件内部时间戳
+	internalDateSet bool
+
+	headFrom    *MailMessageEventAddress // 发件人地址
+	headFromSet bool
+
+	to    []*MailMessageEventAddress // 收件人地址列表
+	toSet bool
+
+	cc    []*MailMessageEventAddress // 抄送人地址列表
+	ccSet bool
+
+	bcc    []*MailMessageEventAddress // 密送人地址列表
+	bccSet bool
+
+	replyTo    string // Reply-To 邮件头
+	replyToSet bool
+
+	subject    string // 邮件主题
+	subjectSet bool
+
+	bodyPreview    string // 邮件正文摘要
+	bodyPreviewSet bool
+
+	attachments    []*MailMessageEventAttachment // 附件列表
+	attachmentsSet bool
+
+	inReplyTo    string // In-Reply-To 邮件头
+	inReplyToSet bool
+
+	priorityType    int // 邮件优先级类型
+	priorityTypeSet bool
+
+	securityLevel    *MailMessageEventSecurityLevel // 邮件安全等级信息
+	securityLevelSet bool
+}
+
+func NewMailMessageReceivedEventSnapshotBuilder() *MailMessageReceivedEventSnapshotBuilder {
+	builder := &MailMessageReceivedEventSnapshotBuilder{}
+	return builder
+}
+
+// 邮件唯一标识
+//
+// 示例值：msg_xxxxx
+func (builder *MailMessageReceivedEventSnapshotBuilder) MessageId(messageId string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.messageId = messageId
+	builder.messageIdSet = true
+	return builder
+}
+
+// 邮件所属会话的唯一标识
+//
+// 示例值：thread_xxxxx
+func (builder *MailMessageReceivedEventSnapshotBuilder) ThreadId(threadId string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.threadId = threadId
+	builder.threadIdSet = true
+	return builder
+}
+
+// SMTP Message-ID
+//
+// 示例值：message@example.com
+func (builder *MailMessageReceivedEventSnapshotBuilder) SmtpMessageId(smtpMessageId string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.smtpMessageId = smtpMessageId
+	builder.smtpMessageIdSet = true
+	return builder
+}
+
+// 邮件所属文件夹的唯一标识
+//
+// 示例值：INBOX
+func (builder *MailMessageReceivedEventSnapshotBuilder) FolderId(folderId string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.folderId = folderId
+	builder.folderIdSet = true
+	return builder
+}
+
+// 邮件标签唯一标识列表
+//
+// 示例值：
+func (builder *MailMessageReceivedEventSnapshotBuilder) LabelIds(labelIds []string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.labelIds = labelIds
+	builder.labelIdsSet = true
+	return builder
+}
+
+// 邮件内部时间戳
+//
+// 示例值：1651234567890
+func (builder *MailMessageReceivedEventSnapshotBuilder) InternalDate(internalDate string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.internalDate = internalDate
+	builder.internalDateSet = true
+	return builder
+}
+
+// 发件人地址
+//
+// 示例值：
+func (builder *MailMessageReceivedEventSnapshotBuilder) HeadFrom(headFrom *MailMessageEventAddress) *MailMessageReceivedEventSnapshotBuilder {
+	builder.headFrom = headFrom
+	builder.headFromSet = true
+	return builder
+}
+
+// 收件人地址列表
+//
+// 示例值：
+func (builder *MailMessageReceivedEventSnapshotBuilder) To(to []*MailMessageEventAddress) *MailMessageReceivedEventSnapshotBuilder {
+	builder.to = to
+	builder.toSet = true
+	return builder
+}
+
+// 抄送人地址列表
+//
+// 示例值：
+func (builder *MailMessageReceivedEventSnapshotBuilder) Cc(cc []*MailMessageEventAddress) *MailMessageReceivedEventSnapshotBuilder {
+	builder.cc = cc
+	builder.ccSet = true
+	return builder
+}
+
+// 密送人地址列表
+//
+// 示例值：
+func (builder *MailMessageReceivedEventSnapshotBuilder) Bcc(bcc []*MailMessageEventAddress) *MailMessageReceivedEventSnapshotBuilder {
+	builder.bcc = bcc
+	builder.bccSet = true
+	return builder
+}
+
+// Reply-To 邮件头
+//
+// 示例值：reply@example.com
+func (builder *MailMessageReceivedEventSnapshotBuilder) ReplyTo(replyTo string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.replyTo = replyTo
+	builder.replyToSet = true
+	return builder
+}
+
+// 邮件主题
+//
+// 示例值：Meeting reminder
+func (builder *MailMessageReceivedEventSnapshotBuilder) Subject(subject string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.subject = subject
+	builder.subjectSet = true
+	return builder
+}
+
+// 邮件正文摘要
+//
+// 示例值：This is a message preview.
+func (builder *MailMessageReceivedEventSnapshotBuilder) BodyPreview(bodyPreview string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.bodyPreview = bodyPreview
+	builder.bodyPreviewSet = true
+	return builder
+}
+
+// 附件列表
+//
+// 示例值：
+func (builder *MailMessageReceivedEventSnapshotBuilder) Attachments(attachments []*MailMessageEventAttachment) *MailMessageReceivedEventSnapshotBuilder {
+	builder.attachments = attachments
+	builder.attachmentsSet = true
+	return builder
+}
+
+// In-Reply-To 邮件头
+//
+// 示例值：parent@example.com
+func (builder *MailMessageReceivedEventSnapshotBuilder) InReplyTo(inReplyTo string) *MailMessageReceivedEventSnapshotBuilder {
+	builder.inReplyTo = inReplyTo
+	builder.inReplyToSet = true
+	return builder
+}
+
+// 邮件优先级类型
+//
+// 示例值：3
+func (builder *MailMessageReceivedEventSnapshotBuilder) PriorityType(priorityType int) *MailMessageReceivedEventSnapshotBuilder {
+	builder.priorityType = priorityType
+	builder.priorityTypeSet = true
+	return builder
+}
+
+// 邮件安全等级信息
+//
+// 示例值：
+func (builder *MailMessageReceivedEventSnapshotBuilder) SecurityLevel(securityLevel *MailMessageEventSecurityLevel) *MailMessageReceivedEventSnapshotBuilder {
+	builder.securityLevel = securityLevel
+	builder.securityLevelSet = true
+	return builder
+}
+
+func (builder *MailMessageReceivedEventSnapshotBuilder) Build() *MailMessageReceivedEventSnapshot {
+	req := &MailMessageReceivedEventSnapshot{}
+	if builder.messageIdSet {
+		req.MessageId = &builder.messageId
+
+	}
+	if builder.threadIdSet {
+		req.ThreadId = &builder.threadId
+
+	}
+	if builder.smtpMessageIdSet {
+		req.SmtpMessageId = &builder.smtpMessageId
+
+	}
+	if builder.folderIdSet {
+		req.FolderId = &builder.folderId
+
+	}
+	if builder.labelIdsSet {
+		req.LabelIds = builder.labelIds
+	}
+	if builder.internalDateSet {
+		req.InternalDate = &builder.internalDate
+
+	}
+	if builder.headFromSet {
+		req.HeadFrom = builder.headFrom
+	}
+	if builder.toSet {
+		req.To = builder.to
+	}
+	if builder.ccSet {
+		req.Cc = builder.cc
+	}
+	if builder.bccSet {
+		req.Bcc = builder.bcc
+	}
+	if builder.replyToSet {
+		req.ReplyTo = &builder.replyTo
+
+	}
+	if builder.subjectSet {
+		req.Subject = &builder.subject
+
+	}
+	if builder.bodyPreviewSet {
+		req.BodyPreview = &builder.bodyPreview
+
+	}
+	if builder.attachmentsSet {
+		req.Attachments = builder.attachments
+	}
+	if builder.inReplyToSet {
+		req.InReplyTo = &builder.inReplyTo
+
+	}
+	if builder.priorityTypeSet {
+		req.PriorityType = &builder.priorityType
+
+	}
+	if builder.securityLevelSet {
+		req.SecurityLevel = builder.securityLevel
+	}
+	return req
+}
+
+type MailMessageSentEventItem struct {
+	Message *MailMessageSentEventSnapshot `json:"message,omitempty"` // 发送成功后的邮件快照
+}
+
+type MailMessageSentEventItemBuilder struct {
+	message    *MailMessageSentEventSnapshot // 发送成功后的邮件快照
+	messageSet bool
+}
+
+func NewMailMessageSentEventItemBuilder() *MailMessageSentEventItemBuilder {
+	builder := &MailMessageSentEventItemBuilder{}
+	return builder
+}
+
+// 发送成功后的邮件快照
+//
+// 示例值：
+func (builder *MailMessageSentEventItemBuilder) Message(message *MailMessageSentEventSnapshot) *MailMessageSentEventItemBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+func (builder *MailMessageSentEventItemBuilder) Build() *MailMessageSentEventItem {
+	req := &MailMessageSentEventItem{}
+	if builder.messageSet {
+		req.Message = builder.message
+	}
+	return req
+}
+
+type MailMessageSentEventSnapshot struct {
+	MessageId *string `json:"message_id,omitempty"` // 邮件唯一标识
+
+	ThreadId *string `json:"thread_id,omitempty"` // 邮件所属会话的唯一标识
+
+	SmtpMessageId *string `json:"smtp_message_id,omitempty"` // SMTP Message-ID
+
+	FolderId *string `json:"folder_id,omitempty"` // 邮件所属文件夹的唯一标识
+
+	LabelIds []string `json:"label_ids,omitempty"` // 邮件标签唯一标识列表
+
+	InternalDate *string `json:"internal_date,omitempty"` // 邮件内部时间戳
+
+	HeadFrom *MailMessageEventAddress `json:"head_from,omitempty"` // 发件人地址
+
+	To []*MailMessageEventAddress `json:"to,omitempty"` // 收件人地址列表
+
+	Cc []*MailMessageEventAddress `json:"cc,omitempty"` // 抄送人地址列表
+
+	Bcc []*MailMessageEventAddress `json:"bcc,omitempty"` // 密送人地址列表；公共或共享邮箱场景下，有邮箱资源权限的订阅用户可见
+
+	ReplyTo *string `json:"reply_to,omitempty"` // Reply-To 邮件头
+
+	Subject *string `json:"subject,omitempty"` // 邮件主题
+
+	BodyPreview *string `json:"body_preview,omitempty"` // 邮件正文摘要
+
+	Attachments []*MailMessageEventAttachment `json:"attachments,omitempty"` // 附件列表
+
+	InReplyTo *string `json:"in_reply_to,omitempty"` // In-Reply-To 邮件头
+
+	PriorityType *int `json:"priority_type,omitempty"` // 邮件优先级类型
+}
+
+type MailMessageSentEventSnapshotBuilder struct {
+	messageId    string // 邮件唯一标识
+	messageIdSet bool
+
+	threadId    string // 邮件所属会话的唯一标识
+	threadIdSet bool
+
+	smtpMessageId    string // SMTP Message-ID
+	smtpMessageIdSet bool
+
+	folderId    string // 邮件所属文件夹的唯一标识
+	folderIdSet bool
+
+	labelIds    []string // 邮件标签唯一标识列表
+	labelIdsSet bool
+
+	internalDate    string // 邮件内部时间戳
+	internalDateSet bool
+
+	headFrom    *MailMessageEventAddress // 发件人地址
+	headFromSet bool
+
+	to    []*MailMessageEventAddress // 收件人地址列表
+	toSet bool
+
+	cc    []*MailMessageEventAddress // 抄送人地址列表
+	ccSet bool
+
+	bcc    []*MailMessageEventAddress // 密送人地址列表；公共或共享邮箱场景下，有邮箱资源权限的订阅用户可见
+	bccSet bool
+
+	replyTo    string // Reply-To 邮件头
+	replyToSet bool
+
+	subject    string // 邮件主题
+	subjectSet bool
+
+	bodyPreview    string // 邮件正文摘要
+	bodyPreviewSet bool
+
+	attachments    []*MailMessageEventAttachment // 附件列表
+	attachmentsSet bool
+
+	inReplyTo    string // In-Reply-To 邮件头
+	inReplyToSet bool
+
+	priorityType    int // 邮件优先级类型
+	priorityTypeSet bool
+}
+
+func NewMailMessageSentEventSnapshotBuilder() *MailMessageSentEventSnapshotBuilder {
+	builder := &MailMessageSentEventSnapshotBuilder{}
+	return builder
+}
+
+// 邮件唯一标识
+//
+// 示例值：msg_xxxxx
+func (builder *MailMessageSentEventSnapshotBuilder) MessageId(messageId string) *MailMessageSentEventSnapshotBuilder {
+	builder.messageId = messageId
+	builder.messageIdSet = true
+	return builder
+}
+
+// 邮件所属会话的唯一标识
+//
+// 示例值：thread_xxxxx
+func (builder *MailMessageSentEventSnapshotBuilder) ThreadId(threadId string) *MailMessageSentEventSnapshotBuilder {
+	builder.threadId = threadId
+	builder.threadIdSet = true
+	return builder
+}
+
+// SMTP Message-ID
+//
+// 示例值：message@example.com
+func (builder *MailMessageSentEventSnapshotBuilder) SmtpMessageId(smtpMessageId string) *MailMessageSentEventSnapshotBuilder {
+	builder.smtpMessageId = smtpMessageId
+	builder.smtpMessageIdSet = true
+	return builder
+}
+
+// 邮件所属文件夹的唯一标识
+//
+// 示例值：SENT
+func (builder *MailMessageSentEventSnapshotBuilder) FolderId(folderId string) *MailMessageSentEventSnapshotBuilder {
+	builder.folderId = folderId
+	builder.folderIdSet = true
+	return builder
+}
+
+// 邮件标签唯一标识列表
+//
+// 示例值：
+func (builder *MailMessageSentEventSnapshotBuilder) LabelIds(labelIds []string) *MailMessageSentEventSnapshotBuilder {
+	builder.labelIds = labelIds
+	builder.labelIdsSet = true
+	return builder
+}
+
+// 邮件内部时间戳
+//
+// 示例值：1651234567890
+func (builder *MailMessageSentEventSnapshotBuilder) InternalDate(internalDate string) *MailMessageSentEventSnapshotBuilder {
+	builder.internalDate = internalDate
+	builder.internalDateSet = true
+	return builder
+}
+
+// 发件人地址
+//
+// 示例值：
+func (builder *MailMessageSentEventSnapshotBuilder) HeadFrom(headFrom *MailMessageEventAddress) *MailMessageSentEventSnapshotBuilder {
+	builder.headFrom = headFrom
+	builder.headFromSet = true
+	return builder
+}
+
+// 收件人地址列表
+//
+// 示例值：
+func (builder *MailMessageSentEventSnapshotBuilder) To(to []*MailMessageEventAddress) *MailMessageSentEventSnapshotBuilder {
+	builder.to = to
+	builder.toSet = true
+	return builder
+}
+
+// 抄送人地址列表
+//
+// 示例值：
+func (builder *MailMessageSentEventSnapshotBuilder) Cc(cc []*MailMessageEventAddress) *MailMessageSentEventSnapshotBuilder {
+	builder.cc = cc
+	builder.ccSet = true
+	return builder
+}
+
+// 密送人地址列表；公共或共享邮箱场景下，有邮箱资源权限的订阅用户可见
+//
+// 示例值：
+func (builder *MailMessageSentEventSnapshotBuilder) Bcc(bcc []*MailMessageEventAddress) *MailMessageSentEventSnapshotBuilder {
+	builder.bcc = bcc
+	builder.bccSet = true
+	return builder
+}
+
+// Reply-To 邮件头
+//
+// 示例值：reply@example.com
+func (builder *MailMessageSentEventSnapshotBuilder) ReplyTo(replyTo string) *MailMessageSentEventSnapshotBuilder {
+	builder.replyTo = replyTo
+	builder.replyToSet = true
+	return builder
+}
+
+// 邮件主题
+//
+// 示例值：Meeting reminder
+func (builder *MailMessageSentEventSnapshotBuilder) Subject(subject string) *MailMessageSentEventSnapshotBuilder {
+	builder.subject = subject
+	builder.subjectSet = true
+	return builder
+}
+
+// 邮件正文摘要
+//
+// 示例值：This is a message preview.
+func (builder *MailMessageSentEventSnapshotBuilder) BodyPreview(bodyPreview string) *MailMessageSentEventSnapshotBuilder {
+	builder.bodyPreview = bodyPreview
+	builder.bodyPreviewSet = true
+	return builder
+}
+
+// 附件列表
+//
+// 示例值：
+func (builder *MailMessageSentEventSnapshotBuilder) Attachments(attachments []*MailMessageEventAttachment) *MailMessageSentEventSnapshotBuilder {
+	builder.attachments = attachments
+	builder.attachmentsSet = true
+	return builder
+}
+
+// In-Reply-To 邮件头
+//
+// 示例值：parent@example.com
+func (builder *MailMessageSentEventSnapshotBuilder) InReplyTo(inReplyTo string) *MailMessageSentEventSnapshotBuilder {
+	builder.inReplyTo = inReplyTo
+	builder.inReplyToSet = true
+	return builder
+}
+
+// 邮件优先级类型
+//
+// 示例值：3
+func (builder *MailMessageSentEventSnapshotBuilder) PriorityType(priorityType int) *MailMessageSentEventSnapshotBuilder {
+	builder.priorityType = priorityType
+	builder.priorityTypeSet = true
+	return builder
+}
+
+func (builder *MailMessageSentEventSnapshotBuilder) Build() *MailMessageSentEventSnapshot {
+	req := &MailMessageSentEventSnapshot{}
+	if builder.messageIdSet {
+		req.MessageId = &builder.messageId
+
+	}
+	if builder.threadIdSet {
+		req.ThreadId = &builder.threadId
+
+	}
+	if builder.smtpMessageIdSet {
+		req.SmtpMessageId = &builder.smtpMessageId
+
+	}
+	if builder.folderIdSet {
+		req.FolderId = &builder.folderId
+
+	}
+	if builder.labelIdsSet {
+		req.LabelIds = builder.labelIds
+	}
+	if builder.internalDateSet {
+		req.InternalDate = &builder.internalDate
+
+	}
+	if builder.headFromSet {
+		req.HeadFrom = builder.headFrom
+	}
+	if builder.toSet {
+		req.To = builder.to
+	}
+	if builder.ccSet {
+		req.Cc = builder.cc
+	}
+	if builder.bccSet {
+		req.Bcc = builder.bcc
+	}
+	if builder.replyToSet {
+		req.ReplyTo = &builder.replyTo
+
+	}
+	if builder.subjectSet {
+		req.Subject = &builder.subject
+
+	}
+	if builder.bodyPreviewSet {
+		req.BodyPreview = &builder.bodyPreview
+
+	}
+	if builder.attachmentsSet {
+		req.Attachments = builder.attachments
+	}
+	if builder.inReplyToSet {
+		req.InReplyTo = &builder.inReplyTo
+
+	}
+	if builder.priorityTypeSet {
+		req.PriorityType = &builder.priorityType
 
 	}
 	return req
@@ -3572,6 +4990,8 @@ type MailSearchFilter struct {
 	IsUnread *bool `json:"is_unread,omitempty"` // 是否只筛选未读邮件，默认为**否**
 
 	CreateTime *TimeRange `json:"create_time,omitempty"` // 邮件接收时间范围筛选，只返回在所选时间范围内的邮件。使用该筛选条件时，需同时传入开始时间（start_time）和截止时间（end_time）；一次搜索请求的时间范围不要超过 1 年。
+
+	IncludeAppLink *bool `json:"include_app_link,omitempty"` // 返回体中是否包含AppLink
 }
 
 type MailSearchFilterBuilder struct {
@@ -3604,6 +5024,9 @@ type MailSearchFilterBuilder struct {
 
 	createTime    *TimeRange // 邮件接收时间范围筛选，只返回在所选时间范围内的邮件。使用该筛选条件时，需同时传入开始时间（start_time）和截止时间（end_time）；一次搜索请求的时间范围不要超过 1 年。
 	createTimeSet bool
+
+	includeAppLink    bool // 返回体中是否包含AppLink
+	includeAppLinkSet bool
 }
 
 func NewMailSearchFilterBuilder() *MailSearchFilterBuilder {
@@ -3701,6 +5124,15 @@ func (builder *MailSearchFilterBuilder) CreateTime(createTime *TimeRange) *MailS
 	return builder
 }
 
+// 返回体中是否包含AppLink
+//
+// 示例值：true
+func (builder *MailSearchFilterBuilder) IncludeAppLink(includeAppLink bool) *MailSearchFilterBuilder {
+	builder.includeAppLink = includeAppLink
+	builder.includeAppLinkSet = true
+	return builder
+}
+
 func (builder *MailSearchFilterBuilder) Build() *MailSearchFilter {
 	req := &MailSearchFilter{}
 	if builder.fromSet {
@@ -3735,6 +5167,10 @@ func (builder *MailSearchFilterBuilder) Build() *MailSearchFilter {
 	}
 	if builder.createTimeSet {
 		req.CreateTime = builder.createTime
+	}
+	if builder.includeAppLinkSet {
+		req.IncludeAppLink = &builder.includeAppLink
+
 	}
 	return req
 }
@@ -3816,6 +5252,8 @@ type MailSearchMeta struct {
 	MessageBizId *string `json:"message_biz_id,omitempty"` // 邮件唯一标识
 
 	From *MailAddress `json:"from,omitempty"` // 邮件发件人
+
+	AppLink *string `json:"app_link,omitempty"` // 邮件链接
 }
 
 type MailSearchMetaBuilder struct {
@@ -3833,6 +5271,9 @@ type MailSearchMetaBuilder struct {
 
 	from    *MailAddress // 邮件发件人
 	fromSet bool
+
+	appLink    string // 邮件链接
+	appLinkSet bool
 }
 
 func NewMailSearchMetaBuilder() *MailSearchMetaBuilder {
@@ -3885,6 +5326,15 @@ func (builder *MailSearchMetaBuilder) From(from *MailAddress) *MailSearchMetaBui
 	return builder
 }
 
+// 邮件链接
+//
+// 示例值：https://applink.xxx
+func (builder *MailSearchMetaBuilder) AppLink(appLink string) *MailSearchMetaBuilder {
+	builder.appLink = appLink
+	builder.appLinkSet = true
+	return builder
+}
+
 func (builder *MailSearchMetaBuilder) Build() *MailSearchMeta {
 	req := &MailSearchMeta{}
 	if builder.titleSet {
@@ -3905,6 +5355,10 @@ func (builder *MailSearchMetaBuilder) Build() *MailSearchMeta {
 	}
 	if builder.fromSet {
 		req.From = builder.from
+	}
+	if builder.appLinkSet {
+		req.AppLink = &builder.appLink
+
 	}
 	return req
 }
@@ -4353,6 +5807,8 @@ type Message struct {
 	References *string `json:"references,omitempty"` // References邮件头
 
 	BodyCalendar *string `json:"body_calendar,omitempty"` // 日历邀请内容(base64url)。当邮件包含标准RFC 5545格式的日历邀请时返回，解码后为ICS文本。
+
+	Applink *string `json:"applink,omitempty"` // 可唤起 Lark 客户端并打开当前邮件的跳转链接
 }
 
 type MessageBuilder struct {
@@ -4424,6 +5880,9 @@ type MessageBuilder struct {
 
 	bodyCalendar    string // 日历邀请内容(base64url)。当邮件包含标准RFC 5545格式的日历邀请时返回，解码后为ICS文本。
 	bodyCalendarSet bool
+
+	applink    string // 可唤起 Lark 客户端并打开当前邮件的跳转链接
+	applinkSet bool
 }
 
 func NewMessageBuilder() *MessageBuilder {
@@ -4638,6 +6097,15 @@ func (builder *MessageBuilder) BodyCalendar(bodyCalendar string) *MessageBuilder
 	return builder
 }
 
+// 可唤起 Lark 客户端并打开当前邮件的跳转链接
+//
+// 示例值：https://applink.larksuite.com/client/mail/thread/xxxxxxxx
+func (builder *MessageBuilder) Applink(applink string) *MessageBuilder {
+	builder.applink = applink
+	builder.applinkSet = true
+	return builder
+}
+
 func (builder *MessageBuilder) Build() *Message {
 	req := &Message{}
 	if builder.rawSet {
@@ -4723,6 +6191,10 @@ func (builder *MessageBuilder) Build() *Message {
 	}
 	if builder.bodyCalendarSet {
 		req.BodyCalendar = &builder.bodyCalendar
+
+	}
+	if builder.applinkSet {
+		req.Applink = &builder.applink
 
 	}
 	return req
@@ -6940,6 +8412,92 @@ func (builder *UserMailEntityBuilder) Build() *UserMailEntity {
 	return req
 }
 
+type UserMailboxAutoReplyImage struct {
+	ImageName *string `json:"image_name,omitempty"` // 图片文件名。
+
+	FileKey *string `json:"file_key,omitempty"` // 图片文件的 file_key。
+
+	Cid *string `json:"cid,omitempty"` // 图片在 HTML 中的 cid。
+
+	FileSize *string `json:"file_size,omitempty"` // 图片大小，单位为字节。
+}
+
+type UserMailboxAutoReplyImageBuilder struct {
+	imageName    string // 图片文件名。
+	imageNameSet bool
+
+	fileKey    string // 图片文件的 file_key。
+	fileKeySet bool
+
+	cid    string // 图片在 HTML 中的 cid。
+	cidSet bool
+
+	fileSize    string // 图片大小，单位为字节。
+	fileSizeSet bool
+}
+
+func NewUserMailboxAutoReplyImageBuilder() *UserMailboxAutoReplyImageBuilder {
+	builder := &UserMailboxAutoReplyImageBuilder{}
+	return builder
+}
+
+// 图片文件名。
+//
+// 示例值：logo.png
+func (builder *UserMailboxAutoReplyImageBuilder) ImageName(imageName string) *UserMailboxAutoReplyImageBuilder {
+	builder.imageName = imageName
+	builder.imageNameSet = true
+	return builder
+}
+
+// 图片文件的 file_key。
+//
+// 示例值：file_v3_abc
+func (builder *UserMailboxAutoReplyImageBuilder) FileKey(fileKey string) *UserMailboxAutoReplyImageBuilder {
+	builder.fileKey = fileKey
+	builder.fileKeySet = true
+	return builder
+}
+
+// 图片在 HTML 中的 cid。
+//
+// 示例值：image001
+func (builder *UserMailboxAutoReplyImageBuilder) Cid(cid string) *UserMailboxAutoReplyImageBuilder {
+	builder.cid = cid
+	builder.cidSet = true
+	return builder
+}
+
+// 图片大小，单位为字节。
+//
+// 示例值：1024
+func (builder *UserMailboxAutoReplyImageBuilder) FileSize(fileSize string) *UserMailboxAutoReplyImageBuilder {
+	builder.fileSize = fileSize
+	builder.fileSizeSet = true
+	return builder
+}
+
+func (builder *UserMailboxAutoReplyImageBuilder) Build() *UserMailboxAutoReplyImage {
+	req := &UserMailboxAutoReplyImage{}
+	if builder.imageNameSet {
+		req.ImageName = &builder.imageName
+
+	}
+	if builder.fileKeySet {
+		req.FileKey = &builder.fileKey
+
+	}
+	if builder.cidSet {
+		req.Cid = &builder.cid
+
+	}
+	if builder.fileSizeSet {
+		req.FileSize = &builder.fileSize
+
+	}
+	return req
+}
+
 type UserMailboxSiganatureImage struct {
 	ImageName *string `json:"image_name,omitempty"` // 签名图片名称
 
@@ -7347,6 +8905,468 @@ func (builder *UserMailboxSignatureUsageBuilder) Build() *UserMailboxSignatureUs
 	}
 	if builder.replySignatureIdSet {
 		req.ReplySignatureId = &builder.replySignatureId
+
+	}
+	return req
+}
+
+type UserSenderFailedItem struct {
+	Sender *string `json:"sender,omitempty"` // 失败的发件人地址或域名，与请求 items[].sender 一致
+
+	ReasonCode *string `json:"reason_code,omitempty"` // 失败原因码：;- INVALID 非法发件人格式;- SELF_ADDRESS 不能屏蔽/信任自己的邮箱地址;- SELF_DOMAIN 不能屏蔽/信任自己邮箱所在域;- CONFLICT_BLOCK 与对侧名单冲突（黑白互斥）;- QUOTA_EXCEEDED 超过单用户黑白名单合计配额;
+}
+
+type UserSenderFailedItemBuilder struct {
+	sender    string // 失败的发件人地址或域名，与请求 items[].sender 一致
+	senderSet bool
+
+	reasonCode    string // 失败原因码：;- INVALID 非法发件人格式;- SELF_ADDRESS 不能屏蔽/信任自己的邮箱地址;- SELF_DOMAIN 不能屏蔽/信任自己邮箱所在域;- CONFLICT_BLOCK 与对侧名单冲突（黑白互斥）;- QUOTA_EXCEEDED 超过单用户黑白名单合计配额;
+	reasonCodeSet bool
+}
+
+func NewUserSenderFailedItemBuilder() *UserSenderFailedItemBuilder {
+	builder := &UserSenderFailedItemBuilder{}
+	return builder
+}
+
+// 失败的发件人地址或域名，与请求 items[].sender 一致
+//
+// 示例值：bad-format
+func (builder *UserSenderFailedItemBuilder) Sender(sender string) *UserSenderFailedItemBuilder {
+	builder.sender = sender
+	builder.senderSet = true
+	return builder
+}
+
+// 失败原因码：;- INVALID 非法发件人格式;- SELF_ADDRESS 不能屏蔽/信任自己的邮箱地址;- SELF_DOMAIN 不能屏蔽/信任自己邮箱所在域;- CONFLICT_BLOCK 与对侧名单冲突（黑白互斥）;- QUOTA_EXCEEDED 超过单用户黑白名单合计配额;
+//
+// 示例值：INVALID
+func (builder *UserSenderFailedItemBuilder) ReasonCode(reasonCode string) *UserSenderFailedItemBuilder {
+	builder.reasonCode = reasonCode
+	builder.reasonCodeSet = true
+	return builder
+}
+
+func (builder *UserSenderFailedItemBuilder) Build() *UserSenderFailedItem {
+	req := &UserSenderFailedItem{}
+	if builder.senderSet {
+		req.Sender = &builder.sender
+
+	}
+	if builder.reasonCodeSet {
+		req.ReasonCode = &builder.reasonCode
+
+	}
+	return req
+}
+
+type UserSenderItem struct {
+	Sender *string `json:"sender,omitempty"` // 发件人地址，根据 sender_type 不同含义不同：当 sender_type=1 时为完整邮箱地址；当 sender_type=2 时为邮箱域名
+
+	SenderType *int `json:"sender_type,omitempty"` // 发件人类型。1=邮箱地址 (Address)，按完整邮箱匹配；2=域名 (Domain)，按邮箱域名匹配
+}
+
+type UserSenderItemBuilder struct {
+	sender    string // 发件人地址，根据 sender_type 不同含义不同：当 sender_type=1 时为完整邮箱地址；当 sender_type=2 时为邮箱域名
+	senderSet bool
+
+	senderType    int // 发件人类型。1=邮箱地址 (Address)，按完整邮箱匹配；2=域名 (Domain)，按邮箱域名匹配
+	senderTypeSet bool
+}
+
+func NewUserSenderItemBuilder() *UserSenderItemBuilder {
+	builder := &UserSenderItemBuilder{}
+	return builder
+}
+
+// 发件人地址，根据 sender_type 不同含义不同：当 sender_type=1 时为完整邮箱地址；当 sender_type=2 时为邮箱域名
+//
+// 示例值：marketing@example.com
+func (builder *UserSenderItemBuilder) Sender(sender string) *UserSenderItemBuilder {
+	builder.sender = sender
+	builder.senderSet = true
+	return builder
+}
+
+// 发件人类型。1=邮箱地址 (Address)，按完整邮箱匹配；2=域名 (Domain)，按邮箱域名匹配
+//
+// 示例值：1
+func (builder *UserSenderItemBuilder) SenderType(senderType int) *UserSenderItemBuilder {
+	builder.senderType = senderType
+	builder.senderTypeSet = true
+	return builder
+}
+
+func (builder *UserSenderItemBuilder) Build() *UserSenderItem {
+	req := &UserSenderItem{}
+	if builder.senderSet {
+		req.Sender = &builder.sender
+
+	}
+	if builder.senderTypeSet {
+		req.SenderType = &builder.senderType
+
+	}
+	return req
+}
+
+type UserSenderRecord struct {
+	Sender *string `json:"sender,omitempty"` // 发件人地址或域名，与创建时的 sender 取值一致
+}
+
+type UserSenderRecordBuilder struct {
+	sender    string // 发件人地址或域名，与创建时的 sender 取值一致
+	senderSet bool
+}
+
+func NewUserSenderRecordBuilder() *UserSenderRecordBuilder {
+	builder := &UserSenderRecordBuilder{}
+	return builder
+}
+
+// 发件人地址或域名，与创建时的 sender 取值一致
+//
+// 示例值：marketing@example.com
+func (builder *UserSenderRecordBuilder) Sender(sender string) *UserSenderRecordBuilder {
+	builder.sender = sender
+	builder.senderSet = true
+	return builder
+}
+
+func (builder *UserSenderRecordBuilder) Build() *UserSenderRecord {
+	req := &UserSenderRecord{}
+	if builder.senderSet {
+		req.Sender = &builder.sender
+
+	}
+	return req
+}
+
+type VendorSender struct {
+	Id *string `json:"id,omitempty"` // 供应商发件人唯一标识
+
+	SenderAddress *string `json:"sender_address,omitempty"` // 供应商邮箱地址
+
+	CreateTime *int `json:"create_time,omitempty"` // 创建时间（Unix 时间戳，单位：秒）
+
+	LastUpdatedTime *int `json:"last_updated_time,omitempty"` // 最后更新时间（Unix 时间戳，单位：秒）
+}
+
+type VendorSenderBuilder struct {
+	id    string // 供应商发件人唯一标识
+	idSet bool
+
+	senderAddress    string // 供应商邮箱地址
+	senderAddressSet bool
+
+	createTime    int // 创建时间（Unix 时间戳，单位：秒）
+	createTimeSet bool
+
+	lastUpdatedTime    int // 最后更新时间（Unix 时间戳，单位：秒）
+	lastUpdatedTimeSet bool
+}
+
+func NewVendorSenderBuilder() *VendorSenderBuilder {
+	builder := &VendorSenderBuilder{}
+	return builder
+}
+
+// 供应商发件人唯一标识
+//
+// 示例值：7001234567890
+func (builder *VendorSenderBuilder) Id(id string) *VendorSenderBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 供应商邮箱地址
+//
+// 示例值：vendor@example.com
+func (builder *VendorSenderBuilder) SenderAddress(senderAddress string) *VendorSenderBuilder {
+	builder.senderAddress = senderAddress
+	builder.senderAddressSet = true
+	return builder
+}
+
+// 创建时间（Unix 时间戳，单位：秒）
+//
+// 示例值：1710000000
+func (builder *VendorSenderBuilder) CreateTime(createTime int) *VendorSenderBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 最后更新时间（Unix 时间戳，单位：秒）
+//
+// 示例值：1710000000
+func (builder *VendorSenderBuilder) LastUpdatedTime(lastUpdatedTime int) *VendorSenderBuilder {
+	builder.lastUpdatedTime = lastUpdatedTime
+	builder.lastUpdatedTimeSet = true
+	return builder
+}
+
+func (builder *VendorSenderBuilder) Build() *VendorSender {
+	req := &VendorSender{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.senderAddressSet {
+		req.SenderAddress = &builder.senderAddress
+
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.lastUpdatedTimeSet {
+		req.LastUpdatedTime = &builder.lastUpdatedTime
+
+	}
+	return req
+}
+
+type VendorSenderFailedItem struct {
+	Address *string `json:"address,omitempty"` // 处理失败的供应商邮箱地址
+
+	Code *int `json:"code,omitempty"` // 结果码：0 OK，1 INVALID_ADDRESS，2 DUPLICATE，3 OVER_LIMIT，4 DOWNSTREAM_TIMEOUT，5 INTERNAL_ERROR，6 NO_SPF_RECORD，7 INVALID_SPF_RECORD，8 SPF_LOOKUP_FAILED
+
+	Reason *string `json:"reason,omitempty"` // 失败原因
+
+	Retryable *bool `json:"retryable,omitempty"` // 是否可重试解决
+}
+
+type VendorSenderFailedItemBuilder struct {
+	address    string // 处理失败的供应商邮箱地址
+	addressSet bool
+
+	code    int // 结果码：0 OK，1 INVALID_ADDRESS，2 DUPLICATE，3 OVER_LIMIT，4 DOWNSTREAM_TIMEOUT，5 INTERNAL_ERROR，6 NO_SPF_RECORD，7 INVALID_SPF_RECORD，8 SPF_LOOKUP_FAILED
+	codeSet bool
+
+	reason    string // 失败原因
+	reasonSet bool
+
+	retryable    bool // 是否可重试解决
+	retryableSet bool
+}
+
+func NewVendorSenderFailedItemBuilder() *VendorSenderFailedItemBuilder {
+	builder := &VendorSenderFailedItemBuilder{}
+	return builder
+}
+
+// 处理失败的供应商邮箱地址
+//
+// 示例值：bad-format
+func (builder *VendorSenderFailedItemBuilder) Address(address string) *VendorSenderFailedItemBuilder {
+	builder.address = address
+	builder.addressSet = true
+	return builder
+}
+
+// 结果码：0 OK，1 INVALID_ADDRESS，2 DUPLICATE，3 OVER_LIMIT，4 DOWNSTREAM_TIMEOUT，5 INTERNAL_ERROR，6 NO_SPF_RECORD，7 INVALID_SPF_RECORD，8 SPF_LOOKUP_FAILED
+//
+// 示例值：0
+func (builder *VendorSenderFailedItemBuilder) Code(code int) *VendorSenderFailedItemBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// 失败原因
+//
+// 示例值：非法邮箱地址格式
+func (builder *VendorSenderFailedItemBuilder) Reason(reason string) *VendorSenderFailedItemBuilder {
+	builder.reason = reason
+	builder.reasonSet = true
+	return builder
+}
+
+// 是否可重试解决
+//
+// 示例值：
+func (builder *VendorSenderFailedItemBuilder) Retryable(retryable bool) *VendorSenderFailedItemBuilder {
+	builder.retryable = retryable
+	builder.retryableSet = true
+	return builder
+}
+
+func (builder *VendorSenderFailedItemBuilder) Build() *VendorSenderFailedItem {
+	req := &VendorSenderFailedItem{}
+	if builder.addressSet {
+		req.Address = &builder.address
+
+	}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.reasonSet {
+		req.Reason = &builder.reason
+
+	}
+	if builder.retryableSet {
+		req.Retryable = &builder.retryable
+
+	}
+	return req
+}
+
+type VendorSenderVerifyResult struct {
+	Address *string `json:"address,omitempty"` // 原始供应商邮箱地址
+
+	Valid *bool `json:"valid,omitempty"` // 地址格式、重复、存在性与 SPF 校验是否全部通过
+
+	Exists *bool `json:"exists,omitempty"` // 该地址是否已在当前租户的供应商名单中
+
+	Code *int `json:"code,omitempty"` // 结果码：0 OK，1 INVALID_ADDRESS，2 DUPLICATE，3 OVER_LIMIT，4 DOWNSTREAM_TIMEOUT，5 INTERNAL_ERROR，6 NO_SPF_RECORD，7 INVALID_SPF_RECORD，8 SPF_LOOKUP_FAILED
+
+	Reason *string `json:"reason,omitempty"` // 失败原因说明
+
+	Retryable *bool `json:"retryable,omitempty"` // 该结果是否可重试
+
+	SpfHasRecord *bool `json:"spf_has_record,omitempty"` // 域名是否存在 SPF 记录
+
+	SpfValid *bool `json:"spf_valid,omitempty"` // SPF 记录是否有效
+}
+
+type VendorSenderVerifyResultBuilder struct {
+	address    string // 原始供应商邮箱地址
+	addressSet bool
+
+	valid    bool // 地址格式、重复、存在性与 SPF 校验是否全部通过
+	validSet bool
+
+	exists    bool // 该地址是否已在当前租户的供应商名单中
+	existsSet bool
+
+	code    int // 结果码：0 OK，1 INVALID_ADDRESS，2 DUPLICATE，3 OVER_LIMIT，4 DOWNSTREAM_TIMEOUT，5 INTERNAL_ERROR，6 NO_SPF_RECORD，7 INVALID_SPF_RECORD，8 SPF_LOOKUP_FAILED
+	codeSet bool
+
+	reason    string // 失败原因说明
+	reasonSet bool
+
+	retryable    bool // 该结果是否可重试
+	retryableSet bool
+
+	spfHasRecord    bool // 域名是否存在 SPF 记录
+	spfHasRecordSet bool
+
+	spfValid    bool // SPF 记录是否有效
+	spfValidSet bool
+}
+
+func NewVendorSenderVerifyResultBuilder() *VendorSenderVerifyResultBuilder {
+	builder := &VendorSenderVerifyResultBuilder{}
+	return builder
+}
+
+// 原始供应商邮箱地址
+//
+// 示例值：vendor@example.com
+func (builder *VendorSenderVerifyResultBuilder) Address(address string) *VendorSenderVerifyResultBuilder {
+	builder.address = address
+	builder.addressSet = true
+	return builder
+}
+
+// 地址格式、重复、存在性与 SPF 校验是否全部通过
+//
+// 示例值：true
+func (builder *VendorSenderVerifyResultBuilder) Valid(valid bool) *VendorSenderVerifyResultBuilder {
+	builder.valid = valid
+	builder.validSet = true
+	return builder
+}
+
+// 该地址是否已在当前租户的供应商名单中
+//
+// 示例值：false
+func (builder *VendorSenderVerifyResultBuilder) Exists(exists bool) *VendorSenderVerifyResultBuilder {
+	builder.exists = exists
+	builder.existsSet = true
+	return builder
+}
+
+// 结果码：0 OK，1 INVALID_ADDRESS，2 DUPLICATE，3 OVER_LIMIT，4 DOWNSTREAM_TIMEOUT，5 INTERNAL_ERROR，6 NO_SPF_RECORD，7 INVALID_SPF_RECORD，8 SPF_LOOKUP_FAILED
+//
+// 示例值：0
+func (builder *VendorSenderVerifyResultBuilder) Code(code int) *VendorSenderVerifyResultBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// 失败原因说明
+//
+// 示例值：NO_SPF_RECORD
+func (builder *VendorSenderVerifyResultBuilder) Reason(reason string) *VendorSenderVerifyResultBuilder {
+	builder.reason = reason
+	builder.reasonSet = true
+	return builder
+}
+
+// 该结果是否可重试
+//
+// 示例值：false
+func (builder *VendorSenderVerifyResultBuilder) Retryable(retryable bool) *VendorSenderVerifyResultBuilder {
+	builder.retryable = retryable
+	builder.retryableSet = true
+	return builder
+}
+
+// 域名是否存在 SPF 记录
+//
+// 示例值：true
+func (builder *VendorSenderVerifyResultBuilder) SpfHasRecord(spfHasRecord bool) *VendorSenderVerifyResultBuilder {
+	builder.spfHasRecord = spfHasRecord
+	builder.spfHasRecordSet = true
+	return builder
+}
+
+// SPF 记录是否有效
+//
+// 示例值：true
+func (builder *VendorSenderVerifyResultBuilder) SpfValid(spfValid bool) *VendorSenderVerifyResultBuilder {
+	builder.spfValid = spfValid
+	builder.spfValidSet = true
+	return builder
+}
+
+func (builder *VendorSenderVerifyResultBuilder) Build() *VendorSenderVerifyResult {
+	req := &VendorSenderVerifyResult{}
+	if builder.addressSet {
+		req.Address = &builder.address
+
+	}
+	if builder.validSet {
+		req.Valid = &builder.valid
+
+	}
+	if builder.existsSet {
+		req.Exists = &builder.exists
+
+	}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.reasonSet {
+		req.Reason = &builder.reason
+
+	}
+	if builder.retryableSet {
+		req.Retryable = &builder.retryable
+
+	}
+	if builder.spfHasRecordSet {
+		req.SpfHasRecord = &builder.spfHasRecord
+
+	}
+	if builder.spfValidSet {
+		req.SpfValid = &builder.spfValid
 
 	}
 	return req
@@ -11167,6 +13187,628 @@ func (resp *ListUserMailboxAliasResp) Success() bool {
 	return resp.Code == 0
 }
 
+type BatchCreateUserMailboxAllowSenderReqBodyBuilder struct {
+	items    []*UserSenderItem // 待加入白名单的发件人列表，单次最多 100 项
+	itemsSet bool
+}
+
+func NewBatchCreateUserMailboxAllowSenderReqBodyBuilder() *BatchCreateUserMailboxAllowSenderReqBodyBuilder {
+	builder := &BatchCreateUserMailboxAllowSenderReqBodyBuilder{}
+	return builder
+}
+
+// 待加入白名单的发件人列表，单次最多 100 项
+//
+// 示例值：
+func (builder *BatchCreateUserMailboxAllowSenderReqBodyBuilder) Items(items []*UserSenderItem) *BatchCreateUserMailboxAllowSenderReqBodyBuilder {
+	builder.items = items
+	builder.itemsSet = true
+	return builder
+}
+
+func (builder *BatchCreateUserMailboxAllowSenderReqBodyBuilder) Build() *BatchCreateUserMailboxAllowSenderReqBody {
+	req := &BatchCreateUserMailboxAllowSenderReqBody{}
+	if builder.itemsSet {
+		req.Items = builder.items
+	}
+	return req
+}
+
+type BatchCreateUserMailboxAllowSenderPathReqBodyBuilder struct {
+	items    []*UserSenderItem
+	itemsSet bool
+}
+
+func NewBatchCreateUserMailboxAllowSenderPathReqBodyBuilder() *BatchCreateUserMailboxAllowSenderPathReqBodyBuilder {
+	builder := &BatchCreateUserMailboxAllowSenderPathReqBodyBuilder{}
+	return builder
+}
+
+// 待加入白名单的发件人列表，单次最多 100 项
+//
+// 示例值：
+func (builder *BatchCreateUserMailboxAllowSenderPathReqBodyBuilder) Items(items []*UserSenderItem) *BatchCreateUserMailboxAllowSenderPathReqBodyBuilder {
+	builder.items = items
+	builder.itemsSet = true
+	return builder
+}
+
+func (builder *BatchCreateUserMailboxAllowSenderPathReqBodyBuilder) Build() (*BatchCreateUserMailboxAllowSenderReqBody, error) {
+	req := &BatchCreateUserMailboxAllowSenderReqBody{}
+	if builder.itemsSet {
+		req.Items = builder.items
+	}
+	return req, nil
+}
+
+type BatchCreateUserMailboxAllowSenderReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *BatchCreateUserMailboxAllowSenderReqBody
+}
+
+func NewBatchCreateUserMailboxAllowSenderReqBuilder() *BatchCreateUserMailboxAllowSenderReqBuilder {
+	builder := &BatchCreateUserMailboxAllowSenderReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱
+//
+// 示例值：user@xxx.xx 或 me
+func (builder *BatchCreateUserMailboxAllowSenderReqBuilder) UserMailboxId(userMailboxId string) *BatchCreateUserMailboxAllowSenderReqBuilder {
+	builder.apiReq.PathParams.Set("user_mailbox_id", fmt.Sprint(userMailboxId))
+	return builder
+}
+
+// 批量将发件人加入指定用户邮箱的信任发件人名单。支持按完整邮箱地址或邮箱域名添加，单次最多 100 项。
+func (builder *BatchCreateUserMailboxAllowSenderReqBuilder) Body(body *BatchCreateUserMailboxAllowSenderReqBody) *BatchCreateUserMailboxAllowSenderReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *BatchCreateUserMailboxAllowSenderReqBuilder) Build() *BatchCreateUserMailboxAllowSenderReq {
+	req := &BatchCreateUserMailboxAllowSenderReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type BatchCreateUserMailboxAllowSenderReqBody struct {
+	Items []*UserSenderItem `json:"items,omitempty"` // 待加入白名单的发件人列表，单次最多 100 项
+}
+
+type BatchCreateUserMailboxAllowSenderReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *BatchCreateUserMailboxAllowSenderReqBody `body:""`
+}
+
+type BatchCreateUserMailboxAllowSenderRespData struct {
+	FailedItems []*UserSenderFailedItem `json:"failed_items,omitempty"` // 部分失败的发件人列表。每项含 sender 与 reason_code（INVALID/SELF_ADDRESS/SELF_DOMAIN/CONFLICT_BLOCK/QUOTA_EXCEEDED）。空列表表示全部成功
+}
+
+type BatchCreateUserMailboxAllowSenderResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *BatchCreateUserMailboxAllowSenderRespData `json:"data"` // 业务数据
+}
+
+func (resp *BatchCreateUserMailboxAllowSenderResp) Success() bool {
+	return resp.Code == 0
+}
+
+type BatchRemoveUserMailboxAllowSenderReqBodyBuilder struct {
+	senders    []string // 待删除的发件人列表，每项为邮箱地址或域名。单次最多 100 项
+	sendersSet bool
+}
+
+func NewBatchRemoveUserMailboxAllowSenderReqBodyBuilder() *BatchRemoveUserMailboxAllowSenderReqBodyBuilder {
+	builder := &BatchRemoveUserMailboxAllowSenderReqBodyBuilder{}
+	return builder
+}
+
+// 待删除的发件人列表，每项为邮箱地址或域名。单次最多 100 项
+//
+// 示例值：
+func (builder *BatchRemoveUserMailboxAllowSenderReqBodyBuilder) Senders(senders []string) *BatchRemoveUserMailboxAllowSenderReqBodyBuilder {
+	builder.senders = senders
+	builder.sendersSet = true
+	return builder
+}
+
+func (builder *BatchRemoveUserMailboxAllowSenderReqBodyBuilder) Build() *BatchRemoveUserMailboxAllowSenderReqBody {
+	req := &BatchRemoveUserMailboxAllowSenderReqBody{}
+	if builder.sendersSet {
+		req.Senders = builder.senders
+	}
+	return req
+}
+
+type BatchRemoveUserMailboxAllowSenderPathReqBodyBuilder struct {
+	senders    []string
+	sendersSet bool
+}
+
+func NewBatchRemoveUserMailboxAllowSenderPathReqBodyBuilder() *BatchRemoveUserMailboxAllowSenderPathReqBodyBuilder {
+	builder := &BatchRemoveUserMailboxAllowSenderPathReqBodyBuilder{}
+	return builder
+}
+
+// 待删除的发件人列表，每项为邮箱地址或域名。单次最多 100 项
+//
+// 示例值：
+func (builder *BatchRemoveUserMailboxAllowSenderPathReqBodyBuilder) Senders(senders []string) *BatchRemoveUserMailboxAllowSenderPathReqBodyBuilder {
+	builder.senders = senders
+	builder.sendersSet = true
+	return builder
+}
+
+func (builder *BatchRemoveUserMailboxAllowSenderPathReqBodyBuilder) Build() (*BatchRemoveUserMailboxAllowSenderReqBody, error) {
+	req := &BatchRemoveUserMailboxAllowSenderReqBody{}
+	if builder.sendersSet {
+		req.Senders = builder.senders
+	}
+	return req, nil
+}
+
+type BatchRemoveUserMailboxAllowSenderReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *BatchRemoveUserMailboxAllowSenderReqBody
+}
+
+func NewBatchRemoveUserMailboxAllowSenderReqBuilder() *BatchRemoveUserMailboxAllowSenderReqBuilder {
+	builder := &BatchRemoveUserMailboxAllowSenderReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱
+//
+// 示例值：user@xxx.xx 或 me
+func (builder *BatchRemoveUserMailboxAllowSenderReqBuilder) UserMailboxId(userMailboxId string) *BatchRemoveUserMailboxAllowSenderReqBuilder {
+	builder.apiReq.PathParams.Set("user_mailbox_id", fmt.Sprint(userMailboxId))
+	return builder
+}
+
+// 批量从指定用户邮箱的信任发件人名单中移除发件人。支持按完整邮箱地址或邮箱域名删除，单次最多 100 项。
+func (builder *BatchRemoveUserMailboxAllowSenderReqBuilder) Body(body *BatchRemoveUserMailboxAllowSenderReqBody) *BatchRemoveUserMailboxAllowSenderReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *BatchRemoveUserMailboxAllowSenderReqBuilder) Build() *BatchRemoveUserMailboxAllowSenderReq {
+	req := &BatchRemoveUserMailboxAllowSenderReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type BatchRemoveUserMailboxAllowSenderReqBody struct {
+	Senders []string `json:"senders,omitempty"` // 待删除的发件人列表，每项为邮箱地址或域名。单次最多 100 项
+}
+
+type BatchRemoveUserMailboxAllowSenderReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *BatchRemoveUserMailboxAllowSenderReqBody `body:""`
+}
+
+type BatchRemoveUserMailboxAllowSenderRespData struct {
+	FailedItems []*UserSenderFailedItem `json:"failed_items,omitempty"` // 部分失败的发信人列表
+}
+
+type BatchRemoveUserMailboxAllowSenderResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *BatchRemoveUserMailboxAllowSenderRespData `json:"data"` // 业务数据
+}
+
+func (resp *BatchRemoveUserMailboxAllowSenderResp) Success() bool {
+	return resp.Code == 0
+}
+
+type ListUserMailboxAllowSenderReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	limit  int // 最大返回多少记录，当使用迭代器访问时才有效
+}
+
+func NewListUserMailboxAllowSenderReqBuilder() *ListUserMailboxAllowSenderReqBuilder {
+	builder := &ListUserMailboxAllowSenderReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 最大返回多少记录，当使用迭代器访问时才有效
+func (builder *ListUserMailboxAllowSenderReqBuilder) Limit(limit int) *ListUserMailboxAllowSenderReqBuilder {
+	builder.limit = limit
+	return builder
+}
+
+// 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱
+//
+// 示例值：user@xxx.xx 或 me
+func (builder *ListUserMailboxAllowSenderReqBuilder) UserMailboxId(userMailboxId string) *ListUserMailboxAllowSenderReqBuilder {
+	builder.apiReq.PathParams.Set("user_mailbox_id", fmt.Sprint(userMailboxId))
+	return builder
+}
+
+// 搜索关键词，按发件人地址或域名做前缀匹配。空值或省略表示返回全部条目
+//
+// 示例值：marketing
+func (builder *ListUserMailboxAllowSenderReqBuilder) Keyword(keyword string) *ListUserMailboxAllowSenderReqBuilder {
+	builder.apiReq.QueryParams.Set("keyword", fmt.Sprint(keyword))
+	return builder
+}
+
+// 每页返回的最大条数。取值范围 1-100，默认 20
+//
+// 示例值：20
+func (builder *ListUserMailboxAllowSenderReqBuilder) PageSize(pageSize int) *ListUserMailboxAllowSenderReqBuilder {
+	builder.apiReq.QueryParams.Set("page_size", fmt.Sprint(pageSize))
+	return builder
+}
+
+// 分页查询标记。当 has_more=true 时，将上一次返回的 page_token 作为下一页查询的入参；首次查询无需传入
+//
+// 示例值：1710000000
+func (builder *ListUserMailboxAllowSenderReqBuilder) PageToken(pageToken string) *ListUserMailboxAllowSenderReqBuilder {
+	builder.apiReq.QueryParams.Set("page_token", fmt.Sprint(pageToken))
+	return builder
+}
+
+func (builder *ListUserMailboxAllowSenderReqBuilder) Build() *ListUserMailboxAllowSenderReq {
+	req := &ListUserMailboxAllowSenderReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.Limit = builder.limit
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	return req
+}
+
+type ListUserMailboxAllowSenderReq struct {
+	apiReq *larkcore.ApiReq
+	Limit  int // 最多返回多少记录，只有在使用迭代器访问时，才有效
+
+}
+
+type ListUserMailboxAllowSenderRespData struct {
+	HasMore *bool `json:"has_more,omitempty"` // 是否还有更多数据。true 表示存在未返回的记录，需使用 page_token 继续查询
+
+	PageToken *string `json:"page_token,omitempty"` // 下一页分页标记。当 has_more=true 时返回，作为下一次调用的入参
+
+	Items []*UserSenderRecord `json:"items,omitempty"` // 用户级白名单条目列表，按创建时间倒序
+}
+
+type ListUserMailboxAllowSenderResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *ListUserMailboxAllowSenderRespData `json:"data"` // 业务数据
+}
+
+func (resp *ListUserMailboxAllowSenderResp) Success() bool {
+	return resp.Code == 0
+}
+
+type BatchCreateUserMailboxBlockedSenderReqBodyBuilder struct {
+	items    []*UserSenderItem // 待加入黑名单的发件人列表，单次最多 100 项
+	itemsSet bool
+}
+
+func NewBatchCreateUserMailboxBlockedSenderReqBodyBuilder() *BatchCreateUserMailboxBlockedSenderReqBodyBuilder {
+	builder := &BatchCreateUserMailboxBlockedSenderReqBodyBuilder{}
+	return builder
+}
+
+// 待加入黑名单的发件人列表，单次最多 100 项
+//
+// 示例值：
+func (builder *BatchCreateUserMailboxBlockedSenderReqBodyBuilder) Items(items []*UserSenderItem) *BatchCreateUserMailboxBlockedSenderReqBodyBuilder {
+	builder.items = items
+	builder.itemsSet = true
+	return builder
+}
+
+func (builder *BatchCreateUserMailboxBlockedSenderReqBodyBuilder) Build() *BatchCreateUserMailboxBlockedSenderReqBody {
+	req := &BatchCreateUserMailboxBlockedSenderReqBody{}
+	if builder.itemsSet {
+		req.Items = builder.items
+	}
+	return req
+}
+
+type BatchCreateUserMailboxBlockedSenderPathReqBodyBuilder struct {
+	items    []*UserSenderItem
+	itemsSet bool
+}
+
+func NewBatchCreateUserMailboxBlockedSenderPathReqBodyBuilder() *BatchCreateUserMailboxBlockedSenderPathReqBodyBuilder {
+	builder := &BatchCreateUserMailboxBlockedSenderPathReqBodyBuilder{}
+	return builder
+}
+
+// 待加入黑名单的发件人列表，单次最多 100 项
+//
+// 示例值：
+func (builder *BatchCreateUserMailboxBlockedSenderPathReqBodyBuilder) Items(items []*UserSenderItem) *BatchCreateUserMailboxBlockedSenderPathReqBodyBuilder {
+	builder.items = items
+	builder.itemsSet = true
+	return builder
+}
+
+func (builder *BatchCreateUserMailboxBlockedSenderPathReqBodyBuilder) Build() (*BatchCreateUserMailboxBlockedSenderReqBody, error) {
+	req := &BatchCreateUserMailboxBlockedSenderReqBody{}
+	if builder.itemsSet {
+		req.Items = builder.items
+	}
+	return req, nil
+}
+
+type BatchCreateUserMailboxBlockedSenderReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *BatchCreateUserMailboxBlockedSenderReqBody
+}
+
+func NewBatchCreateUserMailboxBlockedSenderReqBuilder() *BatchCreateUserMailboxBlockedSenderReqBuilder {
+	builder := &BatchCreateUserMailboxBlockedSenderReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱
+//
+// 示例值：user@xxx.xx 或 me
+func (builder *BatchCreateUserMailboxBlockedSenderReqBuilder) UserMailboxId(userMailboxId string) *BatchCreateUserMailboxBlockedSenderReqBuilder {
+	builder.apiReq.PathParams.Set("user_mailbox_id", fmt.Sprint(userMailboxId))
+	return builder
+}
+
+// 批量将发件人加入指定用户邮箱的拦截发件人名单。支持按完整邮箱地址或邮箱域名添加，单次最多 100 项。
+func (builder *BatchCreateUserMailboxBlockedSenderReqBuilder) Body(body *BatchCreateUserMailboxBlockedSenderReqBody) *BatchCreateUserMailboxBlockedSenderReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *BatchCreateUserMailboxBlockedSenderReqBuilder) Build() *BatchCreateUserMailboxBlockedSenderReq {
+	req := &BatchCreateUserMailboxBlockedSenderReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type BatchCreateUserMailboxBlockedSenderReqBody struct {
+	Items []*UserSenderItem `json:"items,omitempty"` // 待加入黑名单的发件人列表，单次最多 100 项
+}
+
+type BatchCreateUserMailboxBlockedSenderReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *BatchCreateUserMailboxBlockedSenderReqBody `body:""`
+}
+
+type BatchCreateUserMailboxBlockedSenderRespData struct {
+	FailedItems []*UserSenderFailedItem `json:"failed_items,omitempty"` // 部分失败的发件人列表。每项含 sender 与 reason_code（INVALID/SELF_ADDRESS/SELF_DOMAIN/CONFLICT_BLOCK/QUOTA_EXCEEDED）。空列表表示全部成功
+}
+
+type BatchCreateUserMailboxBlockedSenderResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *BatchCreateUserMailboxBlockedSenderRespData `json:"data"` // 业务数据
+}
+
+func (resp *BatchCreateUserMailboxBlockedSenderResp) Success() bool {
+	return resp.Code == 0
+}
+
+type BatchRemoveUserMailboxBlockedSenderReqBodyBuilder struct {
+	senders    []string // 待删除的发件人列表，每项为邮箱地址或域名。单次最多 100 项
+	sendersSet bool
+}
+
+func NewBatchRemoveUserMailboxBlockedSenderReqBodyBuilder() *BatchRemoveUserMailboxBlockedSenderReqBodyBuilder {
+	builder := &BatchRemoveUserMailboxBlockedSenderReqBodyBuilder{}
+	return builder
+}
+
+// 待删除的发件人列表，每项为邮箱地址或域名。单次最多 100 项
+//
+// 示例值：
+func (builder *BatchRemoveUserMailboxBlockedSenderReqBodyBuilder) Senders(senders []string) *BatchRemoveUserMailboxBlockedSenderReqBodyBuilder {
+	builder.senders = senders
+	builder.sendersSet = true
+	return builder
+}
+
+func (builder *BatchRemoveUserMailboxBlockedSenderReqBodyBuilder) Build() *BatchRemoveUserMailboxBlockedSenderReqBody {
+	req := &BatchRemoveUserMailboxBlockedSenderReqBody{}
+	if builder.sendersSet {
+		req.Senders = builder.senders
+	}
+	return req
+}
+
+type BatchRemoveUserMailboxBlockedSenderPathReqBodyBuilder struct {
+	senders    []string
+	sendersSet bool
+}
+
+func NewBatchRemoveUserMailboxBlockedSenderPathReqBodyBuilder() *BatchRemoveUserMailboxBlockedSenderPathReqBodyBuilder {
+	builder := &BatchRemoveUserMailboxBlockedSenderPathReqBodyBuilder{}
+	return builder
+}
+
+// 待删除的发件人列表，每项为邮箱地址或域名。单次最多 100 项
+//
+// 示例值：
+func (builder *BatchRemoveUserMailboxBlockedSenderPathReqBodyBuilder) Senders(senders []string) *BatchRemoveUserMailboxBlockedSenderPathReqBodyBuilder {
+	builder.senders = senders
+	builder.sendersSet = true
+	return builder
+}
+
+func (builder *BatchRemoveUserMailboxBlockedSenderPathReqBodyBuilder) Build() (*BatchRemoveUserMailboxBlockedSenderReqBody, error) {
+	req := &BatchRemoveUserMailboxBlockedSenderReqBody{}
+	if builder.sendersSet {
+		req.Senders = builder.senders
+	}
+	return req, nil
+}
+
+type BatchRemoveUserMailboxBlockedSenderReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *BatchRemoveUserMailboxBlockedSenderReqBody
+}
+
+func NewBatchRemoveUserMailboxBlockedSenderReqBuilder() *BatchRemoveUserMailboxBlockedSenderReqBuilder {
+	builder := &BatchRemoveUserMailboxBlockedSenderReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱
+//
+// 示例值：user@xxx.xx 或 me
+func (builder *BatchRemoveUserMailboxBlockedSenderReqBuilder) UserMailboxId(userMailboxId string) *BatchRemoveUserMailboxBlockedSenderReqBuilder {
+	builder.apiReq.PathParams.Set("user_mailbox_id", fmt.Sprint(userMailboxId))
+	return builder
+}
+
+// 批量从指定用户邮箱的拦截发件人名单中移除发件人。支持按完整邮箱地址或邮箱域名删除，单次最多 100 项。
+func (builder *BatchRemoveUserMailboxBlockedSenderReqBuilder) Body(body *BatchRemoveUserMailboxBlockedSenderReqBody) *BatchRemoveUserMailboxBlockedSenderReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *BatchRemoveUserMailboxBlockedSenderReqBuilder) Build() *BatchRemoveUserMailboxBlockedSenderReq {
+	req := &BatchRemoveUserMailboxBlockedSenderReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type BatchRemoveUserMailboxBlockedSenderReqBody struct {
+	Senders []string `json:"senders,omitempty"` // 待删除的发件人列表，每项为邮箱地址或域名。单次最多 100 项
+}
+
+type BatchRemoveUserMailboxBlockedSenderReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *BatchRemoveUserMailboxBlockedSenderReqBody `body:""`
+}
+
+type BatchRemoveUserMailboxBlockedSenderRespData struct {
+	FailedItems []*UserSenderFailedItem `json:"failed_items,omitempty"` // 部分失败的发信人列表
+}
+
+type BatchRemoveUserMailboxBlockedSenderResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *BatchRemoveUserMailboxBlockedSenderRespData `json:"data"` // 业务数据
+}
+
+func (resp *BatchRemoveUserMailboxBlockedSenderResp) Success() bool {
+	return resp.Code == 0
+}
+
+type ListUserMailboxBlockedSenderReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	limit  int // 最大返回多少记录，当使用迭代器访问时才有效
+}
+
+func NewListUserMailboxBlockedSenderReqBuilder() *ListUserMailboxBlockedSenderReqBuilder {
+	builder := &ListUserMailboxBlockedSenderReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 最大返回多少记录，当使用迭代器访问时才有效
+func (builder *ListUserMailboxBlockedSenderReqBuilder) Limit(limit int) *ListUserMailboxBlockedSenderReqBuilder {
+	builder.limit = limit
+	return builder
+}
+
+// 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱
+//
+// 示例值：user@xxx.xx 或 me
+func (builder *ListUserMailboxBlockedSenderReqBuilder) UserMailboxId(userMailboxId string) *ListUserMailboxBlockedSenderReqBuilder {
+	builder.apiReq.PathParams.Set("user_mailbox_id", fmt.Sprint(userMailboxId))
+	return builder
+}
+
+// 搜索关键词，按发件人地址或域名做前缀匹配。空值或省略表示返回全部条目
+//
+// 示例值：marketing
+func (builder *ListUserMailboxBlockedSenderReqBuilder) Keyword(keyword string) *ListUserMailboxBlockedSenderReqBuilder {
+	builder.apiReq.QueryParams.Set("keyword", fmt.Sprint(keyword))
+	return builder
+}
+
+// 每页返回的最大条数。取值范围 1-100，默认 20
+//
+// 示例值：20
+func (builder *ListUserMailboxBlockedSenderReqBuilder) PageSize(pageSize int) *ListUserMailboxBlockedSenderReqBuilder {
+	builder.apiReq.QueryParams.Set("page_size", fmt.Sprint(pageSize))
+	return builder
+}
+
+// 分页查询标记。当 has_more=true 时，将上一次返回的 page_token 作为下一页查询的入参；首次查询无需传入
+//
+// 示例值：1710000000
+func (builder *ListUserMailboxBlockedSenderReqBuilder) PageToken(pageToken string) *ListUserMailboxBlockedSenderReqBuilder {
+	builder.apiReq.QueryParams.Set("page_token", fmt.Sprint(pageToken))
+	return builder
+}
+
+func (builder *ListUserMailboxBlockedSenderReqBuilder) Build() *ListUserMailboxBlockedSenderReq {
+	req := &ListUserMailboxBlockedSenderReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.Limit = builder.limit
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	return req
+}
+
+type ListUserMailboxBlockedSenderReq struct {
+	apiReq *larkcore.ApiReq
+	Limit  int // 最多返回多少记录，只有在使用迭代器访问时，才有效
+
+}
+
+type ListUserMailboxBlockedSenderRespData struct {
+	HasMore *bool `json:"has_more,omitempty"` // 是否还有更多数据。true 表示存在未返回的记录，需使用 page_token 继续查询
+
+	PageToken *string `json:"page_token,omitempty"` // 下一页分页标记。当 has_more=true 时返回，作为下一次调用的入参
+
+	Items []*UserSenderRecord `json:"items,omitempty"` // 用户级黑名单条目列表，按创建时间倒序
+}
+
+type ListUserMailboxBlockedSenderResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *ListUserMailboxBlockedSenderRespData `json:"data"` // 业务数据
+}
+
+func (resp *ListUserMailboxBlockedSenderResp) Success() bool {
+	return resp.Code == 0
+}
+
 type CancelScheduledSendUserMailboxDraftReqBuilder struct {
 	apiReq *larkcore.ApiReq
 }
@@ -12933,6 +15575,9 @@ type BatchGetUserMailboxMessageReqBodyBuilder struct {
 
 	messageIds    []string // 需要的邮件ID，可以通过列出邮件列表、收信事件通知等方式获得
 	messageIdsSet bool
+
+	includeApplink    bool // 是否返回邮件 applink
+	includeApplinkSet bool
 }
 
 func NewBatchGetUserMailboxMessageReqBodyBuilder() *BatchGetUserMailboxMessageReqBodyBuilder {
@@ -12970,10 +15615,12 @@ func (builder *BatchGetUserMailboxMessageReqBodyBuilder) Build() *BatchGetUserMa
 }
 
 type BatchGetUserMailboxMessagePathReqBodyBuilder struct {
-	format        string
-	formatSet     bool
-	messageIds    []string
-	messageIdsSet bool
+	format            string
+	formatSet         bool
+	messageIds        []string
+	messageIdsSet     bool
+	includeApplink    bool
+	includeApplinkSet bool
 }
 
 func NewBatchGetUserMailboxMessagePathReqBodyBuilder() *BatchGetUserMailboxMessagePathReqBodyBuilder {
@@ -13050,6 +15697,8 @@ type BatchGetUserMailboxMessageReqBody struct {
 	Format *string `json:"format,omitempty"` // 需要获取的邮件内容
 
 	MessageIds []string `json:"message_ids,omitempty"` // 需要的邮件ID，可以通过列出邮件列表、收信事件通知等方式获得
+
+	IncludeApplink *bool `json:"include_applink,omitempty"` // 是否返回邮件 applink
 }
 
 type BatchGetUserMailboxMessageReq struct {
@@ -13414,6 +16063,14 @@ func (builder *GetUserMailboxMessageReqBuilder) MessageId(messageId string) *Get
 // 示例值：full
 func (builder *GetUserMailboxMessageReqBuilder) Format(format string) *GetUserMailboxMessageReqBuilder {
 	builder.apiReq.QueryParams.Set("format", fmt.Sprint(format))
+	return builder
+}
+
+// 是否返回邮件 applink
+//
+// 示例值：
+func (builder *GetUserMailboxMessageReqBuilder) IncludeApplink(includeApplink bool) *GetUserMailboxMessageReqBuilder {
+	builder.apiReq.QueryParams.Set("include_applink", fmt.Sprint(includeApplink))
 	return builder
 }
 
@@ -13898,6 +16555,9 @@ type SendUserMailboxMessageReqBodyBuilder struct {
 
 	headFrom    *MailAddress // EML中发件人信息
 	headFromSet bool
+
+	headers    *MailHeader // EML中邮件头信息
+	headersSet bool
 }
 
 func NewSendUserMailboxMessageReqBodyBuilder() *SendUserMailboxMessageReqBodyBuilder {
@@ -13995,6 +16655,15 @@ func (builder *SendUserMailboxMessageReqBodyBuilder) HeadFrom(headFrom *MailAddr
 	return builder
 }
 
+// EML中邮件头信息
+//
+// 示例值：
+func (builder *SendUserMailboxMessageReqBodyBuilder) Headers(headers *MailHeader) *SendUserMailboxMessageReqBodyBuilder {
+	builder.headers = headers
+	builder.headersSet = true
+	return builder
+}
+
 func (builder *SendUserMailboxMessageReqBodyBuilder) Build() *SendUserMailboxMessageReqBody {
 	req := &SendUserMailboxMessageReqBody{}
 	if builder.subjectSet {
@@ -14027,6 +16696,9 @@ func (builder *SendUserMailboxMessageReqBodyBuilder) Build() *SendUserMailboxMes
 	if builder.headFromSet {
 		req.HeadFrom = builder.headFrom
 	}
+	if builder.headersSet {
+		req.Headers = builder.headers
+	}
 	return req
 }
 
@@ -14051,6 +16723,8 @@ type SendUserMailboxMessagePathReqBodyBuilder struct {
 	dedupeKeySet     bool
 	headFrom         *MailAddress
 	headFromSet      bool
+	headers          *MailHeader
+	headersSet       bool
 }
 
 func NewSendUserMailboxMessagePathReqBodyBuilder() *SendUserMailboxMessagePathReqBodyBuilder {
@@ -14148,6 +16822,15 @@ func (builder *SendUserMailboxMessagePathReqBodyBuilder) HeadFrom(headFrom *Mail
 	return builder
 }
 
+// EML中邮件头信息
+//
+// 示例值：
+func (builder *SendUserMailboxMessagePathReqBodyBuilder) Headers(headers *MailHeader) *SendUserMailboxMessagePathReqBodyBuilder {
+	builder.headers = headers
+	builder.headersSet = true
+	return builder
+}
+
 func (builder *SendUserMailboxMessagePathReqBodyBuilder) Build() (*SendUserMailboxMessageReqBody, error) {
 	req := &SendUserMailboxMessageReqBody{}
 	if builder.subjectSet {
@@ -14179,6 +16862,9 @@ func (builder *SendUserMailboxMessagePathReqBodyBuilder) Build() (*SendUserMailb
 	}
 	if builder.headFromSet {
 		req.HeadFrom = builder.headFrom
+	}
+	if builder.headersSet {
+		req.Headers = builder.headers
 	}
 	return req, nil
 }
@@ -14239,6 +16925,8 @@ type SendUserMailboxMessageReqBody struct {
 	DedupeKey *string `json:"dedupe_key,omitempty"` // 去重键
 
 	HeadFrom *MailAddress `json:"head_from,omitempty"` // EML中发件人信息
+
+	Headers *MailHeader `json:"headers,omitempty"` // EML中邮件头信息
 }
 
 type SendUserMailboxMessageReq struct {
@@ -14872,6 +17560,127 @@ func (resp *RecallUserMailboxSentMessageResp) Success() bool {
 	return resp.Code == 0
 }
 
+type DownloadUrlAutoReplyImageUserMailboxSettingReqBuilder struct {
+	apiReq *larkcore.ApiReq
+}
+
+func NewDownloadUrlAutoReplyImageUserMailboxSettingReqBuilder() *DownloadUrlAutoReplyImageUserMailboxSettingReqBuilder {
+	builder := &DownloadUrlAutoReplyImageUserMailboxSettingReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱
+//
+// 示例值：me
+func (builder *DownloadUrlAutoReplyImageUserMailboxSettingReqBuilder) UserMailboxId(userMailboxId string) *DownloadUrlAutoReplyImageUserMailboxSettingReqBuilder {
+	builder.apiReq.PathParams.Set("user_mailbox_id", fmt.Sprint(userMailboxId))
+	return builder
+}
+
+// 待获取下载链接的自动回复图片 file_key 列表，可通过获取自动回复接口获取，每次支持传入 1～20 个。
+//
+// 示例值：
+func (builder *DownloadUrlAutoReplyImageUserMailboxSettingReqBuilder) FileKeys(fileKeys []string) *DownloadUrlAutoReplyImageUserMailboxSettingReqBuilder {
+	for _, v := range fileKeys {
+		builder.apiReq.QueryParams.Add("file_keys", fmt.Sprint(v))
+	}
+	return builder
+}
+
+func (builder *DownloadUrlAutoReplyImageUserMailboxSettingReqBuilder) Build() *DownloadUrlAutoReplyImageUserMailboxSettingReq {
+	req := &DownloadUrlAutoReplyImageUserMailboxSettingReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	return req
+}
+
+type DownloadUrlAutoReplyImageUserMailboxSettingReq struct {
+	apiReq *larkcore.ApiReq
+}
+
+type DownloadUrlAutoReplyImageUserMailboxSettingRespData struct {
+	DownloadUrls []*AttachmentDownloadUrlItem `json:"download_urls,omitempty"` // 下载链接列表。
+
+	FailedReasons []*AttachmentDownloadFailedReason `json:"failed_reasons,omitempty"` // 下载链接获取失败原因列表。
+}
+
+type DownloadUrlAutoReplyImageUserMailboxSettingResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *DownloadUrlAutoReplyImageUserMailboxSettingRespData `json:"data"` // 业务数据
+}
+
+func (resp *DownloadUrlAutoReplyImageUserMailboxSettingResp) Success() bool {
+	return resp.Code == 0
+}
+
+type GetAutoReplyUserMailboxSettingReqBuilder struct {
+	apiReq *larkcore.ApiReq
+}
+
+func NewGetAutoReplyUserMailboxSettingReqBuilder() *GetAutoReplyUserMailboxSettingReqBuilder {
+	builder := &GetAutoReplyUserMailboxSettingReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱
+//
+// 示例值：me
+func (builder *GetAutoReplyUserMailboxSettingReqBuilder) UserMailboxId(userMailboxId string) *GetAutoReplyUserMailboxSettingReqBuilder {
+	builder.apiReq.PathParams.Set("user_mailbox_id", fmt.Sprint(userMailboxId))
+	return builder
+}
+
+func (builder *GetAutoReplyUserMailboxSettingReqBuilder) Build() *GetAutoReplyUserMailboxSettingReq {
+	req := &GetAutoReplyUserMailboxSettingReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	return req
+}
+
+type GetAutoReplyUserMailboxSettingReq struct {
+	apiReq *larkcore.ApiReq
+}
+
+type GetAutoReplyUserMailboxSettingRespData struct {
+	Enabled *bool `json:"enabled,omitempty"` // 是否开启自动回复。
+
+	ContentHtml *string `json:"content_html,omitempty"` // 自动回复正文 HTML。开启自动回复时不能为空。
+
+	ContentSummary *string `json:"content_summary,omitempty"` // 自动回复正文摘要。
+
+	StartTime *string `json:"start_time,omitempty"` // 开始时间，Unix 毫秒级时间戳字符串；0 表示立即生效。
+
+	EndTime *string `json:"end_time,omitempty"` // 结束时间，Unix 毫秒级时间戳字符串；0 表示不设结束时间。
+
+	TimeZone *string `json:"time_zone,omitempty"` // 自动回复时间范围对应的 UTC 偏移秒数。
+
+	OnlySendToTenant *bool `json:"only_send_to_tenant,omitempty"` // 是否仅向租户内成员发送自动回复。
+
+	LastUpdatedTime *string `json:"last_updated_time,omitempty"` // 最后更新时间，Unix 毫秒级时间戳字符串。
+
+	Images []*UserMailboxAutoReplyImage `json:"images,omitempty"` // 自动回复正文中通过 cid 引用的内联图片。
+}
+
+type GetAutoReplyUserMailboxSettingResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *GetAutoReplyUserMailboxSettingRespData `json:"data"` // 业务数据
+}
+
+func (resp *GetAutoReplyUserMailboxSettingResp) Success() bool {
+	return resp.Code == 0
+}
+
 type GetSignaturesUserMailboxSettingReqBuilder struct {
 	apiReq *larkcore.ApiReq
 }
@@ -14963,6 +17772,321 @@ type SendAsUserMailboxSettingResp struct {
 }
 
 func (resp *SendAsUserMailboxSettingResp) Success() bool {
+	return resp.Code == 0
+}
+
+type UpdateAutoReplyUserMailboxSettingReqBodyBuilder struct {
+	enabled    bool // 是否开启自动回复。
+	enabledSet bool
+
+	contentHtml    string // 自动回复正文 HTML。当 enabled 为 true 时不能为空。
+	contentHtmlSet bool
+
+	images    []*UserMailboxAutoReplyImage // 自动回复正文中通过 cid 引用的内联图片。
+	imagesSet bool
+
+	startTime    string // 开始时间，Unix 毫秒级时间戳字符串；0 表示立即生效。
+	startTimeSet bool
+
+	endTime    string // 结束时间，Unix 毫秒级时间戳字符串；0 表示不设结束时间。
+	endTimeSet bool
+
+	timeZone    string // 自动回复时间范围对应的 UTC 偏移秒数。
+	timeZoneSet bool
+
+	onlySendToTenant    bool // 是否仅向租户内成员发送自动回复。
+	onlySendToTenantSet bool
+}
+
+func NewUpdateAutoReplyUserMailboxSettingReqBodyBuilder() *UpdateAutoReplyUserMailboxSettingReqBodyBuilder {
+	builder := &UpdateAutoReplyUserMailboxSettingReqBodyBuilder{}
+	return builder
+}
+
+// 是否开启自动回复。
+//
+// 示例值：true
+func (builder *UpdateAutoReplyUserMailboxSettingReqBodyBuilder) Enabled(enabled bool) *UpdateAutoReplyUserMailboxSettingReqBodyBuilder {
+	builder.enabled = enabled
+	builder.enabledSet = true
+	return builder
+}
+
+// 自动回复正文 HTML。当 enabled 为 true 时不能为空。
+//
+// 示例值：<p>Out of office</p>
+func (builder *UpdateAutoReplyUserMailboxSettingReqBodyBuilder) ContentHtml(contentHtml string) *UpdateAutoReplyUserMailboxSettingReqBodyBuilder {
+	builder.contentHtml = contentHtml
+	builder.contentHtmlSet = true
+	return builder
+}
+
+// 自动回复正文中通过 cid 引用的内联图片。
+//
+// 示例值：
+func (builder *UpdateAutoReplyUserMailboxSettingReqBodyBuilder) Images(images []*UserMailboxAutoReplyImage) *UpdateAutoReplyUserMailboxSettingReqBodyBuilder {
+	builder.images = images
+	builder.imagesSet = true
+	return builder
+}
+
+// 开始时间，Unix 毫秒级时间戳字符串；0 表示立即生效。
+//
+// 示例值：1786723200000
+func (builder *UpdateAutoReplyUserMailboxSettingReqBodyBuilder) StartTime(startTime string) *UpdateAutoReplyUserMailboxSettingReqBodyBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 结束时间，Unix 毫秒级时间戳字符串；0 表示不设结束时间。
+//
+// 示例值：1787068799999
+func (builder *UpdateAutoReplyUserMailboxSettingReqBodyBuilder) EndTime(endTime string) *UpdateAutoReplyUserMailboxSettingReqBodyBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+// 自动回复时间范围对应的 UTC 偏移秒数。
+//
+// 示例值：28800
+func (builder *UpdateAutoReplyUserMailboxSettingReqBodyBuilder) TimeZone(timeZone string) *UpdateAutoReplyUserMailboxSettingReqBodyBuilder {
+	builder.timeZone = timeZone
+	builder.timeZoneSet = true
+	return builder
+}
+
+// 是否仅向租户内成员发送自动回复。
+//
+// 示例值：false
+func (builder *UpdateAutoReplyUserMailboxSettingReqBodyBuilder) OnlySendToTenant(onlySendToTenant bool) *UpdateAutoReplyUserMailboxSettingReqBodyBuilder {
+	builder.onlySendToTenant = onlySendToTenant
+	builder.onlySendToTenantSet = true
+	return builder
+}
+
+func (builder *UpdateAutoReplyUserMailboxSettingReqBodyBuilder) Build() *UpdateAutoReplyUserMailboxSettingReqBody {
+	req := &UpdateAutoReplyUserMailboxSettingReqBody{}
+	if builder.enabledSet {
+		req.Enabled = &builder.enabled
+	}
+	if builder.contentHtmlSet {
+		req.ContentHtml = &builder.contentHtml
+	}
+	if builder.imagesSet {
+		req.Images = builder.images
+	}
+	if builder.startTimeSet {
+		req.StartTime = &builder.startTime
+	}
+	if builder.endTimeSet {
+		req.EndTime = &builder.endTime
+	}
+	if builder.timeZoneSet {
+		req.TimeZone = &builder.timeZone
+	}
+	if builder.onlySendToTenantSet {
+		req.OnlySendToTenant = &builder.onlySendToTenant
+	}
+	return req
+}
+
+type UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder struct {
+	enabled             bool
+	enabledSet          bool
+	contentHtml         string
+	contentHtmlSet      bool
+	images              []*UserMailboxAutoReplyImage
+	imagesSet           bool
+	startTime           string
+	startTimeSet        bool
+	endTime             string
+	endTimeSet          bool
+	timeZone            string
+	timeZoneSet         bool
+	onlySendToTenant    bool
+	onlySendToTenantSet bool
+}
+
+func NewUpdateAutoReplyUserMailboxSettingPathReqBodyBuilder() *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder {
+	builder := &UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder{}
+	return builder
+}
+
+// 是否开启自动回复。
+//
+// 示例值：true
+func (builder *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder) Enabled(enabled bool) *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder {
+	builder.enabled = enabled
+	builder.enabledSet = true
+	return builder
+}
+
+// 自动回复正文 HTML。当 enabled 为 true 时不能为空。
+//
+// 示例值：<p>Out of office</p>
+func (builder *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder) ContentHtml(contentHtml string) *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder {
+	builder.contentHtml = contentHtml
+	builder.contentHtmlSet = true
+	return builder
+}
+
+// 自动回复正文中通过 cid 引用的内联图片。
+//
+// 示例值：
+func (builder *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder) Images(images []*UserMailboxAutoReplyImage) *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder {
+	builder.images = images
+	builder.imagesSet = true
+	return builder
+}
+
+// 开始时间，Unix 毫秒级时间戳字符串；0 表示立即生效。
+//
+// 示例值：1786723200000
+func (builder *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder) StartTime(startTime string) *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 结束时间，Unix 毫秒级时间戳字符串；0 表示不设结束时间。
+//
+// 示例值：1787068799999
+func (builder *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder) EndTime(endTime string) *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+// 自动回复时间范围对应的 UTC 偏移秒数。
+//
+// 示例值：28800
+func (builder *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder) TimeZone(timeZone string) *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder {
+	builder.timeZone = timeZone
+	builder.timeZoneSet = true
+	return builder
+}
+
+// 是否仅向租户内成员发送自动回复。
+//
+// 示例值：false
+func (builder *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder) OnlySendToTenant(onlySendToTenant bool) *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder {
+	builder.onlySendToTenant = onlySendToTenant
+	builder.onlySendToTenantSet = true
+	return builder
+}
+
+func (builder *UpdateAutoReplyUserMailboxSettingPathReqBodyBuilder) Build() (*UpdateAutoReplyUserMailboxSettingReqBody, error) {
+	req := &UpdateAutoReplyUserMailboxSettingReqBody{}
+	if builder.enabledSet {
+		req.Enabled = &builder.enabled
+	}
+	if builder.contentHtmlSet {
+		req.ContentHtml = &builder.contentHtml
+	}
+	if builder.imagesSet {
+		req.Images = builder.images
+	}
+	if builder.startTimeSet {
+		req.StartTime = &builder.startTime
+	}
+	if builder.endTimeSet {
+		req.EndTime = &builder.endTime
+	}
+	if builder.timeZoneSet {
+		req.TimeZone = &builder.timeZone
+	}
+	if builder.onlySendToTenantSet {
+		req.OnlySendToTenant = &builder.onlySendToTenant
+	}
+	return req, nil
+}
+
+type UpdateAutoReplyUserMailboxSettingReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *UpdateAutoReplyUserMailboxSettingReqBody
+}
+
+func NewUpdateAutoReplyUserMailboxSettingReqBuilder() *UpdateAutoReplyUserMailboxSettingReqBuilder {
+	builder := &UpdateAutoReplyUserMailboxSettingReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱
+//
+// 示例值：me
+func (builder *UpdateAutoReplyUserMailboxSettingReqBuilder) UserMailboxId(userMailboxId string) *UpdateAutoReplyUserMailboxSettingReqBuilder {
+	builder.apiReq.PathParams.Set("user_mailbox_id", fmt.Sprint(userMailboxId))
+	return builder
+}
+
+// 更新指定用户邮箱的自动回复设置，包括启用状态、回复时段与回复内容。
+func (builder *UpdateAutoReplyUserMailboxSettingReqBuilder) Body(body *UpdateAutoReplyUserMailboxSettingReqBody) *UpdateAutoReplyUserMailboxSettingReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *UpdateAutoReplyUserMailboxSettingReqBuilder) Build() *UpdateAutoReplyUserMailboxSettingReq {
+	req := &UpdateAutoReplyUserMailboxSettingReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type UpdateAutoReplyUserMailboxSettingReqBody struct {
+	Enabled *bool `json:"enabled,omitempty"` // 是否开启自动回复。
+
+	ContentHtml *string `json:"content_html,omitempty"` // 自动回复正文 HTML。当 enabled 为 true 时不能为空。
+
+	Images []*UserMailboxAutoReplyImage `json:"images,omitempty"` // 自动回复正文中通过 cid 引用的内联图片。
+
+	StartTime *string `json:"start_time,omitempty"` // 开始时间，Unix 毫秒级时间戳字符串；0 表示立即生效。
+
+	EndTime *string `json:"end_time,omitempty"` // 结束时间，Unix 毫秒级时间戳字符串；0 表示不设结束时间。
+
+	TimeZone *string `json:"time_zone,omitempty"` // 自动回复时间范围对应的 UTC 偏移秒数。
+
+	OnlySendToTenant *bool `json:"only_send_to_tenant,omitempty"` // 是否仅向租户内成员发送自动回复。
+}
+
+type UpdateAutoReplyUserMailboxSettingReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *UpdateAutoReplyUserMailboxSettingReqBody `body:""`
+}
+
+type UpdateAutoReplyUserMailboxSettingRespData struct {
+	Enabled *bool `json:"enabled,omitempty"` // 是否开启自动回复。
+
+	ContentHtml *string `json:"content_html,omitempty"` // 自动回复正文 HTML。开启自动回复时不能为空。
+
+	ContentSummary *string `json:"content_summary,omitempty"` // 自动回复正文摘要。
+
+	StartTime *string `json:"start_time,omitempty"` // 开始时间，Unix 毫秒级时间戳字符串；0 表示立即生效。
+
+	EndTime *string `json:"end_time,omitempty"` // 结束时间，Unix 毫秒级时间戳字符串；0 表示不设结束时间。
+
+	TimeZone *string `json:"time_zone,omitempty"` // 自动回复时间范围对应的 UTC 偏移秒数。
+
+	OnlySendToTenant *bool `json:"only_send_to_tenant,omitempty"` // 是否仅向租户内成员发送自动回复。
+
+	LastUpdatedTime *string `json:"last_updated_time,omitempty"` // 最后更新时间，Unix 毫秒级时间戳字符串。
+
+	Images []*UserMailboxAutoReplyImage `json:"images,omitempty"` // 自动回复正文中通过 cid 引用的内联图片。
+}
+
+type UpdateAutoReplyUserMailboxSettingResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *UpdateAutoReplyUserMailboxSettingRespData `json:"data"` // 业务数据
+}
+
+func (resp *UpdateAutoReplyUserMailboxSettingResp) Success() bool {
 	return resp.Code == 0
 }
 
@@ -15840,7 +18964,7 @@ func (builder *ListUserMailboxThreadReqBuilder) PageToken(pageToken string) *Lis
 	return builder
 }
 
-// 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID
+// 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID。与 label_id 必须且只能传一个；两个都不传或两个都传都会报错
 //
 // 示例值：INBOX 或者用户文件夹 id
 func (builder *ListUserMailboxThreadReqBuilder) FolderId(folderId string) *ListUserMailboxThreadReqBuilder {
@@ -15856,7 +18980,7 @@ func (builder *ListUserMailboxThreadReqBuilder) OnlyUnread(onlyUnread bool) *Lis
 	return builder
 }
 
-// 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID
+// 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID。与 folder_id 必须且只能传一个；两个都不传或两个都传都会报错
 //
 // 示例值：FLAGGED
 func (builder *ListUserMailboxThreadReqBuilder) LabelId(labelId string) *ListUserMailboxThreadReqBuilder {
@@ -16519,6 +19643,114 @@ func (iterator *SearchUserMailboxIterator) Next() (bool, *MailSearchItem, error)
 }
 
 func (iterator *SearchUserMailboxIterator) NextPageToken() *string {
+	return iterator.nextPageToken
+}
+
+type ListUserMailboxAllowSenderIterator struct {
+	nextPageToken *string
+	items         []*UserSenderRecord
+	index         int
+	limit         int
+	ctx           context.Context
+	req           *ListUserMailboxAllowSenderReq
+	listFunc      func(ctx context.Context, req *ListUserMailboxAllowSenderReq, options ...larkcore.RequestOptionFunc) (*ListUserMailboxAllowSenderResp, error)
+	options       []larkcore.RequestOptionFunc
+	curlNum       int
+}
+
+func (iterator *ListUserMailboxAllowSenderIterator) Next() (bool, *UserSenderRecord, error) {
+	// 达到最大量，则返回
+	if iterator.limit > 0 && iterator.curlNum >= iterator.limit {
+		return false, nil, nil
+	}
+
+	// 为0则拉取数据
+	if iterator.index == 0 || iterator.index >= len(iterator.items) {
+		if iterator.index != 0 && iterator.nextPageToken == nil {
+			return false, nil, nil
+		}
+		if iterator.nextPageToken != nil {
+			iterator.req.apiReq.QueryParams.Set("page_token", *iterator.nextPageToken)
+		}
+		resp, err := iterator.listFunc(iterator.ctx, iterator.req, iterator.options...)
+		if err != nil {
+			return false, nil, err
+		}
+
+		if resp.Code != 0 {
+			return false, nil, errors.New(fmt.Sprintf("Code:%d,Msg:%s", resp.Code, resp.Msg))
+		}
+
+		if len(resp.Data.Items) == 0 {
+			return false, nil, nil
+		}
+
+		iterator.nextPageToken = resp.Data.PageToken
+		iterator.items = resp.Data.Items
+		iterator.index = 0
+	}
+
+	block := iterator.items[iterator.index]
+	iterator.index++
+	iterator.curlNum++
+	return true, block, nil
+}
+
+func (iterator *ListUserMailboxAllowSenderIterator) NextPageToken() *string {
+	return iterator.nextPageToken
+}
+
+type ListUserMailboxBlockedSenderIterator struct {
+	nextPageToken *string
+	items         []*UserSenderRecord
+	index         int
+	limit         int
+	ctx           context.Context
+	req           *ListUserMailboxBlockedSenderReq
+	listFunc      func(ctx context.Context, req *ListUserMailboxBlockedSenderReq, options ...larkcore.RequestOptionFunc) (*ListUserMailboxBlockedSenderResp, error)
+	options       []larkcore.RequestOptionFunc
+	curlNum       int
+}
+
+func (iterator *ListUserMailboxBlockedSenderIterator) Next() (bool, *UserSenderRecord, error) {
+	// 达到最大量，则返回
+	if iterator.limit > 0 && iterator.curlNum >= iterator.limit {
+		return false, nil, nil
+	}
+
+	// 为0则拉取数据
+	if iterator.index == 0 || iterator.index >= len(iterator.items) {
+		if iterator.index != 0 && iterator.nextPageToken == nil {
+			return false, nil, nil
+		}
+		if iterator.nextPageToken != nil {
+			iterator.req.apiReq.QueryParams.Set("page_token", *iterator.nextPageToken)
+		}
+		resp, err := iterator.listFunc(iterator.ctx, iterator.req, iterator.options...)
+		if err != nil {
+			return false, nil, err
+		}
+
+		if resp.Code != 0 {
+			return false, nil, errors.New(fmt.Sprintf("Code:%d,Msg:%s", resp.Code, resp.Msg))
+		}
+
+		if len(resp.Data.Items) == 0 {
+			return false, nil, nil
+		}
+
+		iterator.nextPageToken = resp.Data.PageToken
+		iterator.items = resp.Data.Items
+		iterator.index = 0
+	}
+
+	block := iterator.items[iterator.index]
+	iterator.index++
+	iterator.curlNum++
+	return true, block, nil
+}
+
+func (iterator *ListUserMailboxBlockedSenderIterator) NextPageToken() *string {
 	return iterator.nextPageToken
 }
 

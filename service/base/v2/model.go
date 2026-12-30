@@ -472,7 +472,7 @@ type ButtonClickChange struct {
 
 	EditorId *string `json:"editor_id,omitempty"` // 点击人身份
 
-	Snapshot map[string]interface{} `json:"snapshot,omitempty"` // 点击时的记录快照
+	Snapshot map[string]interface{} `json:"snapshot,omitempty"` // 点击时的记录快照 Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
 
 	ClickTime *string `json:"click_time,omitempty"` // 点击时刻
 }
@@ -484,7 +484,7 @@ type ButtonClickChangeBuilder struct {
 	editorId    string // 点击人身份
 	editorIdSet bool
 
-	snapshot    map[string]interface{} // 点击时的记录快照
+	snapshot    map[string]interface{} // 点击时的记录快照 Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
 	snapshotSet bool
 
 	clickTime    string // 点击时刻
@@ -557,7 +557,7 @@ type CalcResultType struct {
 
 	Auto *bool `json:"auto,omitempty"` // 是否由计算引擎自动输出类型，false 时代表用户手动设置计算结果的类型
 
-	Style map[string]interface{} `json:"style,omitempty"` // 具体的展示格式
+	Style map[string]interface{} `json:"style,omitempty"` // 具体的展示格式 Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
 
 	Multiple *bool `json:"multiple,omitempty"` // 是否多值，包括多选/多个人员/多个群组
 
@@ -571,7 +571,7 @@ type CalcResultTypeBuilder struct {
 	auto    bool // 是否由计算引擎自动输出类型，false 时代表用户手动设置计算结果的类型
 	autoSet bool
 
-	style    map[string]interface{} // 具体的展示格式
+	style    map[string]interface{} // 具体的展示格式 Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
 	styleSet bool
 
 	multiple    bool // 是否多值，包括多选/多个人员/多个群组
@@ -981,7 +981,7 @@ type Field struct {
 
 	Description *string `json:"description,omitempty"` // 字段描述
 
-	Style map[string]interface{} `json:"style,omitempty"` // 字段样式配置；数字、时间、创建时间、修改时间、自动编号等字段会使用该配置
+	Style map[string]interface{} `json:"style,omitempty"` // 字段样式配置；数字、时间、创建时间、修改时间、自动编号等字段会使用该配置 Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
 
 	Multiple *bool `json:"multiple,omitempty"` // 是否支持多值；选择、人员、群聊等字段会使用该配置
 
@@ -1001,7 +1001,7 @@ type Field struct {
 
 	Select *string `json:"select,omitempty"` // 查找引用字段选择的目标字段名称
 
-	Where map[string]interface{} `json:"where,omitempty"` // 查找引用字段的过滤条件配置
+	Where map[string]interface{} `json:"where,omitempty"` // 查找引用字段的过滤条件配置 Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
 
 	Aggregate *string `json:"aggregate,omitempty"` // 查找引用字段的聚合方式
 
@@ -1009,7 +1009,7 @@ type Field struct {
 
 	InputType *string `json:"input_type,omitempty"` // 可接受的输入方式
 
-	DefaultValue interface{} `json:"default_value,omitempty"` // 字段默认值
+	DefaultValue interface{} `json:"default_value,omitempty"` // 字段默认值 Union candidates: string, int, int64, float, boolean, list, list, list. Caller supplies business discriminator fields.
 
 	CalcResultType *CalcResultType `json:"calc_result_type,omitempty"` // 公式/查找引用的计算结果类型及格式
 }
@@ -1024,7 +1024,7 @@ type FieldBuilder struct {
 	description    string // 字段描述
 	descriptionSet bool
 
-	style    map[string]interface{} // 字段样式配置；数字、时间、创建时间、修改时间、自动编号等字段会使用该配置
+	style    map[string]interface{} // 字段样式配置；数字、时间、创建时间、修改时间、自动编号等字段会使用该配置 Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
 	styleSet bool
 
 	multiple    bool // 是否支持多值；选择、人员、群聊等字段会使用该配置
@@ -1054,7 +1054,7 @@ type FieldBuilder struct {
 	select_    string // 查找引用字段选择的目标字段名称
 	select_Set bool
 
-	where    map[string]interface{} // 查找引用字段的过滤条件配置
+	where    map[string]interface{} // 查找引用字段的过滤条件配置 Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
 	whereSet bool
 
 	aggregate    string // 查找引用字段的聚合方式
@@ -1066,7 +1066,7 @@ type FieldBuilder struct {
 	inputType    string // 可接受的输入方式
 	inputTypeSet bool
 
-	defaultValue    interface{} // 字段默认值
+	defaultValue    interface{} // 字段默认值 Union candidates: string, int, int64, float, boolean, list, list, list. Caller supplies business discriminator fields.
 	defaultValueSet bool
 
 	calcResultType    *CalcResultType // 公式/查找引用的计算结果类型及格式
@@ -2364,9 +2364,9 @@ type RecordChange struct {
 
 	EditorId *OutterUserId `json:"editor_id,omitempty"` // 编辑人身份
 
-	BeforeSnapshot map[string]interface{} `json:"before_snapshot,omitempty"` // 变更前快照
+	BeforeSnapshot map[string]interface{} `json:"before_snapshot,omitempty"` // 变更前快照 Union candidates: string, int, int64, float, boolean, attachment_cell, location_cell. Caller supplies business discriminator fields.
 
-	AfterSnapshot map[string]interface{} `json:"after_snapshot,omitempty"` // 变更后快照
+	AfterSnapshot map[string]interface{} `json:"after_snapshot,omitempty"` // 变更后快照 Union candidates: string, int, int64, float, boolean, attachment_cell, location_cell. Caller supplies business discriminator fields.
 
 	IsDeleteAll *string `json:"is_delete_all,omitempty"` // 是否整表删除
 }
@@ -2381,10 +2381,10 @@ type RecordChangeBuilder struct {
 	editorId    *OutterUserId // 编辑人身份
 	editorIdSet bool
 
-	beforeSnapshot    map[string]interface{} // 变更前快照
+	beforeSnapshot    map[string]interface{} // 变更前快照 Union candidates: string, int, int64, float, boolean, attachment_cell, location_cell. Caller supplies business discriminator fields.
 	beforeSnapshotSet bool
 
-	afterSnapshot    map[string]interface{} // 变更后快照
+	afterSnapshot    map[string]interface{} // 变更后快照 Union candidates: string, int, int64, float, boolean, attachment_cell, location_cell. Caller supplies business discriminator fields.
 	afterSnapshotSet bool
 
 	isDeleteAll    string // 是否整表删除

@@ -138,7 +138,7 @@ func (a *archiveRule) DelReport(ctx context.Context, req *DelReportArchiveRuleRe
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/attendance/v1/archive_rule/del_report"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
 	if err != nil {
 		return nil, err
@@ -971,7 +971,7 @@ func (u *userStatsData) Query(ctx context.Context, req *QueryUserStatsDataReq, o
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/attendance/v1/user_stats_datas/query"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
 	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
 	if err != nil {
 		return nil, err
@@ -1025,7 +1025,7 @@ func (u *userStatsView) Query(ctx context.Context, req *QueryUserStatsViewReq, o
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/attendance/v1/user_stats_views/query"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
 	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
 	if err != nil {
 		return nil, err
@@ -1053,7 +1053,7 @@ func (u *userStatsView) Update(ctx context.Context, req *UpdateUserStatsViewReq,
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/attendance/v1/user_stats_views/:user_stats_view_id"
 	apiReq.HttpMethod = http.MethodPut
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
 	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
 	if err != nil {
 		return nil, err

@@ -208,6 +208,56 @@ func (builder *AcctItemBuilder) Build() *AcctItem {
 	return req
 }
 
+type AcctItemLocalName struct {
+	RegionId *string `json:"region_id,omitempty"` // 国家/地区编码id
+
+	Name *string `json:"name,omitempty"` // 本地名称
+}
+
+type AcctItemLocalNameBuilder struct {
+	regionId    string // 国家/地区编码id
+	regionIdSet bool
+
+	name    string // 本地名称
+	nameSet bool
+}
+
+func NewAcctItemLocalNameBuilder() *AcctItemLocalNameBuilder {
+	builder := &AcctItemLocalNameBuilder{}
+	return builder
+}
+
+// 国家/地区编码id
+//
+// 示例值：6862995787949803016
+func (builder *AcctItemLocalNameBuilder) RegionId(regionId string) *AcctItemLocalNameBuilder {
+	builder.regionId = regionId
+	builder.regionIdSet = true
+	return builder
+}
+
+// 本地名称
+//
+// 示例值：算薪项1
+func (builder *AcctItemLocalNameBuilder) Name(name string) *AcctItemLocalNameBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+func (builder *AcctItemLocalNameBuilder) Build() *AcctItemLocalName {
+	req := &AcctItemLocalName{}
+	if builder.regionIdSet {
+		req.RegionId = &builder.regionId
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	return req
+}
+
 type CalculationActivity struct {
 	CalculationActivityId *string `json:"calculation_activity_id,omitempty"` // 算薪活动唯一标识
 
@@ -3907,14 +3957,14 @@ func (builder *EnumObjectBuilder) Build() *EnumObject {
 type FailInfo struct {
 	Idx *int `json:"idx,omitempty"` // 写入失败的数据行索引
 
-	ErrorCode *int `json:"error_code,omitempty"` // 写入失败的原因错误码。;具体参考：;- 300000002 无员工薪资组操作权限;- 300000003 参数错误（如：成分方案id不存在）;- 310010203 成本分摊更正报表汇总维度不一致;- 310010291 成本分摊更正报表金额格式不正确;- 310010292 成本分摊更正报表维度名称重复，需要使用维度编码;- 310010294 成本分摊更正报表成本项不存在;- 310010295 成本分摊更正报表成本项不可更正;- 310010296 成本分摊更正报表员工无薪资组;- 310010224 成本分摊更正报表员工不在当前成本分摊报表中;- 310010225 成本分摊更正报表维度不存在
+	ErrorCode *int `json:"error_code,omitempty"` // 写入失败的原因错误码。;具体参考：;- 300000002 无员工薪资组操作权限;- 300000003 参数错误（如：成本分摊方案id不存在）;- 310010203 成本分摊更正报表汇总维度不一致;- 310010291 成本分摊更正报表金额格式不正确;- 310010292 成本分摊更正报表维度名称重复，需要使用维度编码;- 310010294 成本分摊更正报表成本项不存在;- 310010295 成本分摊更正报表成本项不可更正;- 310010296 成本分摊更正报表员工无薪资组;- 310010224 成本分摊更正报表员工不在当前成本分摊报表中;- 310010225 成本分摊更正报表维度不存在
 }
 
 type FailInfoBuilder struct {
 	idx    int // 写入失败的数据行索引
 	idxSet bool
 
-	errorCode    int // 写入失败的原因错误码。;具体参考：;- 300000002 无员工薪资组操作权限;- 300000003 参数错误（如：成分方案id不存在）;- 310010203 成本分摊更正报表汇总维度不一致;- 310010291 成本分摊更正报表金额格式不正确;- 310010292 成本分摊更正报表维度名称重复，需要使用维度编码;- 310010294 成本分摊更正报表成本项不存在;- 310010295 成本分摊更正报表成本项不可更正;- 310010296 成本分摊更正报表员工无薪资组;- 310010224 成本分摊更正报表员工不在当前成本分摊报表中;- 310010225 成本分摊更正报表维度不存在
+	errorCode    int // 写入失败的原因错误码。;具体参考：;- 300000002 无员工薪资组操作权限;- 300000003 参数错误（如：成本分摊方案id不存在）;- 310010203 成本分摊更正报表汇总维度不一致;- 310010291 成本分摊更正报表金额格式不正确;- 310010292 成本分摊更正报表维度名称重复，需要使用维度编码;- 310010294 成本分摊更正报表成本项不存在;- 310010295 成本分摊更正报表成本项不可更正;- 310010296 成本分摊更正报表员工无薪资组;- 310010224 成本分摊更正报表员工不在当前成本分摊报表中;- 310010225 成本分摊更正报表维度不存在
 	errorCodeSet bool
 }
 
@@ -3932,7 +3982,7 @@ func (builder *FailInfoBuilder) Idx(idx int) *FailInfoBuilder {
 	return builder
 }
 
-// 写入失败的原因错误码。;具体参考：;- 300000002 无员工薪资组操作权限;- 300000003 参数错误（如：成分方案id不存在）;- 310010203 成本分摊更正报表汇总维度不一致;- 310010291 成本分摊更正报表金额格式不正确;- 310010292 成本分摊更正报表维度名称重复，需要使用维度编码;- 310010294 成本分摊更正报表成本项不存在;- 310010295 成本分摊更正报表成本项不可更正;- 310010296 成本分摊更正报表员工无薪资组;- 310010224 成本分摊更正报表员工不在当前成本分摊报表中;- 310010225 成本分摊更正报表维度不存在
+// 写入失败的原因错误码。;具体参考：;- 300000002 无员工薪资组操作权限;- 300000003 参数错误（如：成本分摊方案id不存在）;- 310010203 成本分摊更正报表汇总维度不一致;- 310010291 成本分摊更正报表金额格式不正确;- 310010292 成本分摊更正报表维度名称重复，需要使用维度编码;- 310010294 成本分摊更正报表成本项不存在;- 310010295 成本分摊更正报表成本项不可更正;- 310010296 成本分摊更正报表员工无薪资组;- 310010224 成本分摊更正报表员工不在当前成本分摊报表中;- 310010225 成本分摊更正报表维度不存在
 //
 // 示例值：0
 func (builder *FailInfoBuilder) ErrorCode(errorCode int) *FailInfoBuilder {
@@ -4221,6 +4271,229 @@ func (builder *IntRangeBuilder) Build() *IntRange {
 	}
 	if builder.lessEqualThanSet {
 		req.LessEqualThan = &builder.lessEqualThan
+
+	}
+	return req
+}
+
+type MetaConfig struct {
+	BizCode *string `json:"biz_code,omitempty"` // 算薪项biz_code
+
+	RegionIds []string `json:"region_ids,omitempty"` // 国家/地区编码id列表（支持多国家）
+
+	CnName *string `json:"cn_name,omitempty"` // 算薪项中文名
+
+	EnName *string `json:"en_name,omitempty"` // 算薪项英文名
+
+	LocalNames []*AcctItemLocalName `json:"local_names,omitempty"` // 本地名称列表
+
+	MetaDataType *int `json:"meta_data_type,omitempty"` // 算薪项数据类型（1:文本，2:金额，3:数值，4:百分数，5:日期，6:引用项，7：人员类型，8:布尔值，9:时间，10:时间戳，11:枚举值，12:对象，13:日期范围）
+
+	DataLimit *int `json:"data_limit,omitempty"` // 算薪项小数点
+
+	MetaDateType *int `json:"meta_date_type,omitempty"` // 算薪项日期格式(1:年-月-日，2:年-月)
+
+	TrNames []*AcctItemLocalName `json:"tr_names,omitempty"` // 算薪项TR名称
+}
+
+type MetaConfigBuilder struct {
+	bizCode    string // 算薪项biz_code
+	bizCodeSet bool
+
+	regionIds    []string // 国家/地区编码id列表（支持多国家）
+	regionIdsSet bool
+
+	cnName    string // 算薪项中文名
+	cnNameSet bool
+
+	enName    string // 算薪项英文名
+	enNameSet bool
+
+	localNames    []*AcctItemLocalName // 本地名称列表
+	localNamesSet bool
+
+	metaDataType    int // 算薪项数据类型（1:文本，2:金额，3:数值，4:百分数，5:日期，6:引用项，7：人员类型，8:布尔值，9:时间，10:时间戳，11:枚举值，12:对象，13:日期范围）
+	metaDataTypeSet bool
+
+	dataLimit    int // 算薪项小数点
+	dataLimitSet bool
+
+	metaDateType    int // 算薪项日期格式(1:年-月-日，2:年-月)
+	metaDateTypeSet bool
+
+	trNames    []*AcctItemLocalName // 算薪项TR名称
+	trNamesSet bool
+}
+
+func NewMetaConfigBuilder() *MetaConfigBuilder {
+	builder := &MetaConfigBuilder{}
+	return builder
+}
+
+// 算薪项biz_code
+//
+// 示例值：a90067e32eb7
+func (builder *MetaConfigBuilder) BizCode(bizCode string) *MetaConfigBuilder {
+	builder.bizCode = bizCode
+	builder.bizCodeSet = true
+	return builder
+}
+
+// 国家/地区编码id列表（支持多国家）
+//
+// 示例值：
+func (builder *MetaConfigBuilder) RegionIds(regionIds []string) *MetaConfigBuilder {
+	builder.regionIds = regionIds
+	builder.regionIdsSet = true
+	return builder
+}
+
+// 算薪项中文名
+//
+// 示例值：算薪项中文名
+func (builder *MetaConfigBuilder) CnName(cnName string) *MetaConfigBuilder {
+	builder.cnName = cnName
+	builder.cnNameSet = true
+	return builder
+}
+
+// 算薪项英文名
+//
+// 示例值：算薪项英文名
+func (builder *MetaConfigBuilder) EnName(enName string) *MetaConfigBuilder {
+	builder.enName = enName
+	builder.enNameSet = true
+	return builder
+}
+
+// 本地名称列表
+//
+// 示例值：
+func (builder *MetaConfigBuilder) LocalNames(localNames []*AcctItemLocalName) *MetaConfigBuilder {
+	builder.localNames = localNames
+	builder.localNamesSet = true
+	return builder
+}
+
+// 算薪项数据类型（1:文本，2:金额，3:数值，4:百分数，5:日期，6:引用项，7：人员类型，8:布尔值，9:时间，10:时间戳，11:枚举值，12:对象，13:日期范围）
+//
+// 示例值：1
+func (builder *MetaConfigBuilder) MetaDataType(metaDataType int) *MetaConfigBuilder {
+	builder.metaDataType = metaDataType
+	builder.metaDataTypeSet = true
+	return builder
+}
+
+// 算薪项小数点
+//
+// 示例值：1
+func (builder *MetaConfigBuilder) DataLimit(dataLimit int) *MetaConfigBuilder {
+	builder.dataLimit = dataLimit
+	builder.dataLimitSet = true
+	return builder
+}
+
+// 算薪项日期格式(1:年-月-日，2:年-月)
+//
+// 示例值：1
+func (builder *MetaConfigBuilder) MetaDateType(metaDateType int) *MetaConfigBuilder {
+	builder.metaDateType = metaDateType
+	builder.metaDateTypeSet = true
+	return builder
+}
+
+// 算薪项TR名称
+//
+// 示例值：
+func (builder *MetaConfigBuilder) TrNames(trNames []*AcctItemLocalName) *MetaConfigBuilder {
+	builder.trNames = trNames
+	builder.trNamesSet = true
+	return builder
+}
+
+func (builder *MetaConfigBuilder) Build() *MetaConfig {
+	req := &MetaConfig{}
+	if builder.bizCodeSet {
+		req.BizCode = &builder.bizCode
+
+	}
+	if builder.regionIdsSet {
+		req.RegionIds = builder.regionIds
+	}
+	if builder.cnNameSet {
+		req.CnName = &builder.cnName
+
+	}
+	if builder.enNameSet {
+		req.EnName = &builder.enName
+
+	}
+	if builder.localNamesSet {
+		req.LocalNames = builder.localNames
+	}
+	if builder.metaDataTypeSet {
+		req.MetaDataType = &builder.metaDataType
+
+	}
+	if builder.dataLimitSet {
+		req.DataLimit = &builder.dataLimit
+
+	}
+	if builder.metaDateTypeSet {
+		req.MetaDateType = &builder.metaDateType
+
+	}
+	if builder.trNamesSet {
+		req.TrNames = builder.trNames
+	}
+	return req
+}
+
+type MetaDetail struct {
+	Value *string `json:"value,omitempty"` // 算薪项具体的值
+
+	BizCode *string `json:"biz_code,omitempty"` // 算薪项bizcode
+}
+
+type MetaDetailBuilder struct {
+	value    string // 算薪项具体的值
+	valueSet bool
+
+	bizCode    string // 算薪项bizcode
+	bizCodeSet bool
+}
+
+func NewMetaDetailBuilder() *MetaDetailBuilder {
+	builder := &MetaDetailBuilder{}
+	return builder
+}
+
+// 算薪项具体的值
+//
+// 示例值：0.9000
+func (builder *MetaDetailBuilder) Value(value string) *MetaDetailBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+// 算薪项bizcode
+//
+// 示例值：a90067e32eb7
+func (builder *MetaDetailBuilder) BizCode(bizCode string) *MetaDetailBuilder {
+	builder.bizCode = bizCode
+	builder.bizCodeSet = true
+	return builder
+}
+
+func (builder *MetaDetailBuilder) Build() *MetaDetail {
+	req := &MetaDetail{}
+	if builder.valueSet {
+		req.Value = &builder.value
+
+	}
+	if builder.bizCodeSet {
+		req.BizCode = &builder.bizCode
 
 	}
 	return req
@@ -4750,6 +5023,199 @@ func (builder *PaymentActivityDetailBuilder) Build() *PaymentActivityDetail {
 	}
 	if builder.paymentDetailsSet {
 		req.PaymentDetails = builder.paymentDetails
+	}
+	return req
+}
+
+type PaymentData struct {
+	MetaDetailData []*MetaDetail `json:"meta_detail_data,omitempty"` // key-BizCode，value-具体的值
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 员工id
+
+	CalcStartDate *string `json:"calc_start_date,omitempty"` // 活动算薪开始日期
+
+	CalcEndDate *string `json:"calc_end_date,omitempty"` // 活动算薪结束日期
+
+	PaymentActivityPayDate *string `json:"payment_activity_pay_date,omitempty"` // 发薪日期
+
+	Currency *string `json:"currency,omitempty"` // 币种三位字母编码
+
+	Status *int `json:"status,omitempty"` // 状态
+
+	RegionId *string `json:"region_id,omitempty"` // 国家/地区
+
+	EmployeeType *string `json:"employee_type,omitempty"` // 人员类型
+
+	Extra *string `json:"extra,omitempty"` // 额外信息
+}
+
+type PaymentDataBuilder struct {
+	metaDetailData    []*MetaDetail // key-BizCode，value-具体的值
+	metaDetailDataSet bool
+
+	employmentId    string // 员工id
+	employmentIdSet bool
+
+	calcStartDate    string // 活动算薪开始日期
+	calcStartDateSet bool
+
+	calcEndDate    string // 活动算薪结束日期
+	calcEndDateSet bool
+
+	paymentActivityPayDate    string // 发薪日期
+	paymentActivityPayDateSet bool
+
+	currency    string // 币种三位字母编码
+	currencySet bool
+
+	status    int // 状态
+	statusSet bool
+
+	regionId    string // 国家/地区
+	regionIdSet bool
+
+	employeeType    string // 人员类型
+	employeeTypeSet bool
+
+	extra    string // 额外信息
+	extraSet bool
+}
+
+func NewPaymentDataBuilder() *PaymentDataBuilder {
+	builder := &PaymentDataBuilder{}
+	return builder
+}
+
+// key-BizCode，value-具体的值
+//
+// 示例值：
+func (builder *PaymentDataBuilder) MetaDetailData(metaDetailData []*MetaDetail) *PaymentDataBuilder {
+	builder.metaDetailData = metaDetailData
+	builder.metaDetailDataSet = true
+	return builder
+}
+
+// 员工id
+//
+// 示例值：7386861917224601132
+func (builder *PaymentDataBuilder) EmploymentId(employmentId string) *PaymentDataBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// 活动算薪开始日期
+//
+// 示例值：2026-03-01
+func (builder *PaymentDataBuilder) CalcStartDate(calcStartDate string) *PaymentDataBuilder {
+	builder.calcStartDate = calcStartDate
+	builder.calcStartDateSet = true
+	return builder
+}
+
+// 活动算薪结束日期
+//
+// 示例值：2026-03-10
+func (builder *PaymentDataBuilder) CalcEndDate(calcEndDate string) *PaymentDataBuilder {
+	builder.calcEndDate = calcEndDate
+	builder.calcEndDateSet = true
+	return builder
+}
+
+// 发薪日期
+//
+// 示例值：2026-03-10
+func (builder *PaymentDataBuilder) PaymentActivityPayDate(paymentActivityPayDate string) *PaymentDataBuilder {
+	builder.paymentActivityPayDate = paymentActivityPayDate
+	builder.paymentActivityPayDateSet = true
+	return builder
+}
+
+// 币种三位字母编码
+//
+// 示例值：CNY
+func (builder *PaymentDataBuilder) Currency(currency string) *PaymentDataBuilder {
+	builder.currency = currency
+	builder.currencySet = true
+	return builder
+}
+
+// 状态
+//
+// 示例值：1
+func (builder *PaymentDataBuilder) Status(status int) *PaymentDataBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 国家/地区
+//
+// 示例值：6862995787949803016
+func (builder *PaymentDataBuilder) RegionId(regionId string) *PaymentDataBuilder {
+	builder.regionId = regionId
+	builder.regionIdSet = true
+	return builder
+}
+
+// 人员类型
+//
+// 示例值：7163481816849450540
+func (builder *PaymentDataBuilder) EmployeeType(employeeType string) *PaymentDataBuilder {
+	builder.employeeType = employeeType
+	builder.employeeTypeSet = true
+	return builder
+}
+
+// 额外信息
+//
+// 示例值：{"payroll_detail_internal_calc_check_completed_time":"2026-08-10 19:52:12"}
+func (builder *PaymentDataBuilder) Extra(extra string) *PaymentDataBuilder {
+	builder.extra = extra
+	builder.extraSet = true
+	return builder
+}
+
+func (builder *PaymentDataBuilder) Build() *PaymentData {
+	req := &PaymentData{}
+	if builder.metaDetailDataSet {
+		req.MetaDetailData = builder.metaDetailData
+	}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	if builder.calcStartDateSet {
+		req.CalcStartDate = &builder.calcStartDate
+
+	}
+	if builder.calcEndDateSet {
+		req.CalcEndDate = &builder.calcEndDate
+
+	}
+	if builder.paymentActivityPayDateSet {
+		req.PaymentActivityPayDate = &builder.paymentActivityPayDate
+
+	}
+	if builder.currencySet {
+		req.Currency = &builder.currency
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.regionIdSet {
+		req.RegionId = &builder.regionId
+
+	}
+	if builder.employeeTypeSet {
+		req.EmployeeType = &builder.employeeType
+
+	}
+	if builder.extraSet {
+		req.Extra = &builder.extra
+
 	}
 	return req
 }

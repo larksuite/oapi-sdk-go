@@ -40,17 +40,20 @@ const (
 )
 
 const (
-	TokenTypeDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypeSheet    = "sheet"    // 电子表格
-	TokenTypeFile     = "file"     // 云空间文件
-	TokenTypeWiki     = "wiki"     // 知识库节点
-	TokenTypeBitable  = "bitable"  // 多维表格
-	TokenTypeDocx     = "docx"     // 新版文档
-	TokenTypeMindnote = "mindnote" // 思维笔记
-	TokenTypeMinutes  = "minutes"  // 妙记
-	TokenTypeSlides   = "slides"   // 幻灯片
-	TokenTypeFolder   = "folder"   // 文件夹
-	TokenTypeApps     = "apps"     // 妙搭应用
+	TokenTypeDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypeSheet      = "sheet"       // 电子表格
+	TokenTypeFile       = "file"        // 云空间文件
+	TokenTypeWiki       = "wiki"        // 知识库节点
+	TokenTypeBitable    = "bitable"     // 多维表格
+	TokenTypeDocx       = "docx"        // 新版文档
+	TokenTypeMindnote   = "mindnote"    // 思维笔记
+	TokenTypeMinutes    = "minutes"     // 妙记
+	TokenTypeSlides     = "slides"      // 幻灯片
+	TokenTypeWhiteboard = "whiteboard"  // 画板
+	TokenTypeFolder     = "folder"      // 文件夹
+	TokenTypeApps       = "apps"        // 妙搭应用创意模式
+	TokenTypeMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypeHtml       = "html"        // HTML 网页
 )
 
 const (
@@ -98,16 +101,19 @@ const (
 )
 
 const (
-	TokenTypePatchPermissionPublicDoc      = "doc"      // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
-	TokenTypePatchPermissionPublicSheet    = "sheet"    // 电子表格
-	TokenTypePatchPermissionPublicFile     = "file"     // 云空间文件
-	TokenTypePatchPermissionPublicWiki     = "wiki"     // 知识库节点
-	TokenTypePatchPermissionPublicBitable  = "bitable"  // 多维表格
-	TokenTypePatchPermissionPublicDocx     = "docx"     // 新版文档
-	TokenTypePatchPermissionPublicMindnote = "mindnote" // 思维笔记
-	TokenTypePatchPermissionPublicMinutes  = "minutes"  // 妙记
-	TokenTypePatchPermissionPublicSlides   = "slides"   // 幻灯片
-	TokenTypePatchPermissionPublicApps     = "apps"     // 妙搭应用
+	TokenTypePatchPermissionPublicDoc        = "doc"         // 旧版文档。了解更多，参考[新旧版本文档说明](https://open.feishu.cn/document/ukTMukTMukTM/uUDN04SN0QjL1QDN/docs/upgraded-docs-access-guide/upgraded-docs-openapi-access-guide)。
+	TokenTypePatchPermissionPublicSheet      = "sheet"       // 电子表格
+	TokenTypePatchPermissionPublicFile       = "file"        // 云空间文件
+	TokenTypePatchPermissionPublicWiki       = "wiki"        // 知识库节点
+	TokenTypePatchPermissionPublicBitable    = "bitable"     // 多维表格
+	TokenTypePatchPermissionPublicDocx       = "docx"        // 新版文档
+	TokenTypePatchPermissionPublicMindnote   = "mindnote"    // 思维笔记
+	TokenTypePatchPermissionPublicMinutes    = "minutes"     // 妙记
+	TokenTypePatchPermissionPublicSlides     = "slides"      // 幻灯片
+	TokenTypePatchPermissionPublicWhiteboard = "whiteboard"  // 画板
+	TokenTypePatchPermissionPublicApps       = "apps"        // 妙搭应用创意模式
+	TokenTypePatchPermissionPublicMiaoDaApps = "miaoda_apps" // 妙搭应用开发
+	TokenTypePatchPermissionPublicHtml       = "html"        // HTML 网页
 )
 
 type BizInfo struct {
@@ -2105,6 +2111,9 @@ type UpdateReactionCommentReactionReqBodyBuilder struct {
 
 	reactionType    string // reaction 类型;;可选值：ANGRY, APPLAUSE, ATTENTION, AWESOME, BEAR, BEER, BETRAYED, BIGKISS, BLACKFACE, BLUBBER, BLUSH, BOMB, CAKE, CHUCKLE, CLAP, CLEAVER, COMFORT, CRAZY, CRY, CUCUMBER, DETERGENT, DIZZY, DONE, DONNOTGO, DROOL, DROWSY, DULL, DULLSTARE, EATING, EMBARRASSED, ENOUGH, ERROR, EYESCLOSED, FACEPALM, FINGERHEART, FISTBUMP, FOLLOWME, FROWN, GIFT, GLANCE, GOODJOB, HAMMER, HAUGHTY, HEADSET, HEART, HEARTBROKEN, HIGHFIVE, HUG, HUSKY, INNOCENTSMILE, JIAYI, JOYFUL, KISS, LAUGH, LIPS, LOL, LOOKDOWN, LOVE, MONEY, MUSCLE, NOSEPICK, OBSESSED, OK, PARTY, PETRIFIED, POOP, PRAISE, PROUD, PUKE, RAINBOWPUKE, ROSE, SALUTE, SCOWL, SHAKE, SHHH, SHOCKED, SHOWOFF, SHY, SICK, SILENT, SKULL, SLAP, SLEEP, SLIGHT, SMART, SMILE, SMIRK, SMOOCH, SMUG, SOB, SPEECHLESS, SPITBLOOD, STRIVE, SWEAT, TEARS, TEASE, TERROR, THANKS, THINKING, THUMBSUP, TOASTED, TONGUE, TRICK, UPPERLEFT, WAIL, WAVE, WELLDONE, WHAT, WHIMPER, WINK, WITTY, WOW, WRONGED, XBLUSH, YAWN, YEAH, FIREWORKS, BULL, CALF, AWESOMEN, 2021, CANDIEDHAWS, REDPACKET, FORTUNE, LUCK, FIRECRACKER, Yes, No, Get, LGTM, Lemon, EatingFood, Hundred, MinusOne, ThumbsDown, Fire, OKR, Drumstick, BubbleTea, Loudspeaker, Pin, Coffee, Alarm, Trophy, Music, Typing, Pepper, CheckMark, CrossMark.
 	reactionTypeSet bool
+
+	notify    bool // 是否发送本次添加 reaction 的通知。仅 action 为 add 时生效；不传或为 true 时沿用现有通知策略，为 false 时不发送主动通知，但仍更新 reaction 展示和协同状态。重复添加已存在的 reaction 不会补发通知。
+	notifySet bool
 }
 
 func NewUpdateReactionCommentReactionReqBodyBuilder() *UpdateReactionCommentReactionReqBodyBuilder {
@@ -2139,6 +2148,15 @@ func (builder *UpdateReactionCommentReactionReqBodyBuilder) ReactionType(reactio
 	return builder
 }
 
+// 是否发送本次添加 reaction 的通知。仅 action 为 add 时生效；不传或为 true 时沿用现有通知策略，为 false 时不发送主动通知，但仍更新 reaction 展示和协同状态。重复添加已存在的 reaction 不会补发通知。
+//
+// 示例值：false
+func (builder *UpdateReactionCommentReactionReqBodyBuilder) Notify(notify bool) *UpdateReactionCommentReactionReqBodyBuilder {
+	builder.notify = notify
+	builder.notifySet = true
+	return builder
+}
+
 func (builder *UpdateReactionCommentReactionReqBodyBuilder) Build() *UpdateReactionCommentReactionReqBody {
 	req := &UpdateReactionCommentReactionReqBody{}
 	if builder.actionSet {
@@ -2150,6 +2168,9 @@ func (builder *UpdateReactionCommentReactionReqBodyBuilder) Build() *UpdateReact
 	if builder.reactionTypeSet {
 		req.ReactionType = &builder.reactionType
 	}
+	if builder.notifySet {
+		req.Notify = &builder.notify
+	}
 	return req
 }
 
@@ -2160,6 +2181,8 @@ type UpdateReactionCommentReactionPathReqBodyBuilder struct {
 	replyIdSet      bool
 	reactionType    string
 	reactionTypeSet bool
+	notify          bool
+	notifySet       bool
 }
 
 func NewUpdateReactionCommentReactionPathReqBodyBuilder() *UpdateReactionCommentReactionPathReqBodyBuilder {
@@ -2194,6 +2217,15 @@ func (builder *UpdateReactionCommentReactionPathReqBodyBuilder) ReactionType(rea
 	return builder
 }
 
+// 是否发送本次添加 reaction 的通知。仅 action 为 add 时生效；不传或为 true 时沿用现有通知策略，为 false 时不发送主动通知，但仍更新 reaction 展示和协同状态。重复添加已存在的 reaction 不会补发通知。
+//
+// 示例值：false
+func (builder *UpdateReactionCommentReactionPathReqBodyBuilder) Notify(notify bool) *UpdateReactionCommentReactionPathReqBodyBuilder {
+	builder.notify = notify
+	builder.notifySet = true
+	return builder
+}
+
 func (builder *UpdateReactionCommentReactionPathReqBodyBuilder) Build() (*UpdateReactionCommentReactionReqBody, error) {
 	req := &UpdateReactionCommentReactionReqBody{}
 	if builder.actionSet {
@@ -2204,6 +2236,9 @@ func (builder *UpdateReactionCommentReactionPathReqBodyBuilder) Build() (*Update
 	}
 	if builder.reactionTypeSet {
 		req.ReactionType = &builder.reactionType
+	}
+	if builder.notifySet {
+		req.Notify = &builder.notify
 	}
 	return req, nil
 }
@@ -2259,6 +2294,8 @@ type UpdateReactionCommentReactionReqBody struct {
 	ReplyId *string `json:"reply_id,omitempty"` // 回复 ID;;可通过调用 添加回复、获取回复信息 接口获取
 
 	ReactionType *string `json:"reaction_type,omitempty"` // reaction 类型;;可选值：ANGRY, APPLAUSE, ATTENTION, AWESOME, BEAR, BEER, BETRAYED, BIGKISS, BLACKFACE, BLUBBER, BLUSH, BOMB, CAKE, CHUCKLE, CLAP, CLEAVER, COMFORT, CRAZY, CRY, CUCUMBER, DETERGENT, DIZZY, DONE, DONNOTGO, DROOL, DROWSY, DULL, DULLSTARE, EATING, EMBARRASSED, ENOUGH, ERROR, EYESCLOSED, FACEPALM, FINGERHEART, FISTBUMP, FOLLOWME, FROWN, GIFT, GLANCE, GOODJOB, HAMMER, HAUGHTY, HEADSET, HEART, HEARTBROKEN, HIGHFIVE, HUG, HUSKY, INNOCENTSMILE, JIAYI, JOYFUL, KISS, LAUGH, LIPS, LOL, LOOKDOWN, LOVE, MONEY, MUSCLE, NOSEPICK, OBSESSED, OK, PARTY, PETRIFIED, POOP, PRAISE, PROUD, PUKE, RAINBOWPUKE, ROSE, SALUTE, SCOWL, SHAKE, SHHH, SHOCKED, SHOWOFF, SHY, SICK, SILENT, SKULL, SLAP, SLEEP, SLIGHT, SMART, SMILE, SMIRK, SMOOCH, SMUG, SOB, SPEECHLESS, SPITBLOOD, STRIVE, SWEAT, TEARS, TEASE, TERROR, THANKS, THINKING, THUMBSUP, TOASTED, TONGUE, TRICK, UPPERLEFT, WAIL, WAVE, WELLDONE, WHAT, WHIMPER, WINK, WITTY, WOW, WRONGED, XBLUSH, YAWN, YEAH, FIREWORKS, BULL, CALF, AWESOMEN, 2021, CANDIEDHAWS, REDPACKET, FORTUNE, LUCK, FIRECRACKER, Yes, No, Get, LGTM, Lemon, EatingFood, Hundred, MinusOne, ThumbsDown, Fire, OKR, Drumstick, BubbleTea, Loudspeaker, Pin, Coffee, Alarm, Trophy, Music, Typing, Pepper, CheckMark, CrossMark.
+
+	Notify *bool `json:"notify,omitempty"` // 是否发送本次添加 reaction 的通知。仅 action 为 add 时生效；不传或为 true 时沿用现有通知策略，为 false 时不发送主动通知，但仍更新 reaction 展示和协同状态。重复添加已存在的 reaction 不会补发通知。
 }
 
 type UpdateReactionCommentReactionReq struct {

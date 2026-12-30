@@ -6981,6 +6981,38 @@ func (resp *GetAgentSkillResp) Success() bool {
 	return resp.Code == 0
 }
 
+type ListAgentSkillReqBuilder struct {
+	apiReq *larkcore.ApiReq
+}
+
+func NewListAgentSkillReqBuilder() *ListAgentSkillReqBuilder {
+	builder := &ListAgentSkillReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+//
+// 示例值：123456789
+func (builder *ListAgentSkillReqBuilder) HelpdeskId(helpdeskId string) *ListAgentSkillReqBuilder {
+	builder.apiReq.QueryParams.Set("helpdesk_id", fmt.Sprint(helpdeskId))
+	return builder
+}
+
+func (builder *ListAgentSkillReqBuilder) Build() *ListAgentSkillReq {
+	req := &ListAgentSkillReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	return req
+}
+
+type ListAgentSkillReq struct {
+	apiReq *larkcore.ApiReq
+}
+
 type ListAgentSkillRespData struct {
 	AgentSkills []*AgentSkill `json:"agent_skills,omitempty"` // 客服技能列表
 }
@@ -7853,10 +7885,19 @@ func (builder *GetFaqReqBuilder) Id(id string) *GetFaqReqBuilder {
 	return builder
 }
 
+// 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+//
+// 示例值：123456789
+func (builder *GetFaqReqBuilder) HelpdeskId(helpdeskId string) *GetFaqReqBuilder {
+	builder.apiReq.QueryParams.Set("helpdesk_id", fmt.Sprint(helpdeskId))
+	return builder
+}
+
 func (builder *GetFaqReqBuilder) Build() *GetFaqReq {
 	req := &GetFaqReq{}
 	req.apiReq = &larkcore.ApiReq{}
 	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
 	return req
 }
 
@@ -8099,6 +8140,14 @@ func NewSearchFaqReqBuilder() *SearchFaqReqBuilder {
 // 最大返回多少记录，当使用迭代器访问时才有效
 func (builder *SearchFaqReqBuilder) Limit(limit int) *SearchFaqReqBuilder {
 	builder.limit = limit
+	return builder
+}
+
+// 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+//
+// 示例值：123456789
+func (builder *SearchFaqReqBuilder) HelpdeskId(helpdeskId string) *SearchFaqReqBuilder {
+	builder.apiReq.QueryParams.Set("helpdesk_id", fmt.Sprint(helpdeskId))
 	return builder
 }
 
@@ -8958,10 +9007,19 @@ func (builder *GetTicketReqBuilder) TicketId(ticketId string) *GetTicketReqBuild
 	return builder
 }
 
+// 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+//
+// 示例值：123456789
+func (builder *GetTicketReqBuilder) HelpdeskId(helpdeskId string) *GetTicketReqBuilder {
+	builder.apiReq.QueryParams.Set("helpdesk_id", fmt.Sprint(helpdeskId))
+	return builder
+}
+
 func (builder *GetTicketReqBuilder) Build() *GetTicketReq {
 	req := &GetTicketReq{}
 	req.apiReq = &larkcore.ApiReq{}
 	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
 	return req
 }
 
@@ -8993,6 +9051,22 @@ func NewListTicketReqBuilder() *ListTicketReqBuilder {
 		PathParams:  larkcore.PathParams{},
 		QueryParams: larkcore.QueryParams{},
 	}
+	return builder
+}
+
+// 群 OpenID。AAT 调用时查询当前未结束工单，可不传 helpdesk_id。
+//
+// 示例值：oc_0123456789abcdef0123456789abcdef
+func (builder *ListTicketReqBuilder) ChatId(chatId string) *ListTicketReqBuilder {
+	builder.apiReq.QueryParams.Set("chat_id", fmt.Sprint(chatId))
+	return builder
+}
+
+// 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+//
+// 示例值：123456789
+func (builder *ListTicketReqBuilder) HelpdeskId(helpdeskId string) *ListTicketReqBuilder {
+	builder.apiReq.QueryParams.Set("helpdesk_id", fmt.Sprint(helpdeskId))
 	return builder
 }
 
@@ -9684,6 +9758,14 @@ func (builder *UpdateTicketReqBuilder) TicketId(ticketId string) *UpdateTicketRe
 	return builder
 }
 
+// 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+//
+// 示例值：123456789
+func (builder *UpdateTicketReqBuilder) HelpdeskId(helpdeskId string) *UpdateTicketReqBuilder {
+	builder.apiReq.QueryParams.Set("helpdesk_id", fmt.Sprint(helpdeskId))
+	return builder
+}
+
 // 该接口用于更新服务台工单详情。只会更新数据，不会触发相关操作。如修改工单状态到关单，不会关闭聊天页面。仅支持自建应用。要更新的工单字段必须至少输入一项。
 func (builder *UpdateTicketReqBuilder) Body(body *UpdateTicketReqBody) *UpdateTicketReqBuilder {
 	builder.body = body
@@ -9694,6 +9776,7 @@ func (builder *UpdateTicketReqBuilder) Build() *UpdateTicketReq {
 	req := &UpdateTicketReq{}
 	req.apiReq = &larkcore.ApiReq{}
 	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
 	req.apiReq.Body = builder.body
 	return req
 }
@@ -9885,7 +9968,7 @@ func NewListTicketMessageReqBuilder() *ListTicketMessageReqBuilder {
 	return builder
 }
 
-// 工单ID
+// 工单 ID。可通过「获取工单列表」接口返回的工单 ID 获取，也可从工单相关事件回调中的工单 ID 字段获取。
 //
 // 示例值：6948728206392295444
 func (builder *ListTicketMessageReqBuilder) TicketId(ticketId string) *ListTicketMessageReqBuilder {
@@ -9893,7 +9976,7 @@ func (builder *ListTicketMessageReqBuilder) TicketId(ticketId string) *ListTicke
 	return builder
 }
 
-// 起始时间
+// 查询起始时间，Unix 时间戳，单位为秒。不支持毫秒时间戳。若不传，默认从 Unix 时间起点开始查询。
 //
 // 示例值：1617960686
 func (builder *ListTicketMessageReqBuilder) TimeStart(timeStart int) *ListTicketMessageReqBuilder {
@@ -9901,7 +9984,7 @@ func (builder *ListTicketMessageReqBuilder) TimeStart(timeStart int) *ListTicket
 	return builder
 }
 
-// 结束时间
+// 查询结束时间，Unix 时间戳，单位为秒。不支持毫秒时间戳；不传时默认为当前时间
 //
 // 示例值：1617960687
 func (builder *ListTicketMessageReqBuilder) TimeEnd(timeEnd int) *ListTicketMessageReqBuilder {

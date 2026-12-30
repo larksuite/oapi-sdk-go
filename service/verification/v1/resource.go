@@ -37,7 +37,7 @@ func (v *verification) Get(ctx context.Context, options ...larkcore.RequestOptio
 	}
 	apiReq.ApiPath = "/open-apis/verification/v1/verification"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, v.config, options...)
 	if err != nil {
 		return nil, err

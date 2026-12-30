@@ -211,6 +211,38 @@ func (builder *AppFeedNotifyBuilder) Build() *AppFeedNotify {
 	return req
 }
 
+type BotInfo struct {
+	AppId *string `json:"app_id,omitempty"` // 应用id
+}
+
+type BotInfoBuilder struct {
+	appId    string // 应用id
+	appIdSet bool
+}
+
+func NewBotInfoBuilder() *BotInfoBuilder {
+	builder := &BotInfoBuilder{}
+	return builder
+}
+
+// 应用id
+//
+// 示例值：cli_***
+func (builder *BotInfoBuilder) AppId(appId string) *BotInfoBuilder {
+	builder.appId = appId
+	builder.appIdSet = true
+	return builder
+}
+
+func (builder *BotInfoBuilder) Build() *BotInfo {
+	req := &BotInfo{}
+	if builder.appIdSet {
+		req.AppId = &builder.appId
+
+	}
+	return req
+}
+
 type ChatCommonHeader struct {
 	ChatId *string `json:"chat_id,omitempty"` // 群ID
 
@@ -1563,6 +1595,995 @@ func (builder *DepartmentIdBuilder) Build() *DepartmentId {
 	return req
 }
 
+type Emoji struct {
+	EmojiType *string `json:"emoji_type,omitempty"` // emoji类型
+}
+
+type EmojiBuilder struct {
+	emojiType    string // emoji类型
+	emojiTypeSet bool
+}
+
+func NewEmojiBuilder() *EmojiBuilder {
+	builder := &EmojiBuilder{}
+	return builder
+}
+
+// emoji类型
+//
+// 示例值：SMILE
+func (builder *EmojiBuilder) EmojiType(emojiType string) *EmojiBuilder {
+	builder.emojiType = emojiType
+	builder.emojiTypeSet = true
+	return builder
+}
+
+func (builder *EmojiBuilder) Build() *Emoji {
+	req := &Emoji{}
+	if builder.emojiTypeSet {
+		req.EmojiType = &builder.emojiType
+
+	}
+	return req
+}
+
+type EventChatChange struct {
+	Avatar *string `json:"avatar,omitempty"` // 群头像图片 key
+
+	Name *string `json:"name,omitempty"` // 群名称
+
+	Description *string `json:"description,omitempty"` // 群描述
+
+	I18nNames *I18nNames `json:"i18n_names,omitempty"` // 群多语言名称，仅输出发生变化的语种
+
+	Owner *EventChatMember `json:"owner,omitempty"` // 群主；跨租户接收方不输出 user_id
+
+	AddMemberPermission *string `json:"add_member_permission,omitempty"` // 谁可以加人，only_owner / all_members；未知值为 unknown
+
+	ShareCardPermission *string `json:"share_card_permission,omitempty"` // 是否允许分享群名片，allowed / not_allowed；未知值为 unknown
+
+	AtAllPermission *string `json:"at_all_permission,omitempty"` // 谁可以 @所有人，only_owner / all_members；未知值为 unknown
+
+	EditPermission *string `json:"edit_permission,omitempty"` // 谁可以编辑群信息，only_owner / all_members；未知值为 unknown
+
+	MembershipApproval *string `json:"membership_approval,omitempty"` // 入群审批，approval_required / no_approval_required；未知值为 unknown
+
+	JoinMessageVisibility *string `json:"join_message_visibility,omitempty"` // 入群系统消息可见范围，only_owner / all_members / not_anyone；未知值为 unknown
+
+	LeaveMessageVisibility *string `json:"leave_message_visibility,omitempty"` // 退群系统消息可见范围，only_owner / all_members / not_anyone；未知值为 unknown
+
+	ModerationPermission *string `json:"moderation_permission,omitempty"` // 发言权限模式，all_members / only_owner / moderator_list；未知值为 unknown，仅输出模式，不输出白名单
+
+	RestrictedModeSetting *EventChatRestrictedModeSetting `json:"restricted_mode_setting,omitempty"` // 防泄密模式设置，字段与 v1 一致
+
+	GroupMessageType *string `json:"group_message_type,omitempty"` // 群消息模式，chat / thread；未知值为 unknown
+}
+
+type EventChatChangeBuilder struct {
+	avatar    string // 群头像图片 key
+	avatarSet bool
+
+	name    string // 群名称
+	nameSet bool
+
+	description    string // 群描述
+	descriptionSet bool
+
+	i18nNames    *I18nNames // 群多语言名称，仅输出发生变化的语种
+	i18nNamesSet bool
+
+	owner    *EventChatMember // 群主；跨租户接收方不输出 user_id
+	ownerSet bool
+
+	addMemberPermission    string // 谁可以加人，only_owner / all_members；未知值为 unknown
+	addMemberPermissionSet bool
+
+	shareCardPermission    string // 是否允许分享群名片，allowed / not_allowed；未知值为 unknown
+	shareCardPermissionSet bool
+
+	atAllPermission    string // 谁可以 @所有人，only_owner / all_members；未知值为 unknown
+	atAllPermissionSet bool
+
+	editPermission    string // 谁可以编辑群信息，only_owner / all_members；未知值为 unknown
+	editPermissionSet bool
+
+	membershipApproval    string // 入群审批，approval_required / no_approval_required；未知值为 unknown
+	membershipApprovalSet bool
+
+	joinMessageVisibility    string // 入群系统消息可见范围，only_owner / all_members / not_anyone；未知值为 unknown
+	joinMessageVisibilitySet bool
+
+	leaveMessageVisibility    string // 退群系统消息可见范围，only_owner / all_members / not_anyone；未知值为 unknown
+	leaveMessageVisibilitySet bool
+
+	moderationPermission    string // 发言权限模式，all_members / only_owner / moderator_list；未知值为 unknown，仅输出模式，不输出白名单
+	moderationPermissionSet bool
+
+	restrictedModeSetting    *EventChatRestrictedModeSetting // 防泄密模式设置，字段与 v1 一致
+	restrictedModeSettingSet bool
+
+	groupMessageType    string // 群消息模式，chat / thread；未知值为 unknown
+	groupMessageTypeSet bool
+}
+
+func NewEventChatChangeBuilder() *EventChatChangeBuilder {
+	builder := &EventChatChangeBuilder{}
+	return builder
+}
+
+// 群头像图片 key
+//
+// 示例值：img_sample_chat_avatar
+func (builder *EventChatChangeBuilder) Avatar(avatar string) *EventChatChangeBuilder {
+	builder.avatar = avatar
+	builder.avatarSet = true
+	return builder
+}
+
+// 群名称
+//
+// 示例值：示例群
+func (builder *EventChatChangeBuilder) Name(name string) *EventChatChangeBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 群描述
+//
+// 示例值：示例群描述
+func (builder *EventChatChangeBuilder) Description(description string) *EventChatChangeBuilder {
+	builder.description = description
+	builder.descriptionSet = true
+	return builder
+}
+
+// 群多语言名称，仅输出发生变化的语种
+//
+// 示例值：
+func (builder *EventChatChangeBuilder) I18nNames(i18nNames *I18nNames) *EventChatChangeBuilder {
+	builder.i18nNames = i18nNames
+	builder.i18nNamesSet = true
+	return builder
+}
+
+// 群主；跨租户接收方不输出 user_id
+//
+// 示例值：
+func (builder *EventChatChangeBuilder) Owner(owner *EventChatMember) *EventChatChangeBuilder {
+	builder.owner = owner
+	builder.ownerSet = true
+	return builder
+}
+
+// 谁可以加人，only_owner / all_members；未知值为 unknown
+//
+// 示例值：all_members
+func (builder *EventChatChangeBuilder) AddMemberPermission(addMemberPermission string) *EventChatChangeBuilder {
+	builder.addMemberPermission = addMemberPermission
+	builder.addMemberPermissionSet = true
+	return builder
+}
+
+// 是否允许分享群名片，allowed / not_allowed；未知值为 unknown
+//
+// 示例值：allowed
+func (builder *EventChatChangeBuilder) ShareCardPermission(shareCardPermission string) *EventChatChangeBuilder {
+	builder.shareCardPermission = shareCardPermission
+	builder.shareCardPermissionSet = true
+	return builder
+}
+
+// 谁可以 @所有人，only_owner / all_members；未知值为 unknown
+//
+// 示例值：all_members
+func (builder *EventChatChangeBuilder) AtAllPermission(atAllPermission string) *EventChatChangeBuilder {
+	builder.atAllPermission = atAllPermission
+	builder.atAllPermissionSet = true
+	return builder
+}
+
+// 谁可以编辑群信息，only_owner / all_members；未知值为 unknown
+//
+// 示例值：all_members
+func (builder *EventChatChangeBuilder) EditPermission(editPermission string) *EventChatChangeBuilder {
+	builder.editPermission = editPermission
+	builder.editPermissionSet = true
+	return builder
+}
+
+// 入群审批，approval_required / no_approval_required；未知值为 unknown
+//
+// 示例值：no_approval_required
+func (builder *EventChatChangeBuilder) MembershipApproval(membershipApproval string) *EventChatChangeBuilder {
+	builder.membershipApproval = membershipApproval
+	builder.membershipApprovalSet = true
+	return builder
+}
+
+// 入群系统消息可见范围，only_owner / all_members / not_anyone；未知值为 unknown
+//
+// 示例值：only_owner
+func (builder *EventChatChangeBuilder) JoinMessageVisibility(joinMessageVisibility string) *EventChatChangeBuilder {
+	builder.joinMessageVisibility = joinMessageVisibility
+	builder.joinMessageVisibilitySet = true
+	return builder
+}
+
+// 退群系统消息可见范围，only_owner / all_members / not_anyone；未知值为 unknown
+//
+// 示例值：only_owner
+func (builder *EventChatChangeBuilder) LeaveMessageVisibility(leaveMessageVisibility string) *EventChatChangeBuilder {
+	builder.leaveMessageVisibility = leaveMessageVisibility
+	builder.leaveMessageVisibilitySet = true
+	return builder
+}
+
+// 发言权限模式，all_members / only_owner / moderator_list；未知值为 unknown，仅输出模式，不输出白名单
+//
+// 示例值：all_members
+func (builder *EventChatChangeBuilder) ModerationPermission(moderationPermission string) *EventChatChangeBuilder {
+	builder.moderationPermission = moderationPermission
+	builder.moderationPermissionSet = true
+	return builder
+}
+
+// 防泄密模式设置，字段与 v1 一致
+//
+// 示例值：
+func (builder *EventChatChangeBuilder) RestrictedModeSetting(restrictedModeSetting *EventChatRestrictedModeSetting) *EventChatChangeBuilder {
+	builder.restrictedModeSetting = restrictedModeSetting
+	builder.restrictedModeSettingSet = true
+	return builder
+}
+
+// 群消息模式，chat / thread；未知值为 unknown
+//
+// 示例值：chat
+func (builder *EventChatChangeBuilder) GroupMessageType(groupMessageType string) *EventChatChangeBuilder {
+	builder.groupMessageType = groupMessageType
+	builder.groupMessageTypeSet = true
+	return builder
+}
+
+func (builder *EventChatChangeBuilder) Build() *EventChatChange {
+	req := &EventChatChange{}
+	if builder.avatarSet {
+		req.Avatar = &builder.avatar
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.descriptionSet {
+		req.Description = &builder.description
+
+	}
+	if builder.i18nNamesSet {
+		req.I18nNames = builder.i18nNames
+	}
+	if builder.ownerSet {
+		req.Owner = builder.owner
+	}
+	if builder.addMemberPermissionSet {
+		req.AddMemberPermission = &builder.addMemberPermission
+
+	}
+	if builder.shareCardPermissionSet {
+		req.ShareCardPermission = &builder.shareCardPermission
+
+	}
+	if builder.atAllPermissionSet {
+		req.AtAllPermission = &builder.atAllPermission
+
+	}
+	if builder.editPermissionSet {
+		req.EditPermission = &builder.editPermission
+
+	}
+	if builder.membershipApprovalSet {
+		req.MembershipApproval = &builder.membershipApproval
+
+	}
+	if builder.joinMessageVisibilitySet {
+		req.JoinMessageVisibility = &builder.joinMessageVisibility
+
+	}
+	if builder.leaveMessageVisibilitySet {
+		req.LeaveMessageVisibility = &builder.leaveMessageVisibility
+
+	}
+	if builder.moderationPermissionSet {
+		req.ModerationPermission = &builder.moderationPermission
+
+	}
+	if builder.restrictedModeSettingSet {
+		req.RestrictedModeSetting = builder.restrictedModeSetting
+	}
+	if builder.groupMessageTypeSet {
+		req.GroupMessageType = &builder.groupMessageType
+
+	}
+	return req
+}
+
+type EventChatMember struct {
+	Id *UserId `json:"id,omitempty"` // 成员的各种 id，包括 open_id、user_id、union_id
+
+	MemberType *string `json:"member_type,omitempty"` // 成员类型，user / bot；数字员工归 user，由 is_agent 区分
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 成员是否为数字员工
+
+	Name *string `json:"name,omitempty"` // 成员名称
+
+	TenantKey *string `json:"tenant_key,omitempty"` // 成员所属租户
+}
+
+type EventChatMemberBuilder struct {
+	id    *UserId // 成员的各种 id，包括 open_id、user_id、union_id
+	idSet bool
+
+	memberType    string // 成员类型，user / bot；数字员工归 user，由 is_agent 区分
+	memberTypeSet bool
+
+	isAgent    bool // 成员是否为数字员工
+	isAgentSet bool
+
+	name    string // 成员名称
+	nameSet bool
+
+	tenantKey    string // 成员所属租户
+	tenantKeySet bool
+}
+
+func NewEventChatMemberBuilder() *EventChatMemberBuilder {
+	builder := &EventChatMemberBuilder{}
+	return builder
+}
+
+// 成员的各种 id，包括 open_id、user_id、union_id
+//
+// 示例值：ou_5ad573a6411d72b8305fda3a9c15c70e
+func (builder *EventChatMemberBuilder) Id(id *UserId) *EventChatMemberBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 成员类型，user / bot；数字员工归 user，由 is_agent 区分
+//
+// 示例值：user
+func (builder *EventChatMemberBuilder) MemberType(memberType string) *EventChatMemberBuilder {
+	builder.memberType = memberType
+	builder.memberTypeSet = true
+	return builder
+}
+
+// 成员是否为数字员工
+//
+// 示例值：false
+func (builder *EventChatMemberBuilder) IsAgent(isAgent bool) *EventChatMemberBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
+// 成员名称
+//
+// 示例值：财务助理
+func (builder *EventChatMemberBuilder) Name(name string) *EventChatMemberBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 成员所属租户
+//
+// 示例值：736588c9260f175e
+func (builder *EventChatMemberBuilder) TenantKey(tenantKey string) *EventChatMemberBuilder {
+	builder.tenantKey = tenantKey
+	builder.tenantKeySet = true
+	return builder
+}
+
+func (builder *EventChatMemberBuilder) Build() *EventChatMember {
+	req := &EventChatMember{}
+	if builder.idSet {
+		req.Id = builder.id
+	}
+	if builder.memberTypeSet {
+		req.MemberType = &builder.memberType
+
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.tenantKeySet {
+		req.TenantKey = &builder.tenantKey
+
+	}
+	return req
+}
+
+type EventChatOperator struct {
+	Role *string `json:"role,omitempty"` // 操作人在群内的角色，owner / manager / member / system
+
+	MemberType *string `json:"member_type,omitempty"` // 操作人类型，user / bot / system；数字员工归 user，由 is_agent 区分
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 操作人是否为数字员工
+
+	Id *UserId `json:"id,omitempty"` // 操作人的各种 id，包括 open_id、user_id、union_id；system 操作不输出
+
+	TenantKey *string `json:"tenant_key,omitempty"` // 操作人所属租户；system 操作不输出
+}
+
+type EventChatOperatorBuilder struct {
+	role    string // 操作人在群内的角色，owner / manager / member / system
+	roleSet bool
+
+	memberType    string // 操作人类型，user / bot / system；数字员工归 user，由 is_agent 区分
+	memberTypeSet bool
+
+	isAgent    bool // 操作人是否为数字员工
+	isAgentSet bool
+
+	id    *UserId // 操作人的各种 id，包括 open_id、user_id、union_id；system 操作不输出
+	idSet bool
+
+	tenantKey    string // 操作人所属租户；system 操作不输出
+	tenantKeySet bool
+}
+
+func NewEventChatOperatorBuilder() *EventChatOperatorBuilder {
+	builder := &EventChatOperatorBuilder{}
+	return builder
+}
+
+// 操作人在群内的角色，owner / manager / member / system
+//
+// 示例值：owner
+func (builder *EventChatOperatorBuilder) Role(role string) *EventChatOperatorBuilder {
+	builder.role = role
+	builder.roleSet = true
+	return builder
+}
+
+// 操作人类型，user / bot / system；数字员工归 user，由 is_agent 区分
+//
+// 示例值：user
+func (builder *EventChatOperatorBuilder) MemberType(memberType string) *EventChatOperatorBuilder {
+	builder.memberType = memberType
+	builder.memberTypeSet = true
+	return builder
+}
+
+// 操作人是否为数字员工
+//
+// 示例值：false
+func (builder *EventChatOperatorBuilder) IsAgent(isAgent bool) *EventChatOperatorBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
+// 操作人的各种 id，包括 open_id、user_id、union_id；system 操作不输出
+//
+// 示例值：
+func (builder *EventChatOperatorBuilder) Id(id *UserId) *EventChatOperatorBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 操作人所属租户；system 操作不输出
+//
+// 示例值：736588c9260f175e
+func (builder *EventChatOperatorBuilder) TenantKey(tenantKey string) *EventChatOperatorBuilder {
+	builder.tenantKey = tenantKey
+	builder.tenantKeySet = true
+	return builder
+}
+
+func (builder *EventChatOperatorBuilder) Build() *EventChatOperator {
+	req := &EventChatOperator{}
+	if builder.roleSet {
+		req.Role = &builder.role
+
+	}
+	if builder.memberTypeSet {
+		req.MemberType = &builder.memberType
+
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
+
+	}
+	if builder.idSet {
+		req.Id = builder.id
+	}
+	if builder.tenantKeySet {
+		req.TenantKey = &builder.tenantKey
+
+	}
+	return req
+}
+
+type EventChatRestrictedModeSetting struct {
+	Status *bool `json:"status,omitempty"` // 防泄密模式是否开启
+
+	ScreenshotHasPermissionSetting *string `json:"screenshot_has_permission_setting,omitempty"` // 允许截屏录屏，all_members / not_anyone；未知值为 unknown
+
+	DownloadHasPermissionSetting *string `json:"download_has_permission_setting,omitempty"` // 允许下载消息中图片、视频和文件，all_members / not_anyone；未知值为 unknown
+
+	MessageHasPermissionSetting *string `json:"message_has_permission_setting,omitempty"` // 允许复制和转发消息，all_members / not_anyone；未知值为 unknown
+}
+
+type EventChatRestrictedModeSettingBuilder struct {
+	status    bool // 防泄密模式是否开启
+	statusSet bool
+
+	screenshotHasPermissionSetting    string // 允许截屏录屏，all_members / not_anyone；未知值为 unknown
+	screenshotHasPermissionSettingSet bool
+
+	downloadHasPermissionSetting    string // 允许下载消息中图片、视频和文件，all_members / not_anyone；未知值为 unknown
+	downloadHasPermissionSettingSet bool
+
+	messageHasPermissionSetting    string // 允许复制和转发消息，all_members / not_anyone；未知值为 unknown
+	messageHasPermissionSettingSet bool
+}
+
+func NewEventChatRestrictedModeSettingBuilder() *EventChatRestrictedModeSettingBuilder {
+	builder := &EventChatRestrictedModeSettingBuilder{}
+	return builder
+}
+
+// 防泄密模式是否开启
+//
+// 示例值：false
+func (builder *EventChatRestrictedModeSettingBuilder) Status(status bool) *EventChatRestrictedModeSettingBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 允许截屏录屏，all_members / not_anyone；未知值为 unknown
+//
+// 示例值：all_members
+func (builder *EventChatRestrictedModeSettingBuilder) ScreenshotHasPermissionSetting(screenshotHasPermissionSetting string) *EventChatRestrictedModeSettingBuilder {
+	builder.screenshotHasPermissionSetting = screenshotHasPermissionSetting
+	builder.screenshotHasPermissionSettingSet = true
+	return builder
+}
+
+// 允许下载消息中图片、视频和文件，all_members / not_anyone；未知值为 unknown
+//
+// 示例值：all_members
+func (builder *EventChatRestrictedModeSettingBuilder) DownloadHasPermissionSetting(downloadHasPermissionSetting string) *EventChatRestrictedModeSettingBuilder {
+	builder.downloadHasPermissionSetting = downloadHasPermissionSetting
+	builder.downloadHasPermissionSettingSet = true
+	return builder
+}
+
+// 允许复制和转发消息，all_members / not_anyone；未知值为 unknown
+//
+// 示例值：all_members
+func (builder *EventChatRestrictedModeSettingBuilder) MessageHasPermissionSetting(messageHasPermissionSetting string) *EventChatRestrictedModeSettingBuilder {
+	builder.messageHasPermissionSetting = messageHasPermissionSetting
+	builder.messageHasPermissionSettingSet = true
+	return builder
+}
+
+func (builder *EventChatRestrictedModeSettingBuilder) Build() *EventChatRestrictedModeSetting {
+	req := &EventChatRestrictedModeSetting{}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.screenshotHasPermissionSettingSet {
+		req.ScreenshotHasPermissionSetting = &builder.screenshotHasPermissionSetting
+
+	}
+	if builder.downloadHasPermissionSettingSet {
+		req.DownloadHasPermissionSetting = &builder.downloadHasPermissionSetting
+
+	}
+	if builder.messageHasPermissionSettingSet {
+		req.MessageHasPermissionSetting = &builder.messageHasPermissionSetting
+
+	}
+	return req
+}
+
+type EventMessage struct {
+	MessageId *string `json:"message_id,omitempty"` // 消息的open_message_id
+
+	RootId *string `json:"root_id,omitempty"` // 回复消息 根id
+
+	ParentId *string `json:"parent_id,omitempty"` // 回复消息 父id
+
+	CreateTime *string `json:"create_time,omitempty"` // 消息发送时间（毫秒）
+
+	UpdateTime *string `json:"update_time,omitempty"` // 消息更新时间（毫秒）
+
+	ChatId *string `json:"chat_id,omitempty"` // 消息所在的群组id
+
+	ThreadId *string `json:"thread_id,omitempty"` // 消息所属的话题 ID
+
+	ChatType *string `json:"chat_type,omitempty"` // 消息所在的群组类型,单聊或群聊
+
+	ChatScenario *string `json:"chat_scenario,omitempty"` // 群业务场景。仅服务台群返回 helpdesk，其他情况省略。
+
+	MessageType *string `json:"message_type,omitempty"` // 消息类型
+
+	Content *string `json:"content,omitempty"` // 消息内容，JSON 格式
+
+	Mentions []*MentionEvent `json:"mentions,omitempty"` // 被提及用户的信息
+
+	UserAgent *string `json:"user_agent,omitempty"` // 用户代理
+
+	LarkAgentContext *LarkAgentContext `json:"lark_agent_context,omitempty"` // 智能体上下文信息
+
+	SyncToChatInfo *SyncToChatInfo `json:"sync_to_chat_info,omitempty"` // 话题回复消息同步到群相关信息
+}
+
+type EventMessageBuilder struct {
+	messageId    string // 消息的open_message_id
+	messageIdSet bool
+
+	rootId    string // 回复消息 根id
+	rootIdSet bool
+
+	parentId    string // 回复消息 父id
+	parentIdSet bool
+
+	createTime    string // 消息发送时间（毫秒）
+	createTimeSet bool
+
+	updateTime    string // 消息更新时间（毫秒）
+	updateTimeSet bool
+
+	chatId    string // 消息所在的群组id
+	chatIdSet bool
+
+	threadId    string // 消息所属的话题 ID
+	threadIdSet bool
+
+	chatType    string // 消息所在的群组类型,单聊或群聊
+	chatTypeSet bool
+
+	chatScenario    string // 群业务场景。仅服务台群返回 helpdesk，其他情况省略。
+	chatScenarioSet bool
+
+	messageType    string // 消息类型
+	messageTypeSet bool
+
+	content    string // 消息内容，JSON 格式
+	contentSet bool
+
+	mentions    []*MentionEvent // 被提及用户的信息
+	mentionsSet bool
+
+	userAgent    string // 用户代理
+	userAgentSet bool
+
+	larkAgentContext    *LarkAgentContext // 智能体上下文信息
+	larkAgentContextSet bool
+
+	syncToChatInfo    *SyncToChatInfo // 话题回复消息同步到群相关信息
+	syncToChatInfoSet bool
+}
+
+func NewEventMessageBuilder() *EventMessageBuilder {
+	builder := &EventMessageBuilder{}
+	return builder
+}
+
+// 消息的open_message_id
+//
+// 示例值：om_12259f7c1351150dd620280b5b042120
+func (builder *EventMessageBuilder) MessageId(messageId string) *EventMessageBuilder {
+	builder.messageId = messageId
+	builder.messageIdSet = true
+	return builder
+}
+
+// 回复消息 根id
+//
+// 示例值：om_d4be107c616aed9c1da809ad3c754200
+func (builder *EventMessageBuilder) RootId(rootId string) *EventMessageBuilder {
+	builder.rootId = rootId
+	builder.rootIdSet = true
+	return builder
+}
+
+// 回复消息 父id
+//
+// 示例值：om_d4be107c616aed9c1da809ad3c754200
+func (builder *EventMessageBuilder) ParentId(parentId string) *EventMessageBuilder {
+	builder.parentId = parentId
+	builder.parentIdSet = true
+	return builder
+}
+
+// 消息发送时间（毫秒）
+//
+// 示例值：1687343654178
+func (builder *EventMessageBuilder) CreateTime(createTime string) *EventMessageBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 消息更新时间（毫秒）
+//
+// 示例值：1687343654666
+func (builder *EventMessageBuilder) UpdateTime(updateTime string) *EventMessageBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 消息所在的群组id
+//
+// 示例值：oc_55b12d872v6f9e55038b2ec6226c8362
+func (builder *EventMessageBuilder) ChatId(chatId string) *EventMessageBuilder {
+	builder.chatId = chatId
+	builder.chatIdSet = true
+	return builder
+}
+
+// 消息所属的话题 ID
+//
+// 示例值：omt_d4be107c616
+func (builder *EventMessageBuilder) ThreadId(threadId string) *EventMessageBuilder {
+	builder.threadId = threadId
+	builder.threadIdSet = true
+	return builder
+}
+
+// 消息所在的群组类型,单聊或群聊
+//
+// 示例值：group
+func (builder *EventMessageBuilder) ChatType(chatType string) *EventMessageBuilder {
+	builder.chatType = chatType
+	builder.chatTypeSet = true
+	return builder
+}
+
+// 群业务场景。仅服务台群返回 helpdesk，其他情况省略。
+//
+// 示例值：helpdesk
+func (builder *EventMessageBuilder) ChatScenario(chatScenario string) *EventMessageBuilder {
+	builder.chatScenario = chatScenario
+	builder.chatScenarioSet = true
+	return builder
+}
+
+// 消息类型
+//
+// 示例值：text
+func (builder *EventMessageBuilder) MessageType(messageType string) *EventMessageBuilder {
+	builder.messageType = messageType
+	builder.messageTypeSet = true
+	return builder
+}
+
+// 消息内容，JSON 格式
+//
+// 示例值：{"text":"@_user_1 test content"}
+func (builder *EventMessageBuilder) Content(content string) *EventMessageBuilder {
+	builder.content = content
+	builder.contentSet = true
+	return builder
+}
+
+// 被提及用户的信息
+//
+// 示例值：
+func (builder *EventMessageBuilder) Mentions(mentions []*MentionEvent) *EventMessageBuilder {
+	builder.mentions = mentions
+	builder.mentionsSet = true
+	return builder
+}
+
+// 用户代理
+//
+// 示例值：Mozilla/5.0 (Macintosh; Intel Mac OS X 13_2_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.4951.53 Safari/537.36 Lark/6.7.5 LarkLocale/en_US ttnet SDK-Version/6.7.8
+func (builder *EventMessageBuilder) UserAgent(userAgent string) *EventMessageBuilder {
+	builder.userAgent = userAgent
+	builder.userAgentSet = true
+	return builder
+}
+
+// 智能体上下文信息
+//
+// 示例值：
+func (builder *EventMessageBuilder) LarkAgentContext(larkAgentContext *LarkAgentContext) *EventMessageBuilder {
+	builder.larkAgentContext = larkAgentContext
+	builder.larkAgentContextSet = true
+	return builder
+}
+
+// 话题回复消息同步到群相关信息
+//
+// 示例值：
+func (builder *EventMessageBuilder) SyncToChatInfo(syncToChatInfo *SyncToChatInfo) *EventMessageBuilder {
+	builder.syncToChatInfo = syncToChatInfo
+	builder.syncToChatInfoSet = true
+	return builder
+}
+
+func (builder *EventMessageBuilder) Build() *EventMessage {
+	req := &EventMessage{}
+	if builder.messageIdSet {
+		req.MessageId = &builder.messageId
+
+	}
+	if builder.rootIdSet {
+		req.RootId = &builder.rootId
+
+	}
+	if builder.parentIdSet {
+		req.ParentId = &builder.parentId
+
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.chatIdSet {
+		req.ChatId = &builder.chatId
+
+	}
+	if builder.threadIdSet {
+		req.ThreadId = &builder.threadId
+
+	}
+	if builder.chatTypeSet {
+		req.ChatType = &builder.chatType
+
+	}
+	if builder.chatScenarioSet {
+		req.ChatScenario = &builder.chatScenario
+
+	}
+	if builder.messageTypeSet {
+		req.MessageType = &builder.messageType
+
+	}
+	if builder.contentSet {
+		req.Content = &builder.content
+
+	}
+	if builder.mentionsSet {
+		req.Mentions = builder.mentions
+	}
+	if builder.userAgentSet {
+		req.UserAgent = &builder.userAgent
+
+	}
+	if builder.larkAgentContextSet {
+		req.LarkAgentContext = builder.larkAgentContext
+	}
+	if builder.syncToChatInfoSet {
+		req.SyncToChatInfo = builder.syncToChatInfo
+	}
+	return req
+}
+
+type EventSender struct {
+	SenderId *UserId `json:"sender_id,omitempty"` // 消息发送者的各种id,包括open_id,user_id,union_id
+
+	SenderType *string `json:"sender_type,omitempty"` // 消息发送者类型
+
+	TenantKey *string `json:"tenant_key,omitempty"` // tenant key
+
+	SenderName *string `json:"sender_name,omitempty"` // 消息发送者名称
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 发送者是否为agent employee
+}
+
+type EventSenderBuilder struct {
+	senderId    *UserId // 消息发送者的各种id,包括open_id,user_id,union_id
+	senderIdSet bool
+
+	senderType    string // 消息发送者类型
+	senderTypeSet bool
+
+	tenantKey    string // tenant key
+	tenantKeySet bool
+
+	senderName    string // 消息发送者名称
+	senderNameSet bool
+
+	isAgent    bool // 发送者是否为agent employee
+	isAgentSet bool
+}
+
+func NewEventSenderBuilder() *EventSenderBuilder {
+	builder := &EventSenderBuilder{}
+	return builder
+}
+
+// 消息发送者的各种id,包括open_id,user_id,union_id
+//
+// 示例值：ou_5ad573a6411d72b8305fda3a9c15c70e
+func (builder *EventSenderBuilder) SenderId(senderId *UserId) *EventSenderBuilder {
+	builder.senderId = senderId
+	builder.senderIdSet = true
+	return builder
+}
+
+// 消息发送者类型
+//
+// 示例值：user
+func (builder *EventSenderBuilder) SenderType(senderType string) *EventSenderBuilder {
+	builder.senderType = senderType
+	builder.senderTypeSet = true
+	return builder
+}
+
+// tenant key
+//
+// 示例值：736588c9260f175e
+func (builder *EventSenderBuilder) TenantKey(tenantKey string) *EventSenderBuilder {
+	builder.tenantKey = tenantKey
+	builder.tenantKeySet = true
+	return builder
+}
+
+// 消息发送者名称
+//
+// 示例值：xiaoming
+func (builder *EventSenderBuilder) SenderName(senderName string) *EventSenderBuilder {
+	builder.senderName = senderName
+	builder.senderNameSet = true
+	return builder
+}
+
+// 发送者是否为agent employee
+//
+// 示例值：
+func (builder *EventSenderBuilder) IsAgent(isAgent bool) *EventSenderBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
+func (builder *EventSenderBuilder) Build() *EventSender {
+	req := &EventSender{}
+	if builder.senderIdSet {
+		req.SenderId = builder.senderId
+	}
+	if builder.senderTypeSet {
+		req.SenderType = &builder.senderType
+
+	}
+	if builder.tenantKeySet {
+		req.TenantKey = &builder.tenantKey
+
+	}
+	if builder.senderNameSet {
+		req.SenderName = &builder.senderName
+
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
+
+	}
+	return req
+}
+
 type FailedReason struct {
 	ErrorCode *int `json:"error_code,omitempty"` // 错误码
 
@@ -2907,6 +3928,194 @@ func (builder *I18nNamesBuilder) Build() *I18nNames {
 	return req
 }
 
+type LarkAgentContext struct {
+	ActiveChatId *string `json:"active_chat_id,omitempty"` // 智能体上下文会话 id
+}
+
+type LarkAgentContextBuilder struct {
+	activeChatId    string // 智能体上下文会话 id
+	activeChatIdSet bool
+}
+
+func NewLarkAgentContextBuilder() *LarkAgentContextBuilder {
+	builder := &LarkAgentContextBuilder{}
+	return builder
+}
+
+// 智能体上下文会话 id
+//
+// 示例值：oc_55b12d872v6f9e55038b2ec6226c8362
+func (builder *LarkAgentContextBuilder) ActiveChatId(activeChatId string) *LarkAgentContextBuilder {
+	builder.activeChatId = activeChatId
+	builder.activeChatIdSet = true
+	return builder
+}
+
+func (builder *LarkAgentContextBuilder) Build() *LarkAgentContext {
+	req := &LarkAgentContext{}
+	if builder.activeChatIdSet {
+		req.ActiveChatId = &builder.activeChatId
+
+	}
+	return req
+}
+
+type MentionEvent struct {
+	Key *string `json:"key,omitempty"` // mention key
+
+	Id *UserId `json:"id,omitempty"` // 用户open id
+
+	BotInfo *BotInfo `json:"bot_info,omitempty"` // 机器人信息
+
+	MentionedType *string `json:"mentioned_type,omitempty"` // 被at者身份
+
+	Name *string `json:"name,omitempty"` // 被at用户的姓名
+
+	TenantKey *string `json:"tenant_key,omitempty"` // tenant key
+
+	IsAll *bool `json:"is_all,omitempty"` // 是否 @ 所有人条目；true 时该条目不含 id/mentioned_type，tenant_key 为空
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 被at者是否为agent employee
+}
+
+type MentionEventBuilder struct {
+	key    string // mention key
+	keySet bool
+
+	id    *UserId // 用户open id
+	idSet bool
+
+	botInfo    *BotInfo // 机器人信息
+	botInfoSet bool
+
+	mentionedType    string // 被at者身份
+	mentionedTypeSet bool
+
+	name    string // 被at用户的姓名
+	nameSet bool
+
+	tenantKey    string // tenant key
+	tenantKeySet bool
+
+	isAll    bool // 是否 @ 所有人条目；true 时该条目不含 id/mentioned_type，tenant_key 为空
+	isAllSet bool
+
+	isAgent    bool // 被at者是否为agent employee
+	isAgentSet bool
+}
+
+func NewMentionEventBuilder() *MentionEventBuilder {
+	builder := &MentionEventBuilder{}
+	return builder
+}
+
+// mention key
+//
+// 示例值：@_user_1
+func (builder *MentionEventBuilder) Key(key string) *MentionEventBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 用户open id
+//
+// 示例值：
+func (builder *MentionEventBuilder) Id(id *UserId) *MentionEventBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 机器人信息
+//
+// 示例值：
+func (builder *MentionEventBuilder) BotInfo(botInfo *BotInfo) *MentionEventBuilder {
+	builder.botInfo = botInfo
+	builder.botInfoSet = true
+	return builder
+}
+
+// 被at者身份
+//
+// 示例值：bot
+func (builder *MentionEventBuilder) MentionedType(mentionedType string) *MentionEventBuilder {
+	builder.mentionedType = mentionedType
+	builder.mentionedTypeSet = true
+	return builder
+}
+
+// 被at用户的姓名
+//
+// 示例值：xiaoming
+func (builder *MentionEventBuilder) Name(name string) *MentionEventBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// tenant key
+//
+// 示例值：736588c9260f175e
+func (builder *MentionEventBuilder) TenantKey(tenantKey string) *MentionEventBuilder {
+	builder.tenantKey = tenantKey
+	builder.tenantKeySet = true
+	return builder
+}
+
+// 是否 @ 所有人条目；true 时该条目不含 id/mentioned_type，tenant_key 为空
+//
+// 示例值：
+func (builder *MentionEventBuilder) IsAll(isAll bool) *MentionEventBuilder {
+	builder.isAll = isAll
+	builder.isAllSet = true
+	return builder
+}
+
+// 被at者是否为agent employee
+//
+// 示例值：
+func (builder *MentionEventBuilder) IsAgent(isAgent bool) *MentionEventBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
+func (builder *MentionEventBuilder) Build() *MentionEvent {
+	req := &MentionEvent{}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.idSet {
+		req.Id = builder.id
+	}
+	if builder.botInfoSet {
+		req.BotInfo = builder.botInfo
+	}
+	if builder.mentionedTypeSet {
+		req.MentionedType = &builder.mentionedType
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.tenantKeySet {
+		req.TenantKey = &builder.tenantKey
+
+	}
+	if builder.isAllSet {
+		req.IsAll = &builder.isAll
+
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
+
+	}
+	return req
+}
+
 type MessageCommonHeader struct {
 	BotId *string `json:"bot_id,omitempty"` // botid，不对外展示
 }
@@ -3881,6 +5090,74 @@ func (builder *PreviewContentBuilder) Build() *PreviewContent {
 	}
 	if builder.previewUrlSet {
 		req.PreviewUrl = &builder.previewUrl
+
+	}
+	return req
+}
+
+type SyncToChatInfo struct {
+	Type *int `json:"type,omitempty"` // 同步群消息对应的类型，分话题回复消息和同步的群消息
+
+	ThreadId *string `json:"thread_id,omitempty"` // 话题回复消息对应的根话题
+
+	RelatedMessageId *string `json:"related_message_id,omitempty"` // 关联的消息id
+}
+
+type SyncToChatInfoBuilder struct {
+	type_    int // 同步群消息对应的类型，分话题回复消息和同步的群消息
+	type_Set bool
+
+	threadId    string // 话题回复消息对应的根话题
+	threadIdSet bool
+
+	relatedMessageId    string // 关联的消息id
+	relatedMessageIdSet bool
+}
+
+func NewSyncToChatInfoBuilder() *SyncToChatInfoBuilder {
+	builder := &SyncToChatInfoBuilder{}
+	return builder
+}
+
+// 同步群消息对应的类型，分话题回复消息和同步的群消息
+//
+// 示例值：
+func (builder *SyncToChatInfoBuilder) Type(type_ int) *SyncToChatInfoBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 话题回复消息对应的根话题
+//
+// 示例值：omt_d4be107c616a
+func (builder *SyncToChatInfoBuilder) ThreadId(threadId string) *SyncToChatInfoBuilder {
+	builder.threadId = threadId
+	builder.threadIdSet = true
+	return builder
+}
+
+// 关联的消息id
+//
+// 示例值：om_d4be107c616aed9c1da8ed8068570a9f
+func (builder *SyncToChatInfoBuilder) RelatedMessageId(relatedMessageId string) *SyncToChatInfoBuilder {
+	builder.relatedMessageId = relatedMessageId
+	builder.relatedMessageIdSet = true
+	return builder
+}
+
+func (builder *SyncToChatInfoBuilder) Build() *SyncToChatInfo {
+	req := &SyncToChatInfo{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.threadIdSet {
+		req.ThreadId = &builder.threadId
+
+	}
+	if builder.relatedMessageIdSet {
+		req.RelatedMessageId = &builder.relatedMessageId
 
 	}
 	return req
@@ -5003,6 +6280,68 @@ func (builder *UrlPinBuilder) Build() *UrlPin {
 	}
 	if builder.iconDynamicUpdateSet {
 		req.IconDynamicUpdate = &builder.iconDynamicUpdate
+
+	}
+	return req
+}
+
+type UserId struct {
+	UserId *string `json:"user_id,omitempty"` //
+
+	OpenId *string `json:"open_id,omitempty"` //
+
+	UnionId *string `json:"union_id,omitempty"` //
+}
+
+type UserIdBuilder struct {
+	userId    string //
+	userIdSet bool
+
+	openId    string //
+	openIdSet bool
+
+	unionId    string //
+	unionIdSet bool
+}
+
+func NewUserIdBuilder() *UserIdBuilder {
+	builder := &UserIdBuilder{}
+	return builder
+}
+
+// 示例值：
+func (builder *UserIdBuilder) UserId(userId string) *UserIdBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *UserIdBuilder) OpenId(openId string) *UserIdBuilder {
+	builder.openId = openId
+	builder.openIdSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *UserIdBuilder) UnionId(unionId string) *UserIdBuilder {
+	builder.unionId = unionId
+	builder.unionIdSet = true
+	return builder
+}
+
+func (builder *UserIdBuilder) Build() *UserId {
+	req := &UserId{}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.openIdSet {
+		req.OpenId = &builder.openId
+
+	}
+	if builder.unionIdSet {
+		req.UnionId = &builder.unionId
 
 	}
 	return req
@@ -6676,8 +8015,6 @@ type CreateTagReq struct {
 
 type CreateTagRespData struct {
 	Id *string `json:"id,omitempty"` // 创建的 tag 的 ID
-
-	CreateTagFailReason *CreateTagFailReason `json:"create_tag_fail_reason,omitempty"` // 创建失败原因
 }
 
 type CreateTagResp struct {

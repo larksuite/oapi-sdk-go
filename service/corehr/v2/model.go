@@ -880,6 +880,48 @@ const (
 )
 
 const (
+	EditSeverancePayUserIDTypeUserId         = "user_id"          // 以 user_id 来识别用户
+	EditSeverancePayUserIDTypeUnionId        = "union_id"         // 以 union_id 来识别用户
+	EditSeverancePayUserIDTypeOpenId         = "open_id"          // 以 open_id 来识别用户
+	EditSeverancePayUserIDTypePeopleCorehrId = "people_corehr_id" // 以飞书人事的 ID 来识别用户
+)
+
+const (
+	SearchSeverancePayUserIDTypeUserId         = "user_id"          // 以 user_id 来识别用户
+	SearchSeverancePayUserIDTypeUnionId        = "union_id"         // 以 union_id 来识别用户
+	SearchSeverancePayUserIDTypeOpenId         = "open_id"          // 以 open_id 来识别用户
+	SearchSeverancePayUserIDTypePeopleCorehrId = "people_corehr_id" // 以飞书人事的 ID 来识别用户
+)
+
+const (
+	SearchSeverancePayDepartmentIDTypeOpenDepartmentId         = "open_department_id"          // 以 open_department_id 来标识部门
+	SearchSeverancePayDepartmentIDTypeDepartmentId             = "department_id"               // 以 department_id 来标识部门
+	SearchSeverancePayDepartmentIDTypePeopleCorehrDepartmentId = "people_corehr_department_id" // 以 people_corehr_department_id 来标识部门
+)
+
+const (
+	RevokeSeverancePayUserIDTypeUserId         = "user_id"          // 以 user_id 来识别用户
+	RevokeSeverancePayUserIDTypeUserKey        = "user_key"         // 以 user_key 来识别用户
+	RevokeSeverancePayUserIDTypeUnionId        = "union_id"         // 以 union_id 来识别用户
+	RevokeSeverancePayUserIDTypeOpenId         = "open_id"          // 以 open_id 来识别用户
+	RevokeSeverancePayUserIDTypePeopleCorehrId = "people_corehr_id" // 以飞书人事的雇佣 ID 来识别用户
+)
+
+const (
+	SubmitSeverancePayUserIDTypeUserId         = "user_id"          // 以user_id来识别用户
+	SubmitSeverancePayUserIDTypeUnionId        = "union_id"         // 以union_id来识别用户
+	SubmitSeverancePayUserIDTypeOpenId         = "open_id"          // 以open_id来识别用户
+	SubmitSeverancePayUserIDTypePeopleAdminId  = "people_admin_id"  // 以people_admin_id来识别用户
+	SubmitSeverancePayUserIDTypePeopleCorehrId = "people_corehr_id" // 以飞书人事的ID来识别用户
+)
+
+const (
+	SubmitSeverancePayDepartmentIDTypeOpenDepartmentId         = "open_department_id"          // 以 open_department_id 来标识部门
+	SubmitSeverancePayDepartmentIDTypeDepartmentId             = "department_id"               // 以 department_id 来标识部门
+	SubmitSeverancePayDepartmentIDTypePeopleCorehrDepartmentId = "people_corehr_department_id" // 以 people_corehr_department_id 来标识部门
+)
+
+const (
 	ListSignatureFileUserIDTypeUserId         = "user_id"          // 以 user_id 来识别用户
 	ListSignatureFileUserIDTypeUnionId        = "union_id"         // 以 union_id 来识别用户
 	ListSignatureFileUserIDTypeOpenId         = "open_id"          // 以 open_id 来识别用户
@@ -1906,39 +1948,39 @@ func (builder *AddressBuilder) Build() *Address {
 type AddressForUpdate struct {
 	AddressId *string `json:"address_id,omitempty"` // 地址 ID
 
-	CountryRegionId *string `json:"country_region_id,omitempty"` // 国家 / 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+	CountryRegionId *string `json:"country_region_id,omitempty"` // 国家 / 地区
 
-	RegionId *string `json:"region_id,omitempty"` // 主要行政区，可以通过接口[查询省份/行政区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region_subdivision/search)获得
+	RegionId *string `json:"region_id,omitempty"` // 主要行政区
 
-	LocalAddressLine1 *string `json:"local_address_line1,omitempty"` //
+	LocalAddressLine1 *string `json:"local_address_line1,omitempty"` // 地址行 1（非拉丁语系的本地文字）
 
-	LocalAddressLine2 *string `json:"local_address_line2,omitempty"` //
+	LocalAddressLine2 *string `json:"local_address_line2,omitempty"` // 地址行 2（非拉丁语系的本地文字）
 
-	LocalAddressLine3 *string `json:"local_address_line3,omitempty"` //
+	LocalAddressLine3 *string `json:"local_address_line3,omitempty"` // 地址行 3（非拉丁语系的本地文字）
 
-	LocalAddressLine4 *string `json:"local_address_line4,omitempty"` //
+	LocalAddressLine4 *string `json:"local_address_line4,omitempty"` // 地址行 4（非拉丁语系的本地文字）
 
-	LocalAddressLine5 *string `json:"local_address_line5,omitempty"` //
+	LocalAddressLine5 *string `json:"local_address_line5,omitempty"` // 地址行 5（非拉丁语系的本地文字）
 
-	LocalAddressLine6 *string `json:"local_address_line6,omitempty"` //
+	LocalAddressLine6 *string `json:"local_address_line6,omitempty"` // 地址行 6（非拉丁语系的本地文字）
 
-	LocalAddressLine7 *string `json:"local_address_line7,omitempty"` //
+	LocalAddressLine7 *string `json:"local_address_line7,omitempty"` // 地址行 7（非拉丁语系的本地文字）
 
-	LocalAddressLine8 *string `json:"local_address_line8,omitempty"` //
+	LocalAddressLine8 *string `json:"local_address_line8,omitempty"` // 地址行 8（非拉丁语系的本地文字）
 
-	LocalAddressLine9 *string `json:"local_address_line9,omitempty"` //
+	LocalAddressLine9 *string `json:"local_address_line9,omitempty"` // 地址行 9（非拉丁语系的本地文字）
 
-	PostalCode *string `json:"postal_code,omitempty"` //
+	PostalCode *string `json:"postal_code,omitempty"` // 邮政编码
 
-	AddressTypes []string `json:"address_types,omitempty"` // 地址类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name = "address_type"
+	AddressTypes []string `json:"address_types,omitempty"` // 地址类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name = "address_type"
 
-	IsPrimary *bool `json:"is_primary,omitempty"` //
+	IsPrimary *bool `json:"is_primary,omitempty"` // 主要地址
 
-	IsPublic *bool `json:"is_public,omitempty"` //
+	IsPublic *bool `json:"is_public,omitempty"` // 公开地址
 
-	CityIdV2 *string `json:"city_id_v2,omitempty"` // 城市，可以通过接口[查询城市信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-city/search)获取详情
+	CityIdV2 *string `json:"city_id_v2,omitempty"` // 城市
 
-	DistrictIdV2 *string `json:"district_id_v2,omitempty"` // 区/县，可以通过接口[查询区/县信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)获取详情
+	DistrictIdV2 *string `json:"district_id_v2,omitempty"` // 区/县
 
 	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 
@@ -1965,55 +2007,55 @@ type AddressForUpdateBuilder struct {
 	addressId    string // 地址 ID
 	addressIdSet bool
 
-	countryRegionId    string // 国家 / 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+	countryRegionId    string // 国家 / 地区
 	countryRegionIdSet bool
 
-	regionId    string // 主要行政区，可以通过接口[查询省份/行政区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region_subdivision/search)获得
+	regionId    string // 主要行政区
 	regionIdSet bool
 
-	localAddressLine1    string //
+	localAddressLine1    string // 地址行 1（非拉丁语系的本地文字）
 	localAddressLine1Set bool
 
-	localAddressLine2    string //
+	localAddressLine2    string // 地址行 2（非拉丁语系的本地文字）
 	localAddressLine2Set bool
 
-	localAddressLine3    string //
+	localAddressLine3    string // 地址行 3（非拉丁语系的本地文字）
 	localAddressLine3Set bool
 
-	localAddressLine4    string //
+	localAddressLine4    string // 地址行 4（非拉丁语系的本地文字）
 	localAddressLine4Set bool
 
-	localAddressLine5    string //
+	localAddressLine5    string // 地址行 5（非拉丁语系的本地文字）
 	localAddressLine5Set bool
 
-	localAddressLine6    string //
+	localAddressLine6    string // 地址行 6（非拉丁语系的本地文字）
 	localAddressLine6Set bool
 
-	localAddressLine7    string //
+	localAddressLine7    string // 地址行 7（非拉丁语系的本地文字）
 	localAddressLine7Set bool
 
-	localAddressLine8    string //
+	localAddressLine8    string // 地址行 8（非拉丁语系的本地文字）
 	localAddressLine8Set bool
 
-	localAddressLine9    string //
+	localAddressLine9    string // 地址行 9（非拉丁语系的本地文字）
 	localAddressLine9Set bool
 
-	postalCode    string //
+	postalCode    string // 邮政编码
 	postalCodeSet bool
 
-	addressTypes    []string // 地址类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name = "address_type"
+	addressTypes    []string // 地址类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name = "address_type"
 	addressTypesSet bool
 
-	isPrimary    bool //
+	isPrimary    bool // 主要地址
 	isPrimarySet bool
 
-	isPublic    bool //
+	isPublic    bool // 公开地址
 	isPublicSet bool
 
-	cityIdV2    string // 城市，可以通过接口[查询城市信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-city/search)获取详情
+	cityIdV2    string // 城市
 	cityIdV2Set bool
 
-	districtIdV2    string // 区/县，可以通过接口[查询区/县信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)获取详情
+	districtIdV2    string // 区/县
 	districtIdV2Set bool
 
 	customFields    []*ObjectFieldData // 自定义字段
@@ -2061,95 +2103,115 @@ func (builder *AddressForUpdateBuilder) AddressId(addressId string) *AddressForU
 	return builder
 }
 
-// 国家 / 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+// 国家 / 地区
 //
-// 示例值：
+// 示例值：6862995757234914824
 func (builder *AddressForUpdateBuilder) CountryRegionId(countryRegionId string) *AddressForUpdateBuilder {
 	builder.countryRegionId = countryRegionId
 	builder.countryRegionIdSet = true
 	return builder
 }
 
-// 主要行政区，可以通过接口[查询省份/行政区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region_subdivision/search)获得
+// 主要行政区
 //
-// 示例值：
+// 示例值：6863326815667095047
 func (builder *AddressForUpdateBuilder) RegionId(regionId string) *AddressForUpdateBuilder {
 	builder.regionId = regionId
 	builder.regionIdSet = true
 	return builder
 }
 
-// 示例值：北京市海淀区
+// 地址行 1（非拉丁语系的本地文字）
+//
+// 示例值：丹佛测试地址-纽埃时区
 func (builder *AddressForUpdateBuilder) LocalAddressLine1(localAddressLine1 string) *AddressForUpdateBuilder {
 	builder.localAddressLine1 = localAddressLine1
 	builder.localAddressLine1Set = true
 	return builder
 }
 
-// 示例值：上海市杨浦区
+// 地址行 2（非拉丁语系的本地文字）
+//
+// 示例值：PoewH
 func (builder *AddressForUpdateBuilder) LocalAddressLine2(localAddressLine2 string) *AddressForUpdateBuilder {
 	builder.localAddressLine2 = localAddressLine2
 	builder.localAddressLine2Set = true
 	return builder
 }
 
-// 示例值：北京市房山区
+// 地址行 3（非拉丁语系的本地文字）
+//
+// 示例值：PoewH
 func (builder *AddressForUpdateBuilder) LocalAddressLine3(localAddressLine3 string) *AddressForUpdateBuilder {
 	builder.localAddressLine3 = localAddressLine3
 	builder.localAddressLine3Set = true
 	return builder
 }
 
-// 示例值：天津滨海高新区
+// 地址行 4（非拉丁语系的本地文字）
+//
+// 示例值：jmwJc
 func (builder *AddressForUpdateBuilder) LocalAddressLine4(localAddressLine4 string) *AddressForUpdateBuilder {
 	builder.localAddressLine4 = localAddressLine4
 	builder.localAddressLine4Set = true
 	return builder
 }
 
-// 示例值：成都市成华区
+// 地址行 5（非拉丁语系的本地文字）
+//
+// 示例值：jmwJc
 func (builder *AddressForUpdateBuilder) LocalAddressLine5(localAddressLine5 string) *AddressForUpdateBuilder {
 	builder.localAddressLine5 = localAddressLine5
 	builder.localAddressLine5Set = true
 	return builder
 }
 
-// 示例值：深圳市南山区
+// 地址行 6（非拉丁语系的本地文字）
+//
+// 示例值：jmwJc
 func (builder *AddressForUpdateBuilder) LocalAddressLine6(localAddressLine6 string) *AddressForUpdateBuilder {
 	builder.localAddressLine6 = localAddressLine6
 	builder.localAddressLine6Set = true
 	return builder
 }
 
-// 示例值：南京市鼓楼区
+// 地址行 7（非拉丁语系的本地文字）
+//
+// 示例值：jmwJc
 func (builder *AddressForUpdateBuilder) LocalAddressLine7(localAddressLine7 string) *AddressForUpdateBuilder {
 	builder.localAddressLine7 = localAddressLine7
 	builder.localAddressLine7Set = true
 	return builder
 }
 
-// 示例值：杭州市滨江区
+// 地址行 8（非拉丁语系的本地文字）
+//
+// 示例值：rafSu
 func (builder *AddressForUpdateBuilder) LocalAddressLine8(localAddressLine8 string) *AddressForUpdateBuilder {
 	builder.localAddressLine8 = localAddressLine8
 	builder.localAddressLine8Set = true
 	return builder
 }
 
-// 示例值：郑州市中原区
+// 地址行 9（非拉丁语系的本地文字）
+//
+// 示例值：McPRG
 func (builder *AddressForUpdateBuilder) LocalAddressLine9(localAddressLine9 string) *AddressForUpdateBuilder {
 	builder.localAddressLine9 = localAddressLine9
 	builder.localAddressLine9Set = true
 	return builder
 }
 
-// 示例值：
+// 邮政编码
+//
+// 示例值：611530
 func (builder *AddressForUpdateBuilder) PostalCode(postalCode string) *AddressForUpdateBuilder {
 	builder.postalCode = postalCode
 	builder.postalCodeSet = true
 	return builder
 }
 
-// 地址类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name = "address_type"
+// 地址类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name = "address_type"
 //
 // 示例值：
 func (builder *AddressForUpdateBuilder) AddressTypes(addressTypes []string) *AddressForUpdateBuilder {
@@ -2158,32 +2220,36 @@ func (builder *AddressForUpdateBuilder) AddressTypes(addressTypes []string) *Add
 	return builder
 }
 
-// 示例值：
+// 主要地址
+//
+// 示例值：true
 func (builder *AddressForUpdateBuilder) IsPrimary(isPrimary bool) *AddressForUpdateBuilder {
 	builder.isPrimary = isPrimary
 	builder.isPrimarySet = true
 	return builder
 }
 
-// 示例值：
+// 公开地址
+//
+// 示例值：true
 func (builder *AddressForUpdateBuilder) IsPublic(isPublic bool) *AddressForUpdateBuilder {
 	builder.isPublic = isPublic
 	builder.isPublicSet = true
 	return builder
 }
 
-// 城市，可以通过接口[查询城市信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-city/search)获取详情
+// 城市
 //
-// 示例值：
+// 示例值：6863333254578046471
 func (builder *AddressForUpdateBuilder) CityIdV2(cityIdV2 string) *AddressForUpdateBuilder {
 	builder.cityIdV2 = cityIdV2
 	builder.cityIdV2Set = true
 	return builder
 }
 
-// 区/县，可以通过接口[查询区/县信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)获取详情
+// 区/县
 //
-// 示例值：
+// 示例值：6863333516579440141
 func (builder *AddressForUpdateBuilder) DistrictIdV2(districtIdV2 string) *AddressForUpdateBuilder {
 	builder.districtIdV2 = districtIdV2
 	builder.districtIdV2Set = true
@@ -2516,6 +2582,764 @@ func (builder *AddressTimelineBuilder) Build() *AddressTimeline {
 	return req
 }
 
+type AiEmployee struct {
+	IdentityId *string `json:"identity_id,omitempty"` // 原 AE Identity.ID，首次绑定后不得替换，原值传递
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 主建档成功必返。保留 People 任职 ID，不做用户转换
+
+	EmployeeNumber *string `json:"employee_number,omitempty"` // 主建档成功必返，正式工号
+
+	WorkEmail *string `json:"work_email,omitempty"` // 正式工作邮箱，非预估值
+}
+
+type AiEmployeeBuilder struct {
+	identityId    string // 原 AE Identity.ID，首次绑定后不得替换，原值传递
+	identityIdSet bool
+
+	employmentId    string // 主建档成功必返。保留 People 任职 ID，不做用户转换
+	employmentIdSet bool
+
+	employeeNumber    string // 主建档成功必返，正式工号
+	employeeNumberSet bool
+
+	workEmail    string // 正式工作邮箱，非预估值
+	workEmailSet bool
+}
+
+func NewAiEmployeeBuilder() *AiEmployeeBuilder {
+	builder := &AiEmployeeBuilder{}
+	return builder
+}
+
+// 原 AE Identity.ID，首次绑定后不得替换，原值传递
+//
+// 示例值：50001
+func (builder *AiEmployeeBuilder) IdentityId(identityId string) *AiEmployeeBuilder {
+	builder.identityId = identityId
+	builder.identityIdSet = true
+	return builder
+}
+
+// 主建档成功必返。保留 People 任职 ID，不做用户转换
+//
+// 示例值：60001
+func (builder *AiEmployeeBuilder) EmploymentId(employmentId string) *AiEmployeeBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// 主建档成功必返，正式工号
+//
+// 示例值：DEMO001
+func (builder *AiEmployeeBuilder) EmployeeNumber(employeeNumber string) *AiEmployeeBuilder {
+	builder.employeeNumber = employeeNumber
+	builder.employeeNumberSet = true
+	return builder
+}
+
+// 正式工作邮箱，非预估值
+//
+// 示例值：demo@example.com
+func (builder *AiEmployeeBuilder) WorkEmail(workEmail string) *AiEmployeeBuilder {
+	builder.workEmail = workEmail
+	builder.workEmailSet = true
+	return builder
+}
+
+func (builder *AiEmployeeBuilder) Build() *AiEmployee {
+	req := &AiEmployee{}
+	if builder.identityIdSet {
+		req.IdentityId = &builder.identityId
+
+	}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	if builder.employeeNumberSet {
+		req.EmployeeNumber = &builder.employeeNumber
+
+	}
+	if builder.workEmailSet {
+		req.WorkEmail = &builder.workEmail
+
+	}
+	return req
+}
+
+type AiEmployeeCheckResult struct {
+	CheckType *string `json:"check_type,omitempty"` // 对应请求的检查项
+
+	Valid *bool `json:"valid,omitempty"` // false 表示该项未通过，不能仅判断外层 code
+
+	ReasonCode *string `json:"reason_code,omitempty"` // 通过返回 OK，未通过返回 MANAGER_OUT_OF_SCOPE、DEPARTMENT_OUT_OF_APPLICANT_SCOPE、DEPARTMENT_OUT_OF_MANAGER_SCOPE 或 NAME_AND_EMAIL_REJECTED。
+}
+
+type AiEmployeeCheckResultBuilder struct {
+	checkType    string // 对应请求的检查项
+	checkTypeSet bool
+
+	valid    bool // false 表示该项未通过，不能仅判断外层 code
+	validSet bool
+
+	reasonCode    string // 通过返回 OK，未通过返回 MANAGER_OUT_OF_SCOPE、DEPARTMENT_OUT_OF_APPLICANT_SCOPE、DEPARTMENT_OUT_OF_MANAGER_SCOPE 或 NAME_AND_EMAIL_REJECTED。
+	reasonCodeSet bool
+}
+
+func NewAiEmployeeCheckResultBuilder() *AiEmployeeCheckResultBuilder {
+	builder := &AiEmployeeCheckResultBuilder{}
+	return builder
+}
+
+// 对应请求的检查项
+//
+// 示例值：DEPARTMENT
+func (builder *AiEmployeeCheckResultBuilder) CheckType(checkType string) *AiEmployeeCheckResultBuilder {
+	builder.checkType = checkType
+	builder.checkTypeSet = true
+	return builder
+}
+
+// false 表示该项未通过，不能仅判断外层 code
+//
+// 示例值：true
+func (builder *AiEmployeeCheckResultBuilder) Valid(valid bool) *AiEmployeeCheckResultBuilder {
+	builder.valid = valid
+	builder.validSet = true
+	return builder
+}
+
+// 通过返回 OK，未通过返回 MANAGER_OUT_OF_SCOPE、DEPARTMENT_OUT_OF_APPLICANT_SCOPE、DEPARTMENT_OUT_OF_MANAGER_SCOPE 或 NAME_AND_EMAIL_REJECTED。
+//
+// 示例值：OK
+func (builder *AiEmployeeCheckResultBuilder) ReasonCode(reasonCode string) *AiEmployeeCheckResultBuilder {
+	builder.reasonCode = reasonCode
+	builder.reasonCodeSet = true
+	return builder
+}
+
+func (builder *AiEmployeeCheckResultBuilder) Build() *AiEmployeeCheckResult {
+	req := &AiEmployeeCheckResult{}
+	if builder.checkTypeSet {
+		req.CheckType = &builder.checkType
+
+	}
+	if builder.validSet {
+		req.Valid = &builder.valid
+
+	}
+	if builder.reasonCodeSet {
+		req.ReasonCode = &builder.reasonCode
+
+	}
+	return req
+}
+
+type AiEmployeeHireResult struct {
+	HireStatus *string `json:"hire_status,omitempty"` // 主建档状态。pending、running、succeeded、failed、unknown
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 主建档成功时必返非空的 People 任职 ID，原值返回。
+
+	EmployeeNumber *string `json:"employee_number,omitempty"` // 主建档成功时必返非空的正式工号。
+
+	WorkEmail *string `json:"work_email,omitempty"` // 正式任职记录的实际工作邮箱，不使用申请阶段的候选值。
+
+	Error *string `json:"error,omitempty"` // 主建档诊断信息，不依赖文案决定能否重试
+
+	Retryable *bool `json:"retryable,omitempty"` // 主建档回执中已确认的续办标记，不能根据记录缺失推断为 true。
+
+	Profile *AiEmployeeProfileResult `json:"profile,omitempty"` // 明确无需资料同步时省略，资料结果不明时返回 status 为 unknown。
+}
+
+type AiEmployeeHireResultBuilder struct {
+	hireStatus    string // 主建档状态。pending、running、succeeded、failed、unknown
+	hireStatusSet bool
+
+	employmentId    string // 主建档成功时必返非空的 People 任职 ID，原值返回。
+	employmentIdSet bool
+
+	employeeNumber    string // 主建档成功时必返非空的正式工号。
+	employeeNumberSet bool
+
+	workEmail    string // 正式任职记录的实际工作邮箱，不使用申请阶段的候选值。
+	workEmailSet bool
+
+	error    string // 主建档诊断信息，不依赖文案决定能否重试
+	errorSet bool
+
+	retryable    bool // 主建档回执中已确认的续办标记，不能根据记录缺失推断为 true。
+	retryableSet bool
+
+	profile    *AiEmployeeProfileResult // 明确无需资料同步时省略，资料结果不明时返回 status 为 unknown。
+	profileSet bool
+}
+
+func NewAiEmployeeHireResultBuilder() *AiEmployeeHireResultBuilder {
+	builder := &AiEmployeeHireResultBuilder{}
+	return builder
+}
+
+// 主建档状态。pending、running、succeeded、failed、unknown
+//
+// 示例值：succeeded
+func (builder *AiEmployeeHireResultBuilder) HireStatus(hireStatus string) *AiEmployeeHireResultBuilder {
+	builder.hireStatus = hireStatus
+	builder.hireStatusSet = true
+	return builder
+}
+
+// 主建档成功时必返非空的 People 任职 ID，原值返回。
+//
+// 示例值：60001
+func (builder *AiEmployeeHireResultBuilder) EmploymentId(employmentId string) *AiEmployeeHireResultBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// 主建档成功时必返非空的正式工号。
+//
+// 示例值：DEMO001
+func (builder *AiEmployeeHireResultBuilder) EmployeeNumber(employeeNumber string) *AiEmployeeHireResultBuilder {
+	builder.employeeNumber = employeeNumber
+	builder.employeeNumberSet = true
+	return builder
+}
+
+// 正式任职记录的实际工作邮箱，不使用申请阶段的候选值。
+//
+// 示例值：demo@example.com
+func (builder *AiEmployeeHireResultBuilder) WorkEmail(workEmail string) *AiEmployeeHireResultBuilder {
+	builder.workEmail = workEmail
+	builder.workEmailSet = true
+	return builder
+}
+
+// 主建档诊断信息，不依赖文案决定能否重试
+//
+// 示例值：Operation failed
+func (builder *AiEmployeeHireResultBuilder) Error(error string) *AiEmployeeHireResultBuilder {
+	builder.error = error
+	builder.errorSet = true
+	return builder
+}
+
+// 主建档回执中已确认的续办标记，不能根据记录缺失推断为 true。
+//
+// 示例值：false
+func (builder *AiEmployeeHireResultBuilder) Retryable(retryable bool) *AiEmployeeHireResultBuilder {
+	builder.retryable = retryable
+	builder.retryableSet = true
+	return builder
+}
+
+// 明确无需资料同步时省略，资料结果不明时返回 status 为 unknown。
+//
+// 示例值：
+func (builder *AiEmployeeHireResultBuilder) Profile(profile *AiEmployeeProfileResult) *AiEmployeeHireResultBuilder {
+	builder.profile = profile
+	builder.profileSet = true
+	return builder
+}
+
+func (builder *AiEmployeeHireResultBuilder) Build() *AiEmployeeHireResult {
+	req := &AiEmployeeHireResult{}
+	if builder.hireStatusSet {
+		req.HireStatus = &builder.hireStatus
+
+	}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	if builder.employeeNumberSet {
+		req.EmployeeNumber = &builder.employeeNumber
+
+	}
+	if builder.workEmailSet {
+		req.WorkEmail = &builder.workEmail
+
+	}
+	if builder.errorSet {
+		req.Error = &builder.error
+
+	}
+	if builder.retryableSet {
+		req.Retryable = &builder.retryable
+
+	}
+	if builder.profileSet {
+		req.Profile = builder.profile
+	}
+	return req
+}
+
+type AiEmployeeOperationLinks struct {
+	Offboarding *string `json:"offboarding,omitempty"` // 离职办理 URL
+
+	Jobchange *string `json:"jobchange,omitempty"` // 异动办理 URL
+}
+
+type AiEmployeeOperationLinksBuilder struct {
+	offboarding    string // 离职办理 URL
+	offboardingSet bool
+
+	jobchange    string // 异动办理 URL
+	jobchangeSet bool
+}
+
+func NewAiEmployeeOperationLinksBuilder() *AiEmployeeOperationLinksBuilder {
+	builder := &AiEmployeeOperationLinksBuilder{}
+	return builder
+}
+
+// 离职办理 URL
+//
+// 示例值：https://example.com/offboarding
+func (builder *AiEmployeeOperationLinksBuilder) Offboarding(offboarding string) *AiEmployeeOperationLinksBuilder {
+	builder.offboarding = offboarding
+	builder.offboardingSet = true
+	return builder
+}
+
+// 异动办理 URL
+//
+// 示例值：https://example.com/jobchange
+func (builder *AiEmployeeOperationLinksBuilder) Jobchange(jobchange string) *AiEmployeeOperationLinksBuilder {
+	builder.jobchange = jobchange
+	builder.jobchangeSet = true
+	return builder
+}
+
+func (builder *AiEmployeeOperationLinksBuilder) Build() *AiEmployeeOperationLinks {
+	req := &AiEmployeeOperationLinks{}
+	if builder.offboardingSet {
+		req.Offboarding = &builder.offboarding
+
+	}
+	if builder.jobchangeSet {
+		req.Jobchange = &builder.jobchange
+
+	}
+	return req
+}
+
+type AiEmployeePrehireItem struct {
+	RequestId *string `json:"request_id,omitempty"` // 两种查法均返回原申请号
+
+	PrehireId *string `json:"prehire_id,omitempty"` // People 申请记录 ID
+
+	ApprovalInstanceId *string `json:"approval_instance_id,omitempty"` // CREATING 且未确认实例时省略，确认建单后必须非空。
+
+	ApprovalStatus *string `json:"approval_status,omitempty"` // CREATING、PENDING、APPROVED、REJECTED、CANCELED、REVERTED
+
+	StatusVersion *int `json:"status_version,omitempty"` // 审批状态版本。建单中为 1，待审批为 2，通过、驳回或取消为 3，撤销后为 4。建档进度变化不递增。
+
+	ApprovalDetailUrl *string `json:"approval_detail_url,omitempty"` // BPM 详情链接。CREATING 可省略
+
+	RejectionReason *string `json:"rejection_reason,omitempty"` // 无说明返回空串，最多 1024 个 Unicode 字符。
+
+	RejectionUserId *string `json:"rejection_user_id,omitempty"` // REJECTED 时返回驳回人，按 user_id_type 输出。BPM 未提供时省略。
+
+	RejectionTime *int `json:"rejection_time,omitempty"` // Unix 毫秒，BPM 未提供则省略
+
+	NeedsOffboard *int `json:"needs_offboard,omitempty"` // 必须显式返回 0 或 1。仅 REVERTED 且本轮已建任职时为 1。
+
+	Hire *AiEmployeeHireResult `json:"hire,omitempty"` // 无完成结果且无可信进度时显式返回 null。建档结果内不重复返回审批实例 ID。
+}
+
+type AiEmployeePrehireItemBuilder struct {
+	requestId    string // 两种查法均返回原申请号
+	requestIdSet bool
+
+	prehireId    string // People 申请记录 ID
+	prehireIdSet bool
+
+	approvalInstanceId    string // CREATING 且未确认实例时省略，确认建单后必须非空。
+	approvalInstanceIdSet bool
+
+	approvalStatus    string // CREATING、PENDING、APPROVED、REJECTED、CANCELED、REVERTED
+	approvalStatusSet bool
+
+	statusVersion    int // 审批状态版本。建单中为 1，待审批为 2，通过、驳回或取消为 3，撤销后为 4。建档进度变化不递增。
+	statusVersionSet bool
+
+	approvalDetailUrl    string // BPM 详情链接。CREATING 可省略
+	approvalDetailUrlSet bool
+
+	rejectionReason    string // 无说明返回空串，最多 1024 个 Unicode 字符。
+	rejectionReasonSet bool
+
+	rejectionUserId    string // REJECTED 时返回驳回人，按 user_id_type 输出。BPM 未提供时省略。
+	rejectionUserIdSet bool
+
+	rejectionTime    int // Unix 毫秒，BPM 未提供则省略
+	rejectionTimeSet bool
+
+	needsOffboard    int // 必须显式返回 0 或 1。仅 REVERTED 且本轮已建任职时为 1。
+	needsOffboardSet bool
+
+	hire    *AiEmployeeHireResult // 无完成结果且无可信进度时显式返回 null。建档结果内不重复返回审批实例 ID。
+	hireSet bool
+}
+
+func NewAiEmployeePrehireItemBuilder() *AiEmployeePrehireItemBuilder {
+	builder := &AiEmployeePrehireItemBuilder{}
+	return builder
+}
+
+// 两种查法均返回原申请号
+//
+// 示例值：apply_001
+func (builder *AiEmployeePrehireItemBuilder) RequestId(requestId string) *AiEmployeePrehireItemBuilder {
+	builder.requestId = requestId
+	builder.requestIdSet = true
+	return builder
+}
+
+// People 申请记录 ID
+//
+// 示例值：10001
+func (builder *AiEmployeePrehireItemBuilder) PrehireId(prehireId string) *AiEmployeePrehireItemBuilder {
+	builder.prehireId = prehireId
+	builder.prehireIdSet = true
+	return builder
+}
+
+// CREATING 且未确认实例时省略，确认建单后必须非空。
+//
+// 示例值：30001
+func (builder *AiEmployeePrehireItemBuilder) ApprovalInstanceId(approvalInstanceId string) *AiEmployeePrehireItemBuilder {
+	builder.approvalInstanceId = approvalInstanceId
+	builder.approvalInstanceIdSet = true
+	return builder
+}
+
+// CREATING、PENDING、APPROVED、REJECTED、CANCELED、REVERTED
+//
+// 示例值：PENDING
+func (builder *AiEmployeePrehireItemBuilder) ApprovalStatus(approvalStatus string) *AiEmployeePrehireItemBuilder {
+	builder.approvalStatus = approvalStatus
+	builder.approvalStatusSet = true
+	return builder
+}
+
+// 审批状态版本。建单中为 1，待审批为 2，通过、驳回或取消为 3，撤销后为 4。建档进度变化不递增。
+//
+// 示例值：2
+func (builder *AiEmployeePrehireItemBuilder) StatusVersion(statusVersion int) *AiEmployeePrehireItemBuilder {
+	builder.statusVersion = statusVersion
+	builder.statusVersionSet = true
+	return builder
+}
+
+// BPM 详情链接。CREATING 可省略
+//
+// 示例值：https://example.com/approval/30001
+func (builder *AiEmployeePrehireItemBuilder) ApprovalDetailUrl(approvalDetailUrl string) *AiEmployeePrehireItemBuilder {
+	builder.approvalDetailUrl = approvalDetailUrl
+	builder.approvalDetailUrlSet = true
+	return builder
+}
+
+// 无说明返回空串，最多 1024 个 Unicode 字符。
+//
+// 示例值：申请信息不完整
+func (builder *AiEmployeePrehireItemBuilder) RejectionReason(rejectionReason string) *AiEmployeePrehireItemBuilder {
+	builder.rejectionReason = rejectionReason
+	builder.rejectionReasonSet = true
+	return builder
+}
+
+// REJECTED 时返回驳回人，按 user_id_type 输出。BPM 未提供时省略。
+//
+// 示例值：ou_demo03
+func (builder *AiEmployeePrehireItemBuilder) RejectionUserId(rejectionUserId string) *AiEmployeePrehireItemBuilder {
+	builder.rejectionUserId = rejectionUserId
+	builder.rejectionUserIdSet = true
+	return builder
+}
+
+// Unix 毫秒，BPM 未提供则省略
+//
+// 示例值：1797300000000
+func (builder *AiEmployeePrehireItemBuilder) RejectionTime(rejectionTime int) *AiEmployeePrehireItemBuilder {
+	builder.rejectionTime = rejectionTime
+	builder.rejectionTimeSet = true
+	return builder
+}
+
+// 必须显式返回 0 或 1。仅 REVERTED 且本轮已建任职时为 1。
+//
+// 示例值：0
+func (builder *AiEmployeePrehireItemBuilder) NeedsOffboard(needsOffboard int) *AiEmployeePrehireItemBuilder {
+	builder.needsOffboard = needsOffboard
+	builder.needsOffboardSet = true
+	return builder
+}
+
+// 无完成结果且无可信进度时显式返回 null。建档结果内不重复返回审批实例 ID。
+//
+// 示例值：
+func (builder *AiEmployeePrehireItemBuilder) Hire(hire *AiEmployeeHireResult) *AiEmployeePrehireItemBuilder {
+	builder.hire = hire
+	builder.hireSet = true
+	return builder
+}
+
+func (builder *AiEmployeePrehireItemBuilder) Build() *AiEmployeePrehireItem {
+	req := &AiEmployeePrehireItem{}
+	if builder.requestIdSet {
+		req.RequestId = &builder.requestId
+
+	}
+	if builder.prehireIdSet {
+		req.PrehireId = &builder.prehireId
+
+	}
+	if builder.approvalInstanceIdSet {
+		req.ApprovalInstanceId = &builder.approvalInstanceId
+
+	}
+	if builder.approvalStatusSet {
+		req.ApprovalStatus = &builder.approvalStatus
+
+	}
+	if builder.statusVersionSet {
+		req.StatusVersion = &builder.statusVersion
+
+	}
+	if builder.approvalDetailUrlSet {
+		req.ApprovalDetailUrl = &builder.approvalDetailUrl
+
+	}
+	if builder.rejectionReasonSet {
+		req.RejectionReason = &builder.rejectionReason
+
+	}
+	if builder.rejectionUserIdSet {
+		req.RejectionUserId = &builder.rejectionUserId
+
+	}
+	if builder.rejectionTimeSet {
+		req.RejectionTime = &builder.rejectionTime
+
+	}
+	if builder.needsOffboardSet {
+		req.NeedsOffboard = &builder.needsOffboard
+
+	}
+	if builder.hireSet {
+		req.Hire = builder.hire
+	}
+	return req
+}
+
+type AiEmployeePrehireQueryError struct {
+	KeyType *string `json:"key_type,omitempty"` // 按请求号为 request_id，按实例为 instance_code
+
+	Key *string `json:"key,omitempty"` // 原查询键
+
+	Error *string `json:"error,omitempty"` // 非空。如 approval_not_found、approval_refresh_failed
+
+	Retryable *bool `json:"retryable,omitempty"` // 仅允许重试本次查询，不授权重放写请求
+}
+
+type AiEmployeePrehireQueryErrorBuilder struct {
+	keyType    string // 按请求号为 request_id，按实例为 instance_code
+	keyTypeSet bool
+
+	key    string // 原查询键
+	keySet bool
+
+	error    string // 非空。如 approval_not_found、approval_refresh_failed
+	errorSet bool
+
+	retryable    bool // 仅允许重试本次查询，不授权重放写请求
+	retryableSet bool
+}
+
+func NewAiEmployeePrehireQueryErrorBuilder() *AiEmployeePrehireQueryErrorBuilder {
+	builder := &AiEmployeePrehireQueryErrorBuilder{}
+	return builder
+}
+
+// 按请求号为 request_id，按实例为 instance_code
+//
+// 示例值：request_id
+func (builder *AiEmployeePrehireQueryErrorBuilder) KeyType(keyType string) *AiEmployeePrehireQueryErrorBuilder {
+	builder.keyType = keyType
+	builder.keyTypeSet = true
+	return builder
+}
+
+// 原查询键
+//
+// 示例值：apply_002
+func (builder *AiEmployeePrehireQueryErrorBuilder) Key(key string) *AiEmployeePrehireQueryErrorBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 非空。如 approval_not_found、approval_refresh_failed
+//
+// 示例值：approval_not_found
+func (builder *AiEmployeePrehireQueryErrorBuilder) Error(error string) *AiEmployeePrehireQueryErrorBuilder {
+	builder.error = error
+	builder.errorSet = true
+	return builder
+}
+
+// 仅允许重试本次查询，不授权重放写请求
+//
+// 示例值：false
+func (builder *AiEmployeePrehireQueryErrorBuilder) Retryable(retryable bool) *AiEmployeePrehireQueryErrorBuilder {
+	builder.retryable = retryable
+	builder.retryableSet = true
+	return builder
+}
+
+func (builder *AiEmployeePrehireQueryErrorBuilder) Build() *AiEmployeePrehireQueryError {
+	req := &AiEmployeePrehireQueryError{}
+	if builder.keyTypeSet {
+		req.KeyType = &builder.keyType
+
+	}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.errorSet {
+		req.Error = &builder.error
+
+	}
+	if builder.retryableSet {
+		req.Retryable = &builder.retryable
+
+	}
+	return req
+}
+
+type AiEmployeeProfileResult struct {
+	Status *string `json:"status,omitempty"` // 仅描述资料同步结果，可取 pending、running、succeeded、failed、unknown。
+
+	Retryable *bool `json:"retryable,omitempty"` // 仅指资料步骤能否续办。unknown、running、succeeded 均为 false。
+
+	Error *string `json:"error,omitempty"` // 资料同步诊断信息
+}
+
+type AiEmployeeProfileResultBuilder struct {
+	status    string // 仅描述资料同步结果，可取 pending、running、succeeded、failed、unknown。
+	statusSet bool
+
+	retryable    bool // 仅指资料步骤能否续办。unknown、running、succeeded 均为 false。
+	retryableSet bool
+
+	error    string // 资料同步诊断信息
+	errorSet bool
+}
+
+func NewAiEmployeeProfileResultBuilder() *AiEmployeeProfileResultBuilder {
+	builder := &AiEmployeeProfileResultBuilder{}
+	return builder
+}
+
+// 仅描述资料同步结果，可取 pending、running、succeeded、failed、unknown。
+//
+// 示例值：succeeded
+func (builder *AiEmployeeProfileResultBuilder) Status(status string) *AiEmployeeProfileResultBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 仅指资料步骤能否续办。unknown、running、succeeded 均为 false。
+//
+// 示例值：false
+func (builder *AiEmployeeProfileResultBuilder) Retryable(retryable bool) *AiEmployeeProfileResultBuilder {
+	builder.retryable = retryable
+	builder.retryableSet = true
+	return builder
+}
+
+// 资料同步诊断信息
+//
+// 示例值：Operation failed
+func (builder *AiEmployeeProfileResultBuilder) Error(error string) *AiEmployeeProfileResultBuilder {
+	builder.error = error
+	builder.errorSet = true
+	return builder
+}
+
+func (builder *AiEmployeeProfileResultBuilder) Build() *AiEmployeeProfileResult {
+	req := &AiEmployeeProfileResult{}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.retryableSet {
+		req.Retryable = &builder.retryable
+
+	}
+	if builder.errorSet {
+		req.Error = &builder.error
+
+	}
+	return req
+}
+
+type AiEmployeeRecommendedDepartment struct {
+	DepartmentId *string `json:"department_id,omitempty"` // 按 department_id_type 返回。选择后仍需做 DEPARTMENT 校验
+
+	DepartmentName *string `json:"department_name,omitempty"` // 每项必须有部门名称，缺失时按技术异常处理。
+}
+
+type AiEmployeeRecommendedDepartmentBuilder struct {
+	departmentId    string // 按 department_id_type 返回。选择后仍需做 DEPARTMENT 校验
+	departmentIdSet bool
+
+	departmentName    string // 每项必须有部门名称，缺失时按技术异常处理。
+	departmentNameSet bool
+}
+
+func NewAiEmployeeRecommendedDepartmentBuilder() *AiEmployeeRecommendedDepartmentBuilder {
+	builder := &AiEmployeeRecommendedDepartmentBuilder{}
+	return builder
+}
+
+// 按 department_id_type 返回。选择后仍需做 DEPARTMENT 校验
+//
+// 示例值：od_demo01
+func (builder *AiEmployeeRecommendedDepartmentBuilder) DepartmentId(departmentId string) *AiEmployeeRecommendedDepartmentBuilder {
+	builder.departmentId = departmentId
+	builder.departmentIdSet = true
+	return builder
+}
+
+// 每项必须有部门名称，缺失时按技术异常处理。
+//
+// 示例值：示例部门
+func (builder *AiEmployeeRecommendedDepartmentBuilder) DepartmentName(departmentName string) *AiEmployeeRecommendedDepartmentBuilder {
+	builder.departmentName = departmentName
+	builder.departmentNameSet = true
+	return builder
+}
+
+func (builder *AiEmployeeRecommendedDepartmentBuilder) Build() *AiEmployeeRecommendedDepartment {
+	req := &AiEmployeeRecommendedDepartment{}
+	if builder.departmentIdSet {
+		req.DepartmentId = &builder.departmentId
+
+	}
+	if builder.departmentNameSet {
+		req.DepartmentName = &builder.departmentName
+
+	}
+	return req
+}
+
 type ApprovalGroup struct {
 	ApprovalGroupId *string `json:"approval_group_id,omitempty"` // 组织架构调整审批组 ID， 该 ID 和 process_id 一一对应
 
@@ -2757,6 +3581,511 @@ func (builder *ApprovalGroupBuilder) Build() *ApprovalGroup {
 	}
 	if builder.positionChangesSet {
 		req.PositionChanges = builder.positionChanges
+	}
+	return req
+}
+
+type ApproverFormDisplayValue struct {
+	Value *string `json:"value,omitempty"` // 唯一标识或原始值，如员工 ID、部门 ID、枚举 API Name 或文件 Token
+
+	Label *string `json:"label,omitempty"` // 展示名称，如姓名、部门名称、枚举展示文案或文件名
+}
+
+type ApproverFormDisplayValueBuilder struct {
+	value    string // 唯一标识或原始值，如员工 ID、部门 ID、枚举 API Name 或文件 Token
+	valueSet bool
+
+	label    string // 展示名称，如姓名、部门名称、枚举展示文案或文件名
+	labelSet bool
+}
+
+func NewApproverFormDisplayValueBuilder() *ApproverFormDisplayValueBuilder {
+	builder := &ApproverFormDisplayValueBuilder{}
+	return builder
+}
+
+// 唯一标识或原始值，如员工 ID、部门 ID、枚举 API Name 或文件 Token
+//
+// 示例值：7328345170959681068
+func (builder *ApproverFormDisplayValueBuilder) Value(value string) *ApproverFormDisplayValueBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+// 展示名称，如姓名、部门名称、枚举展示文案或文件名
+//
+// 示例值：张三
+func (builder *ApproverFormDisplayValueBuilder) Label(label string) *ApproverFormDisplayValueBuilder {
+	builder.label = label
+	builder.labelSet = true
+	return builder
+}
+
+func (builder *ApproverFormDisplayValueBuilder) Build() *ApproverFormDisplayValue {
+	req := &ApproverFormDisplayValue{}
+	if builder.valueSet {
+		req.Value = &builder.value
+
+	}
+	if builder.labelSet {
+		req.Label = &builder.label
+
+	}
+	return req
+}
+
+type ApproverFormField struct {
+	Key *string `json:"key,omitempty"` // 表单字段的唯一标识或 API Name
+
+	Title *string `json:"title,omitempty"` // 表单字段的展示名称
+
+	Description *string `json:"description,omitempty"` // 表单字段的提示说明
+
+	FieldType *ApproverFormFieldType `json:"field_type,omitempty"` // 表单字段的类型信息
+
+	Value *ApproverFormFieldValue `json:"value,omitempty"` // 按字段类型返回的值
+
+	SubFields []*ApproverFormSubField `json:"sub_fields,omitempty"` // 明细表、分组或自定义复合控件展开后的子字段列表，通过 sub_key 关联字段值中的引用
+}
+
+type ApproverFormFieldBuilder struct {
+	key    string // 表单字段的唯一标识或 API Name
+	keySet bool
+
+	title    string // 表单字段的展示名称
+	titleSet bool
+
+	description    string // 表单字段的提示说明
+	descriptionSet bool
+
+	fieldType    *ApproverFormFieldType // 表单字段的类型信息
+	fieldTypeSet bool
+
+	value    *ApproverFormFieldValue // 按字段类型返回的值
+	valueSet bool
+
+	subFields    []*ApproverFormSubField // 明细表、分组或自定义复合控件展开后的子字段列表，通过 sub_key 关联字段值中的引用
+	subFieldsSet bool
+}
+
+func NewApproverFormFieldBuilder() *ApproverFormFieldBuilder {
+	builder := &ApproverFormFieldBuilder{}
+	return builder
+}
+
+// 表单字段的唯一标识或 API Name
+//
+// 示例值：expense_details
+func (builder *ApproverFormFieldBuilder) Key(key string) *ApproverFormFieldBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 表单字段的展示名称
+//
+// 示例值：报销明细
+func (builder *ApproverFormFieldBuilder) Title(title string) *ApproverFormFieldBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+// 表单字段的提示说明
+//
+// 示例值：请逐行填写报销明细
+func (builder *ApproverFormFieldBuilder) Description(description string) *ApproverFormFieldBuilder {
+	builder.description = description
+	builder.descriptionSet = true
+	return builder
+}
+
+// 表单字段的类型信息
+//
+// 示例值：
+func (builder *ApproverFormFieldBuilder) FieldType(fieldType *ApproverFormFieldType) *ApproverFormFieldBuilder {
+	builder.fieldType = fieldType
+	builder.fieldTypeSet = true
+	return builder
+}
+
+// 按字段类型返回的值
+//
+// 示例值：
+func (builder *ApproverFormFieldBuilder) Value(value *ApproverFormFieldValue) *ApproverFormFieldBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+// 明细表、分组或自定义复合控件展开后的子字段列表，通过 sub_key 关联字段值中的引用
+//
+// 示例值：
+func (builder *ApproverFormFieldBuilder) SubFields(subFields []*ApproverFormSubField) *ApproverFormFieldBuilder {
+	builder.subFields = subFields
+	builder.subFieldsSet = true
+	return builder
+}
+
+func (builder *ApproverFormFieldBuilder) Build() *ApproverFormField {
+	req := &ApproverFormField{}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	if builder.descriptionSet {
+		req.Description = &builder.description
+
+	}
+	if builder.fieldTypeSet {
+		req.FieldType = builder.fieldType
+	}
+	if builder.valueSet {
+		req.Value = builder.value
+	}
+	if builder.subFieldsSet {
+		req.SubFields = builder.subFields
+	}
+	return req
+}
+
+type ApproverFormFieldType struct {
+	Type *string `json:"type,omitempty"` // 字段主类型，如 text、number、boolean、date、datetime、enum、user、department、employee、object、attachment、list、group 或 custom
+
+	ItemType *string `json:"item_type,omitempty"` // 集合或明细字段中元素的子类型
+}
+
+type ApproverFormFieldTypeBuilder struct {
+	type_    string // 字段主类型，如 text、number、boolean、date、datetime、enum、user、department、employee、object、attachment、list、group 或 custom
+	type_Set bool
+
+	itemType    string // 集合或明细字段中元素的子类型
+	itemTypeSet bool
+}
+
+func NewApproverFormFieldTypeBuilder() *ApproverFormFieldTypeBuilder {
+	builder := &ApproverFormFieldTypeBuilder{}
+	return builder
+}
+
+// 字段主类型，如 text、number、boolean、date、datetime、enum、user、department、employee、object、attachment、list、group 或 custom
+//
+// 示例值：list
+func (builder *ApproverFormFieldTypeBuilder) Type(type_ string) *ApproverFormFieldTypeBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 集合或明细字段中元素的子类型
+//
+// 示例值：employee
+func (builder *ApproverFormFieldTypeBuilder) ItemType(itemType string) *ApproverFormFieldTypeBuilder {
+	builder.itemType = itemType
+	builder.itemTypeSet = true
+	return builder
+}
+
+func (builder *ApproverFormFieldTypeBuilder) Build() *ApproverFormFieldType {
+	req := &ApproverFormFieldType{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.itemTypeSet {
+		req.ItemType = &builder.itemType
+
+	}
+	return req
+}
+
+type ApproverFormFieldValue struct {
+	TextValue *string `json:"text_value,omitempty"` // 文本、数字、日期或时间等标量值的字符串表示
+
+	BoolValue *bool `json:"bool_value,omitempty"` // 布尔类型字段的值
+
+	DisplayValue *ApproverFormDisplayValue `json:"display_value,omitempty"` // 单个人员、部门、枚举、员工、业务对象或附件的标识和展示名称
+
+	TextListValues []string `json:"text_list_values,omitempty"` // 多值标量字段的字符串值列表
+
+	DisplayListValues []*ApproverFormDisplayValue `json:"display_list_values,omitempty"` // 多选字段中各选项的标识和展示名称列表
+
+	SubFieldKeys []string `json:"sub_field_keys,omitempty"` // 单行分组或自定义复合对象引用的子字段索引键列表，对应 sub_fields 中的 sub_key
+
+	ListRowRefs []*ApproverFormRowRef `json:"list_row_refs,omitempty"` // 多行明细表的行引用列表，每行记录所包含的子字段索引键
+}
+
+type ApproverFormFieldValueBuilder struct {
+	textValue    string // 文本、数字、日期或时间等标量值的字符串表示
+	textValueSet bool
+
+	boolValue    bool // 布尔类型字段的值
+	boolValueSet bool
+
+	displayValue    *ApproverFormDisplayValue // 单个人员、部门、枚举、员工、业务对象或附件的标识和展示名称
+	displayValueSet bool
+
+	textListValues    []string // 多值标量字段的字符串值列表
+	textListValuesSet bool
+
+	displayListValues    []*ApproverFormDisplayValue // 多选字段中各选项的标识和展示名称列表
+	displayListValuesSet bool
+
+	subFieldKeys    []string // 单行分组或自定义复合对象引用的子字段索引键列表，对应 sub_fields 中的 sub_key
+	subFieldKeysSet bool
+
+	listRowRefs    []*ApproverFormRowRef // 多行明细表的行引用列表，每行记录所包含的子字段索引键
+	listRowRefsSet bool
+}
+
+func NewApproverFormFieldValueBuilder() *ApproverFormFieldValueBuilder {
+	builder := &ApproverFormFieldValueBuilder{}
+	return builder
+}
+
+// 文本、数字、日期或时间等标量值的字符串表示
+//
+// 示例值：100.00
+func (builder *ApproverFormFieldValueBuilder) TextValue(textValue string) *ApproverFormFieldValueBuilder {
+	builder.textValue = textValue
+	builder.textValueSet = true
+	return builder
+}
+
+// 布尔类型字段的值
+//
+// 示例值：true
+func (builder *ApproverFormFieldValueBuilder) BoolValue(boolValue bool) *ApproverFormFieldValueBuilder {
+	builder.boolValue = boolValue
+	builder.boolValueSet = true
+	return builder
+}
+
+// 单个人员、部门、枚举、员工、业务对象或附件的标识和展示名称
+//
+// 示例值：
+func (builder *ApproverFormFieldValueBuilder) DisplayValue(displayValue *ApproverFormDisplayValue) *ApproverFormFieldValueBuilder {
+	builder.displayValue = displayValue
+	builder.displayValueSet = true
+	return builder
+}
+
+// 多值标量字段的字符串值列表
+//
+// 示例值：
+func (builder *ApproverFormFieldValueBuilder) TextListValues(textListValues []string) *ApproverFormFieldValueBuilder {
+	builder.textListValues = textListValues
+	builder.textListValuesSet = true
+	return builder
+}
+
+// 多选字段中各选项的标识和展示名称列表
+//
+// 示例值：
+func (builder *ApproverFormFieldValueBuilder) DisplayListValues(displayListValues []*ApproverFormDisplayValue) *ApproverFormFieldValueBuilder {
+	builder.displayListValues = displayListValues
+	builder.displayListValuesSet = true
+	return builder
+}
+
+// 单行分组或自定义复合对象引用的子字段索引键列表，对应 sub_fields 中的 sub_key
+//
+// 示例值：
+func (builder *ApproverFormFieldValueBuilder) SubFieldKeys(subFieldKeys []string) *ApproverFormFieldValueBuilder {
+	builder.subFieldKeys = subFieldKeys
+	builder.subFieldKeysSet = true
+	return builder
+}
+
+// 多行明细表的行引用列表，每行记录所包含的子字段索引键
+//
+// 示例值：
+func (builder *ApproverFormFieldValueBuilder) ListRowRefs(listRowRefs []*ApproverFormRowRef) *ApproverFormFieldValueBuilder {
+	builder.listRowRefs = listRowRefs
+	builder.listRowRefsSet = true
+	return builder
+}
+
+func (builder *ApproverFormFieldValueBuilder) Build() *ApproverFormFieldValue {
+	req := &ApproverFormFieldValue{}
+	if builder.textValueSet {
+		req.TextValue = &builder.textValue
+
+	}
+	if builder.boolValueSet {
+		req.BoolValue = &builder.boolValue
+
+	}
+	if builder.displayValueSet {
+		req.DisplayValue = builder.displayValue
+	}
+	if builder.textListValuesSet {
+		req.TextListValues = builder.textListValues
+	}
+	if builder.displayListValuesSet {
+		req.DisplayListValues = builder.displayListValues
+	}
+	if builder.subFieldKeysSet {
+		req.SubFieldKeys = builder.subFieldKeys
+	}
+	if builder.listRowRefsSet {
+		req.ListRowRefs = builder.listRowRefs
+	}
+	return req
+}
+
+type ApproverFormRowRef struct {
+	FieldKeys []string `json:"field_keys,omitempty"` // 当前行包含的子字段索引键列表，每个键对应父字段 sub_fields 中的 sub_key
+}
+
+type ApproverFormRowRefBuilder struct {
+	fieldKeys    []string // 当前行包含的子字段索引键列表，每个键对应父字段 sub_fields 中的 sub_key
+	fieldKeysSet bool
+}
+
+func NewApproverFormRowRefBuilder() *ApproverFormRowRefBuilder {
+	builder := &ApproverFormRowRefBuilder{}
+	return builder
+}
+
+// 当前行包含的子字段索引键列表，每个键对应父字段 sub_fields 中的 sub_key
+//
+// 示例值：
+func (builder *ApproverFormRowRefBuilder) FieldKeys(fieldKeys []string) *ApproverFormRowRefBuilder {
+	builder.fieldKeys = fieldKeys
+	builder.fieldKeysSet = true
+	return builder
+}
+
+func (builder *ApproverFormRowRefBuilder) Build() *ApproverFormRowRef {
+	req := &ApproverFormRowRef{}
+	if builder.fieldKeysSet {
+		req.FieldKeys = builder.fieldKeys
+	}
+	return req
+}
+
+type ApproverFormSubField struct {
+	SubKey *string `json:"sub_key,omitempty"` // 当前父字段内唯一的子字段索引键，供 sub_field_keys 或 list_row_refs 中的 field_keys 引用
+
+	Key *string `json:"key,omitempty"` // 子字段的原始标识或 API Name
+
+	Title *string `json:"title,omitempty"` // 子字段的展示标题
+
+	Description *string `json:"description,omitempty"` // 子字段的提示说明
+
+	FieldType *ApproverFormFieldType `json:"field_type,omitempty"` // 子字段的类型信息
+
+	Value *ApproverFormFieldValue `json:"value,omitempty"` // 按子字段类型返回的值
+}
+
+type ApproverFormSubFieldBuilder struct {
+	subKey    string // 当前父字段内唯一的子字段索引键，供 sub_field_keys 或 list_row_refs 中的 field_keys 引用
+	subKeySet bool
+
+	key    string // 子字段的原始标识或 API Name
+	keySet bool
+
+	title    string // 子字段的展示标题
+	titleSet bool
+
+	description    string // 子字段的提示说明
+	descriptionSet bool
+
+	fieldType    *ApproverFormFieldType // 子字段的类型信息
+	fieldTypeSet bool
+
+	value    *ApproverFormFieldValue // 按子字段类型返回的值
+	valueSet bool
+}
+
+func NewApproverFormSubFieldBuilder() *ApproverFormSubFieldBuilder {
+	builder := &ApproverFormSubFieldBuilder{}
+	return builder
+}
+
+// 当前父字段内唯一的子字段索引键，供 sub_field_keys 或 list_row_refs 中的 field_keys 引用
+//
+// 示例值：row_1_amount
+func (builder *ApproverFormSubFieldBuilder) SubKey(subKey string) *ApproverFormSubFieldBuilder {
+	builder.subKey = subKey
+	builder.subKeySet = true
+	return builder
+}
+
+// 子字段的原始标识或 API Name
+//
+// 示例值：amount
+func (builder *ApproverFormSubFieldBuilder) Key(key string) *ApproverFormSubFieldBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 子字段的展示标题
+//
+// 示例值：报销金额
+func (builder *ApproverFormSubFieldBuilder) Title(title string) *ApproverFormSubFieldBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+// 子字段的提示说明
+//
+// 示例值：请输入本次报销金额
+func (builder *ApproverFormSubFieldBuilder) Description(description string) *ApproverFormSubFieldBuilder {
+	builder.description = description
+	builder.descriptionSet = true
+	return builder
+}
+
+// 子字段的类型信息
+//
+// 示例值：
+func (builder *ApproverFormSubFieldBuilder) FieldType(fieldType *ApproverFormFieldType) *ApproverFormSubFieldBuilder {
+	builder.fieldType = fieldType
+	builder.fieldTypeSet = true
+	return builder
+}
+
+// 按子字段类型返回的值
+//
+// 示例值：
+func (builder *ApproverFormSubFieldBuilder) Value(value *ApproverFormFieldValue) *ApproverFormSubFieldBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+func (builder *ApproverFormSubFieldBuilder) Build() *ApproverFormSubField {
+	req := &ApproverFormSubField{}
+	if builder.subKeySet {
+		req.SubKey = &builder.subKey
+
+	}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	if builder.descriptionSet {
+		req.Description = &builder.description
+
+	}
+	if builder.fieldTypeSet {
+		req.FieldType = builder.fieldType
+	}
+	if builder.valueSet {
+		req.Value = builder.value
 	}
 	return req
 }
@@ -3119,6 +4448,109 @@ func (builder *AssessmentForCreateBuilder) Build() *AssessmentForCreate {
 	}
 	if builder.isFinalAsssessmentSet {
 		req.IsFinalAsssessment = &builder.isFinalAsssessment
+
+	}
+	return req
+}
+
+type AttachmentFieldValue struct {
+	FileId *string `json:"file_id,omitempty"` // 文件 ID
+
+	MimeType *string `json:"mime_type,omitempty"` // 文件 MIME 类型
+
+	Name *ProfileSettingI18n `json:"name,omitempty"` // 文件多语名称
+
+	Size *string `json:"size,omitempty"` // 文件大小，单位为字节
+
+	Token *string `json:"token,omitempty"` // 下载附件所需的文件 token
+}
+
+type AttachmentFieldValueBuilder struct {
+	fileId    string // 文件 ID
+	fileIdSet bool
+
+	mimeType    string // 文件 MIME 类型
+	mimeTypeSet bool
+
+	name    *ProfileSettingI18n // 文件多语名称
+	nameSet bool
+
+	size    string // 文件大小，单位为字节
+	sizeSet bool
+
+	token    string // 下载附件所需的文件 token
+	tokenSet bool
+}
+
+func NewAttachmentFieldValueBuilder() *AttachmentFieldValueBuilder {
+	builder := &AttachmentFieldValueBuilder{}
+	return builder
+}
+
+// 文件 ID
+//
+// 示例值：150018109586e8ea745e47ae8feb3722dbe1d03a181336393633393133303431393831343930373235150200
+func (builder *AttachmentFieldValueBuilder) FileId(fileId string) *AttachmentFieldValueBuilder {
+	builder.fileId = fileId
+	builder.fileIdSet = true
+	return builder
+}
+
+// 文件 MIME 类型
+//
+// 示例值：application/pdf
+func (builder *AttachmentFieldValueBuilder) MimeType(mimeType string) *AttachmentFieldValueBuilder {
+	builder.mimeType = mimeType
+	builder.mimeTypeSet = true
+	return builder
+}
+
+// 文件多语名称
+//
+// 示例值：
+func (builder *AttachmentFieldValueBuilder) Name(name *ProfileSettingI18n) *AttachmentFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 文件大小，单位为字节
+//
+// 示例值：102400
+func (builder *AttachmentFieldValueBuilder) Size(size string) *AttachmentFieldValueBuilder {
+	builder.size = size
+	builder.sizeSet = true
+	return builder
+}
+
+// 下载附件所需的文件 token
+//
+// 示例值：0a423bc7ea7c4a439d066bf070616782
+func (builder *AttachmentFieldValueBuilder) Token(token string) *AttachmentFieldValueBuilder {
+	builder.token = token
+	builder.tokenSet = true
+	return builder
+}
+
+func (builder *AttachmentFieldValueBuilder) Build() *AttachmentFieldValue {
+	req := &AttachmentFieldValue{}
+	if builder.fileIdSet {
+		req.FileId = &builder.fileId
+
+	}
+	if builder.mimeTypeSet {
+		req.MimeType = &builder.mimeType
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.sizeSet {
+		req.Size = &builder.size
+
+	}
+	if builder.tokenSet {
+		req.Token = &builder.token
 
 	}
 	return req
@@ -3633,43 +5065,43 @@ func (builder *BankAccountBuilder) Build() *BankAccount {
 }
 
 type BankAccountForUpdate struct {
-	BankName *string `json:"bank_name,omitempty"` // 银行名称
+	BankName *string `json:"bank_name,omitempty"` // 银行名称：- 当填入 bank_id 时，自动填入 bank 的名称 - 未填入 bank_id ，取传入的银行名称
 
-	BranchName *string `json:"branch_name,omitempty"` // 支行名称
+	BranchName *string `json:"branch_name,omitempty"` // 支行名称，仅当支行为手动输入时该字段才需要填入
 
-	BankAccountNumber *string `json:"bank_account_number,omitempty"` //
+	BankAccountNumber *string `json:"bank_account_number,omitempty"` // 银行账号
 
-	AccountHolder *string `json:"account_holder,omitempty"` //
+	AccountHolder *string `json:"account_holder,omitempty"` // 开户人姓名
 
-	CountryRegionId *string `json:"country_region_id,omitempty"` // 国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
+	CountryRegionId *string `json:"country_region_id,omitempty"` // 国家/地区 ID，详细信息可通过【查询国家/地区信息】接口查询获得
 
-	BankAccountUsages []string `json:"bank_account_usages,omitempty"` // 银行卡用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- custom_api_name：bank_account_usage;- object_api_name：bank_account
+	BankAccountUsages []string `json:"bank_account_usages,omitempty"` // 银行卡用途，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name = "bank_account_usage"
 
-	BankAccountType *string `json:"bank_account_type,omitempty"` // 银行卡类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- custom_api_name：bank_account_type;- object_api_name：bank_account
+	BankAccountType *string `json:"bank_account_type,omitempty"` // 银行卡类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name = "bank_account_type"
 
 	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 }
 
 type BankAccountForUpdateBuilder struct {
-	bankName    string // 银行名称
+	bankName    string // 银行名称：- 当填入 bank_id 时，自动填入 bank 的名称 - 未填入 bank_id ，取传入的银行名称
 	bankNameSet bool
 
-	branchName    string // 支行名称
+	branchName    string // 支行名称，仅当支行为手动输入时该字段才需要填入
 	branchNameSet bool
 
-	bankAccountNumber    string //
+	bankAccountNumber    string // 银行账号
 	bankAccountNumberSet bool
 
-	accountHolder    string //
+	accountHolder    string // 开户人姓名
 	accountHolderSet bool
 
-	countryRegionId    string // 国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
+	countryRegionId    string // 国家/地区 ID，详细信息可通过【查询国家/地区信息】接口查询获得
 	countryRegionIdSet bool
 
-	bankAccountUsages    []string // 银行卡用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- custom_api_name：bank_account_usage;- object_api_name：bank_account
+	bankAccountUsages    []string // 银行卡用途，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name = "bank_account_usage"
 	bankAccountUsagesSet bool
 
-	bankAccountType    string // 银行卡类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- custom_api_name：bank_account_type;- object_api_name：bank_account
+	bankAccountType    string // 银行卡类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name = "bank_account_type"
 	bankAccountTypeSet bool
 
 	customFields    []*ObjectFieldData // 自定义字段
@@ -3681,48 +5113,52 @@ func NewBankAccountForUpdateBuilder() *BankAccountForUpdateBuilder {
 	return builder
 }
 
-// 银行名称
+// 银行名称：- 当填入 bank_id 时，自动填入 bank 的名称 - 未填入 bank_id ，取传入的银行名称
 //
-// 示例值：
+// 示例值：中国农业银行
 func (builder *BankAccountForUpdateBuilder) BankName(bankName string) *BankAccountForUpdateBuilder {
 	builder.bankName = bankName
 	builder.bankNameSet = true
 	return builder
 }
 
-// 支行名称
+// 支行名称，仅当支行为手动输入时该字段才需要填入
 //
-// 示例值：
+// 示例值：中国农业银行支行
 func (builder *BankAccountForUpdateBuilder) BranchName(branchName string) *BankAccountForUpdateBuilder {
 	builder.branchName = branchName
 	builder.branchNameSet = true
 	return builder
 }
 
-// 示例值：62312xxxx0001223
+// 银行账号
+//
+// 示例值：6231200000001223
 func (builder *BankAccountForUpdateBuilder) BankAccountNumber(bankAccountNumber string) *BankAccountForUpdateBuilder {
 	builder.bankAccountNumber = bankAccountNumber
 	builder.bankAccountNumberSet = true
 	return builder
 }
 
-// 示例值：
+// 开户人姓名
+//
+// 示例值：孟十五
 func (builder *BankAccountForUpdateBuilder) AccountHolder(accountHolder string) *BankAccountForUpdateBuilder {
 	builder.accountHolder = accountHolder
 	builder.accountHolderSet = true
 	return builder
 }
 
-// 国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
+// 国家/地区 ID，详细信息可通过【查询国家/地区信息】接口查询获得
 //
-// 示例值：
+// 示例值：6862995745889322510
 func (builder *BankAccountForUpdateBuilder) CountryRegionId(countryRegionId string) *BankAccountForUpdateBuilder {
 	builder.countryRegionId = countryRegionId
 	builder.countryRegionIdSet = true
 	return builder
 }
 
-// 银行卡用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- custom_api_name：bank_account_usage;- object_api_name：bank_account
+// 银行卡用途，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name = "bank_account_usage"
 //
 // 示例值：
 func (builder *BankAccountForUpdateBuilder) BankAccountUsages(bankAccountUsages []string) *BankAccountForUpdateBuilder {
@@ -3731,9 +5167,9 @@ func (builder *BankAccountForUpdateBuilder) BankAccountUsages(bankAccountUsages 
 	return builder
 }
 
-// 银行卡类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- custom_api_name：bank_account_type;- object_api_name：bank_account
+// 银行卡类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name = "bank_account_type"
 //
-// 示例值：
+// 示例值：checking
 func (builder *BankAccountForUpdateBuilder) BankAccountType(bankAccountType string) *BankAccountForUpdateBuilder {
 	builder.bankAccountType = bankAccountType
 	builder.bankAccountTypeSet = true
@@ -4198,37 +5634,37 @@ type BasicInfo struct {
 
 	UserGeo *string `json:"user_geo,omitempty"` // 数据驻留地（部分租户开通此功能），枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取。;按如下参数查询即可： ;- object_api_name = pre_hire;- custom_api_name = user_geo
 
-	LegalName *Name `json:"legal_name,omitempty"` // 常用名
+	LegalName *Name `json:"legal_name,omitempty"` // 法定姓名
 
-	AdditionalName *Name `json:"additional_name,omitempty"` // 常用名
+	AdditionalName *Name `json:"additional_name,omitempty"` // 别名
 
-	ResidentTaxList []*ResidentTaxForUpdate `json:"resident_tax_list,omitempty"` //
+	ResidentTaxList []*ResidentTaxForUpdate `json:"resident_tax_list,omitempty"` // 纳税身份信息
 
 	BornCountryRegion *string `json:"born_country_region,omitempty"` // 出生国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
 
-	IsDisabled *bool `json:"is_disabled,omitempty"` //
+	IsDisabled *bool `json:"is_disabled,omitempty"` // 是否残疾
 
-	DisableCardNumber *string `json:"disable_card_number,omitempty"` //
+	DisableCardNumber *string `json:"disable_card_number,omitempty"` // 残疾证号
 
-	IsOldAlone *bool `json:"is_old_alone,omitempty"` //
+	IsOldAlone *bool `json:"is_old_alone,omitempty"` // 是否孤老
 
-	IsMartyrFamily *bool `json:"is_martyr_family,omitempty"` //
+	IsMartyrFamily *bool `json:"is_martyr_family,omitempty"` // 是否烈属
 
-	MartyrCardNumber *string `json:"martyr_card_number,omitempty"` //
+	MartyrCardNumber *string `json:"martyr_card_number,omitempty"` // 烈属证号
 
-	DependentList []*DependentForUpdate `json:"dependent_list,omitempty"` //
+	DependentList []*DependentForUpdate `json:"dependent_list,omitempty"` // 家庭成员
 
 	Religion *string `json:"religion,omitempty"` // 宗教信仰，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：religion
 
-	BankAccountList []*BankAccountForUpdate `json:"bank_account_list,omitempty"` //
+	BankAccountList []*BankAccountForUpdate `json:"bank_account_list,omitempty"` // 银行账号
 
 	NationalIdList []*NationalIdForUpdate `json:"national_id_list,omitempty"` // 国家证件
 
-	PersonalProfileList []*PersonalProfileForUpdate `json:"personal_profile_list,omitempty"` //
+	PersonalProfileList []*PersonalProfileForUpdate `json:"personal_profile_list,omitempty"` // 个人资料
 
-	EmergencyContactList []*EmergencyContactForUpdate `json:"emergency_contact_list,omitempty"` //
+	EmergencyContactList []*EmergencyContactForUpdate `json:"emergency_contact_list,omitempty"` // 紧急联系人
 
-	AddressList []*AddressForUpdate `json:"address_list,omitempty"` //
+	AddressList []*AddressForUpdate `json:"address_list,omitempty"` // 联系地址
 
 	MaritalStatus *string `json:"marital_status,omitempty"` // 婚姻状况，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：marital_status
 
@@ -4238,11 +5674,11 @@ type BasicInfo struct {
 
 	HukouType *string `json:"hukou_type,omitempty"` // 户口类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person_info_chn;- custom_api_name：hukou_type
 
-	HukouLocation *string `json:"hukou_location,omitempty"` //
+	HukouLocation *string `json:"hukou_location,omitempty"` // 户口所在地
 
 	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得
 
-	ExpectedGraduateDate *string `json:"expected_graduate_date,omitempty"` //
+	ExpectedGraduateDate *string `json:"expected_graduate_date,omitempty"` // 预计毕业日期
 
 	PoliticalAffiliation *string `json:"political_affiliation,omitempty"` // 政治面貌，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person_info_chn;- custom_api_name：political_affiliation
 
@@ -4265,6 +5701,8 @@ type BasicInfo struct {
 	RegionOfBirth *string `json:"region_of_birth,omitempty"` // 出生省份
 
 	TaxInfoMys *TaxInfoMysForUpdate `json:"tax_info_mys,omitempty"` // 马来税务信息
+
+	CityOfBirthText *string `json:"city_of_birth_text,omitempty"` // 出生城市文本
 }
 
 type BasicInfoBuilder struct {
@@ -4316,52 +5754,52 @@ type BasicInfoBuilder struct {
 	userGeo    string // 数据驻留地（部分租户开通此功能），枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取。;按如下参数查询即可： ;- object_api_name = pre_hire;- custom_api_name = user_geo
 	userGeoSet bool
 
-	legalName    *Name // 常用名
+	legalName    *Name // 法定姓名
 	legalNameSet bool
 
-	additionalName    *Name // 常用名
+	additionalName    *Name // 别名
 	additionalNameSet bool
 
-	residentTaxList    []*ResidentTaxForUpdate //
+	residentTaxList    []*ResidentTaxForUpdate // 纳税身份信息
 	residentTaxListSet bool
 
 	bornCountryRegion    string // 出生国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
 	bornCountryRegionSet bool
 
-	isDisabled    bool //
+	isDisabled    bool // 是否残疾
 	isDisabledSet bool
 
-	disableCardNumber    string //
+	disableCardNumber    string // 残疾证号
 	disableCardNumberSet bool
 
-	isOldAlone    bool //
+	isOldAlone    bool // 是否孤老
 	isOldAloneSet bool
 
-	isMartyrFamily    bool //
+	isMartyrFamily    bool // 是否烈属
 	isMartyrFamilySet bool
 
-	martyrCardNumber    string //
+	martyrCardNumber    string // 烈属证号
 	martyrCardNumberSet bool
 
-	dependentList    []*DependentForUpdate //
+	dependentList    []*DependentForUpdate // 家庭成员
 	dependentListSet bool
 
 	religion    string // 宗教信仰，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：religion
 	religionSet bool
 
-	bankAccountList    []*BankAccountForUpdate //
+	bankAccountList    []*BankAccountForUpdate // 银行账号
 	bankAccountListSet bool
 
 	nationalIdList    []*NationalIdForUpdate // 国家证件
 	nationalIdListSet bool
 
-	personalProfileList    []*PersonalProfileForUpdate //
+	personalProfileList    []*PersonalProfileForUpdate // 个人资料
 	personalProfileListSet bool
 
-	emergencyContactList    []*EmergencyContactForUpdate //
+	emergencyContactList    []*EmergencyContactForUpdate // 紧急联系人
 	emergencyContactListSet bool
 
-	addressList    []*AddressForUpdate //
+	addressList    []*AddressForUpdate // 联系地址
 	addressListSet bool
 
 	maritalStatus    string // 婚姻状况，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：marital_status
@@ -4376,13 +5814,13 @@ type BasicInfoBuilder struct {
 	hukouType    string // 户口类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person_info_chn;- custom_api_name：hukou_type
 	hukouTypeSet bool
 
-	hukouLocation    string //
+	hukouLocation    string // 户口所在地
 	hukouLocationSet bool
 
 	customFields    []*ObjectFieldData // person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得
 	customFieldsSet bool
 
-	expectedGraduateDate    string //
+	expectedGraduateDate    string // 预计毕业日期
 	expectedGraduateDateSet bool
 
 	politicalAffiliation    string // 政治面貌，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person_info_chn;- custom_api_name：political_affiliation
@@ -4417,6 +5855,9 @@ type BasicInfoBuilder struct {
 
 	taxInfoMys    *TaxInfoMysForUpdate // 马来税务信息
 	taxInfoMysSet bool
+
+	cityOfBirthText    string // 出生城市文本
+	cityOfBirthTextSet bool
 }
 
 func NewBasicInfoBuilder() *BasicInfoBuilder {
@@ -4480,7 +5921,7 @@ func (builder *BasicInfoBuilder) PersonalIdNumber(personalIdNumber string) *Basi
 
 // 证件类型（待废弃，建议使用national_id_list， 如果与national_id_list同时传值，则national_id_list会被忽略），可以通过[批量查询国家证件类型](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/national_id_type/list)接口获取
 //
-// 示例值：
+// 示例值：6862995757234914823
 func (builder *BasicInfoBuilder) PersonalIdType(personalIdType string) *BasicInfoBuilder {
 	builder.personalIdType = personalIdType
 	builder.personalIdTypeSet = true
@@ -4516,7 +5957,7 @@ func (builder *BasicInfoBuilder) NationalityId(nationalityId string) *BasicInfoB
 
 // 国籍（新），可以通过[查询国籍信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-nationality/search)接口获得
 //
-// 示例值：
+// 示例值：6862995757234914824
 func (builder *BasicInfoBuilder) NationalityV2Id(nationalityV2Id string) *BasicInfoBuilder {
 	builder.nationalityV2Id = nationalityV2Id
 	builder.nationalityV2IdSet = true
@@ -4561,14 +6002,14 @@ func (builder *BasicInfoBuilder) WorkerId(workerId string) *BasicInfoBuilder {
 
 // 数据驻留地（部分租户开通此功能），枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取。;按如下参数查询即可： ;- object_api_name = pre_hire;- custom_api_name = user_geo
 //
-// 示例值：
+// 示例值：cn
 func (builder *BasicInfoBuilder) UserGeo(userGeo string) *BasicInfoBuilder {
 	builder.userGeo = userGeo
 	builder.userGeoSet = true
 	return builder
 }
 
-// 常用名
+// 法定姓名
 //
 // 示例值：
 func (builder *BasicInfoBuilder) LegalName(legalName *Name) *BasicInfoBuilder {
@@ -4577,7 +6018,7 @@ func (builder *BasicInfoBuilder) LegalName(legalName *Name) *BasicInfoBuilder {
 	return builder
 }
 
-// 常用名
+// 别名
 //
 // 示例值：
 func (builder *BasicInfoBuilder) AdditionalName(additionalName *Name) *BasicInfoBuilder {
@@ -4586,6 +6027,8 @@ func (builder *BasicInfoBuilder) AdditionalName(additionalName *Name) *BasicInfo
 	return builder
 }
 
+// 纳税身份信息
+//
 // 示例值：
 func (builder *BasicInfoBuilder) ResidentTaxList(residentTaxList []*ResidentTaxForUpdate) *BasicInfoBuilder {
 	builder.residentTaxList = residentTaxList
@@ -4595,20 +6038,24 @@ func (builder *BasicInfoBuilder) ResidentTaxList(residentTaxList []*ResidentTaxF
 
 // 出生国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
 //
-// 示例值：
+// 示例值：cn
 func (builder *BasicInfoBuilder) BornCountryRegion(bornCountryRegion string) *BasicInfoBuilder {
 	builder.bornCountryRegion = bornCountryRegion
 	builder.bornCountryRegionSet = true
 	return builder
 }
 
-// 示例值：
+// 是否残疾
+//
+// 示例值：true
 func (builder *BasicInfoBuilder) IsDisabled(isDisabled bool) *BasicInfoBuilder {
 	builder.isDisabled = isDisabled
 	builder.isDisabledSet = true
 	return builder
 }
 
+// 残疾证号
+//
 // 示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号]
 func (builder *BasicInfoBuilder) DisableCardNumber(disableCardNumber string) *BasicInfoBuilder {
 	builder.disableCardNumber = disableCardNumber
@@ -4616,20 +6063,26 @@ func (builder *BasicInfoBuilder) DisableCardNumber(disableCardNumber string) *Ba
 	return builder
 }
 
-// 示例值：
+// 是否孤老
+//
+// 示例值：true
 func (builder *BasicInfoBuilder) IsOldAlone(isOldAlone bool) *BasicInfoBuilder {
 	builder.isOldAlone = isOldAlone
 	builder.isOldAloneSet = true
 	return builder
 }
 
-// 示例值：
+// 是否烈属
+//
+// 示例值：true
 func (builder *BasicInfoBuilder) IsMartyrFamily(isMartyrFamily bool) *BasicInfoBuilder {
 	builder.isMartyrFamily = isMartyrFamily
 	builder.isMartyrFamilySet = true
 	return builder
 }
 
+// 烈属证号
+//
 // 示例值：00001
 func (builder *BasicInfoBuilder) MartyrCardNumber(martyrCardNumber string) *BasicInfoBuilder {
 	builder.martyrCardNumber = martyrCardNumber
@@ -4637,6 +6090,8 @@ func (builder *BasicInfoBuilder) MartyrCardNumber(martyrCardNumber string) *Basi
 	return builder
 }
 
+// 家庭成员
+//
 // 示例值：
 func (builder *BasicInfoBuilder) DependentList(dependentList []*DependentForUpdate) *BasicInfoBuilder {
 	builder.dependentList = dependentList
@@ -4653,6 +6108,8 @@ func (builder *BasicInfoBuilder) Religion(religion string) *BasicInfoBuilder {
 	return builder
 }
 
+// 银行账号
+//
 // 示例值：
 func (builder *BasicInfoBuilder) BankAccountList(bankAccountList []*BankAccountForUpdate) *BasicInfoBuilder {
 	builder.bankAccountList = bankAccountList
@@ -4669,6 +6126,8 @@ func (builder *BasicInfoBuilder) NationalIdList(nationalIdList []*NationalIdForU
 	return builder
 }
 
+// 个人资料
+//
 // 示例值：
 func (builder *BasicInfoBuilder) PersonalProfileList(personalProfileList []*PersonalProfileForUpdate) *BasicInfoBuilder {
 	builder.personalProfileList = personalProfileList
@@ -4676,6 +6135,8 @@ func (builder *BasicInfoBuilder) PersonalProfileList(personalProfileList []*Pers
 	return builder
 }
 
+// 紧急联系人
+//
 // 示例值：
 func (builder *BasicInfoBuilder) EmergencyContactList(emergencyContactList []*EmergencyContactForUpdate) *BasicInfoBuilder {
 	builder.emergencyContactList = emergencyContactList
@@ -4683,6 +6144,8 @@ func (builder *BasicInfoBuilder) EmergencyContactList(emergencyContactList []*Em
 	return builder
 }
 
+// 联系地址
+//
 // 示例值：
 func (builder *BasicInfoBuilder) AddressList(addressList []*AddressForUpdate) *BasicInfoBuilder {
 	builder.addressList = addressList
@@ -4726,6 +6189,8 @@ func (builder *BasicInfoBuilder) HukouType(hukouType string) *BasicInfoBuilder {
 	return builder
 }
 
+// 户口所在地
+//
 // 示例值：北京市海淀区北三环西路
 func (builder *BasicInfoBuilder) HukouLocation(hukouLocation string) *BasicInfoBuilder {
 	builder.hukouLocation = hukouLocation
@@ -4742,6 +6207,8 @@ func (builder *BasicInfoBuilder) CustomFields(customFields []*ObjectFieldData) *
 	return builder
 }
 
+// 预计毕业日期
+//
 // 示例值：2023-01-10
 func (builder *BasicInfoBuilder) ExpectedGraduateDate(expectedGraduateDate string) *BasicInfoBuilder {
 	builder.expectedGraduateDate = expectedGraduateDate
@@ -4845,6 +6312,15 @@ func (builder *BasicInfoBuilder) RegionOfBirth(regionOfBirth string) *BasicInfoB
 func (builder *BasicInfoBuilder) TaxInfoMys(taxInfoMys *TaxInfoMysForUpdate) *BasicInfoBuilder {
 	builder.taxInfoMys = taxInfoMys
 	builder.taxInfoMysSet = true
+	return builder
+}
+
+// 出生城市文本
+//
+// 示例值：
+func (builder *BasicInfoBuilder) CityOfBirthText(cityOfBirthText string) *BasicInfoBuilder {
+	builder.cityOfBirthText = cityOfBirthText
+	builder.cityOfBirthTextSet = true
 	return builder
 }
 
@@ -5030,6 +6506,10 @@ func (builder *BasicInfoBuilder) Build() *BasicInfo {
 	if builder.taxInfoMysSet {
 		req.TaxInfoMys = builder.taxInfoMys
 	}
+	if builder.cityOfBirthTextSet {
+		req.CityOfBirthText = &builder.cityOfBirthText
+
+	}
 	return req
 }
 
@@ -5044,59 +6524,59 @@ type BasicInfoUpdate struct {
 
 	AdditionalNationalityIdList []string `json:"additional_nationality_id_list,omitempty"` // 其他国籍，可以通过[查询国籍信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-nationality/search)接口获取
 
-	ResidentTaxList []*ResidentTaxForUpdate `json:"resident_tax_list,omitempty"` //
+	ResidentTaxList []*ResidentTaxForUpdate `json:"resident_tax_list,omitempty"` // 纳税身份信息,该值是一个list，会全量更新
 
 	BornCountryRegion *string `json:"born_country_region,omitempty"` // 出生国家/地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
 
-	IsDisabled *bool `json:"is_disabled,omitempty"` //
+	IsDisabled *bool `json:"is_disabled,omitempty"` // 是否残疾
 
-	DisableCardNumber *string `json:"disable_card_number,omitempty"` //
+	DisableCardNumber *string `json:"disable_card_number,omitempty"` // 残疾证号
 
-	IsOldAlone *bool `json:"is_old_alone,omitempty"` //
+	IsOldAlone *bool `json:"is_old_alone,omitempty"` // 是否孤老
 
-	IsMartyrFamily *bool `json:"is_martyr_family,omitempty"` //
+	IsMartyrFamily *bool `json:"is_martyr_family,omitempty"` // 是否烈属
 
-	MartyrCardNumber *string `json:"martyr_card_number,omitempty"` //
+	MartyrCardNumber *string `json:"martyr_card_number,omitempty"` // 烈属证号
 
-	DependentList []*DependentForUpdate `json:"dependent_list,omitempty"` //
+	DependentList []*DependentForUpdate `json:"dependent_list,omitempty"` // 家庭成员
 
 	Religion *string `json:"religion,omitempty"` // 宗教信仰，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：religion
 
-	BankAccountList []*BankAccountForUpdate `json:"bank_account_list,omitempty"` //
+	BankAccountList []*BankAccountForUpdate `json:"bank_account_list,omitempty"` // 银行账号
 
-	NationalIdList []*NationalIdForUpdate `json:"national_id_list,omitempty"` //
+	NationalIdList []*NationalIdForUpdate `json:"national_id_list,omitempty"` // 证件账号
 
-	PersonalProfileList []*PersonalProfileForUpdate `json:"personal_profile_list,omitempty"` //
+	PersonalProfileList []*PersonalProfileForUpdate `json:"personal_profile_list,omitempty"` // 个人资料
 
-	EmergencyContactList []*EmergencyContactForUpdate `json:"emergency_contact_list,omitempty"` //
+	EmergencyContactList []*EmergencyContactForUpdate `json:"emergency_contact_list,omitempty"` // 紧急联系人
 
-	AddressList []*AddressForUpdate `json:"address_list,omitempty"` //
+	AddressList []*AddressForUpdate `json:"address_list,omitempty"` // 联系地址
 
 	MaritalStatus *string `json:"marital_status,omitempty"` // 婚姻状况，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：marital_status
 
 	EthnicityRace *string `json:"ethnicity_race,omitempty"` // 民族 / 种族，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：ethnicity_race
 
-	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` //
+	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 
 	NativeRegion *string `json:"native_region,omitempty"` // 籍贯，可以通过[查询省份/行政区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region_subdivision/search)接口获取
 
 	HukouType *string `json:"hukou_type,omitempty"` // 户口类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person_info_chn;- custom_api_name：hukou_type
 
-	HukouLocation *string `json:"hukou_location,omitempty"` //
+	HukouLocation *string `json:"hukou_location,omitempty"` // 户口所在地
 
 	GenderId *string `json:"gender_id,omitempty"` // 性别，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：dependent;- custom_api_name：gender
 
-	DateOfBirth *string `json:"date_of_birth,omitempty"` //
+	DateOfBirth *string `json:"date_of_birth,omitempty"` // 生日
 
-	DateEnteredWorkforce *string `json:"date_entered_workforce,omitempty"` //
+	DateEnteredWorkforce *string `json:"date_entered_workforce,omitempty"` // 参加工作日期
 
-	ExpectedGraduateDate *string `json:"expected_graduate_date,omitempty"` //
+	ExpectedGraduateDate *string `json:"expected_graduate_date,omitempty"` // 预计毕业日期
 
-	CitizenshipStatusIdList []string `json:"citizenship_status_id_list,omitempty"` //
+	CitizenshipStatusIdList []string `json:"citizenship_status_id_list,omitempty"` // 公民身份
 
-	WorkExperience []*WorkExperienceForUpdate `json:"work_experience,omitempty"` //
+	WorkExperience []*WorkExperienceForUpdate `json:"work_experience,omitempty"` // 工作履历
 
-	EducationInfo []*EducationInfoForUpdate `json:"education_info,omitempty"` //
+	EducationInfo []*EducationInfoForUpdate `json:"education_info,omitempty"` // 教育经历
 
 	PoliticalAffiliation *string `json:"political_affiliation,omitempty"` // 政治面貌，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person_info_chn;- custom_api_name：political_affiliation
 
@@ -5119,6 +6599,8 @@ type BasicInfoUpdate struct {
 	RegionOfBirth *string `json:"region_of_birth,omitempty"` // 出生省份
 
 	TaxInfoMys *TaxInfoMysForUpdate `json:"tax_info_mys,omitempty"` // 马来税务信息
+
+	CityOfBirthText *string `json:"city_of_birth_text,omitempty"` // 出生城市文本
 }
 
 type BasicInfoUpdateBuilder struct {
@@ -5137,46 +6619,46 @@ type BasicInfoUpdateBuilder struct {
 	additionalNationalityIdList    []string // 其他国籍，可以通过[查询国籍信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-nationality/search)接口获取
 	additionalNationalityIdListSet bool
 
-	residentTaxList    []*ResidentTaxForUpdate //
+	residentTaxList    []*ResidentTaxForUpdate // 纳税身份信息,该值是一个list，会全量更新
 	residentTaxListSet bool
 
 	bornCountryRegion    string // 出生国家/地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
 	bornCountryRegionSet bool
 
-	isDisabled    bool //
+	isDisabled    bool // 是否残疾
 	isDisabledSet bool
 
-	disableCardNumber    string //
+	disableCardNumber    string // 残疾证号
 	disableCardNumberSet bool
 
-	isOldAlone    bool //
+	isOldAlone    bool // 是否孤老
 	isOldAloneSet bool
 
-	isMartyrFamily    bool //
+	isMartyrFamily    bool // 是否烈属
 	isMartyrFamilySet bool
 
-	martyrCardNumber    string //
+	martyrCardNumber    string // 烈属证号
 	martyrCardNumberSet bool
 
-	dependentList    []*DependentForUpdate //
+	dependentList    []*DependentForUpdate // 家庭成员
 	dependentListSet bool
 
 	religion    string // 宗教信仰，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：religion
 	religionSet bool
 
-	bankAccountList    []*BankAccountForUpdate //
+	bankAccountList    []*BankAccountForUpdate // 银行账号
 	bankAccountListSet bool
 
-	nationalIdList    []*NationalIdForUpdate //
+	nationalIdList    []*NationalIdForUpdate // 证件账号
 	nationalIdListSet bool
 
-	personalProfileList    []*PersonalProfileForUpdate //
+	personalProfileList    []*PersonalProfileForUpdate // 个人资料
 	personalProfileListSet bool
 
-	emergencyContactList    []*EmergencyContactForUpdate //
+	emergencyContactList    []*EmergencyContactForUpdate // 紧急联系人
 	emergencyContactListSet bool
 
-	addressList    []*AddressForUpdate //
+	addressList    []*AddressForUpdate // 联系地址
 	addressListSet bool
 
 	maritalStatus    string // 婚姻状况，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：marital_status
@@ -5185,7 +6667,7 @@ type BasicInfoUpdateBuilder struct {
 	ethnicityRace    string // 民族 / 种族，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person;- custom_api_name：ethnicity_race
 	ethnicityRaceSet bool
 
-	customFields    []*ObjectFieldData //
+	customFields    []*ObjectFieldData // 自定义字段
 	customFieldsSet bool
 
 	nativeRegion    string // 籍贯，可以通过[查询省份/行政区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region_subdivision/search)接口获取
@@ -5194,28 +6676,28 @@ type BasicInfoUpdateBuilder struct {
 	hukouType    string // 户口类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person_info_chn;- custom_api_name：hukou_type
 	hukouTypeSet bool
 
-	hukouLocation    string //
+	hukouLocation    string // 户口所在地
 	hukouLocationSet bool
 
 	genderId    string // 性别，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：dependent;- custom_api_name：gender
 	genderIdSet bool
 
-	dateOfBirth    string //
+	dateOfBirth    string // 生日
 	dateOfBirthSet bool
 
-	dateEnteredWorkforce    string //
+	dateEnteredWorkforce    string // 参加工作日期
 	dateEnteredWorkforceSet bool
 
-	expectedGraduateDate    string //
+	expectedGraduateDate    string // 预计毕业日期
 	expectedGraduateDateSet bool
 
-	citizenshipStatusIdList    []string //
+	citizenshipStatusIdList    []string // 公民身份
 	citizenshipStatusIdListSet bool
 
-	workExperience    []*WorkExperienceForUpdate //
+	workExperience    []*WorkExperienceForUpdate // 工作履历
 	workExperienceSet bool
 
-	educationInfo    []*EducationInfoForUpdate //
+	educationInfo    []*EducationInfoForUpdate // 教育经历
 	educationInfoSet bool
 
 	politicalAffiliation    string // 政治面貌，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：person_info_chn;- custom_api_name：political_affiliation
@@ -5250,6 +6732,9 @@ type BasicInfoUpdateBuilder struct {
 
 	taxInfoMys    *TaxInfoMysForUpdate // 马来税务信息
 	taxInfoMysSet bool
+
+	cityOfBirthText    string // 出生城市文本
+	cityOfBirthTextSet bool
 }
 
 func NewBasicInfoUpdateBuilder() *BasicInfoUpdateBuilder {
@@ -5302,6 +6787,8 @@ func (builder *BasicInfoUpdateBuilder) AdditionalNationalityIdList(additionalNat
 	return builder
 }
 
+// 纳税身份信息,该值是一个list，会全量更新
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) ResidentTaxList(residentTaxList []*ResidentTaxForUpdate) *BasicInfoUpdateBuilder {
 	builder.residentTaxList = residentTaxList
@@ -5318,6 +6805,8 @@ func (builder *BasicInfoUpdateBuilder) BornCountryRegion(bornCountryRegion strin
 	return builder
 }
 
+// 是否残疾
+//
 // 示例值：true
 func (builder *BasicInfoUpdateBuilder) IsDisabled(isDisabled bool) *BasicInfoUpdateBuilder {
 	builder.isDisabled = isDisabled
@@ -5325,6 +6814,8 @@ func (builder *BasicInfoUpdateBuilder) IsDisabled(isDisabled bool) *BasicInfoUpd
 	return builder
 }
 
+// 残疾证号
+//
 // 示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号]
 func (builder *BasicInfoUpdateBuilder) DisableCardNumber(disableCardNumber string) *BasicInfoUpdateBuilder {
 	builder.disableCardNumber = disableCardNumber
@@ -5332,6 +6823,8 @@ func (builder *BasicInfoUpdateBuilder) DisableCardNumber(disableCardNumber strin
 	return builder
 }
 
+// 是否孤老
+//
 // 示例值：true
 func (builder *BasicInfoUpdateBuilder) IsOldAlone(isOldAlone bool) *BasicInfoUpdateBuilder {
 	builder.isOldAlone = isOldAlone
@@ -5339,6 +6832,8 @@ func (builder *BasicInfoUpdateBuilder) IsOldAlone(isOldAlone bool) *BasicInfoUpd
 	return builder
 }
 
+// 是否烈属
+//
 // 示例值：true
 func (builder *BasicInfoUpdateBuilder) IsMartyrFamily(isMartyrFamily bool) *BasicInfoUpdateBuilder {
 	builder.isMartyrFamily = isMartyrFamily
@@ -5346,6 +6841,8 @@ func (builder *BasicInfoUpdateBuilder) IsMartyrFamily(isMartyrFamily bool) *Basi
 	return builder
 }
 
+// 烈属证号
+//
 // 示例值：00001
 func (builder *BasicInfoUpdateBuilder) MartyrCardNumber(martyrCardNumber string) *BasicInfoUpdateBuilder {
 	builder.martyrCardNumber = martyrCardNumber
@@ -5353,6 +6850,8 @@ func (builder *BasicInfoUpdateBuilder) MartyrCardNumber(martyrCardNumber string)
 	return builder
 }
 
+// 家庭成员
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) DependentList(dependentList []*DependentForUpdate) *BasicInfoUpdateBuilder {
 	builder.dependentList = dependentList
@@ -5369,6 +6868,8 @@ func (builder *BasicInfoUpdateBuilder) Religion(religion string) *BasicInfoUpdat
 	return builder
 }
 
+// 银行账号
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) BankAccountList(bankAccountList []*BankAccountForUpdate) *BasicInfoUpdateBuilder {
 	builder.bankAccountList = bankAccountList
@@ -5376,6 +6877,8 @@ func (builder *BasicInfoUpdateBuilder) BankAccountList(bankAccountList []*BankAc
 	return builder
 }
 
+// 证件账号
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) NationalIdList(nationalIdList []*NationalIdForUpdate) *BasicInfoUpdateBuilder {
 	builder.nationalIdList = nationalIdList
@@ -5383,6 +6886,8 @@ func (builder *BasicInfoUpdateBuilder) NationalIdList(nationalIdList []*National
 	return builder
 }
 
+// 个人资料
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) PersonalProfileList(personalProfileList []*PersonalProfileForUpdate) *BasicInfoUpdateBuilder {
 	builder.personalProfileList = personalProfileList
@@ -5390,6 +6895,8 @@ func (builder *BasicInfoUpdateBuilder) PersonalProfileList(personalProfileList [
 	return builder
 }
 
+// 紧急联系人
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) EmergencyContactList(emergencyContactList []*EmergencyContactForUpdate) *BasicInfoUpdateBuilder {
 	builder.emergencyContactList = emergencyContactList
@@ -5397,6 +6904,8 @@ func (builder *BasicInfoUpdateBuilder) EmergencyContactList(emergencyContactList
 	return builder
 }
 
+// 联系地址
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) AddressList(addressList []*AddressForUpdate) *BasicInfoUpdateBuilder {
 	builder.addressList = addressList
@@ -5422,6 +6931,8 @@ func (builder *BasicInfoUpdateBuilder) EthnicityRace(ethnicityRace string) *Basi
 	return builder
 }
 
+// 自定义字段
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) CustomFields(customFields []*ObjectFieldData) *BasicInfoUpdateBuilder {
 	builder.customFields = customFields
@@ -5447,6 +6958,8 @@ func (builder *BasicInfoUpdateBuilder) HukouType(hukouType string) *BasicInfoUpd
 	return builder
 }
 
+// 户口所在地
+//
 // 示例值：北京市海淀区北三环西路
 func (builder *BasicInfoUpdateBuilder) HukouLocation(hukouLocation string) *BasicInfoUpdateBuilder {
 	builder.hukouLocation = hukouLocation
@@ -5456,13 +6969,15 @@ func (builder *BasicInfoUpdateBuilder) HukouLocation(hukouLocation string) *Basi
 
 // 性别，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：dependent;- custom_api_name：gender
 //
-// 示例值：
+// 示例值：male
 func (builder *BasicInfoUpdateBuilder) GenderId(genderId string) *BasicInfoUpdateBuilder {
 	builder.genderId = genderId
 	builder.genderIdSet = true
 	return builder
 }
 
+// 生日
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) DateOfBirth(dateOfBirth string) *BasicInfoUpdateBuilder {
 	builder.dateOfBirth = dateOfBirth
@@ -5470,20 +6985,26 @@ func (builder *BasicInfoUpdateBuilder) DateOfBirth(dateOfBirth string) *BasicInf
 	return builder
 }
 
-// 示例值：
+// 参加工作日期
+//
+// 示例值：2100-09-09
 func (builder *BasicInfoUpdateBuilder) DateEnteredWorkforce(dateEnteredWorkforce string) *BasicInfoUpdateBuilder {
 	builder.dateEnteredWorkforce = dateEnteredWorkforce
 	builder.dateEnteredWorkforceSet = true
 	return builder
 }
 
-// 示例值：
+// 预计毕业日期
+//
+// 示例值：2023-01-10
 func (builder *BasicInfoUpdateBuilder) ExpectedGraduateDate(expectedGraduateDate string) *BasicInfoUpdateBuilder {
 	builder.expectedGraduateDate = expectedGraduateDate
 	builder.expectedGraduateDateSet = true
 	return builder
 }
 
+// 公民身份
+//
 // 示例值：[6862995757234914824]
 func (builder *BasicInfoUpdateBuilder) CitizenshipStatusIdList(citizenshipStatusIdList []string) *BasicInfoUpdateBuilder {
 	builder.citizenshipStatusIdList = citizenshipStatusIdList
@@ -5491,6 +7012,8 @@ func (builder *BasicInfoUpdateBuilder) CitizenshipStatusIdList(citizenshipStatus
 	return builder
 }
 
+// 工作履历
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) WorkExperience(workExperience []*WorkExperienceForUpdate) *BasicInfoUpdateBuilder {
 	builder.workExperience = workExperience
@@ -5498,6 +7021,8 @@ func (builder *BasicInfoUpdateBuilder) WorkExperience(workExperience []*WorkExpe
 	return builder
 }
 
+// 教育经历
+//
 // 示例值：
 func (builder *BasicInfoUpdateBuilder) EducationInfo(educationInfo []*EducationInfoForUpdate) *BasicInfoUpdateBuilder {
 	builder.educationInfo = educationInfo
@@ -5601,6 +7126,15 @@ func (builder *BasicInfoUpdateBuilder) RegionOfBirth(regionOfBirth string) *Basi
 func (builder *BasicInfoUpdateBuilder) TaxInfoMys(taxInfoMys *TaxInfoMysForUpdate) *BasicInfoUpdateBuilder {
 	builder.taxInfoMys = taxInfoMys
 	builder.taxInfoMysSet = true
+	return builder
+}
+
+// 出生城市文本
+//
+// 示例值：
+func (builder *BasicInfoUpdateBuilder) CityOfBirthText(cityOfBirthText string) *BasicInfoUpdateBuilder {
+	builder.cityOfBirthText = cityOfBirthText
+	builder.cityOfBirthTextSet = true
 	return builder
 }
 
@@ -5755,6 +7289,10 @@ func (builder *BasicInfoUpdateBuilder) Build() *BasicInfoUpdate {
 	}
 	if builder.taxInfoMysSet {
 		req.TaxInfoMys = builder.taxInfoMys
+	}
+	if builder.cityOfBirthTextSet {
+		req.CityOfBirthText = &builder.cityOfBirthText
+
 	}
 	return req
 }
@@ -9619,6 +11157,8 @@ type CreateTransferInfo struct {
 	TargetDefaultCostCenter *string `json:"target_default_cost_center,omitempty"` // 新默认成本中心
 
 	TargetIsDefaultCostCenterInherited *bool `json:"target_is_default_cost_center_inherited,omitempty"` // 新默认成本中心是否继承
+
+	JobRequirementId *string `json:"job_requirement_id,omitempty"` // 招聘需求ID
 }
 
 type CreateTransferInfoBuilder struct {
@@ -9735,6 +11275,9 @@ type CreateTransferInfoBuilder struct {
 
 	targetIsDefaultCostCenterInherited    bool // 新默认成本中心是否继承
 	targetIsDefaultCostCenterInheritedSet bool
+
+	jobRequirementId    string // 招聘需求ID
+	jobRequirementIdSet bool
 }
 
 func NewCreateTransferInfoBuilder() *CreateTransferInfoBuilder {
@@ -10084,6 +11627,15 @@ func (builder *CreateTransferInfoBuilder) TargetIsDefaultCostCenterInherited(tar
 	return builder
 }
 
+// 招聘需求ID
+//
+// 示例值：7712639566377863468
+func (builder *CreateTransferInfoBuilder) JobRequirementId(jobRequirementId string) *CreateTransferInfoBuilder {
+	builder.jobRequirementId = jobRequirementId
+	builder.jobRequirementIdSet = true
+	return builder
+}
+
 func (builder *CreateTransferInfoBuilder) Build() *CreateTransferInfo {
 	req := &CreateTransferInfo{}
 	if builder.remarkSet {
@@ -10234,6 +11786,2195 @@ func (builder *CreateTransferInfoBuilder) Build() *CreateTransferInfo {
 	}
 	if builder.targetIsDefaultCostCenterInheritedSet {
 		req.TargetIsDefaultCostCenterInherited = &builder.targetIsDefaultCostCenterInherited
+
+	}
+	if builder.jobRequirementIdSet {
+		req.JobRequirementId = &builder.jobRequirementId
+
+	}
+	return req
+}
+
+type CrossTenantChangeInfoItem struct {
+	LeaveDate *string `json:"leave_date,omitempty"` // 请假日期，格式为 YYYY-MM-DD。
+
+	DateType *int `json:"date_type,omitempty"` // 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+
+	LeavePeriod *string `json:"leave_period,omitempty"` // 请假时长数值。
+}
+
+type CrossTenantChangeInfoItemBuilder struct {
+	leaveDate    string // 请假日期，格式为 YYYY-MM-DD。
+	leaveDateSet bool
+
+	dateType    int // 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+	dateTypeSet bool
+
+	leavePeriod    string // 请假时长数值。
+	leavePeriodSet bool
+}
+
+func NewCrossTenantChangeInfoItemBuilder() *CrossTenantChangeInfoItemBuilder {
+	builder := &CrossTenantChangeInfoItemBuilder{}
+	return builder
+}
+
+// 请假日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2024-05-20
+func (builder *CrossTenantChangeInfoItemBuilder) LeaveDate(leaveDate string) *CrossTenantChangeInfoItemBuilder {
+	builder.leaveDate = leaveDate
+	builder.leaveDateSet = true
+	return builder
+}
+
+// 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+//
+// 示例值：1
+func (builder *CrossTenantChangeInfoItemBuilder) DateType(dateType int) *CrossTenantChangeInfoItemBuilder {
+	builder.dateType = dateType
+	builder.dateTypeSet = true
+	return builder
+}
+
+// 请假时长数值。
+//
+// 示例值：4
+func (builder *CrossTenantChangeInfoItemBuilder) LeavePeriod(leavePeriod string) *CrossTenantChangeInfoItemBuilder {
+	builder.leavePeriod = leavePeriod
+	builder.leavePeriodSet = true
+	return builder
+}
+
+func (builder *CrossTenantChangeInfoItemBuilder) Build() *CrossTenantChangeInfoItem {
+	req := &CrossTenantChangeInfoItem{}
+	if builder.leaveDateSet {
+		req.LeaveDate = &builder.leaveDate
+
+	}
+	if builder.dateTypeSet {
+		req.DateType = &builder.dateType
+
+	}
+	if builder.leavePeriodSet {
+		req.LeavePeriod = &builder.leavePeriod
+
+	}
+	return req
+}
+
+type CrossTenantLeaveChangeDetailItem struct {
+	ChangeDetailId *string `json:"change_detail_id,omitempty"` // 变更明细唯一标识。
+
+	IsLatest *int `json:"is_latest,omitempty"` // 是否为最新变更明细。
+
+	LeaveDate *string `json:"leave_date,omitempty"` // 请假日期，格式为 YYYY-MM-DD。
+
+	LeavePeriod *string `json:"leave_period,omitempty"` // 请假时长数值，需结合时长单位字段计算实际请假时长。
+
+	LeavePeriodUnit *int `json:"leave_period_unit,omitempty"` // 请假时长单位，1 代表天，2 代表小时。
+
+	ApprovalStatus *int `json:"approval_status,omitempty"` // 审批状态。
+
+	SubmitTime *int `json:"submit_time,omitempty"` // 提交时间，毫秒级时间戳。
+
+	UpdateTime *int `json:"update_time,omitempty"` // 更新时间，毫秒级时间戳。
+
+	ApprovalTime *int `json:"approval_time,omitempty"` // 审批完成时间，毫秒级时间戳。
+
+	DateType *int `json:"date_type,omitempty"` // 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+
+	IsLongLeave *int `json:"is_long_leave,omitempty"` // 是否为长假。
+
+	LeaveStartDate *string `json:"leave_start_date,omitempty"` // 请假开始日期，格式为 YYYY-MM-DD。
+
+	LeaveEndDate *string `json:"leave_end_date,omitempty"` // 请假结束日期，格式为 YYYY-MM-DD。
+
+	ChangeInfos []*CrossTenantChangeInfoItem `json:"change_infos,omitempty"` // 变更信息列表。
+
+	ExternalId *string `json:"external_id,omitempty"` // 外部系统记录唯一标识，用于跨系统数据关联。
+
+	LeaveRecordObjId *string `json:"leave_record_obj_id,omitempty"` // 同一条请假记录在同一次状态流转中产生的变更明细分组标识。
+}
+
+type CrossTenantLeaveChangeDetailItemBuilder struct {
+	changeDetailId    string // 变更明细唯一标识。
+	changeDetailIdSet bool
+
+	isLatest    int // 是否为最新变更明细。
+	isLatestSet bool
+
+	leaveDate    string // 请假日期，格式为 YYYY-MM-DD。
+	leaveDateSet bool
+
+	leavePeriod    string // 请假时长数值，需结合时长单位字段计算实际请假时长。
+	leavePeriodSet bool
+
+	leavePeriodUnit    int // 请假时长单位，1 代表天，2 代表小时。
+	leavePeriodUnitSet bool
+
+	approvalStatus    int // 审批状态。
+	approvalStatusSet bool
+
+	submitTime    int // 提交时间，毫秒级时间戳。
+	submitTimeSet bool
+
+	updateTime    int // 更新时间，毫秒级时间戳。
+	updateTimeSet bool
+
+	approvalTime    int // 审批完成时间，毫秒级时间戳。
+	approvalTimeSet bool
+
+	dateType    int // 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+	dateTypeSet bool
+
+	isLongLeave    int // 是否为长假。
+	isLongLeaveSet bool
+
+	leaveStartDate    string // 请假开始日期，格式为 YYYY-MM-DD。
+	leaveStartDateSet bool
+
+	leaveEndDate    string // 请假结束日期，格式为 YYYY-MM-DD。
+	leaveEndDateSet bool
+
+	changeInfos    []*CrossTenantChangeInfoItem // 变更信息列表。
+	changeInfosSet bool
+
+	externalId    string // 外部系统记录唯一标识，用于跨系统数据关联。
+	externalIdSet bool
+
+	leaveRecordObjId    string // 同一条请假记录在同一次状态流转中产生的变更明细分组标识。
+	leaveRecordObjIdSet bool
+}
+
+func NewCrossTenantLeaveChangeDetailItemBuilder() *CrossTenantLeaveChangeDetailItemBuilder {
+	builder := &CrossTenantLeaveChangeDetailItemBuilder{}
+	return builder
+}
+
+// 变更明细唯一标识。
+//
+// 示例值：CHANGE_DETAIL_001
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) ChangeDetailId(changeDetailId string) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.changeDetailId = changeDetailId
+	builder.changeDetailIdSet = true
+	return builder
+}
+
+// 是否为最新变更明细。
+//
+// 示例值：
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) IsLatest(isLatest int) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.isLatest = isLatest
+	builder.isLatestSet = true
+	return builder
+}
+
+// 请假日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2024-05-20
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) LeaveDate(leaveDate string) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.leaveDate = leaveDate
+	builder.leaveDateSet = true
+	return builder
+}
+
+// 请假时长数值，需结合时长单位字段计算实际请假时长。
+//
+// 示例值：4
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) LeavePeriod(leavePeriod string) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.leavePeriod = leavePeriod
+	builder.leavePeriodSet = true
+	return builder
+}
+
+// 请假时长单位，1 代表天，2 代表小时。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) LeavePeriodUnit(leavePeriodUnit int) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.leavePeriodUnit = leavePeriodUnit
+	builder.leavePeriodUnitSet = true
+	return builder
+}
+
+// 审批状态。
+//
+// 示例值：
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) ApprovalStatus(approvalStatus int) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.approvalStatus = approvalStatus
+	builder.approvalStatusSet = true
+	return builder
+}
+
+// 提交时间，毫秒级时间戳。
+//
+// 示例值：1716192000000
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) SubmitTime(submitTime int) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.submitTime = submitTime
+	builder.submitTimeSet = true
+	return builder
+}
+
+// 更新时间，毫秒级时间戳。
+//
+// 示例值：1716195600000
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) UpdateTime(updateTime int) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 审批完成时间，毫秒级时间戳。
+//
+// 示例值：1716199200000
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) ApprovalTime(approvalTime int) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.approvalTime = approvalTime
+	builder.approvalTimeSet = true
+	return builder
+}
+
+// 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) DateType(dateType int) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.dateType = dateType
+	builder.dateTypeSet = true
+	return builder
+}
+
+// 是否为长假。
+//
+// 示例值：
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) IsLongLeave(isLongLeave int) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.isLongLeave = isLongLeave
+	builder.isLongLeaveSet = true
+	return builder
+}
+
+// 请假开始日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2024-05-20
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) LeaveStartDate(leaveStartDate string) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.leaveStartDate = leaveStartDate
+	builder.leaveStartDateSet = true
+	return builder
+}
+
+// 请假结束日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2024-05-21
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) LeaveEndDate(leaveEndDate string) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.leaveEndDate = leaveEndDate
+	builder.leaveEndDateSet = true
+	return builder
+}
+
+// 变更信息列表。
+//
+// 示例值：
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) ChangeInfos(changeInfos []*CrossTenantChangeInfoItem) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.changeInfos = changeInfos
+	builder.changeInfosSet = true
+	return builder
+}
+
+// 外部系统记录唯一标识，用于跨系统数据关联。
+//
+// 示例值：EXT_LEAVE_20240501_001
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) ExternalId(externalId string) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.externalId = externalId
+	builder.externalIdSet = true
+	return builder
+}
+
+// 同一条请假记录在同一次状态流转中产生的变更明细分组标识。
+//
+// 示例值：7675719489543685676
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) LeaveRecordObjId(leaveRecordObjId string) *CrossTenantLeaveChangeDetailItemBuilder {
+	builder.leaveRecordObjId = leaveRecordObjId
+	builder.leaveRecordObjIdSet = true
+	return builder
+}
+
+func (builder *CrossTenantLeaveChangeDetailItemBuilder) Build() *CrossTenantLeaveChangeDetailItem {
+	req := &CrossTenantLeaveChangeDetailItem{}
+	if builder.changeDetailIdSet {
+		req.ChangeDetailId = &builder.changeDetailId
+
+	}
+	if builder.isLatestSet {
+		req.IsLatest = &builder.isLatest
+
+	}
+	if builder.leaveDateSet {
+		req.LeaveDate = &builder.leaveDate
+
+	}
+	if builder.leavePeriodSet {
+		req.LeavePeriod = &builder.leavePeriod
+
+	}
+	if builder.leavePeriodUnitSet {
+		req.LeavePeriodUnit = &builder.leavePeriodUnit
+
+	}
+	if builder.approvalStatusSet {
+		req.ApprovalStatus = &builder.approvalStatus
+
+	}
+	if builder.submitTimeSet {
+		req.SubmitTime = &builder.submitTime
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.approvalTimeSet {
+		req.ApprovalTime = &builder.approvalTime
+
+	}
+	if builder.dateTypeSet {
+		req.DateType = &builder.dateType
+
+	}
+	if builder.isLongLeaveSet {
+		req.IsLongLeave = &builder.isLongLeave
+
+	}
+	if builder.leaveStartDateSet {
+		req.LeaveStartDate = &builder.leaveStartDate
+
+	}
+	if builder.leaveEndDateSet {
+		req.LeaveEndDate = &builder.leaveEndDate
+
+	}
+	if builder.changeInfosSet {
+		req.ChangeInfos = builder.changeInfos
+	}
+	if builder.externalIdSet {
+		req.ExternalId = &builder.externalId
+
+	}
+	if builder.leaveRecordObjIdSet {
+		req.LeaveRecordObjId = &builder.leaveRecordObjId
+
+	}
+	return req
+}
+
+type CrossTenantLeaveDetailItem struct {
+	LeaveDate *string `json:"leave_date,omitempty"` // 请假日期，格式为 YYYY-MM-DD。
+
+	LeavePeriod *string `json:"leave_period,omitempty"` // 请假时长数值，需结合时长单位字段计算实际请假时长。
+
+	LeavePeriodUnit *int `json:"leave_period_unit,omitempty"` // 请假时长单位，1 代表天，2 代表小时。
+
+	HalfDay *int `json:"half_day,omitempty"` // 半天标识，适用于按半天计算的请假明细，1 代表上午，2 代表下午。
+
+	DateType *int `json:"date_type,omitempty"` // 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+
+	BalanceFlag *int `json:"balance_flag,omitempty"` // 余额标识，1 代表计入余额，2 代表不计入余额，3 代表审批前计入余额，4 代表审批后计入余额。
+
+	TimeZone *string `json:"time_zone,omitempty"` // 时区，采用 IANA 时区格式，例如 Asia/Shanghai。
+}
+
+type CrossTenantLeaveDetailItemBuilder struct {
+	leaveDate    string // 请假日期，格式为 YYYY-MM-DD。
+	leaveDateSet bool
+
+	leavePeriod    string // 请假时长数值，需结合时长单位字段计算实际请假时长。
+	leavePeriodSet bool
+
+	leavePeriodUnit    int // 请假时长单位，1 代表天，2 代表小时。
+	leavePeriodUnitSet bool
+
+	halfDay    int // 半天标识，适用于按半天计算的请假明细，1 代表上午，2 代表下午。
+	halfDaySet bool
+
+	dateType    int // 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+	dateTypeSet bool
+
+	balanceFlag    int // 余额标识，1 代表计入余额，2 代表不计入余额，3 代表审批前计入余额，4 代表审批后计入余额。
+	balanceFlagSet bool
+
+	timeZone    string // 时区，采用 IANA 时区格式，例如 Asia/Shanghai。
+	timeZoneSet bool
+}
+
+func NewCrossTenantLeaveDetailItemBuilder() *CrossTenantLeaveDetailItemBuilder {
+	builder := &CrossTenantLeaveDetailItemBuilder{}
+	return builder
+}
+
+// 请假日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2024-05-20
+func (builder *CrossTenantLeaveDetailItemBuilder) LeaveDate(leaveDate string) *CrossTenantLeaveDetailItemBuilder {
+	builder.leaveDate = leaveDate
+	builder.leaveDateSet = true
+	return builder
+}
+
+// 请假时长数值，需结合时长单位字段计算实际请假时长。
+//
+// 示例值：4
+func (builder *CrossTenantLeaveDetailItemBuilder) LeavePeriod(leavePeriod string) *CrossTenantLeaveDetailItemBuilder {
+	builder.leavePeriod = leavePeriod
+	builder.leavePeriodSet = true
+	return builder
+}
+
+// 请假时长单位，1 代表天，2 代表小时。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveDetailItemBuilder) LeavePeriodUnit(leavePeriodUnit int) *CrossTenantLeaveDetailItemBuilder {
+	builder.leavePeriodUnit = leavePeriodUnit
+	builder.leavePeriodUnitSet = true
+	return builder
+}
+
+// 半天标识，适用于按半天计算的请假明细，1 代表上午，2 代表下午。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveDetailItemBuilder) HalfDay(halfDay int) *CrossTenantLeaveDetailItemBuilder {
+	builder.halfDay = halfDay
+	builder.halfDaySet = true
+	return builder
+}
+
+// 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveDetailItemBuilder) DateType(dateType int) *CrossTenantLeaveDetailItemBuilder {
+	builder.dateType = dateType
+	builder.dateTypeSet = true
+	return builder
+}
+
+// 余额标识，1 代表计入余额，2 代表不计入余额，3 代表审批前计入余额，4 代表审批后计入余额。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveDetailItemBuilder) BalanceFlag(balanceFlag int) *CrossTenantLeaveDetailItemBuilder {
+	builder.balanceFlag = balanceFlag
+	builder.balanceFlagSet = true
+	return builder
+}
+
+// 时区，采用 IANA 时区格式，例如 Asia/Shanghai。
+//
+// 示例值：Asia/Shanghai
+func (builder *CrossTenantLeaveDetailItemBuilder) TimeZone(timeZone string) *CrossTenantLeaveDetailItemBuilder {
+	builder.timeZone = timeZone
+	builder.timeZoneSet = true
+	return builder
+}
+
+func (builder *CrossTenantLeaveDetailItemBuilder) Build() *CrossTenantLeaveDetailItem {
+	req := &CrossTenantLeaveDetailItem{}
+	if builder.leaveDateSet {
+		req.LeaveDate = &builder.leaveDate
+
+	}
+	if builder.leavePeriodSet {
+		req.LeavePeriod = &builder.leavePeriod
+
+	}
+	if builder.leavePeriodUnitSet {
+		req.LeavePeriodUnit = &builder.leavePeriodUnit
+
+	}
+	if builder.halfDaySet {
+		req.HalfDay = &builder.halfDay
+
+	}
+	if builder.dateTypeSet {
+		req.DateType = &builder.dateType
+
+	}
+	if builder.balanceFlagSet {
+		req.BalanceFlag = &builder.balanceFlag
+
+	}
+	if builder.timeZoneSet {
+		req.TimeZone = &builder.timeZone
+
+	}
+	return req
+}
+
+type CrossTenantLeaveRecordItem struct {
+	ExternalId *string `json:"external_id,omitempty"` // 外部系统生成的请假记录唯一标识，用于跨系统数据关联，可通过外部请假申请接口获取
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 员工在租户内的雇佣关系唯一标识，可通过员工雇佣信息接口获取
+
+	LeaveTypeId *string `json:"leave_type_id,omitempty"` // 请假类型的唯一标识，对应系统预设或自定义的假期类型，可通过假期类型列表接口获取
+
+	StartDate *string `json:"start_date,omitempty"` // 请假开始日期，格式为YYYY-MM-DD
+
+	StartTime *string `json:"start_time,omitempty"` // 请假开始时间，格式为HH:mm:ss，仅用于精确到时分的假期场景
+
+	StartHalfDay *int `json:"start_half_day,omitempty"` // 请假开始日的半天标识，1 代表上午，2 代表下午，空值表示未指定
+
+	EndDate *string `json:"end_date,omitempty"` // 请假结束日期，格式为YYYY-MM-DD
+
+	EndTime *string `json:"end_time,omitempty"` // 请假结束时间，格式为HH:mm:ss，仅用于精确到时分的假期场景
+
+	EndHalfDay *int `json:"end_half_day,omitempty"` // 请假结束日的半天标识，1 代表上午，2 代表下午，空值表示未指定
+
+	LeavePeriod *string `json:"leave_period,omitempty"` // 请假时长数值，需结合 unit 字段计算实际请假时长
+
+	Unit *int `json:"unit,omitempty"` // 请假时长单位，1 代表天，2 代表小时
+
+	Status *int `json:"status,omitempty"` // 请假记录状态，1 代表审批中，2 代表已通过，3 代表取消审批中，4 代表返岗审批中，5 代表更正审批中，6 代表已拒绝，7 代表已撤回，8 代表已取消，9 代表已返岗，100 代表待开始，101 代表已退回，空值表示未指定
+
+	TimeZone *string `json:"time_zone,omitempty"` // 请假记录对应的时区，格式为IANA时区标识符，如Asia/Shanghai
+
+	Notes *string `json:"notes,omitempty"` // 请假申请的补充备注信息
+
+	CancelLeaveReason *string `json:"cancel_leave_reason,omitempty"` // 请假记录撤销的原因，仅当状态为已撤销时填写
+
+	CorrectLeaveReason *string `json:"correct_leave_reason,omitempty"` // 请假记录修正的原因，仅当记录存在修正操作时填写
+
+	ReturnTime *string `json:"return_time,omitempty"` // 预计返回工作岗位的日期，格式为YYYY-MM-DD
+
+	LeaveApplyStep *string `json:"leave_apply_step,omitempty"` // 请假时长保留的小数位数，用于控制请假时长展示和计算精度
+
+	LeaveLactationType *string `json:"leave_lactation_type,omitempty"` // 哺乳假的类型，如常规哺乳、延长哺乳等，仅当请假类型为哺乳假时填写
+
+	LeaveLactationLateMinutes *string `json:"leave_lactation_late_minutes,omitempty"` // 哺乳假的晚到时长，单位为分钟，仅当请假类型为哺乳假且涉及晚到时填写
+
+	LeaveLactationEarlyMinutes *string `json:"leave_lactation_early_minutes,omitempty"` // 哺乳假的早走时长，单位为分钟，仅当请假类型为哺乳假且涉及早走时填写
+
+	BizCreatedAt *string `json:"biz_created_at,omitempty"` // 请假记录在业务系统的创建时间，格式为YYYY-MM-DD HH:mm:ss
+
+	BizUpdatedAt *string `json:"biz_updated_at,omitempty"` // 请假记录在业务系统的最后更新时间，格式为YYYY-MM-DD HH:mm:ss
+
+	DateOfMarriageCertificate *string `json:"date_of_marriage_certificate,omitempty"` // 结婚证领取日期，格式为YYYY-MM-DD，仅当请假类型为婚假时填写
+
+	ProvidePreMaritalExaminationMaterials *int `json:"provide_pre_marital_examination_materials,omitempty"` // 是否提供婚前检查材料，1 代表是，0 代表否，空值表示未指定
+
+	IsCoupleLiveApart *int `json:"is_couple_live_apart,omitempty"` // 是否夫妻分居，1 代表是，0 代表否，空值表示未指定
+
+	IsDifficultLabour *int `json:"is_difficult_labour,omitempty"` // 是否难产，1 代表是，0 代表否，空值表示未指定
+
+	PregnantMonth *string `json:"pregnant_month,omitempty"` // 怀孕月份，仅当请假类型为产假或孕期相关假期时填写
+
+	DueDate *string `json:"due_date,omitempty"` // 预产期，格式为 YYYY-MM-DD，仅当请假类型为产假或孕期相关假期时填写
+
+	ChildDayOfBirth *string `json:"child_day_of_birth,omitempty"` // 新生儿出生日期，格式为 YYYY-MM-DD，仅当请假类型为产假或育儿相关假期时填写
+
+	NumberOfNewborns *string `json:"number_of_newborns,omitempty"` // 新生儿数量，仅当多胎生育时填写
+
+	ApplicationScenarioEnum *int `json:"application_scenario_enum,omitempty"` // 申请场景枚举，1 代表父母或配偶父母患病需陪护，2 代表配偶患病需陪护，3 代表子女患病需陪护。
+
+	PreMaritalCheckup *int `json:"pre_marital_checkup,omitempty"` // 婚前检查情况，1 代表不适用，2 代表否，3 代表是。
+
+	IsSeparated *int `json:"is_separated,omitempty"` // 分居情况，1 代表不适用，2 代表否，3 代表是，空值表示未指定
+
+	IsThreeChildren *int `json:"is_three_children,omitempty"` // 是否三孩，1 代表是，0 代表否，空值表示未指定
+
+	IsMultiParity *int `json:"is_multi_parity,omitempty"` // 是否多胎生育，1 代表是，0 代表否，空值表示未指定
+
+	HasMarriageCertificate *int `json:"has_marriage_certificate,omitempty"` // 是否持有结婚证，1 代表是，0 代表否，空值表示未指定
+
+	IsFirstChild *int `json:"is_first_child,omitempty"` // 是否第一胎，1 代表是，0 代表否，空值表示未指定
+
+	HasPureBreastfeedingProof *int `json:"has_pure_breastfeeding_proof,omitempty"` // 纯母乳喂养证明情况，1 代表不适用，2 代表否，3 代表是，空值表示未指定
+
+	PrePregnancyCheckup *int `json:"pre_pregnancy_checkup,omitempty"` // 孕前检查情况，1 代表不适用，2 代表否，3 代表是。
+
+	IsEctopicPregnancy *int `json:"is_ectopic_pregnancy,omitempty"` // 宫外孕情况，1 代表不适用，2 代表否，3 代表是，空值表示未指定
+
+	TakeBirthControlMeasure *int `json:"take_birth_control_measure,omitempty"` // 避孕措施类型，1 代表不适用，2 代表否，3 代表宫内节育器，4 代表结扎。
+
+	RelativeType *int `json:"relative_type,omitempty"` // 亲属类型，1 代表父母，2 代表配偶，3 代表子女，4 代表祖父母或外祖父母，5 代表兄弟姐妹。
+
+	ChildOrder *int `json:"child_order,omitempty"` // 子女顺序，1 代表第一胎，2 代表第二胎，3 代表第三胎，4 代表第四胎，5 代表第五胎。
+
+	IsMoreThanThreeChildren *int `json:"is_more_than_three_children,omitempty"` // 是否三孩以上，1 代表是，0 代表否，空值表示未指定
+
+	ApplicationCategory *int `json:"application_category,omitempty"` // 请假申请分类，1 代表第一次申请 20 周完整假期，2 代表第一次申请少于 20 周且至少 8 周，3 代表第一次申请整 4 周假期，4 代表第一次申请少于 4 周假期，5 代表第二次或后续申请。
+
+	AdoptionNoticeDate *string `json:"adoption_notice_date,omitempty"` // 收养通知日期，格式为 YYYY-MM-DD，仅当请假类型为收养假时填写
+
+	AdoptionPlacementDate *string `json:"adoption_placement_date,omitempty"` // 收养安置日期，格式为 YYYY-MM-DD，仅当请假类型为收养假时填写
+
+	AdoptedChildDayOfBirth *string `json:"adopted_child_day_of_birth,omitempty"` // 被收养人出生日期，格式为 YYYY-MM-DD，仅当请假类型为收养假时填写
+
+	AdoptedChildFamilyName *string `json:"adopted_child_family_name,omitempty"` // 被收养人姓氏，仅当请假类型为收养假时填写
+
+	AdoptedChildGivenName *string `json:"adopted_child_given_name,omitempty"` // 被收养人名字，仅当请假类型为收养假时填写
+
+	WhetherChildIsASingaporeCitizen *string `json:"whether_child_is_a_singapore_citizen,omitempty"` // 子女是否为新加坡公民，具体取值以假期配置为准
+
+	LeavePlanVersionId *string `json:"leave_plan_version_id,omitempty"` // 请假计划版本唯一标识，用于关联请假计划的版本信息
+
+	NeedConfirmReturn *int `json:"need_confirm_return,omitempty"` // 是否需要确认返岗，1 代表是，0 代表否，空值表示未指定
+
+	RecordId *string `json:"record_id,omitempty"` // 请假记录 ID，用于标识系统内已有请假记录
+
+	ApprovalTime *string `json:"approval_time,omitempty"` // 请假记录审批通过时间，格式为 YYYY-MM-DD HH:mm:ss
+
+	LeaveTimePerDay *string `json:"leave_time_per_day,omitempty"` // 每日请假时长，按假期类型配置和请假单位表达，适用于需要记录每日固定请假时长的场景
+
+	IsLactation *int `json:"is_lactation,omitempty"` // 是否为哺乳假相关记录，1 代表是，0 代表否，空值表示未指定
+
+	LeavePeriodNatural *string `json:"leave_period_natural,omitempty"` // 按自然日口径计算的请假时长，原样保留请假记录主数据中的自定义字段值
+
+	LeavePeriodWorkday *string `json:"leave_period_workday,omitempty"` // 按工作日口径计算的请假时长，原样保留请假记录主数据中的自定义字段值
+
+	LeaveDetails []*CrossTenantLeaveDetailItem `json:"leave_details,omitempty"` // 请假明细列表，记录按日期拆分后的请假时长等明细信息
+
+	LeaveChangeDetails []*CrossTenantLeaveChangeDetailItem `json:"leave_change_details,omitempty"` // 请假变更明细列表，记录销假、返岗、修正等变更对应的明细信息
+
+	SalaryRationChangeDetails []*CrossTenantSalaryRationChangeDetailItem `json:"salary_ration_change_details,omitempty"` // 计薪比例变更明细列表，记录请假期间不同日期对应的计薪比例变更信息
+}
+
+type CrossTenantLeaveRecordItemBuilder struct {
+	externalId    string // 外部系统生成的请假记录唯一标识，用于跨系统数据关联，可通过外部请假申请接口获取
+	externalIdSet bool
+
+	employmentId    string // 员工在租户内的雇佣关系唯一标识，可通过员工雇佣信息接口获取
+	employmentIdSet bool
+
+	leaveTypeId    string // 请假类型的唯一标识，对应系统预设或自定义的假期类型，可通过假期类型列表接口获取
+	leaveTypeIdSet bool
+
+	startDate    string // 请假开始日期，格式为YYYY-MM-DD
+	startDateSet bool
+
+	startTime    string // 请假开始时间，格式为HH:mm:ss，仅用于精确到时分的假期场景
+	startTimeSet bool
+
+	startHalfDay    int // 请假开始日的半天标识，1 代表上午，2 代表下午，空值表示未指定
+	startHalfDaySet bool
+
+	endDate    string // 请假结束日期，格式为YYYY-MM-DD
+	endDateSet bool
+
+	endTime    string // 请假结束时间，格式为HH:mm:ss，仅用于精确到时分的假期场景
+	endTimeSet bool
+
+	endHalfDay    int // 请假结束日的半天标识，1 代表上午，2 代表下午，空值表示未指定
+	endHalfDaySet bool
+
+	leavePeriod    string // 请假时长数值，需结合 unit 字段计算实际请假时长
+	leavePeriodSet bool
+
+	unit    int // 请假时长单位，1 代表天，2 代表小时
+	unitSet bool
+
+	status    int // 请假记录状态，1 代表审批中，2 代表已通过，3 代表取消审批中，4 代表返岗审批中，5 代表更正审批中，6 代表已拒绝，7 代表已撤回，8 代表已取消，9 代表已返岗，100 代表待开始，101 代表已退回，空值表示未指定
+	statusSet bool
+
+	timeZone    string // 请假记录对应的时区，格式为IANA时区标识符，如Asia/Shanghai
+	timeZoneSet bool
+
+	notes    string // 请假申请的补充备注信息
+	notesSet bool
+
+	cancelLeaveReason    string // 请假记录撤销的原因，仅当状态为已撤销时填写
+	cancelLeaveReasonSet bool
+
+	correctLeaveReason    string // 请假记录修正的原因，仅当记录存在修正操作时填写
+	correctLeaveReasonSet bool
+
+	returnTime    string // 预计返回工作岗位的日期，格式为YYYY-MM-DD
+	returnTimeSet bool
+
+	leaveApplyStep    string // 请假时长保留的小数位数，用于控制请假时长展示和计算精度
+	leaveApplyStepSet bool
+
+	leaveLactationType    string // 哺乳假的类型，如常规哺乳、延长哺乳等，仅当请假类型为哺乳假时填写
+	leaveLactationTypeSet bool
+
+	leaveLactationLateMinutes    string // 哺乳假的晚到时长，单位为分钟，仅当请假类型为哺乳假且涉及晚到时填写
+	leaveLactationLateMinutesSet bool
+
+	leaveLactationEarlyMinutes    string // 哺乳假的早走时长，单位为分钟，仅当请假类型为哺乳假且涉及早走时填写
+	leaveLactationEarlyMinutesSet bool
+
+	bizCreatedAt    string // 请假记录在业务系统的创建时间，格式为YYYY-MM-DD HH:mm:ss
+	bizCreatedAtSet bool
+
+	bizUpdatedAt    string // 请假记录在业务系统的最后更新时间，格式为YYYY-MM-DD HH:mm:ss
+	bizUpdatedAtSet bool
+
+	dateOfMarriageCertificate    string // 结婚证领取日期，格式为YYYY-MM-DD，仅当请假类型为婚假时填写
+	dateOfMarriageCertificateSet bool
+
+	providePreMaritalExaminationMaterials    int // 是否提供婚前检查材料，1 代表是，0 代表否，空值表示未指定
+	providePreMaritalExaminationMaterialsSet bool
+
+	isCoupleLiveApart    int // 是否夫妻分居，1 代表是，0 代表否，空值表示未指定
+	isCoupleLiveApartSet bool
+
+	isDifficultLabour    int // 是否难产，1 代表是，0 代表否，空值表示未指定
+	isDifficultLabourSet bool
+
+	pregnantMonth    string // 怀孕月份，仅当请假类型为产假或孕期相关假期时填写
+	pregnantMonthSet bool
+
+	dueDate    string // 预产期，格式为 YYYY-MM-DD，仅当请假类型为产假或孕期相关假期时填写
+	dueDateSet bool
+
+	childDayOfBirth    string // 新生儿出生日期，格式为 YYYY-MM-DD，仅当请假类型为产假或育儿相关假期时填写
+	childDayOfBirthSet bool
+
+	numberOfNewborns    string // 新生儿数量，仅当多胎生育时填写
+	numberOfNewbornsSet bool
+
+	applicationScenarioEnum    int // 申请场景枚举，1 代表父母或配偶父母患病需陪护，2 代表配偶患病需陪护，3 代表子女患病需陪护。
+	applicationScenarioEnumSet bool
+
+	preMaritalCheckup    int // 婚前检查情况，1 代表不适用，2 代表否，3 代表是。
+	preMaritalCheckupSet bool
+
+	isSeparated    int // 分居情况，1 代表不适用，2 代表否，3 代表是，空值表示未指定
+	isSeparatedSet bool
+
+	isThreeChildren    int // 是否三孩，1 代表是，0 代表否，空值表示未指定
+	isThreeChildrenSet bool
+
+	isMultiParity    int // 是否多胎生育，1 代表是，0 代表否，空值表示未指定
+	isMultiParitySet bool
+
+	hasMarriageCertificate    int // 是否持有结婚证，1 代表是，0 代表否，空值表示未指定
+	hasMarriageCertificateSet bool
+
+	isFirstChild    int // 是否第一胎，1 代表是，0 代表否，空值表示未指定
+	isFirstChildSet bool
+
+	hasPureBreastfeedingProof    int // 纯母乳喂养证明情况，1 代表不适用，2 代表否，3 代表是，空值表示未指定
+	hasPureBreastfeedingProofSet bool
+
+	prePregnancyCheckup    int // 孕前检查情况，1 代表不适用，2 代表否，3 代表是。
+	prePregnancyCheckupSet bool
+
+	isEctopicPregnancy    int // 宫外孕情况，1 代表不适用，2 代表否，3 代表是，空值表示未指定
+	isEctopicPregnancySet bool
+
+	takeBirthControlMeasure    int // 避孕措施类型，1 代表不适用，2 代表否，3 代表宫内节育器，4 代表结扎。
+	takeBirthControlMeasureSet bool
+
+	relativeType    int // 亲属类型，1 代表父母，2 代表配偶，3 代表子女，4 代表祖父母或外祖父母，5 代表兄弟姐妹。
+	relativeTypeSet bool
+
+	childOrder    int // 子女顺序，1 代表第一胎，2 代表第二胎，3 代表第三胎，4 代表第四胎，5 代表第五胎。
+	childOrderSet bool
+
+	isMoreThanThreeChildren    int // 是否三孩以上，1 代表是，0 代表否，空值表示未指定
+	isMoreThanThreeChildrenSet bool
+
+	applicationCategory    int // 请假申请分类，1 代表第一次申请 20 周完整假期，2 代表第一次申请少于 20 周且至少 8 周，3 代表第一次申请整 4 周假期，4 代表第一次申请少于 4 周假期，5 代表第二次或后续申请。
+	applicationCategorySet bool
+
+	adoptionNoticeDate    string // 收养通知日期，格式为 YYYY-MM-DD，仅当请假类型为收养假时填写
+	adoptionNoticeDateSet bool
+
+	adoptionPlacementDate    string // 收养安置日期，格式为 YYYY-MM-DD，仅当请假类型为收养假时填写
+	adoptionPlacementDateSet bool
+
+	adoptedChildDayOfBirth    string // 被收养人出生日期，格式为 YYYY-MM-DD，仅当请假类型为收养假时填写
+	adoptedChildDayOfBirthSet bool
+
+	adoptedChildFamilyName    string // 被收养人姓氏，仅当请假类型为收养假时填写
+	adoptedChildFamilyNameSet bool
+
+	adoptedChildGivenName    string // 被收养人名字，仅当请假类型为收养假时填写
+	adoptedChildGivenNameSet bool
+
+	whetherChildIsASingaporeCitizen    string // 子女是否为新加坡公民，具体取值以假期配置为准
+	whetherChildIsASingaporeCitizenSet bool
+
+	leavePlanVersionId    string // 请假计划版本唯一标识，用于关联请假计划的版本信息
+	leavePlanVersionIdSet bool
+
+	needConfirmReturn    int // 是否需要确认返岗，1 代表是，0 代表否，空值表示未指定
+	needConfirmReturnSet bool
+
+	recordId    string // 请假记录 ID，用于标识系统内已有请假记录
+	recordIdSet bool
+
+	approvalTime    string // 请假记录审批通过时间，格式为 YYYY-MM-DD HH:mm:ss
+	approvalTimeSet bool
+
+	leaveTimePerDay    string // 每日请假时长，按假期类型配置和请假单位表达，适用于需要记录每日固定请假时长的场景
+	leaveTimePerDaySet bool
+
+	isLactation    int // 是否为哺乳假相关记录，1 代表是，0 代表否，空值表示未指定
+	isLactationSet bool
+
+	leavePeriodNatural    string // 按自然日口径计算的请假时长，原样保留请假记录主数据中的自定义字段值
+	leavePeriodNaturalSet bool
+
+	leavePeriodWorkday    string // 按工作日口径计算的请假时长，原样保留请假记录主数据中的自定义字段值
+	leavePeriodWorkdaySet bool
+
+	leaveDetails    []*CrossTenantLeaveDetailItem // 请假明细列表，记录按日期拆分后的请假时长等明细信息
+	leaveDetailsSet bool
+
+	leaveChangeDetails    []*CrossTenantLeaveChangeDetailItem // 请假变更明细列表，记录销假、返岗、修正等变更对应的明细信息
+	leaveChangeDetailsSet bool
+
+	salaryRationChangeDetails    []*CrossTenantSalaryRationChangeDetailItem // 计薪比例变更明细列表，记录请假期间不同日期对应的计薪比例变更信息
+	salaryRationChangeDetailsSet bool
+}
+
+func NewCrossTenantLeaveRecordItemBuilder() *CrossTenantLeaveRecordItemBuilder {
+	builder := &CrossTenantLeaveRecordItemBuilder{}
+	return builder
+}
+
+// 外部系统生成的请假记录唯一标识，用于跨系统数据关联，可通过外部请假申请接口获取
+//
+// 示例值：EXT_LEAVE_20240501_001
+func (builder *CrossTenantLeaveRecordItemBuilder) ExternalId(externalId string) *CrossTenantLeaveRecordItemBuilder {
+	builder.externalId = externalId
+	builder.externalIdSet = true
+	return builder
+}
+
+// 员工在租户内的雇佣关系唯一标识，可通过员工雇佣信息接口获取
+//
+// 示例值：EMP_20230101_1008
+func (builder *CrossTenantLeaveRecordItemBuilder) EmploymentId(employmentId string) *CrossTenantLeaveRecordItemBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// 请假类型的唯一标识，对应系统预设或自定义的假期类型，可通过假期类型列表接口获取
+//
+// 示例值：LEAVE_TYPE_ANNUAL
+func (builder *CrossTenantLeaveRecordItemBuilder) LeaveTypeId(leaveTypeId string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leaveTypeId = leaveTypeId
+	builder.leaveTypeIdSet = true
+	return builder
+}
+
+// 请假开始日期，格式为YYYY-MM-DD
+//
+// 示例值：2024-05-01
+func (builder *CrossTenantLeaveRecordItemBuilder) StartDate(startDate string) *CrossTenantLeaveRecordItemBuilder {
+	builder.startDate = startDate
+	builder.startDateSet = true
+	return builder
+}
+
+// 请假开始时间，格式为HH:mm:ss，仅用于精确到时分的假期场景
+//
+// 示例值：09:00:00
+func (builder *CrossTenantLeaveRecordItemBuilder) StartTime(startTime string) *CrossTenantLeaveRecordItemBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 请假开始日的半天标识，1 代表上午，2 代表下午，空值表示未指定
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) StartHalfDay(startHalfDay int) *CrossTenantLeaveRecordItemBuilder {
+	builder.startHalfDay = startHalfDay
+	builder.startHalfDaySet = true
+	return builder
+}
+
+// 请假结束日期，格式为YYYY-MM-DD
+//
+// 示例值：2024-05-05
+func (builder *CrossTenantLeaveRecordItemBuilder) EndDate(endDate string) *CrossTenantLeaveRecordItemBuilder {
+	builder.endDate = endDate
+	builder.endDateSet = true
+	return builder
+}
+
+// 请假结束时间，格式为HH:mm:ss，仅用于精确到时分的假期场景
+//
+// 示例值：18:00:00
+func (builder *CrossTenantLeaveRecordItemBuilder) EndTime(endTime string) *CrossTenantLeaveRecordItemBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+// 请假结束日的半天标识，1 代表上午，2 代表下午，空值表示未指定
+//
+// 示例值：2
+func (builder *CrossTenantLeaveRecordItemBuilder) EndHalfDay(endHalfDay int) *CrossTenantLeaveRecordItemBuilder {
+	builder.endHalfDay = endHalfDay
+	builder.endHalfDaySet = true
+	return builder
+}
+
+// 请假时长数值，需结合 unit 字段计算实际请假时长
+//
+// 示例值：5
+func (builder *CrossTenantLeaveRecordItemBuilder) LeavePeriod(leavePeriod string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leavePeriod = leavePeriod
+	builder.leavePeriodSet = true
+	return builder
+}
+
+// 请假时长单位，1 代表天，2 代表小时
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) Unit(unit int) *CrossTenantLeaveRecordItemBuilder {
+	builder.unit = unit
+	builder.unitSet = true
+	return builder
+}
+
+// 请假记录状态，1 代表审批中，2 代表已通过，3 代表取消审批中，4 代表返岗审批中，5 代表更正审批中，6 代表已拒绝，7 代表已撤回，8 代表已取消，9 代表已返岗，100 代表待开始，101 代表已退回，空值表示未指定
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) Status(status int) *CrossTenantLeaveRecordItemBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 请假记录对应的时区，格式为IANA时区标识符，如Asia/Shanghai
+//
+// 示例值：Asia/Shanghai
+func (builder *CrossTenantLeaveRecordItemBuilder) TimeZone(timeZone string) *CrossTenantLeaveRecordItemBuilder {
+	builder.timeZone = timeZone
+	builder.timeZoneSet = true
+	return builder
+}
+
+// 请假申请的补充备注信息
+//
+// 示例值：已完成手头项目交接
+func (builder *CrossTenantLeaveRecordItemBuilder) Notes(notes string) *CrossTenantLeaveRecordItemBuilder {
+	builder.notes = notes
+	builder.notesSet = true
+	return builder
+}
+
+// 请假记录撤销的原因，仅当状态为已撤销时填写
+//
+// 示例值：个人紧急事务需提前处理
+func (builder *CrossTenantLeaveRecordItemBuilder) CancelLeaveReason(cancelLeaveReason string) *CrossTenantLeaveRecordItemBuilder {
+	builder.cancelLeaveReason = cancelLeaveReason
+	builder.cancelLeaveReasonSet = true
+	return builder
+}
+
+// 请假记录修正的原因，仅当记录存在修正操作时填写
+//
+// 示例值：原开始日期填写错误，修正为2024-05-01
+func (builder *CrossTenantLeaveRecordItemBuilder) CorrectLeaveReason(correctLeaveReason string) *CrossTenantLeaveRecordItemBuilder {
+	builder.correctLeaveReason = correctLeaveReason
+	builder.correctLeaveReasonSet = true
+	return builder
+}
+
+// 预计返回工作岗位的日期，格式为YYYY-MM-DD
+//
+// 示例值：2024-05-06
+func (builder *CrossTenantLeaveRecordItemBuilder) ReturnTime(returnTime string) *CrossTenantLeaveRecordItemBuilder {
+	builder.returnTime = returnTime
+	builder.returnTimeSet = true
+	return builder
+}
+
+// 请假时长保留的小数位数，用于控制请假时长展示和计算精度
+//
+// 示例值：2
+func (builder *CrossTenantLeaveRecordItemBuilder) LeaveApplyStep(leaveApplyStep string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leaveApplyStep = leaveApplyStep
+	builder.leaveApplyStepSet = true
+	return builder
+}
+
+// 哺乳假的类型，如常规哺乳、延长哺乳等，仅当请假类型为哺乳假时填写
+//
+// 示例值：regular
+func (builder *CrossTenantLeaveRecordItemBuilder) LeaveLactationType(leaveLactationType string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leaveLactationType = leaveLactationType
+	builder.leaveLactationTypeSet = true
+	return builder
+}
+
+// 哺乳假的晚到时长，单位为分钟，仅当请假类型为哺乳假且涉及晚到时填写
+//
+// 示例值：30
+func (builder *CrossTenantLeaveRecordItemBuilder) LeaveLactationLateMinutes(leaveLactationLateMinutes string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leaveLactationLateMinutes = leaveLactationLateMinutes
+	builder.leaveLactationLateMinutesSet = true
+	return builder
+}
+
+// 哺乳假的早走时长，单位为分钟，仅当请假类型为哺乳假且涉及早走时填写
+//
+// 示例值：30
+func (builder *CrossTenantLeaveRecordItemBuilder) LeaveLactationEarlyMinutes(leaveLactationEarlyMinutes string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leaveLactationEarlyMinutes = leaveLactationEarlyMinutes
+	builder.leaveLactationEarlyMinutesSet = true
+	return builder
+}
+
+// 请假记录在业务系统的创建时间，格式为YYYY-MM-DD HH:mm:ss
+//
+// 示例值：2024-04-25 10:30:00
+func (builder *CrossTenantLeaveRecordItemBuilder) BizCreatedAt(bizCreatedAt string) *CrossTenantLeaveRecordItemBuilder {
+	builder.bizCreatedAt = bizCreatedAt
+	builder.bizCreatedAtSet = true
+	return builder
+}
+
+// 请假记录在业务系统的最后更新时间，格式为YYYY-MM-DD HH:mm:ss
+//
+// 示例值：2024-04-28 15:45:00
+func (builder *CrossTenantLeaveRecordItemBuilder) BizUpdatedAt(bizUpdatedAt string) *CrossTenantLeaveRecordItemBuilder {
+	builder.bizUpdatedAt = bizUpdatedAt
+	builder.bizUpdatedAtSet = true
+	return builder
+}
+
+// 结婚证领取日期，格式为YYYY-MM-DD，仅当请假类型为婚假时填写
+//
+// 示例值：2024-01-15
+func (builder *CrossTenantLeaveRecordItemBuilder) DateOfMarriageCertificate(dateOfMarriageCertificate string) *CrossTenantLeaveRecordItemBuilder {
+	builder.dateOfMarriageCertificate = dateOfMarriageCertificate
+	builder.dateOfMarriageCertificateSet = true
+	return builder
+}
+
+// 是否提供婚前检查材料，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) ProvidePreMaritalExaminationMaterials(providePreMaritalExaminationMaterials int) *CrossTenantLeaveRecordItemBuilder {
+	builder.providePreMaritalExaminationMaterials = providePreMaritalExaminationMaterials
+	builder.providePreMaritalExaminationMaterialsSet = true
+	return builder
+}
+
+// 是否夫妻分居，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) IsCoupleLiveApart(isCoupleLiveApart int) *CrossTenantLeaveRecordItemBuilder {
+	builder.isCoupleLiveApart = isCoupleLiveApart
+	builder.isCoupleLiveApartSet = true
+	return builder
+}
+
+// 是否难产，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) IsDifficultLabour(isDifficultLabour int) *CrossTenantLeaveRecordItemBuilder {
+	builder.isDifficultLabour = isDifficultLabour
+	builder.isDifficultLabourSet = true
+	return builder
+}
+
+// 怀孕月份，仅当请假类型为产假或孕期相关假期时填写
+//
+// 示例值：8
+func (builder *CrossTenantLeaveRecordItemBuilder) PregnantMonth(pregnantMonth string) *CrossTenantLeaveRecordItemBuilder {
+	builder.pregnantMonth = pregnantMonth
+	builder.pregnantMonthSet = true
+	return builder
+}
+
+// 预产期，格式为 YYYY-MM-DD，仅当请假类型为产假或孕期相关假期时填写
+//
+// 示例值：2024-07-10
+func (builder *CrossTenantLeaveRecordItemBuilder) DueDate(dueDate string) *CrossTenantLeaveRecordItemBuilder {
+	builder.dueDate = dueDate
+	builder.dueDateSet = true
+	return builder
+}
+
+// 新生儿出生日期，格式为 YYYY-MM-DD，仅当请假类型为产假或育儿相关假期时填写
+//
+// 示例值：2024-05-01
+func (builder *CrossTenantLeaveRecordItemBuilder) ChildDayOfBirth(childDayOfBirth string) *CrossTenantLeaveRecordItemBuilder {
+	builder.childDayOfBirth = childDayOfBirth
+	builder.childDayOfBirthSet = true
+	return builder
+}
+
+// 新生儿数量，仅当多胎生育时填写
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) NumberOfNewborns(numberOfNewborns string) *CrossTenantLeaveRecordItemBuilder {
+	builder.numberOfNewborns = numberOfNewborns
+	builder.numberOfNewbornsSet = true
+	return builder
+}
+
+// 申请场景枚举，1 代表父母或配偶父母患病需陪护，2 代表配偶患病需陪护，3 代表子女患病需陪护。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) ApplicationScenarioEnum(applicationScenarioEnum int) *CrossTenantLeaveRecordItemBuilder {
+	builder.applicationScenarioEnum = applicationScenarioEnum
+	builder.applicationScenarioEnumSet = true
+	return builder
+}
+
+// 婚前检查情况，1 代表不适用，2 代表否，3 代表是。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) PreMaritalCheckup(preMaritalCheckup int) *CrossTenantLeaveRecordItemBuilder {
+	builder.preMaritalCheckup = preMaritalCheckup
+	builder.preMaritalCheckupSet = true
+	return builder
+}
+
+// 分居情况，1 代表不适用，2 代表否，3 代表是，空值表示未指定
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) IsSeparated(isSeparated int) *CrossTenantLeaveRecordItemBuilder {
+	builder.isSeparated = isSeparated
+	builder.isSeparatedSet = true
+	return builder
+}
+
+// 是否三孩，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) IsThreeChildren(isThreeChildren int) *CrossTenantLeaveRecordItemBuilder {
+	builder.isThreeChildren = isThreeChildren
+	builder.isThreeChildrenSet = true
+	return builder
+}
+
+// 是否多胎生育，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) IsMultiParity(isMultiParity int) *CrossTenantLeaveRecordItemBuilder {
+	builder.isMultiParity = isMultiParity
+	builder.isMultiParitySet = true
+	return builder
+}
+
+// 是否持有结婚证，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) HasMarriageCertificate(hasMarriageCertificate int) *CrossTenantLeaveRecordItemBuilder {
+	builder.hasMarriageCertificate = hasMarriageCertificate
+	builder.hasMarriageCertificateSet = true
+	return builder
+}
+
+// 是否第一胎，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) IsFirstChild(isFirstChild int) *CrossTenantLeaveRecordItemBuilder {
+	builder.isFirstChild = isFirstChild
+	builder.isFirstChildSet = true
+	return builder
+}
+
+// 纯母乳喂养证明情况，1 代表不适用，2 代表否，3 代表是，空值表示未指定
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) HasPureBreastfeedingProof(hasPureBreastfeedingProof int) *CrossTenantLeaveRecordItemBuilder {
+	builder.hasPureBreastfeedingProof = hasPureBreastfeedingProof
+	builder.hasPureBreastfeedingProofSet = true
+	return builder
+}
+
+// 孕前检查情况，1 代表不适用，2 代表否，3 代表是。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) PrePregnancyCheckup(prePregnancyCheckup int) *CrossTenantLeaveRecordItemBuilder {
+	builder.prePregnancyCheckup = prePregnancyCheckup
+	builder.prePregnancyCheckupSet = true
+	return builder
+}
+
+// 宫外孕情况，1 代表不适用，2 代表否，3 代表是，空值表示未指定
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) IsEctopicPregnancy(isEctopicPregnancy int) *CrossTenantLeaveRecordItemBuilder {
+	builder.isEctopicPregnancy = isEctopicPregnancy
+	builder.isEctopicPregnancySet = true
+	return builder
+}
+
+// 避孕措施类型，1 代表不适用，2 代表否，3 代表宫内节育器，4 代表结扎。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) TakeBirthControlMeasure(takeBirthControlMeasure int) *CrossTenantLeaveRecordItemBuilder {
+	builder.takeBirthControlMeasure = takeBirthControlMeasure
+	builder.takeBirthControlMeasureSet = true
+	return builder
+}
+
+// 亲属类型，1 代表父母，2 代表配偶，3 代表子女，4 代表祖父母或外祖父母，5 代表兄弟姐妹。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) RelativeType(relativeType int) *CrossTenantLeaveRecordItemBuilder {
+	builder.relativeType = relativeType
+	builder.relativeTypeSet = true
+	return builder
+}
+
+// 子女顺序，1 代表第一胎，2 代表第二胎，3 代表第三胎，4 代表第四胎，5 代表第五胎。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) ChildOrder(childOrder int) *CrossTenantLeaveRecordItemBuilder {
+	builder.childOrder = childOrder
+	builder.childOrderSet = true
+	return builder
+}
+
+// 是否三孩以上，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) IsMoreThanThreeChildren(isMoreThanThreeChildren int) *CrossTenantLeaveRecordItemBuilder {
+	builder.isMoreThanThreeChildren = isMoreThanThreeChildren
+	builder.isMoreThanThreeChildrenSet = true
+	return builder
+}
+
+// 请假申请分类，1 代表第一次申请 20 周完整假期，2 代表第一次申请少于 20 周且至少 8 周，3 代表第一次申请整 4 周假期，4 代表第一次申请少于 4 周假期，5 代表第二次或后续申请。
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) ApplicationCategory(applicationCategory int) *CrossTenantLeaveRecordItemBuilder {
+	builder.applicationCategory = applicationCategory
+	builder.applicationCategorySet = true
+	return builder
+}
+
+// 收养通知日期，格式为 YYYY-MM-DD，仅当请假类型为收养假时填写
+//
+// 示例值：2024-03-01
+func (builder *CrossTenantLeaveRecordItemBuilder) AdoptionNoticeDate(adoptionNoticeDate string) *CrossTenantLeaveRecordItemBuilder {
+	builder.adoptionNoticeDate = adoptionNoticeDate
+	builder.adoptionNoticeDateSet = true
+	return builder
+}
+
+// 收养安置日期，格式为 YYYY-MM-DD，仅当请假类型为收养假时填写
+//
+// 示例值：2024-04-01
+func (builder *CrossTenantLeaveRecordItemBuilder) AdoptionPlacementDate(adoptionPlacementDate string) *CrossTenantLeaveRecordItemBuilder {
+	builder.adoptionPlacementDate = adoptionPlacementDate
+	builder.adoptionPlacementDateSet = true
+	return builder
+}
+
+// 被收养人出生日期，格式为 YYYY-MM-DD，仅当请假类型为收养假时填写
+//
+// 示例值：2023-05-01
+func (builder *CrossTenantLeaveRecordItemBuilder) AdoptedChildDayOfBirth(adoptedChildDayOfBirth string) *CrossTenantLeaveRecordItemBuilder {
+	builder.adoptedChildDayOfBirth = adoptedChildDayOfBirth
+	builder.adoptedChildDayOfBirthSet = true
+	return builder
+}
+
+// 被收养人姓氏，仅当请假类型为收养假时填写
+//
+// 示例值：李
+func (builder *CrossTenantLeaveRecordItemBuilder) AdoptedChildFamilyName(adoptedChildFamilyName string) *CrossTenantLeaveRecordItemBuilder {
+	builder.adoptedChildFamilyName = adoptedChildFamilyName
+	builder.adoptedChildFamilyNameSet = true
+	return builder
+}
+
+// 被收养人名字，仅当请假类型为收养假时填写
+//
+// 示例值：小明
+func (builder *CrossTenantLeaveRecordItemBuilder) AdoptedChildGivenName(adoptedChildGivenName string) *CrossTenantLeaveRecordItemBuilder {
+	builder.adoptedChildGivenName = adoptedChildGivenName
+	builder.adoptedChildGivenNameSet = true
+	return builder
+}
+
+// 子女是否为新加坡公民，具体取值以假期配置为准
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) WhetherChildIsASingaporeCitizen(whetherChildIsASingaporeCitizen string) *CrossTenantLeaveRecordItemBuilder {
+	builder.whetherChildIsASingaporeCitizen = whetherChildIsASingaporeCitizen
+	builder.whetherChildIsASingaporeCitizenSet = true
+	return builder
+}
+
+// 请假计划版本唯一标识，用于关联请假计划的版本信息
+//
+// 示例值：LEAVE_PLAN_V20240101_001
+func (builder *CrossTenantLeaveRecordItemBuilder) LeavePlanVersionId(leavePlanVersionId string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leavePlanVersionId = leavePlanVersionId
+	builder.leavePlanVersionIdSet = true
+	return builder
+}
+
+// 是否需要确认返岗，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) NeedConfirmReturn(needConfirmReturn int) *CrossTenantLeaveRecordItemBuilder {
+	builder.needConfirmReturn = needConfirmReturn
+	builder.needConfirmReturnSet = true
+	return builder
+}
+
+// 请假记录 ID，用于标识系统内已有请假记录
+//
+// 示例值：LEAVE_RECORD_20240501_001
+func (builder *CrossTenantLeaveRecordItemBuilder) RecordId(recordId string) *CrossTenantLeaveRecordItemBuilder {
+	builder.recordId = recordId
+	builder.recordIdSet = true
+	return builder
+}
+
+// 请假记录审批通过时间，格式为 YYYY-MM-DD HH:mm:ss
+//
+// 示例值：2024-04-28 16:00:00
+func (builder *CrossTenantLeaveRecordItemBuilder) ApprovalTime(approvalTime string) *CrossTenantLeaveRecordItemBuilder {
+	builder.approvalTime = approvalTime
+	builder.approvalTimeSet = true
+	return builder
+}
+
+// 每日请假时长，按假期类型配置和请假单位表达，适用于需要记录每日固定请假时长的场景
+//
+// 示例值：4
+func (builder *CrossTenantLeaveRecordItemBuilder) LeaveTimePerDay(leaveTimePerDay string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leaveTimePerDay = leaveTimePerDay
+	builder.leaveTimePerDaySet = true
+	return builder
+}
+
+// 是否为哺乳假相关记录，1 代表是，0 代表否，空值表示未指定
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) IsLactation(isLactation int) *CrossTenantLeaveRecordItemBuilder {
+	builder.isLactation = isLactation
+	builder.isLactationSet = true
+	return builder
+}
+
+// 按自然日口径计算的请假时长，原样保留请假记录主数据中的自定义字段值
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) LeavePeriodNatural(leavePeriodNatural string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leavePeriodNatural = leavePeriodNatural
+	builder.leavePeriodNaturalSet = true
+	return builder
+}
+
+// 按工作日口径计算的请假时长，原样保留请假记录主数据中的自定义字段值
+//
+// 示例值：1
+func (builder *CrossTenantLeaveRecordItemBuilder) LeavePeriodWorkday(leavePeriodWorkday string) *CrossTenantLeaveRecordItemBuilder {
+	builder.leavePeriodWorkday = leavePeriodWorkday
+	builder.leavePeriodWorkdaySet = true
+	return builder
+}
+
+// 请假明细列表，记录按日期拆分后的请假时长等明细信息
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) LeaveDetails(leaveDetails []*CrossTenantLeaveDetailItem) *CrossTenantLeaveRecordItemBuilder {
+	builder.leaveDetails = leaveDetails
+	builder.leaveDetailsSet = true
+	return builder
+}
+
+// 请假变更明细列表，记录销假、返岗、修正等变更对应的明细信息
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) LeaveChangeDetails(leaveChangeDetails []*CrossTenantLeaveChangeDetailItem) *CrossTenantLeaveRecordItemBuilder {
+	builder.leaveChangeDetails = leaveChangeDetails
+	builder.leaveChangeDetailsSet = true
+	return builder
+}
+
+// 计薪比例变更明细列表，记录请假期间不同日期对应的计薪比例变更信息
+//
+// 示例值：
+func (builder *CrossTenantLeaveRecordItemBuilder) SalaryRationChangeDetails(salaryRationChangeDetails []*CrossTenantSalaryRationChangeDetailItem) *CrossTenantLeaveRecordItemBuilder {
+	builder.salaryRationChangeDetails = salaryRationChangeDetails
+	builder.salaryRationChangeDetailsSet = true
+	return builder
+}
+
+func (builder *CrossTenantLeaveRecordItemBuilder) Build() *CrossTenantLeaveRecordItem {
+	req := &CrossTenantLeaveRecordItem{}
+	if builder.externalIdSet {
+		req.ExternalId = &builder.externalId
+
+	}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	if builder.leaveTypeIdSet {
+		req.LeaveTypeId = &builder.leaveTypeId
+
+	}
+	if builder.startDateSet {
+		req.StartDate = &builder.startDate
+
+	}
+	if builder.startTimeSet {
+		req.StartTime = &builder.startTime
+
+	}
+	if builder.startHalfDaySet {
+		req.StartHalfDay = &builder.startHalfDay
+
+	}
+	if builder.endDateSet {
+		req.EndDate = &builder.endDate
+
+	}
+	if builder.endTimeSet {
+		req.EndTime = &builder.endTime
+
+	}
+	if builder.endHalfDaySet {
+		req.EndHalfDay = &builder.endHalfDay
+
+	}
+	if builder.leavePeriodSet {
+		req.LeavePeriod = &builder.leavePeriod
+
+	}
+	if builder.unitSet {
+		req.Unit = &builder.unit
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.timeZoneSet {
+		req.TimeZone = &builder.timeZone
+
+	}
+	if builder.notesSet {
+		req.Notes = &builder.notes
+
+	}
+	if builder.cancelLeaveReasonSet {
+		req.CancelLeaveReason = &builder.cancelLeaveReason
+
+	}
+	if builder.correctLeaveReasonSet {
+		req.CorrectLeaveReason = &builder.correctLeaveReason
+
+	}
+	if builder.returnTimeSet {
+		req.ReturnTime = &builder.returnTime
+
+	}
+	if builder.leaveApplyStepSet {
+		req.LeaveApplyStep = &builder.leaveApplyStep
+
+	}
+	if builder.leaveLactationTypeSet {
+		req.LeaveLactationType = &builder.leaveLactationType
+
+	}
+	if builder.leaveLactationLateMinutesSet {
+		req.LeaveLactationLateMinutes = &builder.leaveLactationLateMinutes
+
+	}
+	if builder.leaveLactationEarlyMinutesSet {
+		req.LeaveLactationEarlyMinutes = &builder.leaveLactationEarlyMinutes
+
+	}
+	if builder.bizCreatedAtSet {
+		req.BizCreatedAt = &builder.bizCreatedAt
+
+	}
+	if builder.bizUpdatedAtSet {
+		req.BizUpdatedAt = &builder.bizUpdatedAt
+
+	}
+	if builder.dateOfMarriageCertificateSet {
+		req.DateOfMarriageCertificate = &builder.dateOfMarriageCertificate
+
+	}
+	if builder.providePreMaritalExaminationMaterialsSet {
+		req.ProvidePreMaritalExaminationMaterials = &builder.providePreMaritalExaminationMaterials
+
+	}
+	if builder.isCoupleLiveApartSet {
+		req.IsCoupleLiveApart = &builder.isCoupleLiveApart
+
+	}
+	if builder.isDifficultLabourSet {
+		req.IsDifficultLabour = &builder.isDifficultLabour
+
+	}
+	if builder.pregnantMonthSet {
+		req.PregnantMonth = &builder.pregnantMonth
+
+	}
+	if builder.dueDateSet {
+		req.DueDate = &builder.dueDate
+
+	}
+	if builder.childDayOfBirthSet {
+		req.ChildDayOfBirth = &builder.childDayOfBirth
+
+	}
+	if builder.numberOfNewbornsSet {
+		req.NumberOfNewborns = &builder.numberOfNewborns
+
+	}
+	if builder.applicationScenarioEnumSet {
+		req.ApplicationScenarioEnum = &builder.applicationScenarioEnum
+
+	}
+	if builder.preMaritalCheckupSet {
+		req.PreMaritalCheckup = &builder.preMaritalCheckup
+
+	}
+	if builder.isSeparatedSet {
+		req.IsSeparated = &builder.isSeparated
+
+	}
+	if builder.isThreeChildrenSet {
+		req.IsThreeChildren = &builder.isThreeChildren
+
+	}
+	if builder.isMultiParitySet {
+		req.IsMultiParity = &builder.isMultiParity
+
+	}
+	if builder.hasMarriageCertificateSet {
+		req.HasMarriageCertificate = &builder.hasMarriageCertificate
+
+	}
+	if builder.isFirstChildSet {
+		req.IsFirstChild = &builder.isFirstChild
+
+	}
+	if builder.hasPureBreastfeedingProofSet {
+		req.HasPureBreastfeedingProof = &builder.hasPureBreastfeedingProof
+
+	}
+	if builder.prePregnancyCheckupSet {
+		req.PrePregnancyCheckup = &builder.prePregnancyCheckup
+
+	}
+	if builder.isEctopicPregnancySet {
+		req.IsEctopicPregnancy = &builder.isEctopicPregnancy
+
+	}
+	if builder.takeBirthControlMeasureSet {
+		req.TakeBirthControlMeasure = &builder.takeBirthControlMeasure
+
+	}
+	if builder.relativeTypeSet {
+		req.RelativeType = &builder.relativeType
+
+	}
+	if builder.childOrderSet {
+		req.ChildOrder = &builder.childOrder
+
+	}
+	if builder.isMoreThanThreeChildrenSet {
+		req.IsMoreThanThreeChildren = &builder.isMoreThanThreeChildren
+
+	}
+	if builder.applicationCategorySet {
+		req.ApplicationCategory = &builder.applicationCategory
+
+	}
+	if builder.adoptionNoticeDateSet {
+		req.AdoptionNoticeDate = &builder.adoptionNoticeDate
+
+	}
+	if builder.adoptionPlacementDateSet {
+		req.AdoptionPlacementDate = &builder.adoptionPlacementDate
+
+	}
+	if builder.adoptedChildDayOfBirthSet {
+		req.AdoptedChildDayOfBirth = &builder.adoptedChildDayOfBirth
+
+	}
+	if builder.adoptedChildFamilyNameSet {
+		req.AdoptedChildFamilyName = &builder.adoptedChildFamilyName
+
+	}
+	if builder.adoptedChildGivenNameSet {
+		req.AdoptedChildGivenName = &builder.adoptedChildGivenName
+
+	}
+	if builder.whetherChildIsASingaporeCitizenSet {
+		req.WhetherChildIsASingaporeCitizen = &builder.whetherChildIsASingaporeCitizen
+
+	}
+	if builder.leavePlanVersionIdSet {
+		req.LeavePlanVersionId = &builder.leavePlanVersionId
+
+	}
+	if builder.needConfirmReturnSet {
+		req.NeedConfirmReturn = &builder.needConfirmReturn
+
+	}
+	if builder.recordIdSet {
+		req.RecordId = &builder.recordId
+
+	}
+	if builder.approvalTimeSet {
+		req.ApprovalTime = &builder.approvalTime
+
+	}
+	if builder.leaveTimePerDaySet {
+		req.LeaveTimePerDay = &builder.leaveTimePerDay
+
+	}
+	if builder.isLactationSet {
+		req.IsLactation = &builder.isLactation
+
+	}
+	if builder.leavePeriodNaturalSet {
+		req.LeavePeriodNatural = &builder.leavePeriodNatural
+
+	}
+	if builder.leavePeriodWorkdaySet {
+		req.LeavePeriodWorkday = &builder.leavePeriodWorkday
+
+	}
+	if builder.leaveDetailsSet {
+		req.LeaveDetails = builder.leaveDetails
+	}
+	if builder.leaveChangeDetailsSet {
+		req.LeaveChangeDetails = builder.leaveChangeDetails
+	}
+	if builder.salaryRationChangeDetailsSet {
+		req.SalaryRationChangeDetails = builder.salaryRationChangeDetails
+	}
+	return req
+}
+
+type CrossTenantSalaryRationChangeDetailItem struct {
+	ChangeDetailId *string `json:"change_detail_id,omitempty"` // 薪资比例变更明细唯一标识。
+
+	IsLatest *int `json:"is_latest,omitempty"` // 是否为最新变更明细。
+
+	LeaveDate *string `json:"leave_date,omitempty"` // 请假日期，格式为 YYYY-MM-DD。
+
+	LeavePeriod *string `json:"leave_period,omitempty"` // 请假时长数值，需结合时长单位字段计算实际请假时长。
+
+	LeavePeriodUnit *int `json:"leave_period_unit,omitempty"` // 请假时长单位，1 代表天，2 代表小时。
+
+	ApprovalStatus *int `json:"approval_status,omitempty"` // 审批状态。
+
+	SubmitTime *int `json:"submit_time,omitempty"` // 提交时间，毫秒级时间戳。
+
+	UpdateTime *int `json:"update_time,omitempty"` // 更新时间，毫秒级时间戳。
+
+	ApprovalTime *int `json:"approval_time,omitempty"` // 审批完成时间，毫秒级时间戳。
+
+	WorkingHourType *string `json:"working_hour_type,omitempty"` // 工时类型。
+
+	WorkLocation *string `json:"work_location,omitempty"` // 工作地点。
+
+	CompanyYear *string `json:"company_year,omitempty"` // 公司年资。
+
+	LeaveAmountThisYear *string `json:"leave_amount_this_year,omitempty"` // 本年请假额度。
+
+	SalaryDetailObjId *string `json:"salary_detail_obj_id,omitempty"` // 薪资明细对象 ID。
+
+	RuleDetails []*CrossTenantSalaryRationRuleDetailItem `json:"rule_details,omitempty"` // 薪资折算规则明细列表。
+
+	ExternalId *string `json:"external_id,omitempty"` // 外部系统记录唯一标识，用于跨系统数据关联。
+
+	DateType *int `json:"date_type,omitempty"` // 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+
+	LeaveStartDate *string `json:"leave_start_date,omitempty"` // 请假开始日期，格式为 YYYY-MM-DD。
+
+	LeaveEndDate *string `json:"leave_end_date,omitempty"` // 请假结束日期，格式为 YYYY-MM-DD。
+}
+
+type CrossTenantSalaryRationChangeDetailItemBuilder struct {
+	changeDetailId    string // 薪资比例变更明细唯一标识。
+	changeDetailIdSet bool
+
+	isLatest    int // 是否为最新变更明细。
+	isLatestSet bool
+
+	leaveDate    string // 请假日期，格式为 YYYY-MM-DD。
+	leaveDateSet bool
+
+	leavePeriod    string // 请假时长数值，需结合时长单位字段计算实际请假时长。
+	leavePeriodSet bool
+
+	leavePeriodUnit    int // 请假时长单位，1 代表天，2 代表小时。
+	leavePeriodUnitSet bool
+
+	approvalStatus    int // 审批状态。
+	approvalStatusSet bool
+
+	submitTime    int // 提交时间，毫秒级时间戳。
+	submitTimeSet bool
+
+	updateTime    int // 更新时间，毫秒级时间戳。
+	updateTimeSet bool
+
+	approvalTime    int // 审批完成时间，毫秒级时间戳。
+	approvalTimeSet bool
+
+	workingHourType    string // 工时类型。
+	workingHourTypeSet bool
+
+	workLocation    string // 工作地点。
+	workLocationSet bool
+
+	companyYear    string // 公司年资。
+	companyYearSet bool
+
+	leaveAmountThisYear    string // 本年请假额度。
+	leaveAmountThisYearSet bool
+
+	salaryDetailObjId    string // 薪资明细对象 ID。
+	salaryDetailObjIdSet bool
+
+	ruleDetails    []*CrossTenantSalaryRationRuleDetailItem // 薪资折算规则明细列表。
+	ruleDetailsSet bool
+
+	externalId    string // 外部系统记录唯一标识，用于跨系统数据关联。
+	externalIdSet bool
+
+	dateType    int // 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+	dateTypeSet bool
+
+	leaveStartDate    string // 请假开始日期，格式为 YYYY-MM-DD。
+	leaveStartDateSet bool
+
+	leaveEndDate    string // 请假结束日期，格式为 YYYY-MM-DD。
+	leaveEndDateSet bool
+}
+
+func NewCrossTenantSalaryRationChangeDetailItemBuilder() *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder := &CrossTenantSalaryRationChangeDetailItemBuilder{}
+	return builder
+}
+
+// 薪资比例变更明细唯一标识。
+//
+// 示例值：CHANGE_DETAIL_001
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) ChangeDetailId(changeDetailId string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.changeDetailId = changeDetailId
+	builder.changeDetailIdSet = true
+	return builder
+}
+
+// 是否为最新变更明细。
+//
+// 示例值：1
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) IsLatest(isLatest int) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.isLatest = isLatest
+	builder.isLatestSet = true
+	return builder
+}
+
+// 请假日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2024-05-20
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) LeaveDate(leaveDate string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.leaveDate = leaveDate
+	builder.leaveDateSet = true
+	return builder
+}
+
+// 请假时长数值，需结合时长单位字段计算实际请假时长。
+//
+// 示例值：4
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) LeavePeriod(leavePeriod string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.leavePeriod = leavePeriod
+	builder.leavePeriodSet = true
+	return builder
+}
+
+// 请假时长单位，1 代表天，2 代表小时。
+//
+// 示例值：1
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) LeavePeriodUnit(leavePeriodUnit int) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.leavePeriodUnit = leavePeriodUnit
+	builder.leavePeriodUnitSet = true
+	return builder
+}
+
+// 审批状态。
+//
+// 示例值：1
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) ApprovalStatus(approvalStatus int) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.approvalStatus = approvalStatus
+	builder.approvalStatusSet = true
+	return builder
+}
+
+// 提交时间，毫秒级时间戳。
+//
+// 示例值：1716192000000
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) SubmitTime(submitTime int) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.submitTime = submitTime
+	builder.submitTimeSet = true
+	return builder
+}
+
+// 更新时间，毫秒级时间戳。
+//
+// 示例值：1716195600000
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) UpdateTime(updateTime int) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 审批完成时间，毫秒级时间戳。
+//
+// 示例值：1716199200000
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) ApprovalTime(approvalTime int) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.approvalTime = approvalTime
+	builder.approvalTimeSet = true
+	return builder
+}
+
+// 工时类型。
+//
+// 示例值：standard
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) WorkingHourType(workingHourType string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.workingHourType = workingHourType
+	builder.workingHourTypeSet = true
+	return builder
+}
+
+// 工作地点。
+//
+// 示例值：Beijing
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) WorkLocation(workLocation string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.workLocation = workLocation
+	builder.workLocationSet = true
+	return builder
+}
+
+// 公司年资。
+//
+// 示例值：3
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) CompanyYear(companyYear string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.companyYear = companyYear
+	builder.companyYearSet = true
+	return builder
+}
+
+// 本年请假额度。
+//
+// 示例值：5
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) LeaveAmountThisYear(leaveAmountThisYear string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.leaveAmountThisYear = leaveAmountThisYear
+	builder.leaveAmountThisYearSet = true
+	return builder
+}
+
+// 薪资明细对象 ID。
+//
+// 示例值：SALARY_DETAIL_001
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) SalaryDetailObjId(salaryDetailObjId string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.salaryDetailObjId = salaryDetailObjId
+	builder.salaryDetailObjIdSet = true
+	return builder
+}
+
+// 薪资折算规则明细列表。
+//
+// 示例值：[{"rule_detail_id":"RULE_DETAIL_001","payroll_rule_id":"PAYROLL_RULE_001"}]
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) RuleDetails(ruleDetails []*CrossTenantSalaryRationRuleDetailItem) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.ruleDetails = ruleDetails
+	builder.ruleDetailsSet = true
+	return builder
+}
+
+// 外部系统记录唯一标识，用于跨系统数据关联。
+//
+// 示例值：EXT_LEAVE_20240501_001
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) ExternalId(externalId string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.externalId = externalId
+	builder.externalIdSet = true
+	return builder
+}
+
+// 日期类型，1 代表工作日，2 代表休息日，3 代表节假日，4 代表自然日。
+//
+// 示例值：1
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) DateType(dateType int) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.dateType = dateType
+	builder.dateTypeSet = true
+	return builder
+}
+
+// 请假开始日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2024-05-20
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) LeaveStartDate(leaveStartDate string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.leaveStartDate = leaveStartDate
+	builder.leaveStartDateSet = true
+	return builder
+}
+
+// 请假结束日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2024-05-21
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) LeaveEndDate(leaveEndDate string) *CrossTenantSalaryRationChangeDetailItemBuilder {
+	builder.leaveEndDate = leaveEndDate
+	builder.leaveEndDateSet = true
+	return builder
+}
+
+func (builder *CrossTenantSalaryRationChangeDetailItemBuilder) Build() *CrossTenantSalaryRationChangeDetailItem {
+	req := &CrossTenantSalaryRationChangeDetailItem{}
+	if builder.changeDetailIdSet {
+		req.ChangeDetailId = &builder.changeDetailId
+
+	}
+	if builder.isLatestSet {
+		req.IsLatest = &builder.isLatest
+
+	}
+	if builder.leaveDateSet {
+		req.LeaveDate = &builder.leaveDate
+
+	}
+	if builder.leavePeriodSet {
+		req.LeavePeriod = &builder.leavePeriod
+
+	}
+	if builder.leavePeriodUnitSet {
+		req.LeavePeriodUnit = &builder.leavePeriodUnit
+
+	}
+	if builder.approvalStatusSet {
+		req.ApprovalStatus = &builder.approvalStatus
+
+	}
+	if builder.submitTimeSet {
+		req.SubmitTime = &builder.submitTime
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.approvalTimeSet {
+		req.ApprovalTime = &builder.approvalTime
+
+	}
+	if builder.workingHourTypeSet {
+		req.WorkingHourType = &builder.workingHourType
+
+	}
+	if builder.workLocationSet {
+		req.WorkLocation = &builder.workLocation
+
+	}
+	if builder.companyYearSet {
+		req.CompanyYear = &builder.companyYear
+
+	}
+	if builder.leaveAmountThisYearSet {
+		req.LeaveAmountThisYear = &builder.leaveAmountThisYear
+
+	}
+	if builder.salaryDetailObjIdSet {
+		req.SalaryDetailObjId = &builder.salaryDetailObjId
+
+	}
+	if builder.ruleDetailsSet {
+		req.RuleDetails = builder.ruleDetails
+	}
+	if builder.externalIdSet {
+		req.ExternalId = &builder.externalId
+
+	}
+	if builder.dateTypeSet {
+		req.DateType = &builder.dateType
+
+	}
+	if builder.leaveStartDateSet {
+		req.LeaveStartDate = &builder.leaveStartDate
+
+	}
+	if builder.leaveEndDateSet {
+		req.LeaveEndDate = &builder.leaveEndDate
+
+	}
+	return req
+}
+
+type CrossTenantSalaryRationRuleDetailItem struct {
+	RuleDetailId *string `json:"rule_detail_id,omitempty"` // 工资折算规则明细唯一标识。
+
+	PayrollRuleId *string `json:"payroll_rule_id,omitempty"` // 薪资规则唯一标识。
+
+	IfExceedLeaveStandard *int `json:"if_exceed_leave_standard,omitempty"` // 是否超过请假标准。
+
+	ExceedLeaveStandardStartDate *string `json:"exceed_leave_standard_start_date,omitempty"` // 超过请假标准的起始日期，格式为 YYYY-MM-DD。
+
+	SalaryCalculateStandard *int `json:"salary_calculate_standard,omitempty"` // 工资计算标准，0 代表未设置或不适用，1 代表日薪标准，2 代表最低工资标准。
+
+	SalaryCalculateProportion *string `json:"salary_calculate_proportion,omitempty"` // 工资计算比例。
+
+	SalaryCalculateRuleType *int `json:"salary_calculate_rule_type,omitempty"` // 工资计算规则类型，0 代表历史未识别规则，1 代表按司龄与连休时长计算，2 代表按自然年累计休假天数计算。
+
+	ExternalId *string `json:"external_id,omitempty"` // 外部系统记录唯一标识，用于跨系统数据关联。
+
+	ChangeDetailId *string `json:"change_detail_id,omitempty"` // 规则明细所属的源薪资比例变更明细 ID，用于导入时映射目标归属。
+}
+
+type CrossTenantSalaryRationRuleDetailItemBuilder struct {
+	ruleDetailId    string // 工资折算规则明细唯一标识。
+	ruleDetailIdSet bool
+
+	payrollRuleId    string // 薪资规则唯一标识。
+	payrollRuleIdSet bool
+
+	ifExceedLeaveStandard    int // 是否超过请假标准。
+	ifExceedLeaveStandardSet bool
+
+	exceedLeaveStandardStartDate    string // 超过请假标准的起始日期，格式为 YYYY-MM-DD。
+	exceedLeaveStandardStartDateSet bool
+
+	salaryCalculateStandard    int // 工资计算标准，0 代表未设置或不适用，1 代表日薪标准，2 代表最低工资标准。
+	salaryCalculateStandardSet bool
+
+	salaryCalculateProportion    string // 工资计算比例。
+	salaryCalculateProportionSet bool
+
+	salaryCalculateRuleType    int // 工资计算规则类型，0 代表历史未识别规则，1 代表按司龄与连休时长计算，2 代表按自然年累计休假天数计算。
+	salaryCalculateRuleTypeSet bool
+
+	externalId    string // 外部系统记录唯一标识，用于跨系统数据关联。
+	externalIdSet bool
+
+	changeDetailId    string // 规则明细所属的源薪资比例变更明细 ID，用于导入时映射目标归属。
+	changeDetailIdSet bool
+}
+
+func NewCrossTenantSalaryRationRuleDetailItemBuilder() *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder := &CrossTenantSalaryRationRuleDetailItemBuilder{}
+	return builder
+}
+
+// 工资折算规则明细唯一标识。
+//
+// 示例值：RULE_DETAIL_001
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) RuleDetailId(ruleDetailId string) *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder.ruleDetailId = ruleDetailId
+	builder.ruleDetailIdSet = true
+	return builder
+}
+
+// 薪资规则唯一标识。
+//
+// 示例值：PAYROLL_RULE_001
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) PayrollRuleId(payrollRuleId string) *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder.payrollRuleId = payrollRuleId
+	builder.payrollRuleIdSet = true
+	return builder
+}
+
+// 是否超过请假标准。
+//
+// 示例值：
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) IfExceedLeaveStandard(ifExceedLeaveStandard int) *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder.ifExceedLeaveStandard = ifExceedLeaveStandard
+	builder.ifExceedLeaveStandardSet = true
+	return builder
+}
+
+// 超过请假标准的起始日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2024-05-20
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) ExceedLeaveStandardStartDate(exceedLeaveStandardStartDate string) *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder.exceedLeaveStandardStartDate = exceedLeaveStandardStartDate
+	builder.exceedLeaveStandardStartDateSet = true
+	return builder
+}
+
+// 工资计算标准，0 代表未设置或不适用，1 代表日薪标准，2 代表最低工资标准。
+//
+// 示例值：1
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) SalaryCalculateStandard(salaryCalculateStandard int) *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder.salaryCalculateStandard = salaryCalculateStandard
+	builder.salaryCalculateStandardSet = true
+	return builder
+}
+
+// 工资计算比例。
+//
+// 示例值：0.8
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) SalaryCalculateProportion(salaryCalculateProportion string) *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder.salaryCalculateProportion = salaryCalculateProportion
+	builder.salaryCalculateProportionSet = true
+	return builder
+}
+
+// 工资计算规则类型，0 代表历史未识别规则，1 代表按司龄与连休时长计算，2 代表按自然年累计休假天数计算。
+//
+// 示例值：1
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) SalaryCalculateRuleType(salaryCalculateRuleType int) *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder.salaryCalculateRuleType = salaryCalculateRuleType
+	builder.salaryCalculateRuleTypeSet = true
+	return builder
+}
+
+// 外部系统记录唯一标识，用于跨系统数据关联。
+//
+// 示例值：EXT_LEAVE_20240501_001
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) ExternalId(externalId string) *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder.externalId = externalId
+	builder.externalIdSet = true
+	return builder
+}
+
+// 规则明细所属的源薪资比例变更明细 ID，用于导入时映射目标归属。
+//
+// 示例值：CHANGE_DETAIL_001
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) ChangeDetailId(changeDetailId string) *CrossTenantSalaryRationRuleDetailItemBuilder {
+	builder.changeDetailId = changeDetailId
+	builder.changeDetailIdSet = true
+	return builder
+}
+
+func (builder *CrossTenantSalaryRationRuleDetailItemBuilder) Build() *CrossTenantSalaryRationRuleDetailItem {
+	req := &CrossTenantSalaryRationRuleDetailItem{}
+	if builder.ruleDetailIdSet {
+		req.RuleDetailId = &builder.ruleDetailId
+
+	}
+	if builder.payrollRuleIdSet {
+		req.PayrollRuleId = &builder.payrollRuleId
+
+	}
+	if builder.ifExceedLeaveStandardSet {
+		req.IfExceedLeaveStandard = &builder.ifExceedLeaveStandard
+
+	}
+	if builder.exceedLeaveStandardStartDateSet {
+		req.ExceedLeaveStandardStartDate = &builder.exceedLeaveStandardStartDate
+
+	}
+	if builder.salaryCalculateStandardSet {
+		req.SalaryCalculateStandard = &builder.salaryCalculateStandard
+
+	}
+	if builder.salaryCalculateProportionSet {
+		req.SalaryCalculateProportion = &builder.salaryCalculateProportion
+
+	}
+	if builder.salaryCalculateRuleTypeSet {
+		req.SalaryCalculateRuleType = &builder.salaryCalculateRuleType
+
+	}
+	if builder.externalIdSet {
+		req.ExternalId = &builder.externalId
+
+	}
+	if builder.changeDetailIdSet {
+		req.ChangeDetailId = &builder.changeDetailId
 
 	}
 	return req
@@ -14028,9 +17769,9 @@ type DependentForUpdate struct {
 
 	DateOfBirth *string `json:"date_of_birth,omitempty"` // 生日
 
-	NationalIds []*NationalIdForUpdate `json:"national_ids,omitempty"` //
+	NationalIds []*NationalIdForUpdate `json:"national_ids,omitempty"` // 证件号码
 
-	SpousesWorkingStatus *string `json:"spouses_working_status,omitempty"` // 配偶工作状态，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：dependent;- custom_api_name：spouses_working_status
+	SpousesWorkingStatus *string `json:"spouses_working_status,omitempty"` // 配偶工作状态
 
 	IsThisPersonCoveredByHealthInsurance *bool `json:"is_this_person_covered_by_health_insurance,omitempty"` // 包含家属医疗保险
 
@@ -14079,10 +17820,10 @@ type DependentForUpdateBuilder struct {
 	dateOfBirth    string // 生日
 	dateOfBirthSet bool
 
-	nationalIds    []*NationalIdForUpdate //
+	nationalIds    []*NationalIdForUpdate // 证件号码
 	nationalIdsSet bool
 
-	spousesWorkingStatus    string // 配偶工作状态，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：dependent;- custom_api_name：spouses_working_status
+	spousesWorkingStatus    string // 配偶工作状态
 	spousesWorkingStatusSet bool
 
 	isThisPersonCoveredByHealthInsurance    bool // 包含家属医疗保险
@@ -14147,7 +17888,7 @@ func NewDependentForUpdateBuilder() *DependentForUpdateBuilder {
 
 // 关系
 //
-// 示例值：
+// 示例值：parent
 func (builder *DependentForUpdateBuilder) Relationship(relationship string) *DependentForUpdateBuilder {
 	builder.relationship = relationship
 	builder.relationshipSet = true
@@ -14156,7 +17897,7 @@ func (builder *DependentForUpdateBuilder) Relationship(relationship string) *Dep
 
 // 性别
 //
-// 示例值：
+// 示例值：male
 func (builder *DependentForUpdateBuilder) Gender(gender string) *DependentForUpdateBuilder {
 	builder.gender = gender
 	builder.genderSet = true
@@ -14165,13 +17906,15 @@ func (builder *DependentForUpdateBuilder) Gender(gender string) *DependentForUpd
 
 // 生日
 //
-// 示例值：
+// 示例值：2020-01-01
 func (builder *DependentForUpdateBuilder) DateOfBirth(dateOfBirth string) *DependentForUpdateBuilder {
 	builder.dateOfBirth = dateOfBirth
 	builder.dateOfBirthSet = true
 	return builder
 }
 
+// 证件号码
+//
 // 示例值：
 func (builder *DependentForUpdateBuilder) NationalIds(nationalIds []*NationalIdForUpdate) *DependentForUpdateBuilder {
 	builder.nationalIds = nationalIds
@@ -14179,9 +17922,9 @@ func (builder *DependentForUpdateBuilder) NationalIds(nationalIds []*NationalIdF
 	return builder
 }
 
-// 配偶工作状态，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：dependent;- custom_api_name：spouses_working_status
+// 配偶工作状态
 //
-// 示例值：
+// 示例值：working
 func (builder *DependentForUpdateBuilder) SpousesWorkingStatus(spousesWorkingStatus string) *DependentForUpdateBuilder {
 	builder.spousesWorkingStatus = spousesWorkingStatus
 	builder.spousesWorkingStatusSet = true
@@ -14190,7 +17933,7 @@ func (builder *DependentForUpdateBuilder) SpousesWorkingStatus(spousesWorkingSta
 
 // 包含家属医疗保险
 //
-// 示例值：
+// 示例值：true
 func (builder *DependentForUpdateBuilder) IsThisPersonCoveredByHealthInsurance(isThisPersonCoveredByHealthInsurance bool) *DependentForUpdateBuilder {
 	builder.isThisPersonCoveredByHealthInsurance = isThisPersonCoveredByHealthInsurance
 	builder.isThisPersonCoveredByHealthInsuranceSet = true
@@ -14199,7 +17942,7 @@ func (builder *DependentForUpdateBuilder) IsThisPersonCoveredByHealthInsurance(i
 
 // 允许家属抵扣税款
 //
-// 示例值：
+// 示例值：false
 func (builder *DependentForUpdateBuilder) IsThisPersonAllowedForTaxDeduction(isThisPersonAllowedForTaxDeduction bool) *DependentForUpdateBuilder {
 	builder.isThisPersonAllowedForTaxDeduction = isThisPersonAllowedForTaxDeduction
 	builder.isThisPersonAllowedForTaxDeductionSet = true
@@ -14208,7 +17951,7 @@ func (builder *DependentForUpdateBuilder) IsThisPersonAllowedForTaxDeduction(isT
 
 // 家庭成员姓名
 //
-// 示例值：
+// 示例值：王冰
 func (builder *DependentForUpdateBuilder) DependentName(dependentName string) *DependentForUpdateBuilder {
 	builder.dependentName = dependentName
 	builder.dependentNameSet = true
@@ -14217,7 +17960,7 @@ func (builder *DependentForUpdateBuilder) DependentName(dependentName string) *D
 
 // 工作单位
 //
-// 示例值：
+// 示例值：海淀区交警大队
 func (builder *DependentForUpdateBuilder) Employer(employer string) *DependentForUpdateBuilder {
 	builder.employer = employer
 	builder.employerSet = true
@@ -14226,7 +17969,7 @@ func (builder *DependentForUpdateBuilder) Employer(employer string) *DependentFo
 
 // 岗位
 //
-// 示例值：
+// 示例值：保安
 func (builder *DependentForUpdateBuilder) Job(job string) *DependentForUpdateBuilder {
 	builder.job = job
 	builder.jobSet = true
@@ -15300,39 +19043,39 @@ func (builder *EducationBuilder) Build() *Education {
 type EducationInfo struct {
 	SchoolName *string `json:"school_name,omitempty"` // 学校名称
 
-	Education *string `json:"education,omitempty"` // 学历，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：education;- custom_api_name：level_of_education
+	Education *string `json:"education,omitempty"` // 学历
 
-	StartTime *string `json:"start_time,omitempty"` // 开始时间，格式："YYYY-MM-DD"
+	StartTime *string `json:"start_time,omitempty"` // 开始时间
 
-	EndTime *string `json:"end_time,omitempty"` // 结束时间，格式："YYYY-MM-DD"
+	EndTime *string `json:"end_time,omitempty"` // 结束时间
 
 	FieldOfStudy *string `json:"field_of_study,omitempty"` // 专业
 
-	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` //
+	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 
-	Degree *string `json:"degree,omitempty"` // 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：education;- custom_api_name：degree
+	Degree *string `json:"degree,omitempty"` // 学位
 }
 
 type EducationInfoBuilder struct {
 	schoolName    string // 学校名称
 	schoolNameSet bool
 
-	education    string // 学历，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：education;- custom_api_name：level_of_education
+	education    string // 学历
 	educationSet bool
 
-	startTime    string // 开始时间，格式："YYYY-MM-DD"
+	startTime    string // 开始时间
 	startTimeSet bool
 
-	endTime    string // 结束时间，格式："YYYY-MM-DD"
+	endTime    string // 结束时间
 	endTimeSet bool
 
 	fieldOfStudy    string // 专业
 	fieldOfStudySet bool
 
-	customFields    []*ObjectFieldData //
+	customFields    []*ObjectFieldData // 自定义字段
 	customFieldsSet bool
 
-	degree    string // 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：education;- custom_api_name：degree
+	degree    string // 学位
 	degreeSet bool
 }
 
@@ -15350,7 +19093,7 @@ func (builder *EducationInfoBuilder) SchoolName(schoolName string) *EducationInf
 	return builder
 }
 
-// 学历，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：education;- custom_api_name：level_of_education
+// 学历
 //
 // 示例值：phd
 func (builder *EducationInfoBuilder) Education(education string) *EducationInfoBuilder {
@@ -15359,7 +19102,7 @@ func (builder *EducationInfoBuilder) Education(education string) *EducationInfoB
 	return builder
 }
 
-// 开始时间，格式："YYYY-MM-DD"
+// 开始时间
 //
 // 示例值：2017-04-01
 func (builder *EducationInfoBuilder) StartTime(startTime string) *EducationInfoBuilder {
@@ -15368,7 +19111,7 @@ func (builder *EducationInfoBuilder) StartTime(startTime string) *EducationInfoB
 	return builder
 }
 
-// 结束时间，格式："YYYY-MM-DD"
+// 结束时间
 //
 // 示例值：2018-04-01
 func (builder *EducationInfoBuilder) EndTime(endTime string) *EducationInfoBuilder {
@@ -15386,6 +19129,8 @@ func (builder *EducationInfoBuilder) FieldOfStudy(fieldOfStudy string) *Educatio
 	return builder
 }
 
+// 自定义字段
+//
 // 示例值：
 func (builder *EducationInfoBuilder) CustomFields(customFields []*ObjectFieldData) *EducationInfoBuilder {
 	builder.customFields = customFields
@@ -15393,7 +19138,7 @@ func (builder *EducationInfoBuilder) CustomFields(customFields []*ObjectFieldDat
 	return builder
 }
 
-// 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：education;- custom_api_name：degree
+// 学位
 //
 // 示例值：
 func (builder *EducationInfoBuilder) Degree(degree string) *EducationInfoBuilder {
@@ -15435,41 +19180,41 @@ func (builder *EducationInfoBuilder) Build() *EducationInfo {
 }
 
 type EducationInfoForUpdate struct {
-	SchoolName *string `json:"school_name,omitempty"` //
+	SchoolName *string `json:"school_name,omitempty"` // 学校名称
 
-	Education *string `json:"education,omitempty"` // 学历，枚举值可通过文档[枚举常量介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/feishu-people-enum-constant)学历（level_of_education）枚举定义获得
+	Education *string `json:"education,omitempty"` // 学历
 
-	StartTime *string `json:"start_time,omitempty"` //
+	StartTime *string `json:"start_time,omitempty"` // 开始时间
 
-	EndTime *string `json:"end_time,omitempty"` //
+	EndTime *string `json:"end_time,omitempty"` // 结束时间
 
-	FieldOfStudy *string `json:"field_of_study,omitempty"` //
+	FieldOfStudy *string `json:"field_of_study,omitempty"` // 专业
 
 	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 
-	Degree *string `json:"degree,omitempty"` // 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：education;- custom_api_name：degree
+	Degree *string `json:"degree,omitempty"` // 学位
 }
 
 type EducationInfoForUpdateBuilder struct {
-	schoolName    string //
+	schoolName    string // 学校名称
 	schoolNameSet bool
 
-	education    string // 学历，枚举值可通过文档[枚举常量介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/feishu-people-enum-constant)学历（level_of_education）枚举定义获得
+	education    string // 学历
 	educationSet bool
 
-	startTime    string //
+	startTime    string // 开始时间
 	startTimeSet bool
 
-	endTime    string //
+	endTime    string // 结束时间
 	endTimeSet bool
 
-	fieldOfStudy    string //
+	fieldOfStudy    string // 专业
 	fieldOfStudySet bool
 
 	customFields    []*ObjectFieldData // 自定义字段
 	customFieldsSet bool
 
-	degree    string // 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：education;- custom_api_name：degree
+	degree    string // 学位
 	degreeSet bool
 }
 
@@ -15478,37 +19223,45 @@ func NewEducationInfoForUpdateBuilder() *EducationInfoForUpdateBuilder {
 	return builder
 }
 
-// 示例值：
+// 学校名称
+//
+// 示例值：长安大学
 func (builder *EducationInfoForUpdateBuilder) SchoolName(schoolName string) *EducationInfoForUpdateBuilder {
 	builder.schoolName = schoolName
 	builder.schoolNameSet = true
 	return builder
 }
 
-// 学历，枚举值可通过文档[枚举常量介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/feishu-people-enum-constant)学历（level_of_education）枚举定义获得
+// 学历
 //
-// 示例值：
+// 示例值：phd
 func (builder *EducationInfoForUpdateBuilder) Education(education string) *EducationInfoForUpdateBuilder {
 	builder.education = education
 	builder.educationSet = true
 	return builder
 }
 
-// 示例值：
+// 开始时间
+//
+// 示例值：2017-04-01
 func (builder *EducationInfoForUpdateBuilder) StartTime(startTime string) *EducationInfoForUpdateBuilder {
 	builder.startTime = startTime
 	builder.startTimeSet = true
 	return builder
 }
 
-// 示例值：
+// 结束时间
+//
+// 示例值：2018-04-01
 func (builder *EducationInfoForUpdateBuilder) EndTime(endTime string) *EducationInfoForUpdateBuilder {
 	builder.endTime = endTime
 	builder.endTimeSet = true
 	return builder
 }
 
-// 示例值：
+// 专业
+//
+// 示例值：医学影像技术
 func (builder *EducationInfoForUpdateBuilder) FieldOfStudy(fieldOfStudy string) *EducationInfoForUpdateBuilder {
 	builder.fieldOfStudy = fieldOfStudy
 	builder.fieldOfStudySet = true
@@ -15524,7 +19277,7 @@ func (builder *EducationInfoForUpdateBuilder) CustomFields(customFields []*Objec
 	return builder
 }
 
-// 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：education;- custom_api_name：degree
+// 学位
 //
 // 示例值：
 func (builder *EducationInfoForUpdateBuilder) Degree(degree string) *EducationInfoForUpdateBuilder {
@@ -15651,26 +19404,26 @@ func (builder *EmailBuilder) Build() *Email {
 }
 
 type EmailForUpdate struct {
-	Email *string `json:"email,omitempty"` //
+	Email *string `json:"email,omitempty"` // 邮箱地址
 
-	IsPrimary *bool `json:"is_primary,omitempty"` // 是否为主要邮箱，若有多个邮箱，只能有一个邮箱的「is_primary」为true
+	IsPrimary *bool `json:"is_primary,omitempty"` // 是否为主要邮箱,若有多个邮箱，只能有一个邮箱的「is_primary」为true
 
-	IsPublic *bool `json:"is_public,omitempty"` //
+	IsPublic *bool `json:"is_public,omitempty"` // 是否为公开邮箱
 
-	EmailUsage *string `json:"email_usage,omitempty"` // 邮箱用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：email;- custom_api_name：email_usage
+	EmailUsage *string `json:"email_usage,omitempty"` // 邮箱用途，枚举值可通过文档【飞书人事枚举常量】邮箱用途（email_usage）枚举定义获得
 }
 
 type EmailForUpdateBuilder struct {
-	email    string //
+	email    string // 邮箱地址
 	emailSet bool
 
-	isPrimary    bool // 是否为主要邮箱，若有多个邮箱，只能有一个邮箱的「is_primary」为true
+	isPrimary    bool // 是否为主要邮箱,若有多个邮箱，只能有一个邮箱的「is_primary」为true
 	isPrimarySet bool
 
-	isPublic    bool //
+	isPublic    bool // 是否为公开邮箱
 	isPublicSet bool
 
-	emailUsage    string // 邮箱用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：email;- custom_api_name：email_usage
+	emailUsage    string // 邮箱用途，枚举值可通过文档【飞书人事枚举常量】邮箱用途（email_usage）枚举定义获得
 	emailUsageSet bool
 }
 
@@ -15679,32 +19432,36 @@ func NewEmailForUpdateBuilder() *EmailForUpdateBuilder {
 	return builder
 }
 
-// 示例值：
+// 邮箱地址
+//
+// 示例值：1234567@bytedance.com
 func (builder *EmailForUpdateBuilder) Email(email string) *EmailForUpdateBuilder {
 	builder.email = email
 	builder.emailSet = true
 	return builder
 }
 
-// 是否为主要邮箱，若有多个邮箱，只能有一个邮箱的「is_primary」为true
+// 是否为主要邮箱,若有多个邮箱，只能有一个邮箱的「is_primary」为true
 //
-// 示例值：
+// 示例值：true
 func (builder *EmailForUpdateBuilder) IsPrimary(isPrimary bool) *EmailForUpdateBuilder {
 	builder.isPrimary = isPrimary
 	builder.isPrimarySet = true
 	return builder
 }
 
-// 示例值：
+// 是否为公开邮箱
+//
+// 示例值：true
 func (builder *EmailForUpdateBuilder) IsPublic(isPublic bool) *EmailForUpdateBuilder {
 	builder.isPublic = isPublic
 	builder.isPublicSet = true
 	return builder
 }
 
-// 邮箱用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：email;- custom_api_name：email_usage
+// 邮箱用途，枚举值可通过文档【飞书人事枚举常量】邮箱用途（email_usage）枚举定义获得
 //
-// 示例值：
+// 示例值：work
 func (builder *EmailForUpdateBuilder) EmailUsage(emailUsage string) *EmailForUpdateBuilder {
 	builder.emailUsage = emailUsage
 	builder.emailUsageSet = true
@@ -15920,29 +19677,29 @@ func (builder *EmergencyContactBuilder) Build() *EmergencyContact {
 }
 
 type EmergencyContactForUpdate struct {
-	LegalName *string `json:"legal_name,omitempty"` //
+	LegalName *string `json:"legal_name,omitempty"` // 紧急联系人姓名
 
-	Relationship *string `json:"relationship,omitempty"` // 紧急联系人与本人亲属关系，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：emergency_contact;- custom_api_name：relationship
+	Relationship *string `json:"relationship,omitempty"` // 紧急联系人与本人亲属关系，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "emergency_contact" - custom_api_name = "relationship"
 
-	Phones []*PhoneForUpdate `json:"phones,omitempty"` //
+	Phones []*PhoneForUpdate `json:"phones,omitempty"` // 电话
 
 	Address *AddressForUpdate `json:"address,omitempty"` // 地址
 
 	Email *EmailForUpdate `json:"email,omitempty"` // 邮箱
 
-	IsPrimary *bool `json:"is_primary,omitempty"` // 主要联系人，若有多个联系人，只能有一个联系人的「is_primary」为true
+	IsPrimary *bool `json:"is_primary,omitempty"` // 主要联系人,若有多个联系人，只能有一个联系人的「is_primary」为true
 
 	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 }
 
 type EmergencyContactForUpdateBuilder struct {
-	legalName    string //
+	legalName    string // 紧急联系人姓名
 	legalNameSet bool
 
-	relationship    string // 紧急联系人与本人亲属关系，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：emergency_contact;- custom_api_name：relationship
+	relationship    string // 紧急联系人与本人亲属关系，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "emergency_contact" - custom_api_name = "relationship"
 	relationshipSet bool
 
-	phones    []*PhoneForUpdate //
+	phones    []*PhoneForUpdate // 电话
 	phonesSet bool
 
 	address    *AddressForUpdate // 地址
@@ -15951,7 +19708,7 @@ type EmergencyContactForUpdateBuilder struct {
 	email    *EmailForUpdate // 邮箱
 	emailSet bool
 
-	isPrimary    bool // 主要联系人，若有多个联系人，只能有一个联系人的「is_primary」为true
+	isPrimary    bool // 主要联系人,若有多个联系人，只能有一个联系人的「is_primary」为true
 	isPrimarySet bool
 
 	customFields    []*ObjectFieldData // 自定义字段
@@ -15963,22 +19720,26 @@ func NewEmergencyContactForUpdateBuilder() *EmergencyContactForUpdateBuilder {
 	return builder
 }
 
-// 示例值：
+// 紧急联系人姓名
+//
+// 示例值：王冰
 func (builder *EmergencyContactForUpdateBuilder) LegalName(legalName string) *EmergencyContactForUpdateBuilder {
 	builder.legalName = legalName
 	builder.legalNameSet = true
 	return builder
 }
 
-// 紧急联系人与本人亲属关系，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：emergency_contact;- custom_api_name：relationship
+// 紧急联系人与本人亲属关系，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "emergency_contact" - custom_api_name = "relationship"
 //
-// 示例值：parent
+// 示例值：x
 func (builder *EmergencyContactForUpdateBuilder) Relationship(relationship string) *EmergencyContactForUpdateBuilder {
 	builder.relationship = relationship
 	builder.relationshipSet = true
 	return builder
 }
 
+// 电话
+//
 // 示例值：
 func (builder *EmergencyContactForUpdateBuilder) Phones(phones []*PhoneForUpdate) *EmergencyContactForUpdateBuilder {
 	builder.phones = phones
@@ -16004,9 +19765,9 @@ func (builder *EmergencyContactForUpdateBuilder) Email(email *EmailForUpdate) *E
 	return builder
 }
 
-// 主要联系人，若有多个联系人，只能有一个联系人的「is_primary」为true
+// 主要联系人,若有多个联系人，只能有一个联系人的「is_primary」为true
 //
-// 示例值：
+// 示例值：true
 func (builder *EmergencyContactForUpdateBuilder) IsPrimary(isPrimary bool) *EmergencyContactForUpdateBuilder {
 	builder.isPrimary = isPrimary
 	builder.isPrimarySet = true
@@ -16437,6 +20198,10 @@ type Employee struct {
 	IsDottedLeader *bool `json:"is_dotted_leader,omitempty"` // 是否虚线上级
 
 	CompanyTalentPoolIds []string `json:"company_talent_pool_ids,omitempty"` // 公司人才池
+
+	WhetherReturnee *bool `json:"whether_returnee,omitempty"` // 是否回流
+
+	WhetherToPaySocialSecurityElsewhere *bool `json:"whether_to_pay_social_security_elsewhere,omitempty"` // 是否异地缴纳社保
 }
 
 type EmployeeBuilder struct {
@@ -16682,6 +20447,12 @@ type EmployeeBuilder struct {
 
 	companyTalentPoolIds    []string // 公司人才池
 	companyTalentPoolIdsSet bool
+
+	whetherReturnee    bool // 是否回流
+	whetherReturneeSet bool
+
+	whetherToPaySocialSecurityElsewhere    bool // 是否异地缴纳社保
+	whetherToPaySocialSecurityElsewhereSet bool
 }
 
 func NewEmployeeBuilder() *EmployeeBuilder {
@@ -17418,6 +21189,24 @@ func (builder *EmployeeBuilder) CompanyTalentPoolIds(companyTalentPoolIds []stri
 	return builder
 }
 
+// 是否回流
+//
+// 示例值：true
+func (builder *EmployeeBuilder) WhetherReturnee(whetherReturnee bool) *EmployeeBuilder {
+	builder.whetherReturnee = whetherReturnee
+	builder.whetherReturneeSet = true
+	return builder
+}
+
+// 是否异地缴纳社保
+//
+// 示例值：true
+func (builder *EmployeeBuilder) WhetherToPaySocialSecurityElsewhere(whetherToPaySocialSecurityElsewhere bool) *EmployeeBuilder {
+	builder.whetherToPaySocialSecurityElsewhere = whetherToPaySocialSecurityElsewhere
+	builder.whetherToPaySocialSecurityElsewhereSet = true
+	return builder
+}
+
 func (builder *EmployeeBuilder) Build() *Employee {
 	req := &Employee{}
 	if builder.employmentIdSet {
@@ -17715,6 +21504,14 @@ func (builder *EmployeeBuilder) Build() *Employee {
 	}
 	if builder.companyTalentPoolIdsSet {
 		req.CompanyTalentPoolIds = builder.companyTalentPoolIds
+	}
+	if builder.whetherReturneeSet {
+		req.WhetherReturnee = &builder.whetherReturnee
+
+	}
+	if builder.whetherToPaySocialSecurityElsewhereSet {
+		req.WhetherToPaySocialSecurityElsewhere = &builder.whetherToPaySocialSecurityElsewhere
+
 	}
 	return req
 }
@@ -18438,6 +22235,12 @@ type EmployeeBt struct {
 	LandingPlan *LandingPlan `json:"landing_plan,omitempty"` // 新人Landing计划
 
 	AllPositionIds []string `json:"all_position_ids,omitempty"` // 全部任职岗位
+
+	WhetherToPaySocialSecurityElsewhere *bool `json:"whether_to_pay_social_security_elsewhere,omitempty"` // 是否异地缴纳社保
+
+	DottedLineManagerIdList []string `json:"dotted_line_manager_id_list,omitempty"` // 虚线上级的雇佣 ID列表 - 类型与 user_id_type 一致 - 可通过[批量查询员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/batch_get) 或 [搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取详细信息
+
+	DottedLineManagers []*BasicEmployee `json:"dotted_line_managers,omitempty"` // 虚线上级的雇佣信息列表
 }
 
 type EmployeeBtBuilder struct {
@@ -18671,6 +22474,15 @@ type EmployeeBtBuilder struct {
 
 	allPositionIds    []string // 全部任职岗位
 	allPositionIdsSet bool
+
+	whetherToPaySocialSecurityElsewhere    bool // 是否异地缴纳社保
+	whetherToPaySocialSecurityElsewhereSet bool
+
+	dottedLineManagerIdList    []string // 虚线上级的雇佣 ID列表 - 类型与 user_id_type 一致 - 可通过[批量查询员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/batch_get) 或 [搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取详细信息
+	dottedLineManagerIdListSet bool
+
+	dottedLineManagers    []*BasicEmployee // 虚线上级的雇佣信息列表
+	dottedLineManagersSet bool
 }
 
 func NewEmployeeBtBuilder() *EmployeeBtBuilder {
@@ -19371,6 +23183,33 @@ func (builder *EmployeeBtBuilder) AllPositionIds(allPositionIds []string) *Emplo
 	return builder
 }
 
+// 是否异地缴纳社保
+//
+// 示例值：true
+func (builder *EmployeeBtBuilder) WhetherToPaySocialSecurityElsewhere(whetherToPaySocialSecurityElsewhere bool) *EmployeeBtBuilder {
+	builder.whetherToPaySocialSecurityElsewhere = whetherToPaySocialSecurityElsewhere
+	builder.whetherToPaySocialSecurityElsewhereSet = true
+	return builder
+}
+
+// 虚线上级的雇佣 ID列表 - 类型与 user_id_type 一致 - 可通过[批量查询员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/batch_get) 或 [搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取详细信息
+//
+// 示例值：
+func (builder *EmployeeBtBuilder) DottedLineManagerIdList(dottedLineManagerIdList []string) *EmployeeBtBuilder {
+	builder.dottedLineManagerIdList = dottedLineManagerIdList
+	builder.dottedLineManagerIdListSet = true
+	return builder
+}
+
+// 虚线上级的雇佣信息列表
+//
+// 示例值：
+func (builder *EmployeeBtBuilder) DottedLineManagers(dottedLineManagers []*BasicEmployee) *EmployeeBtBuilder {
+	builder.dottedLineManagers = dottedLineManagers
+	builder.dottedLineManagersSet = true
+	return builder
+}
+
 func (builder *EmployeeBtBuilder) Build() *EmployeeBt {
 	req := &EmployeeBt{}
 	if builder.employmentIdSet {
@@ -19653,6 +23492,16 @@ func (builder *EmployeeBtBuilder) Build() *EmployeeBt {
 	}
 	if builder.allPositionIdsSet {
 		req.AllPositionIds = builder.allPositionIds
+	}
+	if builder.whetherToPaySocialSecurityElsewhereSet {
+		req.WhetherToPaySocialSecurityElsewhere = &builder.whetherToPaySocialSecurityElsewhere
+
+	}
+	if builder.dottedLineManagerIdListSet {
+		req.DottedLineManagerIdList = builder.dottedLineManagerIdList
+	}
+	if builder.dottedLineManagersSet {
+		req.DottedLineManagers = builder.dottedLineManagers
 	}
 	return req
 }
@@ -20877,6 +24726,211 @@ func (builder *EmployeeRelationAuthBuilder) Build() *EmployeeRelationAuth {
 	if builder.relatedEntityActionSet {
 		req.RelatedEntityAction = &builder.relatedEntityAction
 
+	}
+	return req
+}
+
+type EmployeeSubtype struct {
+	WkId *string `json:"wk_id,omitempty"` // 人员子类型 ID
+
+	Names []*I18n `json:"names,omitempty"` // 多语言名称
+
+	Active *bool `json:"active,omitempty"` // 启用状态
+
+	Code *string `json:"code,omitempty"` // 编码
+
+	ApplicationScope *string `json:"application_scope,omitempty"` // 适用范围
+
+	ViewOrder *string `json:"view_order,omitempty"` // 排序
+
+	EmployeeType *string `json:"employee_type,omitempty"` // 所属人员类型 ID
+
+	CountryRegions []string `json:"country_regions,omitempty"` // 工作国家/地区 ID 列表
+}
+
+type EmployeeSubtypeBuilder struct {
+	wkId    string // 人员子类型 ID
+	wkIdSet bool
+
+	names    []*I18n // 多语言名称
+	namesSet bool
+
+	active    bool // 启用状态
+	activeSet bool
+
+	code    string // 编码
+	codeSet bool
+
+	applicationScope    string // 适用范围
+	applicationScopeSet bool
+
+	viewOrder    string // 排序
+	viewOrderSet bool
+
+	employeeType    string // 所属人员类型 ID
+	employeeTypeSet bool
+
+	countryRegions    []string // 工作国家/地区 ID 列表
+	countryRegionsSet bool
+}
+
+func NewEmployeeSubtypeBuilder() *EmployeeSubtypeBuilder {
+	builder := &EmployeeSubtypeBuilder{}
+	return builder
+}
+
+// 人员子类型 ID
+//
+// 示例值：wk_id_xxx
+func (builder *EmployeeSubtypeBuilder) WkId(wkId string) *EmployeeSubtypeBuilder {
+	builder.wkId = wkId
+	builder.wkIdSet = true
+	return builder
+}
+
+// 多语言名称
+//
+// 示例值：
+func (builder *EmployeeSubtypeBuilder) Names(names []*I18n) *EmployeeSubtypeBuilder {
+	builder.names = names
+	builder.namesSet = true
+	return builder
+}
+
+// 启用状态
+//
+// 示例值：true
+func (builder *EmployeeSubtypeBuilder) Active(active bool) *EmployeeSubtypeBuilder {
+	builder.active = active
+	builder.activeSet = true
+	return builder
+}
+
+// 编码
+//
+// 示例值：example
+func (builder *EmployeeSubtypeBuilder) Code(code string) *EmployeeSubtypeBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// 适用范围
+//
+// 示例值：example
+func (builder *EmployeeSubtypeBuilder) ApplicationScope(applicationScope string) *EmployeeSubtypeBuilder {
+	builder.applicationScope = applicationScope
+	builder.applicationScopeSet = true
+	return builder
+}
+
+// 排序
+//
+// 示例值：1
+func (builder *EmployeeSubtypeBuilder) ViewOrder(viewOrder string) *EmployeeSubtypeBuilder {
+	builder.viewOrder = viewOrder
+	builder.viewOrderSet = true
+	return builder
+}
+
+// 所属人员类型 ID
+//
+// 示例值：example
+func (builder *EmployeeSubtypeBuilder) EmployeeType(employeeType string) *EmployeeSubtypeBuilder {
+	builder.employeeType = employeeType
+	builder.employeeTypeSet = true
+	return builder
+}
+
+// 工作国家/地区 ID 列表
+//
+// 示例值：
+func (builder *EmployeeSubtypeBuilder) CountryRegions(countryRegions []string) *EmployeeSubtypeBuilder {
+	builder.countryRegions = countryRegions
+	builder.countryRegionsSet = true
+	return builder
+}
+
+func (builder *EmployeeSubtypeBuilder) Build() *EmployeeSubtype {
+	req := &EmployeeSubtype{}
+	if builder.wkIdSet {
+		req.WkId = &builder.wkId
+
+	}
+	if builder.namesSet {
+		req.Names = builder.names
+	}
+	if builder.activeSet {
+		req.Active = &builder.active
+
+	}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.applicationScopeSet {
+		req.ApplicationScope = &builder.applicationScope
+
+	}
+	if builder.viewOrderSet {
+		req.ViewOrder = &builder.viewOrder
+
+	}
+	if builder.employeeTypeSet {
+		req.EmployeeType = &builder.employeeType
+
+	}
+	if builder.countryRegionsSet {
+		req.CountryRegions = builder.countryRegions
+	}
+	return req
+}
+
+type EmployeeTaxInfoMys struct {
+	EmploymentId *string `json:"employment_id,omitempty"` // employment_id
+
+	TaxInfoMys *TaxInfoMys `json:"tax_info_mys,omitempty"` // tax_info_mys
+}
+
+type EmployeeTaxInfoMysBuilder struct {
+	employmentId    string // employment_id
+	employmentIdSet bool
+
+	taxInfoMys    *TaxInfoMys // tax_info_mys
+	taxInfoMysSet bool
+}
+
+func NewEmployeeTaxInfoMysBuilder() *EmployeeTaxInfoMysBuilder {
+	builder := &EmployeeTaxInfoMysBuilder{}
+	return builder
+}
+
+// employment_id
+//
+// 示例值：employment_id_xxx
+func (builder *EmployeeTaxInfoMysBuilder) EmploymentId(employmentId string) *EmployeeTaxInfoMysBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// tax_info_mys
+//
+// 示例值：
+func (builder *EmployeeTaxInfoMysBuilder) TaxInfoMys(taxInfoMys *TaxInfoMys) *EmployeeTaxInfoMysBuilder {
+	builder.taxInfoMys = taxInfoMys
+	builder.taxInfoMysSet = true
+	return builder
+}
+
+func (builder *EmployeeTaxInfoMysBuilder) Build() *EmployeeTaxInfoMys {
+	req := &EmployeeTaxInfoMys{}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	if builder.taxInfoMysSet {
+		req.TaxInfoMys = builder.taxInfoMys
 	}
 	return req
 }
@@ -26842,7 +30896,7 @@ func NewFileBuilder() *FileBuilder {
 
 // 上传文件ID
 //
-// 示例值：6655aa1b2ec326f983b91f9d_f9974583040c4b05ae71f92f5df16bbc
+// 示例值：150018109586e8ea745e47ae8feb3722dbe1d03a181336393633393133303431393831343930373235150200
 func (builder *FileBuilder) Id(id string) *FileBuilder {
 	builder.id = id
 	builder.idSet = true
@@ -28183,6 +32237,226 @@ func (builder *I18nV2Builder) Build() *I18nV2 {
 	}
 	if builder.enUsSet {
 		req.EnUs = &builder.enUs
+
+	}
+	return req
+}
+
+type ImportLeaveRecordDetailForCrossTenantFailedItem struct {
+	ExternalId *string `json:"external_id,omitempty"` // 外部系统记录唯一标识。
+
+	ErrorCode *string `json:"error_code,omitempty"` // 导入失败错误码。
+
+	ErrorMessage *string `json:"error_message,omitempty"` // 导入失败错误信息。
+}
+
+type ImportLeaveRecordDetailForCrossTenantFailedItemBuilder struct {
+	externalId    string // 外部系统记录唯一标识。
+	externalIdSet bool
+
+	errorCode    string // 导入失败错误码。
+	errorCodeSet bool
+
+	errorMessage    string // 导入失败错误信息。
+	errorMessageSet bool
+}
+
+func NewImportLeaveRecordDetailForCrossTenantFailedItemBuilder() *ImportLeaveRecordDetailForCrossTenantFailedItemBuilder {
+	builder := &ImportLeaveRecordDetailForCrossTenantFailedItemBuilder{}
+	return builder
+}
+
+// 外部系统记录唯一标识。
+//
+// 示例值：EXT-20240101-001
+func (builder *ImportLeaveRecordDetailForCrossTenantFailedItemBuilder) ExternalId(externalId string) *ImportLeaveRecordDetailForCrossTenantFailedItemBuilder {
+	builder.externalId = externalId
+	builder.externalIdSet = true
+	return builder
+}
+
+// 导入失败错误码。
+//
+// 示例值：INVALID_LEAVE_TYPE
+func (builder *ImportLeaveRecordDetailForCrossTenantFailedItemBuilder) ErrorCode(errorCode string) *ImportLeaveRecordDetailForCrossTenantFailedItemBuilder {
+	builder.errorCode = errorCode
+	builder.errorCodeSet = true
+	return builder
+}
+
+// 导入失败错误信息。
+//
+// 示例值：leave type does not exist
+func (builder *ImportLeaveRecordDetailForCrossTenantFailedItemBuilder) ErrorMessage(errorMessage string) *ImportLeaveRecordDetailForCrossTenantFailedItemBuilder {
+	builder.errorMessage = errorMessage
+	builder.errorMessageSet = true
+	return builder
+}
+
+func (builder *ImportLeaveRecordDetailForCrossTenantFailedItemBuilder) Build() *ImportLeaveRecordDetailForCrossTenantFailedItem {
+	req := &ImportLeaveRecordDetailForCrossTenantFailedItem{}
+	if builder.externalIdSet {
+		req.ExternalId = &builder.externalId
+
+	}
+	if builder.errorCodeSet {
+		req.ErrorCode = &builder.errorCode
+
+	}
+	if builder.errorMessageSet {
+		req.ErrorMessage = &builder.errorMessage
+
+	}
+	return req
+}
+
+type ImportLeaveRecordDetailForCrossTenantResultData struct {
+	ImportedCount *int `json:"imported_count,omitempty"` // 成功导入的请假记录数量。
+
+	UpdatedCount *int `json:"updated_count,omitempty"` // 成功更新的请假记录数量。
+
+	FailedItems []*ImportLeaveRecordDetailForCrossTenantFailedItem `json:"failed_items,omitempty"` // 导入失败的记录明细列表。
+
+	ImportedRecords []*ImportLeaveRecordDetailForCrossTenantResultItem `json:"imported_records,omitempty"` // 成功导入或更新的记录结果列表。
+}
+
+type ImportLeaveRecordDetailForCrossTenantResultDataBuilder struct {
+	importedCount    int // 成功导入的请假记录数量。
+	importedCountSet bool
+
+	updatedCount    int // 成功更新的请假记录数量。
+	updatedCountSet bool
+
+	failedItems    []*ImportLeaveRecordDetailForCrossTenantFailedItem // 导入失败的记录明细列表。
+	failedItemsSet bool
+
+	importedRecords    []*ImportLeaveRecordDetailForCrossTenantResultItem // 成功导入或更新的记录结果列表。
+	importedRecordsSet bool
+}
+
+func NewImportLeaveRecordDetailForCrossTenantResultDataBuilder() *ImportLeaveRecordDetailForCrossTenantResultDataBuilder {
+	builder := &ImportLeaveRecordDetailForCrossTenantResultDataBuilder{}
+	return builder
+}
+
+// 成功导入的请假记录数量。
+//
+// 示例值：98
+func (builder *ImportLeaveRecordDetailForCrossTenantResultDataBuilder) ImportedCount(importedCount int) *ImportLeaveRecordDetailForCrossTenantResultDataBuilder {
+	builder.importedCount = importedCount
+	builder.importedCountSet = true
+	return builder
+}
+
+// 成功更新的请假记录数量。
+//
+// 示例值：2
+func (builder *ImportLeaveRecordDetailForCrossTenantResultDataBuilder) UpdatedCount(updatedCount int) *ImportLeaveRecordDetailForCrossTenantResultDataBuilder {
+	builder.updatedCount = updatedCount
+	builder.updatedCountSet = true
+	return builder
+}
+
+// 导入失败的记录明细列表。
+//
+// 示例值：[{"external_id":"EXT-20240101-001","error_code":"INVALID_LEAVE_TYPE","error_message":"leave type does not exist"}]
+func (builder *ImportLeaveRecordDetailForCrossTenantResultDataBuilder) FailedItems(failedItems []*ImportLeaveRecordDetailForCrossTenantFailedItem) *ImportLeaveRecordDetailForCrossTenantResultDataBuilder {
+	builder.failedItems = failedItems
+	builder.failedItemsSet = true
+	return builder
+}
+
+// 成功导入或更新的记录结果列表。
+//
+// 示例值：[{"external_id":"EXT-20240101-002","leave_record_id":"7345678901234567890","status":"imported"}]
+func (builder *ImportLeaveRecordDetailForCrossTenantResultDataBuilder) ImportedRecords(importedRecords []*ImportLeaveRecordDetailForCrossTenantResultItem) *ImportLeaveRecordDetailForCrossTenantResultDataBuilder {
+	builder.importedRecords = importedRecords
+	builder.importedRecordsSet = true
+	return builder
+}
+
+func (builder *ImportLeaveRecordDetailForCrossTenantResultDataBuilder) Build() *ImportLeaveRecordDetailForCrossTenantResultData {
+	req := &ImportLeaveRecordDetailForCrossTenantResultData{}
+	if builder.importedCountSet {
+		req.ImportedCount = &builder.importedCount
+
+	}
+	if builder.updatedCountSet {
+		req.UpdatedCount = &builder.updatedCount
+
+	}
+	if builder.failedItemsSet {
+		req.FailedItems = builder.failedItems
+	}
+	if builder.importedRecordsSet {
+		req.ImportedRecords = builder.importedRecords
+	}
+	return req
+}
+
+type ImportLeaveRecordDetailForCrossTenantResultItem struct {
+	ExternalId *string `json:"external_id,omitempty"` // 外部系统记录唯一标识。
+
+	LeaveRecordId *string `json:"leave_record_id,omitempty"` // 导入后生成或更新的请假记录 ID。
+
+	Status *string `json:"status,omitempty"` // 导入结果状态。
+}
+
+type ImportLeaveRecordDetailForCrossTenantResultItemBuilder struct {
+	externalId    string // 外部系统记录唯一标识。
+	externalIdSet bool
+
+	leaveRecordId    string // 导入后生成或更新的请假记录 ID。
+	leaveRecordIdSet bool
+
+	status    string // 导入结果状态。
+	statusSet bool
+}
+
+func NewImportLeaveRecordDetailForCrossTenantResultItemBuilder() *ImportLeaveRecordDetailForCrossTenantResultItemBuilder {
+	builder := &ImportLeaveRecordDetailForCrossTenantResultItemBuilder{}
+	return builder
+}
+
+// 外部系统记录唯一标识。
+//
+// 示例值：EXT-20240101-002
+func (builder *ImportLeaveRecordDetailForCrossTenantResultItemBuilder) ExternalId(externalId string) *ImportLeaveRecordDetailForCrossTenantResultItemBuilder {
+	builder.externalId = externalId
+	builder.externalIdSet = true
+	return builder
+}
+
+// 导入后生成或更新的请假记录 ID。
+//
+// 示例值：7345678901234567890
+func (builder *ImportLeaveRecordDetailForCrossTenantResultItemBuilder) LeaveRecordId(leaveRecordId string) *ImportLeaveRecordDetailForCrossTenantResultItemBuilder {
+	builder.leaveRecordId = leaveRecordId
+	builder.leaveRecordIdSet = true
+	return builder
+}
+
+// 导入结果状态。
+//
+// 示例值：imported
+func (builder *ImportLeaveRecordDetailForCrossTenantResultItemBuilder) Status(status string) *ImportLeaveRecordDetailForCrossTenantResultItemBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+func (builder *ImportLeaveRecordDetailForCrossTenantResultItemBuilder) Build() *ImportLeaveRecordDetailForCrossTenantResultItem {
+	req := &ImportLeaveRecordDetailForCrossTenantResultItem{}
+	if builder.externalIdSet {
+		req.ExternalId = &builder.externalId
+
+	}
+	if builder.leaveRecordIdSet {
+		req.LeaveRecordId = &builder.leaveRecordId
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
 
 	}
 	return req
@@ -30398,19 +34672,19 @@ func (builder *JobDataBuilder) Build() *JobData {
 type JobDataCostCenter struct {
 	CostCenterId *string `json:"cost_center_id,omitempty"` // 成本中心 ID，可以通过【查询单个成本中心信息】接口获取对应的成本中心信息
 
-	Rate *int `json:"rate,omitempty"` // 分摊比例（%），大于0小于等于100的正整数
+	Rate *int `json:"rate,omitempty"` // 分摊比例(整数)
 
-	NewRate *float64 `json:"new_rate,omitempty"` // 分摊比例（%）
+	NewRate *float64 `json:"new_rate,omitempty"` // 分摊比例
 }
 
 type JobDataCostCenterBuilder struct {
 	costCenterId    string // 成本中心 ID，可以通过【查询单个成本中心信息】接口获取对应的成本中心信息
 	costCenterIdSet bool
 
-	rate    int // 分摊比例（%），大于0小于等于100的正整数
+	rate    int // 分摊比例(整数)
 	rateSet bool
 
-	newRate    float64 // 分摊比例（%）
+	newRate    float64 // 分摊比例
 	newRateSet bool
 }
 
@@ -30428,7 +34702,7 @@ func (builder *JobDataCostCenterBuilder) CostCenterId(costCenterId string) *JobD
 	return builder
 }
 
-// 分摊比例（%），大于0小于等于100的正整数
+// 分摊比例(整数)
 //
 // 示例值：100
 func (builder *JobDataCostCenterBuilder) Rate(rate int) *JobDataCostCenterBuilder {
@@ -30437,7 +34711,7 @@ func (builder *JobDataCostCenterBuilder) Rate(rate int) *JobDataCostCenterBuilde
 	return builder
 }
 
-// 分摊比例（%）
+// 分摊比例
 //
 // 示例值：50.2
 func (builder *JobDataCostCenterBuilder) NewRate(newRate float64) *JobDataCostCenterBuilder {
@@ -32432,6 +36706,542 @@ func (builder *LeaveAccrualRecordBuilder) Build() *LeaveAccrualRecord {
 	return req
 }
 
+type LeaveAccrualRecordForAi struct {
+	Id *string `json:"id,omitempty"` // 授予记录ID
+
+	UserInfo *LeavePerson `json:"user_info,omitempty"` // 授予对象的信息
+
+	DepartmentName *LeaveI18nName `json:"department_name,omitempty"` // 用户部门信息
+
+	LeaveTypeId *string `json:"leave_type_id,omitempty"` // 假期类型ID
+
+	LeaveTypeName *LeaveI18nName `json:"leave_type_name,omitempty"` // 假期类型名称
+
+	EffectiveDate *string `json:"effective_date,omitempty"` // 生效日期
+
+	ExpiryDate *string `json:"expiry_date,omitempty"` // 失效日期
+
+	AccrualDate *string `json:"accrual_date,omitempty"` // 发放日期
+
+	AccrualSource *int `json:"accrual_source,omitempty"` // 授予来源
+
+	Creator *LeavePerson `json:"creator,omitempty"` // 创建人
+
+	CreateTime *int `json:"create_time,omitempty"` // 创建时间
+
+	Updater *LeavePerson `json:"updater,omitempty"` // 更新人
+
+	UpdateTime *int `json:"update_time,omitempty"` // 更新时间
+
+	AccrualReason *LeaveI18nName `json:"accrual_reason,omitempty"` // 授予原因
+
+	CompanyName *LeaveI18nName `json:"company_name,omitempty"` // 用户公司信息
+
+	AccrualStatus *int `json:"accrual_status,omitempty"` // 授予状态
+
+	UsedNum *LeaveAccrualRecordNum `json:"used_num,omitempty"` // 使用数量
+
+	SurplusNum *LeaveAccrualRecordNum `json:"surplus_num,omitempty"` // 剩余数量
+
+	SectionType *int `json:"section_type,omitempty"` // 是否参与折算
+
+	PeriodStartDate *string `json:"period_start_date,omitempty"` // 周期开始日期
+
+	PeriodEndDate *string `json:"period_end_date,omitempty"` // 周期结束日期
+
+	DynamicReleaseNum *LeaveAccrualRecordNum `json:"dynamic_release_num,omitempty"` // 已发放数量
+
+	SourceAccrualNum *LeaveAccrualRecordNum `json:"source_accrual_num,omitempty"` // 总发放数量
+
+	WorkLocation *LeaveI18nName `json:"work_location,omitempty"` // 工作地点
+
+	EmployeeType *LeaveI18nName `json:"employee_type,omitempty"` // 人员类型
+
+	EmploymentStatus *LeaveI18nName `json:"employment_status,omitempty"` // 雇佣状态
+
+	EmployeeNumber *string `json:"employee_number,omitempty"` // 工号
+}
+
+type LeaveAccrualRecordForAiBuilder struct {
+	id    string // 授予记录ID
+	idSet bool
+
+	userInfo    *LeavePerson // 授予对象的信息
+	userInfoSet bool
+
+	departmentName    *LeaveI18nName // 用户部门信息
+	departmentNameSet bool
+
+	leaveTypeId    string // 假期类型ID
+	leaveTypeIdSet bool
+
+	leaveTypeName    *LeaveI18nName // 假期类型名称
+	leaveTypeNameSet bool
+
+	effectiveDate    string // 生效日期
+	effectiveDateSet bool
+
+	expiryDate    string // 失效日期
+	expiryDateSet bool
+
+	accrualDate    string // 发放日期
+	accrualDateSet bool
+
+	accrualSource    int // 授予来源
+	accrualSourceSet bool
+
+	creator    *LeavePerson // 创建人
+	creatorSet bool
+
+	createTime    int // 创建时间
+	createTimeSet bool
+
+	updater    *LeavePerson // 更新人
+	updaterSet bool
+
+	updateTime    int // 更新时间
+	updateTimeSet bool
+
+	accrualReason    *LeaveI18nName // 授予原因
+	accrualReasonSet bool
+
+	companyName    *LeaveI18nName // 用户公司信息
+	companyNameSet bool
+
+	accrualStatus    int // 授予状态
+	accrualStatusSet bool
+
+	usedNum    *LeaveAccrualRecordNum // 使用数量
+	usedNumSet bool
+
+	surplusNum    *LeaveAccrualRecordNum // 剩余数量
+	surplusNumSet bool
+
+	sectionType    int // 是否参与折算
+	sectionTypeSet bool
+
+	periodStartDate    string // 周期开始日期
+	periodStartDateSet bool
+
+	periodEndDate    string // 周期结束日期
+	periodEndDateSet bool
+
+	dynamicReleaseNum    *LeaveAccrualRecordNum // 已发放数量
+	dynamicReleaseNumSet bool
+
+	sourceAccrualNum    *LeaveAccrualRecordNum // 总发放数量
+	sourceAccrualNumSet bool
+
+	workLocation    *LeaveI18nName // 工作地点
+	workLocationSet bool
+
+	employeeType    *LeaveI18nName // 人员类型
+	employeeTypeSet bool
+
+	employmentStatus    *LeaveI18nName // 雇佣状态
+	employmentStatusSet bool
+
+	employeeNumber    string // 工号
+	employeeNumberSet bool
+}
+
+func NewLeaveAccrualRecordForAiBuilder() *LeaveAccrualRecordForAiBuilder {
+	builder := &LeaveAccrualRecordForAiBuilder{}
+	return builder
+}
+
+// 授予记录ID
+//
+// 示例值：id_xxx
+func (builder *LeaveAccrualRecordForAiBuilder) Id(id string) *LeaveAccrualRecordForAiBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 授予对象的信息
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) UserInfo(userInfo *LeavePerson) *LeaveAccrualRecordForAiBuilder {
+	builder.userInfo = userInfo
+	builder.userInfoSet = true
+	return builder
+}
+
+// 用户部门信息
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) DepartmentName(departmentName *LeaveI18nName) *LeaveAccrualRecordForAiBuilder {
+	builder.departmentName = departmentName
+	builder.departmentNameSet = true
+	return builder
+}
+
+// 假期类型ID
+//
+// 示例值：leave_type_id_xxx
+func (builder *LeaveAccrualRecordForAiBuilder) LeaveTypeId(leaveTypeId string) *LeaveAccrualRecordForAiBuilder {
+	builder.leaveTypeId = leaveTypeId
+	builder.leaveTypeIdSet = true
+	return builder
+}
+
+// 假期类型名称
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) LeaveTypeName(leaveTypeName *LeaveI18nName) *LeaveAccrualRecordForAiBuilder {
+	builder.leaveTypeName = leaveTypeName
+	builder.leaveTypeNameSet = true
+	return builder
+}
+
+// 生效日期
+//
+// 示例值：example
+func (builder *LeaveAccrualRecordForAiBuilder) EffectiveDate(effectiveDate string) *LeaveAccrualRecordForAiBuilder {
+	builder.effectiveDate = effectiveDate
+	builder.effectiveDateSet = true
+	return builder
+}
+
+// 失效日期
+//
+// 示例值：example
+func (builder *LeaveAccrualRecordForAiBuilder) ExpiryDate(expiryDate string) *LeaveAccrualRecordForAiBuilder {
+	builder.expiryDate = expiryDate
+	builder.expiryDateSet = true
+	return builder
+}
+
+// 发放日期
+//
+// 示例值：example
+func (builder *LeaveAccrualRecordForAiBuilder) AccrualDate(accrualDate string) *LeaveAccrualRecordForAiBuilder {
+	builder.accrualDate = accrualDate
+	builder.accrualDateSet = true
+	return builder
+}
+
+// 授予来源
+//
+// 示例值：1
+func (builder *LeaveAccrualRecordForAiBuilder) AccrualSource(accrualSource int) *LeaveAccrualRecordForAiBuilder {
+	builder.accrualSource = accrualSource
+	builder.accrualSourceSet = true
+	return builder
+}
+
+// 创建人
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) Creator(creator *LeavePerson) *LeaveAccrualRecordForAiBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
+// 创建时间
+//
+// 示例值：1
+func (builder *LeaveAccrualRecordForAiBuilder) CreateTime(createTime int) *LeaveAccrualRecordForAiBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 更新人
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) Updater(updater *LeavePerson) *LeaveAccrualRecordForAiBuilder {
+	builder.updater = updater
+	builder.updaterSet = true
+	return builder
+}
+
+// 更新时间
+//
+// 示例值：1
+func (builder *LeaveAccrualRecordForAiBuilder) UpdateTime(updateTime int) *LeaveAccrualRecordForAiBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 授予原因
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) AccrualReason(accrualReason *LeaveI18nName) *LeaveAccrualRecordForAiBuilder {
+	builder.accrualReason = accrualReason
+	builder.accrualReasonSet = true
+	return builder
+}
+
+// 用户公司信息
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) CompanyName(companyName *LeaveI18nName) *LeaveAccrualRecordForAiBuilder {
+	builder.companyName = companyName
+	builder.companyNameSet = true
+	return builder
+}
+
+// 授予状态
+//
+// 示例值：1
+func (builder *LeaveAccrualRecordForAiBuilder) AccrualStatus(accrualStatus int) *LeaveAccrualRecordForAiBuilder {
+	builder.accrualStatus = accrualStatus
+	builder.accrualStatusSet = true
+	return builder
+}
+
+// 使用数量
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) UsedNum(usedNum *LeaveAccrualRecordNum) *LeaveAccrualRecordForAiBuilder {
+	builder.usedNum = usedNum
+	builder.usedNumSet = true
+	return builder
+}
+
+// 剩余数量
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) SurplusNum(surplusNum *LeaveAccrualRecordNum) *LeaveAccrualRecordForAiBuilder {
+	builder.surplusNum = surplusNum
+	builder.surplusNumSet = true
+	return builder
+}
+
+// 是否参与折算
+//
+// 示例值：1
+func (builder *LeaveAccrualRecordForAiBuilder) SectionType(sectionType int) *LeaveAccrualRecordForAiBuilder {
+	builder.sectionType = sectionType
+	builder.sectionTypeSet = true
+	return builder
+}
+
+// 周期开始日期
+//
+// 示例值：example
+func (builder *LeaveAccrualRecordForAiBuilder) PeriodStartDate(periodStartDate string) *LeaveAccrualRecordForAiBuilder {
+	builder.periodStartDate = periodStartDate
+	builder.periodStartDateSet = true
+	return builder
+}
+
+// 周期结束日期
+//
+// 示例值：example
+func (builder *LeaveAccrualRecordForAiBuilder) PeriodEndDate(periodEndDate string) *LeaveAccrualRecordForAiBuilder {
+	builder.periodEndDate = periodEndDate
+	builder.periodEndDateSet = true
+	return builder
+}
+
+// 已发放数量
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) DynamicReleaseNum(dynamicReleaseNum *LeaveAccrualRecordNum) *LeaveAccrualRecordForAiBuilder {
+	builder.dynamicReleaseNum = dynamicReleaseNum
+	builder.dynamicReleaseNumSet = true
+	return builder
+}
+
+// 总发放数量
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) SourceAccrualNum(sourceAccrualNum *LeaveAccrualRecordNum) *LeaveAccrualRecordForAiBuilder {
+	builder.sourceAccrualNum = sourceAccrualNum
+	builder.sourceAccrualNumSet = true
+	return builder
+}
+
+// 工作地点
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) WorkLocation(workLocation *LeaveI18nName) *LeaveAccrualRecordForAiBuilder {
+	builder.workLocation = workLocation
+	builder.workLocationSet = true
+	return builder
+}
+
+// 人员类型
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) EmployeeType(employeeType *LeaveI18nName) *LeaveAccrualRecordForAiBuilder {
+	builder.employeeType = employeeType
+	builder.employeeTypeSet = true
+	return builder
+}
+
+// 雇佣状态
+//
+// 示例值：
+func (builder *LeaveAccrualRecordForAiBuilder) EmploymentStatus(employmentStatus *LeaveI18nName) *LeaveAccrualRecordForAiBuilder {
+	builder.employmentStatus = employmentStatus
+	builder.employmentStatusSet = true
+	return builder
+}
+
+// 工号
+//
+// 示例值：example
+func (builder *LeaveAccrualRecordForAiBuilder) EmployeeNumber(employeeNumber string) *LeaveAccrualRecordForAiBuilder {
+	builder.employeeNumber = employeeNumber
+	builder.employeeNumberSet = true
+	return builder
+}
+
+func (builder *LeaveAccrualRecordForAiBuilder) Build() *LeaveAccrualRecordForAi {
+	req := &LeaveAccrualRecordForAi{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.userInfoSet {
+		req.UserInfo = builder.userInfo
+	}
+	if builder.departmentNameSet {
+		req.DepartmentName = builder.departmentName
+	}
+	if builder.leaveTypeIdSet {
+		req.LeaveTypeId = &builder.leaveTypeId
+
+	}
+	if builder.leaveTypeNameSet {
+		req.LeaveTypeName = builder.leaveTypeName
+	}
+	if builder.effectiveDateSet {
+		req.EffectiveDate = &builder.effectiveDate
+
+	}
+	if builder.expiryDateSet {
+		req.ExpiryDate = &builder.expiryDate
+
+	}
+	if builder.accrualDateSet {
+		req.AccrualDate = &builder.accrualDate
+
+	}
+	if builder.accrualSourceSet {
+		req.AccrualSource = &builder.accrualSource
+
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.updaterSet {
+		req.Updater = builder.updater
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.accrualReasonSet {
+		req.AccrualReason = builder.accrualReason
+	}
+	if builder.companyNameSet {
+		req.CompanyName = builder.companyName
+	}
+	if builder.accrualStatusSet {
+		req.AccrualStatus = &builder.accrualStatus
+
+	}
+	if builder.usedNumSet {
+		req.UsedNum = builder.usedNum
+	}
+	if builder.surplusNumSet {
+		req.SurplusNum = builder.surplusNum
+	}
+	if builder.sectionTypeSet {
+		req.SectionType = &builder.sectionType
+
+	}
+	if builder.periodStartDateSet {
+		req.PeriodStartDate = &builder.periodStartDate
+
+	}
+	if builder.periodEndDateSet {
+		req.PeriodEndDate = &builder.periodEndDate
+
+	}
+	if builder.dynamicReleaseNumSet {
+		req.DynamicReleaseNum = builder.dynamicReleaseNum
+	}
+	if builder.sourceAccrualNumSet {
+		req.SourceAccrualNum = builder.sourceAccrualNum
+	}
+	if builder.workLocationSet {
+		req.WorkLocation = builder.workLocation
+	}
+	if builder.employeeTypeSet {
+		req.EmployeeType = builder.employeeType
+	}
+	if builder.employmentStatusSet {
+		req.EmploymentStatus = builder.employmentStatus
+	}
+	if builder.employeeNumberSet {
+		req.EmployeeNumber = &builder.employeeNumber
+
+	}
+	return req
+}
+
+type LeaveAccrualRecordNum struct {
+	Unit *int `json:"unit,omitempty"` // 授予单位
+
+	Num *string `json:"num,omitempty"` // 授予数量
+}
+
+type LeaveAccrualRecordNumBuilder struct {
+	unit    int // 授予单位
+	unitSet bool
+
+	num    string // 授予数量
+	numSet bool
+}
+
+func NewLeaveAccrualRecordNumBuilder() *LeaveAccrualRecordNumBuilder {
+	builder := &LeaveAccrualRecordNumBuilder{}
+	return builder
+}
+
+// 授予单位
+//
+// 示例值：1
+func (builder *LeaveAccrualRecordNumBuilder) Unit(unit int) *LeaveAccrualRecordNumBuilder {
+	builder.unit = unit
+	builder.unitSet = true
+	return builder
+}
+
+// 授予数量
+//
+// 示例值：example
+func (builder *LeaveAccrualRecordNumBuilder) Num(num string) *LeaveAccrualRecordNumBuilder {
+	builder.num = num
+	builder.numSet = true
+	return builder
+}
+
+func (builder *LeaveAccrualRecordNumBuilder) Build() *LeaveAccrualRecordNum {
+	req := &LeaveAccrualRecordNum{}
+	if builder.unitSet {
+		req.Unit = &builder.unit
+
+	}
+	if builder.numSet {
+		req.Num = &builder.num
+
+	}
+	return req
+}
+
 type LeaveBalance struct {
 	LeaveTypeId *string `json:"leave_type_id,omitempty"` // 假期类型ID
 
@@ -33029,6 +37839,91 @@ func (builder *LeaveExtendItemBuilder) Build() *LeaveExtendItem {
 	return req
 }
 
+type LeaveFilter struct {
+	Key *string `json:"key,omitempty"` // 筛选字段。支持 department_id_list_with_sub、department_id_list、employee_type、employment_status、company_id_list、work_locations、leave_type_id_list、effective_date、expiry_date、accrual_date、accrual_status、accrual_source、need_expire_notice。
+
+	Values []string `json:"values,omitempty"` // 筛选值；日期筛选使用原接口日期范围格式。
+
+	IsStrand *bool `json:"is_strand,omitempty"` // 是否包含下级
+
+	IsExclude *bool `json:"is_exclude,omitempty"` // 是否为反选
+}
+
+type LeaveFilterBuilder struct {
+	key    string // 筛选字段。支持 department_id_list_with_sub、department_id_list、employee_type、employment_status、company_id_list、work_locations、leave_type_id_list、effective_date、expiry_date、accrual_date、accrual_status、accrual_source、need_expire_notice。
+	keySet bool
+
+	values    []string // 筛选值；日期筛选使用原接口日期范围格式。
+	valuesSet bool
+
+	isStrand    bool // 是否包含下级
+	isStrandSet bool
+
+	isExclude    bool // 是否为反选
+	isExcludeSet bool
+}
+
+func NewLeaveFilterBuilder() *LeaveFilterBuilder {
+	builder := &LeaveFilterBuilder{}
+	return builder
+}
+
+// 筛选字段。支持 department_id_list_with_sub、department_id_list、employee_type、employment_status、company_id_list、work_locations、leave_type_id_list、effective_date、expiry_date、accrual_date、accrual_status、accrual_source、need_expire_notice。
+//
+// 示例值：example
+func (builder *LeaveFilterBuilder) Key(key string) *LeaveFilterBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 筛选值；日期筛选使用原接口日期范围格式。
+//
+// 示例值：
+func (builder *LeaveFilterBuilder) Values(values []string) *LeaveFilterBuilder {
+	builder.values = values
+	builder.valuesSet = true
+	return builder
+}
+
+// 是否包含下级
+//
+// 示例值：true
+func (builder *LeaveFilterBuilder) IsStrand(isStrand bool) *LeaveFilterBuilder {
+	builder.isStrand = isStrand
+	builder.isStrandSet = true
+	return builder
+}
+
+// 是否为反选
+//
+// 示例值：true
+func (builder *LeaveFilterBuilder) IsExclude(isExclude bool) *LeaveFilterBuilder {
+	builder.isExclude = isExclude
+	builder.isExcludeSet = true
+	return builder
+}
+
+func (builder *LeaveFilterBuilder) Build() *LeaveFilter {
+	req := &LeaveFilter{}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.valuesSet {
+		req.Values = builder.values
+	}
+	if builder.isStrandSet {
+		req.IsStrand = &builder.isStrand
+
+	}
+	if builder.isExcludeSet {
+		req.IsExclude = &builder.isExclude
+
+	}
+	return req
+}
+
 type LeaveGrantingRecord struct {
 	Id *string `json:"id,omitempty"` // 假期授予记录 ID
 
@@ -33294,6 +38189,160 @@ func (builder *LeaveGrantingRecordBuilder) Build() *LeaveGrantingRecord {
 	return req
 }
 
+type LeaveI18nName struct {
+	ZhCn *string `json:"zh_cn,omitempty"` // 中文
+
+	EnUs *string `json:"en_us,omitempty"` // 英文
+
+	JaJp *string `json:"ja_jp,omitempty"` // 日文
+}
+
+type LeaveI18nNameBuilder struct {
+	zhCn    string // 中文
+	zhCnSet bool
+
+	enUs    string // 英文
+	enUsSet bool
+
+	jaJp    string // 日文
+	jaJpSet bool
+}
+
+func NewLeaveI18nNameBuilder() *LeaveI18nNameBuilder {
+	builder := &LeaveI18nNameBuilder{}
+	return builder
+}
+
+// 中文
+//
+// 示例值：example
+func (builder *LeaveI18nNameBuilder) ZhCn(zhCn string) *LeaveI18nNameBuilder {
+	builder.zhCn = zhCn
+	builder.zhCnSet = true
+	return builder
+}
+
+// 英文
+//
+// 示例值：example
+func (builder *LeaveI18nNameBuilder) EnUs(enUs string) *LeaveI18nNameBuilder {
+	builder.enUs = enUs
+	builder.enUsSet = true
+	return builder
+}
+
+// 日文
+//
+// 示例值：example
+func (builder *LeaveI18nNameBuilder) JaJp(jaJp string) *LeaveI18nNameBuilder {
+	builder.jaJp = jaJp
+	builder.jaJpSet = true
+	return builder
+}
+
+func (builder *LeaveI18nNameBuilder) Build() *LeaveI18nName {
+	req := &LeaveI18nName{}
+	if builder.zhCnSet {
+		req.ZhCn = &builder.zhCn
+
+	}
+	if builder.enUsSet {
+		req.EnUs = &builder.enUs
+
+	}
+	if builder.jaJpSet {
+		req.JaJp = &builder.jaJp
+
+	}
+	return req
+}
+
+type LeavePerson struct {
+	DisplayName *string `json:"display_name,omitempty"` // 员工当前的展示姓名，跟语言有关，切换语言后需要重新获取
+
+	UserId *string `json:"user_id,omitempty"` // 员工Saas ID
+
+	Avatar *string `json:"avatar,omitempty"` // 头像链接
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 员工Employment ID
+}
+
+type LeavePersonBuilder struct {
+	displayName    string // 员工当前的展示姓名，跟语言有关，切换语言后需要重新获取
+	displayNameSet bool
+
+	userId    string // 员工Saas ID
+	userIdSet bool
+
+	avatar    string // 头像链接
+	avatarSet bool
+
+	employmentId    string // 员工Employment ID
+	employmentIdSet bool
+}
+
+func NewLeavePersonBuilder() *LeavePersonBuilder {
+	builder := &LeavePersonBuilder{}
+	return builder
+}
+
+// 员工当前的展示姓名，跟语言有关，切换语言后需要重新获取
+//
+// 示例值：example
+func (builder *LeavePersonBuilder) DisplayName(displayName string) *LeavePersonBuilder {
+	builder.displayName = displayName
+	builder.displayNameSet = true
+	return builder
+}
+
+// 员工Saas ID
+//
+// 示例值：ou_xxx
+func (builder *LeavePersonBuilder) UserId(userId string) *LeavePersonBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 头像链接
+//
+// 示例值：example
+func (builder *LeavePersonBuilder) Avatar(avatar string) *LeavePersonBuilder {
+	builder.avatar = avatar
+	builder.avatarSet = true
+	return builder
+}
+
+// 员工Employment ID
+//
+// 示例值：employment_id_xxx
+func (builder *LeavePersonBuilder) EmploymentId(employmentId string) *LeavePersonBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+func (builder *LeavePersonBuilder) Build() *LeavePerson {
+	req := &LeavePerson{}
+	if builder.displayNameSet {
+		req.DisplayName = &builder.displayName
+
+	}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.avatarSet {
+		req.Avatar = &builder.avatar
+
+	}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	return req
+}
+
 type LeaveProcessInfo struct {
 	ProcessId *string `json:"process_id,omitempty"` // 流程id
 
@@ -33358,6 +38407,1035 @@ func (builder *LeaveProcessInfoBuilder) Build() *LeaveProcessInfo {
 	if builder.processApplyTimeSet {
 		req.ProcessApplyTime = &builder.processApplyTime
 
+	}
+	return req
+}
+
+type LeaveRecordForAi struct {
+	Id *string `json:"id,omitempty"` // 请假记录ID
+
+	TenantId *string `json:"tenant_id,omitempty"` // 请假记录所属租户ID
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 申请人关联的任职ID
+
+	LeaveType *LeaveRef `json:"leave_type,omitempty"` // 假期类型，包含ID、名称及展示名称
+
+	StartTime *LeaveTime `json:"start_time,omitempty"` // 开始时间，包含日期（yyyy-mm-dd）、时间（hh:mm）及半天类型
+
+	EndTime *LeaveTime `json:"end_time,omitempty"` // 结束时间，包含日期（yyyy-mm-dd）、时间（hh:mm）及半天类型
+
+	Duration *string `json:"duration,omitempty"` // 总休假时长，十进制字符串；单位由 Unit 指定
+
+	Unit *int `json:"unit,omitempty"` // 休假时长单位：天或小时
+
+	LeaveRecordStatus *int `json:"leave_record_status,omitempty"` // 请假记录状态
+
+	DataSource *LeaveRef `json:"data_source,omitempty"` // 数据来源，包含 API 名称及多语言名称
+
+	LeaveReason *LeaveRef `json:"leave_reason,omitempty"` // 请假原因选项，包含 API 名称及多语言名称
+
+	CreateTime *int `json:"create_time,omitempty"` // 创建时间，Unix 秒；沿用管理端创建时间取值顺序
+
+	UpdateTime *int `json:"update_time,omitempty"` // 更新时间，Unix 秒；沿用管理端更新时间取值顺序
+
+	ReturnTime *int `json:"return_time,omitempty"` // 返岗日期，Unix 秒
+
+	EarliestApprovalTime *int `json:"earliest_approval_time,omitempty"` // 最早审批时间，Unix 秒
+
+	LatestApprovalTime *int `json:"latest_approval_time,omitempty"` // 最晚审批时间，Unix 秒
+
+	Notes *LeaveI18nName `json:"notes,omitempty"` // 备注；中英文均返回记录原文
+
+	LeaveTypeDisplayName *LeaveI18nName `json:"leave_type_display_name,omitempty"` // 假期类型展示名称
+
+	EmployeeNumber *string `json:"employee_number,omitempty"` // 任职工号
+
+	Department *LeaveRef `json:"department,omitempty"` // 任职部门
+
+	Nationality *LeaveRef `json:"nationality,omitempty"` // 实际取工作地点主要地址的国家/地区
+
+	WorkLocation *LeaveRef `json:"work_location,omitempty"` // 任职工作地点
+
+	Gender *LeaveRef `json:"gender,omitempty"` // 性别；沿用管理端 Ref 映射
+
+	WorkforceType *LeaveRef `json:"workforce_type,omitempty"` // 人员类型，取任职 EmployeeType
+
+	EmployeeStatus *LeaveRef `json:"employee_status,omitempty"` // 任职在职状态
+
+	OnboardTime *int `json:"onboard_time,omitempty"` // 入职日期，Unix 秒
+
+	OffboardingTime *int `json:"offboarding_time,omitempty"` // 离职日期，沿用管理端 D-1 和原值灰度口径，Unix 秒
+
+	WorkCalendar *LeaveRef `json:"work_calendar,omitempty"` // 工作日历，沿用管理端任职日历覆盖记录日历的顺序
+
+	WorkingHoursType *LeaveRef `json:"working_hours_type,omitempty"` // 工时制度
+
+	Company *LeaveRef `json:"company,omitempty"` // 任职公司
+
+	WorkShift *LeaveRef `json:"work_shift,omitempty"` // 排班制；沿用管理端 Ref 映射
+
+	LegalName *string `json:"legal_name,omitempty"` // 请假记录关联人员的法定姓名
+
+	CostCenter *LeaveI18nName `json:"cost_center,omitempty"` // 成本中心及分摊比例展示文本
+
+	JobFamily *LeaveRef `json:"job_family,omitempty"` // 任职序列
+
+	WorkEmail *string `json:"work_email,omitempty"` // 主要工作邮箱
+
+	DateOfMarriageCertificate *int `json:"date_of_marriage_certificate,omitempty"` // 领证日期，Unix 秒
+
+	ProvidePreMaritalExaminationMaterials *bool `json:"provide_pre_marital_examination_materials,omitempty"` // 是否可提供婚前检查材料
+
+	NumberOfNewborns *int `json:"number_of_newborns,omitempty"` // 新生儿数量
+
+	DueDate *int `json:"due_date,omitempty"` // 预产期，Unix 秒
+
+	ChildDayOfBirth *int `json:"child_day_of_birth,omitempty"` // 子女出生日期，Unix 秒
+
+	IsDifficultLabour *bool `json:"is_difficult_labour,omitempty"` // 是否难产
+
+	IsCoupleLiveApart *bool `json:"is_couple_live_apart,omitempty"` // 是否夫妻两地分居
+
+	PregnantMonth *int `json:"pregnant_month,omitempty"` // 怀孕月数
+
+	ApplyUser *LeavePerson `json:"apply_user,omitempty"` // 申请人，按请假记录所属任职查询
+
+	SubmitUser *LeavePerson `json:"submit_user,omitempty"` // 发起人，沿用管理端 GetCreatedBy 的身份来源
+
+	CreatedBy *LeavePerson `json:"created_by,omitempty"` // 创建人展示信息，沿用管理端 GetCreatedBy 的身份来源
+
+	UpdatedBy *LeavePerson `json:"updated_by,omitempty"` // 更新人展示信息，沿用管理端 GetUpdatedBy 的身份来源
+
+	TimeZone *string `json:"time_zone,omitempty"` // 请假时区，沿用管理端记录时区优先及流程回溯口径；缺失时为 Asia/Shanghai
+
+	LeaveFixedPeriodPerDay *int `json:"leave_fixed_period_per_day,omitempty"` // 每日休假方式：上班晚到、下班早走或两者；仅有效每日休假类型时返回
+
+	LateMinutes *int `json:"late_minutes,omitempty"` // 上班晚到时长，单位为分钟，取流程 leave_time_range；有效每日休假类型时返回，允许为 0
+
+	EarlyMinutes *int `json:"early_minutes,omitempty"` // 下班早走时长，单位为分钟，取流程 leave_time_range；有效每日休假类型时返回，允许为 0
+
+	DurationPerDay *string `json:"duration_per_day,omitempty"` // 每日休假时长，取流程 leave_time_range.leave_period_per_day 的十进制字符串；仅有效每日休假类型时返回
+}
+
+type LeaveRecordForAiBuilder struct {
+	id    string // 请假记录ID
+	idSet bool
+
+	tenantId    string // 请假记录所属租户ID
+	tenantIdSet bool
+
+	employmentId    string // 申请人关联的任职ID
+	employmentIdSet bool
+
+	leaveType    *LeaveRef // 假期类型，包含ID、名称及展示名称
+	leaveTypeSet bool
+
+	startTime    *LeaveTime // 开始时间，包含日期（yyyy-mm-dd）、时间（hh:mm）及半天类型
+	startTimeSet bool
+
+	endTime    *LeaveTime // 结束时间，包含日期（yyyy-mm-dd）、时间（hh:mm）及半天类型
+	endTimeSet bool
+
+	duration    string // 总休假时长，十进制字符串；单位由 Unit 指定
+	durationSet bool
+
+	unit    int // 休假时长单位：天或小时
+	unitSet bool
+
+	leaveRecordStatus    int // 请假记录状态
+	leaveRecordStatusSet bool
+
+	dataSource    *LeaveRef // 数据来源，包含 API 名称及多语言名称
+	dataSourceSet bool
+
+	leaveReason    *LeaveRef // 请假原因选项，包含 API 名称及多语言名称
+	leaveReasonSet bool
+
+	createTime    int // 创建时间，Unix 秒；沿用管理端创建时间取值顺序
+	createTimeSet bool
+
+	updateTime    int // 更新时间，Unix 秒；沿用管理端更新时间取值顺序
+	updateTimeSet bool
+
+	returnTime    int // 返岗日期，Unix 秒
+	returnTimeSet bool
+
+	earliestApprovalTime    int // 最早审批时间，Unix 秒
+	earliestApprovalTimeSet bool
+
+	latestApprovalTime    int // 最晚审批时间，Unix 秒
+	latestApprovalTimeSet bool
+
+	notes    *LeaveI18nName // 备注；中英文均返回记录原文
+	notesSet bool
+
+	leaveTypeDisplayName    *LeaveI18nName // 假期类型展示名称
+	leaveTypeDisplayNameSet bool
+
+	employeeNumber    string // 任职工号
+	employeeNumberSet bool
+
+	department    *LeaveRef // 任职部门
+	departmentSet bool
+
+	nationality    *LeaveRef // 实际取工作地点主要地址的国家/地区
+	nationalitySet bool
+
+	workLocation    *LeaveRef // 任职工作地点
+	workLocationSet bool
+
+	gender    *LeaveRef // 性别；沿用管理端 Ref 映射
+	genderSet bool
+
+	workforceType    *LeaveRef // 人员类型，取任职 EmployeeType
+	workforceTypeSet bool
+
+	employeeStatus    *LeaveRef // 任职在职状态
+	employeeStatusSet bool
+
+	onboardTime    int // 入职日期，Unix 秒
+	onboardTimeSet bool
+
+	offboardingTime    int // 离职日期，沿用管理端 D-1 和原值灰度口径，Unix 秒
+	offboardingTimeSet bool
+
+	workCalendar    *LeaveRef // 工作日历，沿用管理端任职日历覆盖记录日历的顺序
+	workCalendarSet bool
+
+	workingHoursType    *LeaveRef // 工时制度
+	workingHoursTypeSet bool
+
+	company    *LeaveRef // 任职公司
+	companySet bool
+
+	workShift    *LeaveRef // 排班制；沿用管理端 Ref 映射
+	workShiftSet bool
+
+	legalName    string // 请假记录关联人员的法定姓名
+	legalNameSet bool
+
+	costCenter    *LeaveI18nName // 成本中心及分摊比例展示文本
+	costCenterSet bool
+
+	jobFamily    *LeaveRef // 任职序列
+	jobFamilySet bool
+
+	workEmail    string // 主要工作邮箱
+	workEmailSet bool
+
+	dateOfMarriageCertificate    int // 领证日期，Unix 秒
+	dateOfMarriageCertificateSet bool
+
+	providePreMaritalExaminationMaterials    bool // 是否可提供婚前检查材料
+	providePreMaritalExaminationMaterialsSet bool
+
+	numberOfNewborns    int // 新生儿数量
+	numberOfNewbornsSet bool
+
+	dueDate    int // 预产期，Unix 秒
+	dueDateSet bool
+
+	childDayOfBirth    int // 子女出生日期，Unix 秒
+	childDayOfBirthSet bool
+
+	isDifficultLabour    bool // 是否难产
+	isDifficultLabourSet bool
+
+	isCoupleLiveApart    bool // 是否夫妻两地分居
+	isCoupleLiveApartSet bool
+
+	pregnantMonth    int // 怀孕月数
+	pregnantMonthSet bool
+
+	applyUser    *LeavePerson // 申请人，按请假记录所属任职查询
+	applyUserSet bool
+
+	submitUser    *LeavePerson // 发起人，沿用管理端 GetCreatedBy 的身份来源
+	submitUserSet bool
+
+	createdBy    *LeavePerson // 创建人展示信息，沿用管理端 GetCreatedBy 的身份来源
+	createdBySet bool
+
+	updatedBy    *LeavePerson // 更新人展示信息，沿用管理端 GetUpdatedBy 的身份来源
+	updatedBySet bool
+
+	timeZone    string // 请假时区，沿用管理端记录时区优先及流程回溯口径；缺失时为 Asia/Shanghai
+	timeZoneSet bool
+
+	leaveFixedPeriodPerDay    int // 每日休假方式：上班晚到、下班早走或两者；仅有效每日休假类型时返回
+	leaveFixedPeriodPerDaySet bool
+
+	lateMinutes    int // 上班晚到时长，单位为分钟，取流程 leave_time_range；有效每日休假类型时返回，允许为 0
+	lateMinutesSet bool
+
+	earlyMinutes    int // 下班早走时长，单位为分钟，取流程 leave_time_range；有效每日休假类型时返回，允许为 0
+	earlyMinutesSet bool
+
+	durationPerDay    string // 每日休假时长，取流程 leave_time_range.leave_period_per_day 的十进制字符串；仅有效每日休假类型时返回
+	durationPerDaySet bool
+}
+
+func NewLeaveRecordForAiBuilder() *LeaveRecordForAiBuilder {
+	builder := &LeaveRecordForAiBuilder{}
+	return builder
+}
+
+// 请假记录ID
+//
+// 示例值：id_xxx
+func (builder *LeaveRecordForAiBuilder) Id(id string) *LeaveRecordForAiBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 请假记录所属租户ID
+//
+// 示例值：tenant_id_xxx
+func (builder *LeaveRecordForAiBuilder) TenantId(tenantId string) *LeaveRecordForAiBuilder {
+	builder.tenantId = tenantId
+	builder.tenantIdSet = true
+	return builder
+}
+
+// 申请人关联的任职ID
+//
+// 示例值：employment_id_xxx
+func (builder *LeaveRecordForAiBuilder) EmploymentId(employmentId string) *LeaveRecordForAiBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// 假期类型，包含ID、名称及展示名称
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) LeaveType(leaveType *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.leaveType = leaveType
+	builder.leaveTypeSet = true
+	return builder
+}
+
+// 开始时间，包含日期（yyyy-mm-dd）、时间（hh:mm）及半天类型
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) StartTime(startTime *LeaveTime) *LeaveRecordForAiBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 结束时间，包含日期（yyyy-mm-dd）、时间（hh:mm）及半天类型
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) EndTime(endTime *LeaveTime) *LeaveRecordForAiBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+// 总休假时长，十进制字符串；单位由 Unit 指定
+//
+// 示例值：example
+func (builder *LeaveRecordForAiBuilder) Duration(duration string) *LeaveRecordForAiBuilder {
+	builder.duration = duration
+	builder.durationSet = true
+	return builder
+}
+
+// 休假时长单位：天或小时
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) Unit(unit int) *LeaveRecordForAiBuilder {
+	builder.unit = unit
+	builder.unitSet = true
+	return builder
+}
+
+// 请假记录状态
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) LeaveRecordStatus(leaveRecordStatus int) *LeaveRecordForAiBuilder {
+	builder.leaveRecordStatus = leaveRecordStatus
+	builder.leaveRecordStatusSet = true
+	return builder
+}
+
+// 数据来源，包含 API 名称及多语言名称
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) DataSource(dataSource *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.dataSource = dataSource
+	builder.dataSourceSet = true
+	return builder
+}
+
+// 请假原因选项，包含 API 名称及多语言名称
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) LeaveReason(leaveReason *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.leaveReason = leaveReason
+	builder.leaveReasonSet = true
+	return builder
+}
+
+// 创建时间，Unix 秒；沿用管理端创建时间取值顺序
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) CreateTime(createTime int) *LeaveRecordForAiBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 更新时间，Unix 秒；沿用管理端更新时间取值顺序
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) UpdateTime(updateTime int) *LeaveRecordForAiBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 返岗日期，Unix 秒
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) ReturnTime(returnTime int) *LeaveRecordForAiBuilder {
+	builder.returnTime = returnTime
+	builder.returnTimeSet = true
+	return builder
+}
+
+// 最早审批时间，Unix 秒
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) EarliestApprovalTime(earliestApprovalTime int) *LeaveRecordForAiBuilder {
+	builder.earliestApprovalTime = earliestApprovalTime
+	builder.earliestApprovalTimeSet = true
+	return builder
+}
+
+// 最晚审批时间，Unix 秒
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) LatestApprovalTime(latestApprovalTime int) *LeaveRecordForAiBuilder {
+	builder.latestApprovalTime = latestApprovalTime
+	builder.latestApprovalTimeSet = true
+	return builder
+}
+
+// 备注；中英文均返回记录原文
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) Notes(notes *LeaveI18nName) *LeaveRecordForAiBuilder {
+	builder.notes = notes
+	builder.notesSet = true
+	return builder
+}
+
+// 假期类型展示名称
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) LeaveTypeDisplayName(leaveTypeDisplayName *LeaveI18nName) *LeaveRecordForAiBuilder {
+	builder.leaveTypeDisplayName = leaveTypeDisplayName
+	builder.leaveTypeDisplayNameSet = true
+	return builder
+}
+
+// 任职工号
+//
+// 示例值：example
+func (builder *LeaveRecordForAiBuilder) EmployeeNumber(employeeNumber string) *LeaveRecordForAiBuilder {
+	builder.employeeNumber = employeeNumber
+	builder.employeeNumberSet = true
+	return builder
+}
+
+// 任职部门
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) Department(department *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.department = department
+	builder.departmentSet = true
+	return builder
+}
+
+// 实际取工作地点主要地址的国家/地区
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) Nationality(nationality *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.nationality = nationality
+	builder.nationalitySet = true
+	return builder
+}
+
+// 任职工作地点
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) WorkLocation(workLocation *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.workLocation = workLocation
+	builder.workLocationSet = true
+	return builder
+}
+
+// 性别；沿用管理端 Ref 映射
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) Gender(gender *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.gender = gender
+	builder.genderSet = true
+	return builder
+}
+
+// 人员类型，取任职 EmployeeType
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) WorkforceType(workforceType *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.workforceType = workforceType
+	builder.workforceTypeSet = true
+	return builder
+}
+
+// 任职在职状态
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) EmployeeStatus(employeeStatus *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.employeeStatus = employeeStatus
+	builder.employeeStatusSet = true
+	return builder
+}
+
+// 入职日期，Unix 秒
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) OnboardTime(onboardTime int) *LeaveRecordForAiBuilder {
+	builder.onboardTime = onboardTime
+	builder.onboardTimeSet = true
+	return builder
+}
+
+// 离职日期，沿用管理端 D-1 和原值灰度口径，Unix 秒
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) OffboardingTime(offboardingTime int) *LeaveRecordForAiBuilder {
+	builder.offboardingTime = offboardingTime
+	builder.offboardingTimeSet = true
+	return builder
+}
+
+// 工作日历，沿用管理端任职日历覆盖记录日历的顺序
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) WorkCalendar(workCalendar *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.workCalendar = workCalendar
+	builder.workCalendarSet = true
+	return builder
+}
+
+// 工时制度
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) WorkingHoursType(workingHoursType *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.workingHoursType = workingHoursType
+	builder.workingHoursTypeSet = true
+	return builder
+}
+
+// 任职公司
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) Company(company *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.company = company
+	builder.companySet = true
+	return builder
+}
+
+// 排班制；沿用管理端 Ref 映射
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) WorkShift(workShift *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.workShift = workShift
+	builder.workShiftSet = true
+	return builder
+}
+
+// 请假记录关联人员的法定姓名
+//
+// 示例值：example
+func (builder *LeaveRecordForAiBuilder) LegalName(legalName string) *LeaveRecordForAiBuilder {
+	builder.legalName = legalName
+	builder.legalNameSet = true
+	return builder
+}
+
+// 成本中心及分摊比例展示文本
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) CostCenter(costCenter *LeaveI18nName) *LeaveRecordForAiBuilder {
+	builder.costCenter = costCenter
+	builder.costCenterSet = true
+	return builder
+}
+
+// 任职序列
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) JobFamily(jobFamily *LeaveRef) *LeaveRecordForAiBuilder {
+	builder.jobFamily = jobFamily
+	builder.jobFamilySet = true
+	return builder
+}
+
+// 主要工作邮箱
+//
+// 示例值：example
+func (builder *LeaveRecordForAiBuilder) WorkEmail(workEmail string) *LeaveRecordForAiBuilder {
+	builder.workEmail = workEmail
+	builder.workEmailSet = true
+	return builder
+}
+
+// 领证日期，Unix 秒
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) DateOfMarriageCertificate(dateOfMarriageCertificate int) *LeaveRecordForAiBuilder {
+	builder.dateOfMarriageCertificate = dateOfMarriageCertificate
+	builder.dateOfMarriageCertificateSet = true
+	return builder
+}
+
+// 是否可提供婚前检查材料
+//
+// 示例值：true
+func (builder *LeaveRecordForAiBuilder) ProvidePreMaritalExaminationMaterials(providePreMaritalExaminationMaterials bool) *LeaveRecordForAiBuilder {
+	builder.providePreMaritalExaminationMaterials = providePreMaritalExaminationMaterials
+	builder.providePreMaritalExaminationMaterialsSet = true
+	return builder
+}
+
+// 新生儿数量
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) NumberOfNewborns(numberOfNewborns int) *LeaveRecordForAiBuilder {
+	builder.numberOfNewborns = numberOfNewborns
+	builder.numberOfNewbornsSet = true
+	return builder
+}
+
+// 预产期，Unix 秒
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) DueDate(dueDate int) *LeaveRecordForAiBuilder {
+	builder.dueDate = dueDate
+	builder.dueDateSet = true
+	return builder
+}
+
+// 子女出生日期，Unix 秒
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) ChildDayOfBirth(childDayOfBirth int) *LeaveRecordForAiBuilder {
+	builder.childDayOfBirth = childDayOfBirth
+	builder.childDayOfBirthSet = true
+	return builder
+}
+
+// 是否难产
+//
+// 示例值：true
+func (builder *LeaveRecordForAiBuilder) IsDifficultLabour(isDifficultLabour bool) *LeaveRecordForAiBuilder {
+	builder.isDifficultLabour = isDifficultLabour
+	builder.isDifficultLabourSet = true
+	return builder
+}
+
+// 是否夫妻两地分居
+//
+// 示例值：true
+func (builder *LeaveRecordForAiBuilder) IsCoupleLiveApart(isCoupleLiveApart bool) *LeaveRecordForAiBuilder {
+	builder.isCoupleLiveApart = isCoupleLiveApart
+	builder.isCoupleLiveApartSet = true
+	return builder
+}
+
+// 怀孕月数
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) PregnantMonth(pregnantMonth int) *LeaveRecordForAiBuilder {
+	builder.pregnantMonth = pregnantMonth
+	builder.pregnantMonthSet = true
+	return builder
+}
+
+// 申请人，按请假记录所属任职查询
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) ApplyUser(applyUser *LeavePerson) *LeaveRecordForAiBuilder {
+	builder.applyUser = applyUser
+	builder.applyUserSet = true
+	return builder
+}
+
+// 发起人，沿用管理端 GetCreatedBy 的身份来源
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) SubmitUser(submitUser *LeavePerson) *LeaveRecordForAiBuilder {
+	builder.submitUser = submitUser
+	builder.submitUserSet = true
+	return builder
+}
+
+// 创建人展示信息，沿用管理端 GetCreatedBy 的身份来源
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) CreatedBy(createdBy *LeavePerson) *LeaveRecordForAiBuilder {
+	builder.createdBy = createdBy
+	builder.createdBySet = true
+	return builder
+}
+
+// 更新人展示信息，沿用管理端 GetUpdatedBy 的身份来源
+//
+// 示例值：
+func (builder *LeaveRecordForAiBuilder) UpdatedBy(updatedBy *LeavePerson) *LeaveRecordForAiBuilder {
+	builder.updatedBy = updatedBy
+	builder.updatedBySet = true
+	return builder
+}
+
+// 请假时区，沿用管理端记录时区优先及流程回溯口径；缺失时为 Asia/Shanghai
+//
+// 示例值：example
+func (builder *LeaveRecordForAiBuilder) TimeZone(timeZone string) *LeaveRecordForAiBuilder {
+	builder.timeZone = timeZone
+	builder.timeZoneSet = true
+	return builder
+}
+
+// 每日休假方式：上班晚到、下班早走或两者；仅有效每日休假类型时返回
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) LeaveFixedPeriodPerDay(leaveFixedPeriodPerDay int) *LeaveRecordForAiBuilder {
+	builder.leaveFixedPeriodPerDay = leaveFixedPeriodPerDay
+	builder.leaveFixedPeriodPerDaySet = true
+	return builder
+}
+
+// 上班晚到时长，单位为分钟，取流程 leave_time_range；有效每日休假类型时返回，允许为 0
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) LateMinutes(lateMinutes int) *LeaveRecordForAiBuilder {
+	builder.lateMinutes = lateMinutes
+	builder.lateMinutesSet = true
+	return builder
+}
+
+// 下班早走时长，单位为分钟，取流程 leave_time_range；有效每日休假类型时返回，允许为 0
+//
+// 示例值：1
+func (builder *LeaveRecordForAiBuilder) EarlyMinutes(earlyMinutes int) *LeaveRecordForAiBuilder {
+	builder.earlyMinutes = earlyMinutes
+	builder.earlyMinutesSet = true
+	return builder
+}
+
+// 每日休假时长，取流程 leave_time_range.leave_period_per_day 的十进制字符串；仅有效每日休假类型时返回
+//
+// 示例值：example
+func (builder *LeaveRecordForAiBuilder) DurationPerDay(durationPerDay string) *LeaveRecordForAiBuilder {
+	builder.durationPerDay = durationPerDay
+	builder.durationPerDaySet = true
+	return builder
+}
+
+func (builder *LeaveRecordForAiBuilder) Build() *LeaveRecordForAi {
+	req := &LeaveRecordForAi{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.tenantIdSet {
+		req.TenantId = &builder.tenantId
+
+	}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	if builder.leaveTypeSet {
+		req.LeaveType = builder.leaveType
+	}
+	if builder.startTimeSet {
+		req.StartTime = builder.startTime
+	}
+	if builder.endTimeSet {
+		req.EndTime = builder.endTime
+	}
+	if builder.durationSet {
+		req.Duration = &builder.duration
+
+	}
+	if builder.unitSet {
+		req.Unit = &builder.unit
+
+	}
+	if builder.leaveRecordStatusSet {
+		req.LeaveRecordStatus = &builder.leaveRecordStatus
+
+	}
+	if builder.dataSourceSet {
+		req.DataSource = builder.dataSource
+	}
+	if builder.leaveReasonSet {
+		req.LeaveReason = builder.leaveReason
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.returnTimeSet {
+		req.ReturnTime = &builder.returnTime
+
+	}
+	if builder.earliestApprovalTimeSet {
+		req.EarliestApprovalTime = &builder.earliestApprovalTime
+
+	}
+	if builder.latestApprovalTimeSet {
+		req.LatestApprovalTime = &builder.latestApprovalTime
+
+	}
+	if builder.notesSet {
+		req.Notes = builder.notes
+	}
+	if builder.leaveTypeDisplayNameSet {
+		req.LeaveTypeDisplayName = builder.leaveTypeDisplayName
+	}
+	if builder.employeeNumberSet {
+		req.EmployeeNumber = &builder.employeeNumber
+
+	}
+	if builder.departmentSet {
+		req.Department = builder.department
+	}
+	if builder.nationalitySet {
+		req.Nationality = builder.nationality
+	}
+	if builder.workLocationSet {
+		req.WorkLocation = builder.workLocation
+	}
+	if builder.genderSet {
+		req.Gender = builder.gender
+	}
+	if builder.workforceTypeSet {
+		req.WorkforceType = builder.workforceType
+	}
+	if builder.employeeStatusSet {
+		req.EmployeeStatus = builder.employeeStatus
+	}
+	if builder.onboardTimeSet {
+		req.OnboardTime = &builder.onboardTime
+
+	}
+	if builder.offboardingTimeSet {
+		req.OffboardingTime = &builder.offboardingTime
+
+	}
+	if builder.workCalendarSet {
+		req.WorkCalendar = builder.workCalendar
+	}
+	if builder.workingHoursTypeSet {
+		req.WorkingHoursType = builder.workingHoursType
+	}
+	if builder.companySet {
+		req.Company = builder.company
+	}
+	if builder.workShiftSet {
+		req.WorkShift = builder.workShift
+	}
+	if builder.legalNameSet {
+		req.LegalName = &builder.legalName
+
+	}
+	if builder.costCenterSet {
+		req.CostCenter = builder.costCenter
+	}
+	if builder.jobFamilySet {
+		req.JobFamily = builder.jobFamily
+	}
+	if builder.workEmailSet {
+		req.WorkEmail = &builder.workEmail
+
+	}
+	if builder.dateOfMarriageCertificateSet {
+		req.DateOfMarriageCertificate = &builder.dateOfMarriageCertificate
+
+	}
+	if builder.providePreMaritalExaminationMaterialsSet {
+		req.ProvidePreMaritalExaminationMaterials = &builder.providePreMaritalExaminationMaterials
+
+	}
+	if builder.numberOfNewbornsSet {
+		req.NumberOfNewborns = &builder.numberOfNewborns
+
+	}
+	if builder.dueDateSet {
+		req.DueDate = &builder.dueDate
+
+	}
+	if builder.childDayOfBirthSet {
+		req.ChildDayOfBirth = &builder.childDayOfBirth
+
+	}
+	if builder.isDifficultLabourSet {
+		req.IsDifficultLabour = &builder.isDifficultLabour
+
+	}
+	if builder.isCoupleLiveApartSet {
+		req.IsCoupleLiveApart = &builder.isCoupleLiveApart
+
+	}
+	if builder.pregnantMonthSet {
+		req.PregnantMonth = &builder.pregnantMonth
+
+	}
+	if builder.applyUserSet {
+		req.ApplyUser = builder.applyUser
+	}
+	if builder.submitUserSet {
+		req.SubmitUser = builder.submitUser
+	}
+	if builder.createdBySet {
+		req.CreatedBy = builder.createdBy
+	}
+	if builder.updatedBySet {
+		req.UpdatedBy = builder.updatedBy
+	}
+	if builder.timeZoneSet {
+		req.TimeZone = &builder.timeZone
+
+	}
+	if builder.leaveFixedPeriodPerDaySet {
+		req.LeaveFixedPeriodPerDay = &builder.leaveFixedPeriodPerDay
+
+	}
+	if builder.lateMinutesSet {
+		req.LateMinutes = &builder.lateMinutes
+
+	}
+	if builder.earlyMinutesSet {
+		req.EarlyMinutes = &builder.earlyMinutes
+
+	}
+	if builder.durationPerDaySet {
+		req.DurationPerDay = &builder.durationPerDay
+
+	}
+	return req
+}
+
+type LeaveRef struct {
+	Id *string `json:"id,omitempty"` // ID
+
+	Name *LeaveI18nName `json:"name,omitempty"` // I18N Name
+
+	ApiName *string `json:"api_name,omitempty"` // APIName from Wukong
+
+	Tid *string `json:"tid,omitempty"` // TID from Wukong
+
+	DisplayName *LeaveI18nName `json:"display_name,omitempty"` // I18N DisplayName
+}
+
+type LeaveRefBuilder struct {
+	id    string // ID
+	idSet bool
+
+	name    *LeaveI18nName // I18N Name
+	nameSet bool
+
+	apiName    string // APIName from Wukong
+	apiNameSet bool
+
+	tid    string // TID from Wukong
+	tidSet bool
+
+	displayName    *LeaveI18nName // I18N DisplayName
+	displayNameSet bool
+}
+
+func NewLeaveRefBuilder() *LeaveRefBuilder {
+	builder := &LeaveRefBuilder{}
+	return builder
+}
+
+// ID
+//
+// 示例值：id_xxx
+func (builder *LeaveRefBuilder) Id(id string) *LeaveRefBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// I18N Name
+//
+// 示例值：
+func (builder *LeaveRefBuilder) Name(name *LeaveI18nName) *LeaveRefBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// APIName from Wukong
+//
+// 示例值：example
+func (builder *LeaveRefBuilder) ApiName(apiName string) *LeaveRefBuilder {
+	builder.apiName = apiName
+	builder.apiNameSet = true
+	return builder
+}
+
+// TID from Wukong
+//
+// 示例值：tid_xxx
+func (builder *LeaveRefBuilder) Tid(tid string) *LeaveRefBuilder {
+	builder.tid = tid
+	builder.tidSet = true
+	return builder
+}
+
+// I18N DisplayName
+//
+// 示例值：
+func (builder *LeaveRefBuilder) DisplayName(displayName *LeaveI18nName) *LeaveRefBuilder {
+	builder.displayName = displayName
+	builder.displayNameSet = true
+	return builder
+}
+
+func (builder *LeaveRefBuilder) Build() *LeaveRef {
+	req := &LeaveRef{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.apiNameSet {
+		req.ApiName = &builder.apiName
+
+	}
+	if builder.tidSet {
+		req.Tid = &builder.tid
+
+	}
+	if builder.displayNameSet {
+		req.DisplayName = builder.displayName
 	}
 	return req
 }
@@ -34028,6 +40106,256 @@ func (builder *LeaveRequestDetailBuilder) Build() *LeaveRequestDetail {
 	return req
 }
 
+type LeaveScopeValue struct {
+	Id *string `json:"id,omitempty"` // 候选值 ID 或枚举 API 名称。
+
+	Names *LeaveI18nName `json:"names,omitempty"` // 候选值多语言名称。
+
+	ParentId *string `json:"parent_id,omitempty"` // 本次查询返回树中直接父节点 ID，根节点为空字符串。
+
+	FullPath *LeaveI18nName `json:"full_path,omitempty"` // 从本次返回树的根到当前节点的多语言名称路径，以 / 分隔；缺失语言回退其他语言，最终回退 ID。
+}
+
+type LeaveScopeValueBuilder struct {
+	id    string // 候选值 ID 或枚举 API 名称。
+	idSet bool
+
+	names    *LeaveI18nName // 候选值多语言名称。
+	namesSet bool
+
+	parentId    string // 本次查询返回树中直接父节点 ID，根节点为空字符串。
+	parentIdSet bool
+
+	fullPath    *LeaveI18nName // 从本次返回树的根到当前节点的多语言名称路径，以 / 分隔；缺失语言回退其他语言，最终回退 ID。
+	fullPathSet bool
+}
+
+func NewLeaveScopeValueBuilder() *LeaveScopeValueBuilder {
+	builder := &LeaveScopeValueBuilder{}
+	return builder
+}
+
+// 候选值 ID 或枚举 API 名称。
+//
+// 示例值：id_xxx
+func (builder *LeaveScopeValueBuilder) Id(id string) *LeaveScopeValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 候选值多语言名称。
+//
+// 示例值：
+func (builder *LeaveScopeValueBuilder) Names(names *LeaveI18nName) *LeaveScopeValueBuilder {
+	builder.names = names
+	builder.namesSet = true
+	return builder
+}
+
+// 本次查询返回树中直接父节点 ID，根节点为空字符串。
+//
+// 示例值：parent_id_xxx
+func (builder *LeaveScopeValueBuilder) ParentId(parentId string) *LeaveScopeValueBuilder {
+	builder.parentId = parentId
+	builder.parentIdSet = true
+	return builder
+}
+
+// 从本次返回树的根到当前节点的多语言名称路径，以 / 分隔；缺失语言回退其他语言，最终回退 ID。
+//
+// 示例值：
+func (builder *LeaveScopeValueBuilder) FullPath(fullPath *LeaveI18nName) *LeaveScopeValueBuilder {
+	builder.fullPath = fullPath
+	builder.fullPathSet = true
+	return builder
+}
+
+func (builder *LeaveScopeValueBuilder) Build() *LeaveScopeValue {
+	req := &LeaveScopeValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.namesSet {
+		req.Names = builder.names
+	}
+	if builder.parentIdSet {
+		req.ParentId = &builder.parentId
+
+	}
+	if builder.fullPathSet {
+		req.FullPath = builder.fullPath
+	}
+	return req
+}
+
+type LeaveScopeValueData struct {
+	Items []*LeaveScopeValue `json:"items,omitempty"` // 按前序平铺的启用候选值列表，包含启用后代，不返回 children。
+
+	Total *int `json:"total,omitempty"` // 本次返回的平铺启用节点总数，等于 items 长度。
+}
+
+type LeaveScopeValueDataBuilder struct {
+	items    []*LeaveScopeValue // 按前序平铺的启用候选值列表，包含启用后代，不返回 children。
+	itemsSet bool
+
+	total    int // 本次返回的平铺启用节点总数，等于 items 长度。
+	totalSet bool
+}
+
+func NewLeaveScopeValueDataBuilder() *LeaveScopeValueDataBuilder {
+	builder := &LeaveScopeValueDataBuilder{}
+	return builder
+}
+
+// 按前序平铺的启用候选值列表，包含启用后代，不返回 children。
+//
+// 示例值：
+func (builder *LeaveScopeValueDataBuilder) Items(items []*LeaveScopeValue) *LeaveScopeValueDataBuilder {
+	builder.items = items
+	builder.itemsSet = true
+	return builder
+}
+
+// 本次返回的平铺启用节点总数，等于 items 长度。
+//
+// 示例值：1
+func (builder *LeaveScopeValueDataBuilder) Total(total int) *LeaveScopeValueDataBuilder {
+	builder.total = total
+	builder.totalSet = true
+	return builder
+}
+
+func (builder *LeaveScopeValueDataBuilder) Build() *LeaveScopeValueData {
+	req := &LeaveScopeValueData{}
+	if builder.itemsSet {
+		req.Items = builder.items
+	}
+	if builder.totalSet {
+		req.Total = &builder.total
+
+	}
+	return req
+}
+
+type LeaveScopeValueEntry struct {
+	Key *string `json:"key,omitempty"` // 本组主数据实体 API 名称，原 Data map 的 key。
+
+	Value *LeaveScopeValueData `json:"value,omitempty"` // 该实体的候选值结果，原公共结果为空时保持空值。
+}
+
+type LeaveScopeValueEntryBuilder struct {
+	key    string // 本组主数据实体 API 名称，原 Data map 的 key。
+	keySet bool
+
+	value    *LeaveScopeValueData // 该实体的候选值结果，原公共结果为空时保持空值。
+	valueSet bool
+}
+
+func NewLeaveScopeValueEntryBuilder() *LeaveScopeValueEntryBuilder {
+	builder := &LeaveScopeValueEntryBuilder{}
+	return builder
+}
+
+// 本组主数据实体 API 名称，原 Data map 的 key。
+//
+// 示例值：example
+func (builder *LeaveScopeValueEntryBuilder) Key(key string) *LeaveScopeValueEntryBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 该实体的候选值结果，原公共结果为空时保持空值。
+//
+// 示例值：
+func (builder *LeaveScopeValueEntryBuilder) Value(value *LeaveScopeValueData) *LeaveScopeValueEntryBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+func (builder *LeaveScopeValueEntryBuilder) Build() *LeaveScopeValueEntry {
+	req := &LeaveScopeValueEntry{}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.valueSet {
+		req.Value = builder.value
+	}
+	return req
+}
+
+type LeaveScopeValueParam struct {
+	ApiName *string `json:"api_name,omitempty"` // 主数据实体 API 名称，如 location、department、company。
+
+	Name *string `json:"name,omitempty"` // 候选值名称搜索词。
+
+	ExactName *string `json:"exact_name,omitempty"` // 在查询返回候选值中精确匹配节点任一语言名称。空字符串或未传不筛选，不匹配 ID/全路径，区分大小写且不去除空格。
+}
+
+type LeaveScopeValueParamBuilder struct {
+	apiName    string // 主数据实体 API 名称，如 location、department、company。
+	apiNameSet bool
+
+	name    string // 候选值名称搜索词。
+	nameSet bool
+
+	exactName    string // 在查询返回候选值中精确匹配节点任一语言名称。空字符串或未传不筛选，不匹配 ID/全路径，区分大小写且不去除空格。
+	exactNameSet bool
+}
+
+func NewLeaveScopeValueParamBuilder() *LeaveScopeValueParamBuilder {
+	builder := &LeaveScopeValueParamBuilder{}
+	return builder
+}
+
+// 主数据实体 API 名称，如 location、department、company。
+//
+// 示例值：example
+func (builder *LeaveScopeValueParamBuilder) ApiName(apiName string) *LeaveScopeValueParamBuilder {
+	builder.apiName = apiName
+	builder.apiNameSet = true
+	return builder
+}
+
+// 候选值名称搜索词。
+//
+// 示例值：example
+func (builder *LeaveScopeValueParamBuilder) Name(name string) *LeaveScopeValueParamBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 在查询返回候选值中精确匹配节点任一语言名称。空字符串或未传不筛选，不匹配 ID/全路径，区分大小写且不去除空格。
+//
+// 示例值：大连
+func (builder *LeaveScopeValueParamBuilder) ExactName(exactName string) *LeaveScopeValueParamBuilder {
+	builder.exactName = exactName
+	builder.exactNameSet = true
+	return builder
+}
+
+func (builder *LeaveScopeValueParamBuilder) Build() *LeaveScopeValueParam {
+	req := &LeaveScopeValueParam{}
+	if builder.apiNameSet {
+		req.ApiName = &builder.apiName
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.exactNameSet {
+		req.ExactName = &builder.exactName
+
+	}
+	return req
+}
+
 type LeaveSubtypeBalance struct {
 	LeaveTypeId *string `json:"leave_type_id,omitempty"` // 假期类型ID
 
@@ -34360,6 +40688,141 @@ func (builder *LeaveTagConfBuilder) Build() *LeaveTagConf {
 	return req
 }
 
+type LeaveTime struct {
+	Date *string `json:"date,omitempty"` // 日期格式：yyyy-mm-dd
+
+	Time *string `json:"time,omitempty"` // 时间格式：hh:mm
+
+	HalfDay *int `json:"half_day,omitempty"` // 半天制类型
+}
+
+type LeaveTimeBuilder struct {
+	date    string // 日期格式：yyyy-mm-dd
+	dateSet bool
+
+	time    string // 时间格式：hh:mm
+	timeSet bool
+
+	halfDay    int // 半天制类型
+	halfDaySet bool
+}
+
+func NewLeaveTimeBuilder() *LeaveTimeBuilder {
+	builder := &LeaveTimeBuilder{}
+	return builder
+}
+
+// 日期格式：yyyy-mm-dd
+//
+// 示例值：example
+func (builder *LeaveTimeBuilder) Date(date string) *LeaveTimeBuilder {
+	builder.date = date
+	builder.dateSet = true
+	return builder
+}
+
+// 时间格式：hh:mm
+//
+// 示例值：example
+func (builder *LeaveTimeBuilder) Time(time string) *LeaveTimeBuilder {
+	builder.time = time
+	builder.timeSet = true
+	return builder
+}
+
+// 半天制类型
+//
+// 示例值：1
+func (builder *LeaveTimeBuilder) HalfDay(halfDay int) *LeaveTimeBuilder {
+	builder.halfDay = halfDay
+	builder.halfDaySet = true
+	return builder
+}
+
+func (builder *LeaveTimeBuilder) Build() *LeaveTime {
+	req := &LeaveTime{}
+	if builder.dateSet {
+		req.Date = &builder.date
+
+	}
+	if builder.timeSet {
+		req.Time = &builder.time
+
+	}
+	if builder.halfDaySet {
+		req.HalfDay = &builder.halfDay
+
+	}
+	return req
+}
+
+type ListLeaveRecordDetailForCrossTenantData struct {
+	Records []*CrossTenantLeaveRecordItem `json:"records,omitempty"` // 跨租户的请假记录列表，包含每条记录的详细信息，具体字段可参考 cross_tenant_leave_record_item 类型定义。
+
+	PageToken *string `json:"page_token,omitempty"` // 分页标记，用于获取下一页数据的偏移标识，首次请求无需传递，后续请求需携带上一页返回的该值。
+
+	HasMore *bool `json:"has_more,omitempty"` // 是否存在更多未返回的分页数据，若为 true 则可通过 page_token 继续请求后续页数据，若为 false 则表示已获取全部数据。
+}
+
+type ListLeaveRecordDetailForCrossTenantDataBuilder struct {
+	records    []*CrossTenantLeaveRecordItem // 跨租户的请假记录列表，包含每条记录的详细信息，具体字段可参考 cross_tenant_leave_record_item 类型定义。
+	recordsSet bool
+
+	pageToken    string // 分页标记，用于获取下一页数据的偏移标识，首次请求无需传递，后续请求需携带上一页返回的该值。
+	pageTokenSet bool
+
+	hasMore    bool // 是否存在更多未返回的分页数据，若为 true 则可通过 page_token 继续请求后续页数据，若为 false 则表示已获取全部数据。
+	hasMoreSet bool
+}
+
+func NewListLeaveRecordDetailForCrossTenantDataBuilder() *ListLeaveRecordDetailForCrossTenantDataBuilder {
+	builder := &ListLeaveRecordDetailForCrossTenantDataBuilder{}
+	return builder
+}
+
+// 跨租户的请假记录列表，包含每条记录的详细信息，具体字段可参考 cross_tenant_leave_record_item 类型定义。
+//
+// 示例值：
+func (builder *ListLeaveRecordDetailForCrossTenantDataBuilder) Records(records []*CrossTenantLeaveRecordItem) *ListLeaveRecordDetailForCrossTenantDataBuilder {
+	builder.records = records
+	builder.recordsSet = true
+	return builder
+}
+
+// 分页标记，用于获取下一页数据的偏移标识，首次请求无需传递，后续请求需携带上一页返回的该值。
+//
+// 示例值：MjAyMzEwMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAw
+func (builder *ListLeaveRecordDetailForCrossTenantDataBuilder) PageToken(pageToken string) *ListLeaveRecordDetailForCrossTenantDataBuilder {
+	builder.pageToken = pageToken
+	builder.pageTokenSet = true
+	return builder
+}
+
+// 是否存在更多未返回的分页数据，若为 true 则可通过 page_token 继续请求后续页数据，若为 false 则表示已获取全部数据。
+//
+// 示例值：true
+func (builder *ListLeaveRecordDetailForCrossTenantDataBuilder) HasMore(hasMore bool) *ListLeaveRecordDetailForCrossTenantDataBuilder {
+	builder.hasMore = hasMore
+	builder.hasMoreSet = true
+	return builder
+}
+
+func (builder *ListLeaveRecordDetailForCrossTenantDataBuilder) Build() *ListLeaveRecordDetailForCrossTenantData {
+	req := &ListLeaveRecordDetailForCrossTenantData{}
+	if builder.recordsSet {
+		req.Records = builder.records
+	}
+	if builder.pageTokenSet {
+		req.PageToken = &builder.pageToken
+
+	}
+	if builder.hasMoreSet {
+		req.HasMore = &builder.hasMore
+
+	}
+	return req
+}
+
 type Location struct {
 	LocationId *string `json:"location_id,omitempty"` // 地点 ID，地点维护管理员在 飞书人事系统，组织管理模块维护的地点记录 ID。;
 
@@ -34574,7 +41037,7 @@ type LocationAddressCreate struct {
 
 	CityId *string `json:"city_id,omitempty"` // 城市
 
-	DistinctId *string `json:"distinct_id,omitempty"` // 区 / 县
+	DistinctId *string `json:"distinct_id,omitempty"` // 区/县ID;- 当「国家/地区」是“中国香港”时，该字段必填;- 详情可通过[【查询区县信息】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)接口获取
 
 	AddressLine1 *string `json:"address_line1,omitempty"` // 地址行 1
 
@@ -34631,7 +41094,7 @@ type LocationAddressCreateBuilder struct {
 	cityId    string // 城市
 	cityIdSet bool
 
-	distinctId    string // 区 / 县
+	distinctId    string // 区/县ID;- 当「国家/地区」是“中国香港”时，该字段必填;- 详情可通过[【查询区县信息】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)接口获取
 	distinctIdSet bool
 
 	addressLine1    string // 地址行 1
@@ -34733,7 +41196,7 @@ func (builder *LocationAddressCreateBuilder) CityId(cityId string) *LocationAddr
 	return builder
 }
 
-// 区 / 县
+// 区/县ID;- 当「国家/地区」是“中国香港”时，该字段必填;- 详情可通过[【查询区县信息】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)接口获取
 //
 // 示例值：6863333556291110408
 func (builder *LocationAddressCreateBuilder) DistinctId(distinctId string) *LocationAddressCreateBuilder {
@@ -36894,13 +43357,13 @@ type Name struct {
 
 	LocalPrimary *string `json:"local_primary,omitempty"` // 姓 - 本地文字
 
-	CountryRegionId *string `json:"country_region_id,omitempty"` // 国家 / 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+	CountryRegionId *string `json:"country_region_id,omitempty"` // 国家 / 地区
 
-	CustomLocalName *string `json:"custom_local_name,omitempty"` //
+	CustomLocalName *string `json:"custom_local_name,omitempty"` // 本地文字的自定义姓名
 
-	CustomWesternName *string `json:"custom_western_name,omitempty"` //
+	CustomWesternName *string `json:"custom_western_name,omitempty"` // 西方文字的自定义姓名
 
-	AdditionalName *string `json:"additional_name,omitempty"` //
+	AdditionalName *string `json:"additional_name,omitempty"` // 别名
 }
 
 type NameBuilder struct {
@@ -36925,16 +43388,16 @@ type NameBuilder struct {
 	localPrimary    string // 姓 - 本地文字
 	localPrimarySet bool
 
-	countryRegionId    string // 国家 / 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+	countryRegionId    string // 国家 / 地区
 	countryRegionIdSet bool
 
-	customLocalName    string //
+	customLocalName    string // 本地文字的自定义姓名
 	customLocalNameSet bool
 
-	customWesternName    string //
+	customWesternName    string // 西方文字的自定义姓名
 	customWesternNameSet bool
 
-	additionalName    string //
+	additionalName    string // 别名
 	additionalNameSet bool
 }
 
@@ -36945,7 +43408,7 @@ func NewNameBuilder() *NameBuilder {
 
 // 全名
 //
-// 示例值：
+// 示例值：李一一
 func (builder *NameBuilder) FullName(fullName string) *NameBuilder {
 	builder.fullName = fullName
 	builder.fullNameSet = true
@@ -36954,7 +43417,7 @@ func (builder *NameBuilder) FullName(fullName string) *NameBuilder {
 
 // 名
 //
-// 示例值：
+// 示例值：一
 func (builder *NameBuilder) FirstName(firstName string) *NameBuilder {
 	builder.firstName = firstName
 	builder.firstNameSet = true
@@ -36963,7 +43426,7 @@ func (builder *NameBuilder) FirstName(firstName string) *NameBuilder {
 
 // 中间名
 //
-// 示例值：
+// 示例值：一
 func (builder *NameBuilder) MiddleName(middleName string) *NameBuilder {
 	builder.middleName = middleName
 	builder.middleNameSet = true
@@ -36972,7 +43435,7 @@ func (builder *NameBuilder) MiddleName(middleName string) *NameBuilder {
 
 // 姓
 //
-// 示例值：
+// 示例值：李
 func (builder *NameBuilder) NamePrimary(namePrimary string) *NameBuilder {
 	builder.namePrimary = namePrimary
 	builder.namePrimarySet = true
@@ -36981,7 +43444,7 @@ func (builder *NameBuilder) NamePrimary(namePrimary string) *NameBuilder {
 
 // 名 - 本地文字
 //
-// 示例值：
+// 示例值：一
 func (builder *NameBuilder) LocalFirstName(localFirstName string) *NameBuilder {
 	builder.localFirstName = localFirstName
 	builder.localFirstNameSet = true
@@ -36990,7 +43453,7 @@ func (builder *NameBuilder) LocalFirstName(localFirstName string) *NameBuilder {
 
 // 本地中间名
 //
-// 示例值：
+// 示例值：一
 func (builder *NameBuilder) LocalMiddleName(localMiddleName string) *NameBuilder {
 	builder.localMiddleName = localMiddleName
 	builder.localMiddleNameSet = true
@@ -36999,36 +43462,42 @@ func (builder *NameBuilder) LocalMiddleName(localMiddleName string) *NameBuilder
 
 // 姓 - 本地文字
 //
-// 示例值：
+// 示例值：李
 func (builder *NameBuilder) LocalPrimary(localPrimary string) *NameBuilder {
 	builder.localPrimary = localPrimary
 	builder.localPrimarySet = true
 	return builder
 }
 
-// 国家 / 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+// 国家 / 地区
 //
-// 示例值：
+// 示例值：6862995757234914824
 func (builder *NameBuilder) CountryRegionId(countryRegionId string) *NameBuilder {
 	builder.countryRegionId = countryRegionId
 	builder.countryRegionIdSet = true
 	return builder
 }
 
-// 示例值：
+// 本地文字的自定义姓名
+//
+// 示例值：李一一
 func (builder *NameBuilder) CustomLocalName(customLocalName string) *NameBuilder {
 	builder.customLocalName = customLocalName
 	builder.customLocalNameSet = true
 	return builder
 }
 
-// 示例值：
+// 西方文字的自定义姓名
+//
+// 示例值：YiyiLi
 func (builder *NameBuilder) CustomWesternName(customWesternName string) *NameBuilder {
 	builder.customWesternName = customWesternName
 	builder.customWesternNameSet = true
 	return builder
 }
 
+// 别名
+//
 // 示例值：别名
 func (builder *NameBuilder) AdditionalName(additionalName string) *NameBuilder {
 	builder.additionalName = additionalName
@@ -37086,29 +43555,29 @@ func (builder *NameBuilder) Build() *Name {
 }
 
 type NameForUpdate struct {
-	FullName *string `json:"full_name,omitempty"` //
+	FullName *string `json:"full_name,omitempty"` // 全名
 
-	FirstName *string `json:"first_name,omitempty"` //
+	FirstName *string `json:"first_name,omitempty"` // 名
 
-	MiddleName *string `json:"middle_name,omitempty"` //
+	MiddleName *string `json:"middle_name,omitempty"` // 中间名
 
-	NamePrimary *string `json:"name_primary,omitempty"` //
+	NamePrimary *string `json:"name_primary,omitempty"` // 姓
 
-	LocalFirstName *string `json:"local_first_name,omitempty"` //
+	LocalFirstName *string `json:"local_first_name,omitempty"` // 名 - 本地文字
 
-	LocalMiddleName *string `json:"local_middle_name,omitempty"` //
+	LocalMiddleName *string `json:"local_middle_name,omitempty"` // 本地中间名
 
-	LocalPrimary *string `json:"local_primary,omitempty"` //
+	LocalPrimary *string `json:"local_primary,omitempty"` // 姓 - 本地文字
 
-	CustomLocalName *string `json:"custom_local_name,omitempty"` //
+	CustomLocalName *string `json:"custom_local_name,omitempty"` // 自定义姓名（本地文字）
 
-	CustomWesternName *string `json:"custom_western_name,omitempty"` //
+	CustomWesternName *string `json:"custom_western_name,omitempty"` // 自定义姓名（西方文字）
 
-	CountryRegion *string `json:"country_region,omitempty"` // 国家/地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+	CountryRegion *string `json:"country_region,omitempty"` // 国家/地区
 
-	NameType *string `json:"name_type,omitempty"` // 姓名类型，枚举值如下：;;- legal_name：法定姓名;- preferred_name：常用名;- former_name：曾用名;- additional_name：别名
+	NameType *string `json:"name_type,omitempty"` // 姓名类型，枚举值
 
-	AdditionalName *string `json:"additional_name,omitempty"` //
+	AdditionalName *string `json:"additional_name,omitempty"` // 别名
 
 	WkId *string `json:"wk_id,omitempty"` // ID
 
@@ -37130,40 +43599,40 @@ type NameForUpdate struct {
 }
 
 type NameForUpdateBuilder struct {
-	fullName    string //
+	fullName    string // 全名
 	fullNameSet bool
 
-	firstName    string //
+	firstName    string // 名
 	firstNameSet bool
 
-	middleName    string //
+	middleName    string // 中间名
 	middleNameSet bool
 
-	namePrimary    string //
+	namePrimary    string // 姓
 	namePrimarySet bool
 
-	localFirstName    string //
+	localFirstName    string // 名 - 本地文字
 	localFirstNameSet bool
 
-	localMiddleName    string //
+	localMiddleName    string // 本地中间名
 	localMiddleNameSet bool
 
-	localPrimary    string //
+	localPrimary    string // 姓 - 本地文字
 	localPrimarySet bool
 
-	customLocalName    string //
+	customLocalName    string // 自定义姓名（本地文字）
 	customLocalNameSet bool
 
-	customWesternName    string //
+	customWesternName    string // 自定义姓名（西方文字）
 	customWesternNameSet bool
 
-	countryRegion    string // 国家/地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+	countryRegion    string // 国家/地区
 	countryRegionSet bool
 
-	nameType    string // 姓名类型，枚举值如下：;;- legal_name：法定姓名;- preferred_name：常用名;- former_name：曾用名;- additional_name：别名
+	nameType    string // 姓名类型，枚举值
 	nameTypeSet bool
 
-	additionalName    string //
+	additionalName    string // 别名
 	additionalNameSet bool
 
 	wkId    string // ID
@@ -37199,62 +43668,80 @@ func NewNameForUpdateBuilder() *NameForUpdateBuilder {
 	return builder
 }
 
-// 示例值：
+// 全名
+//
+// 示例值：李一一
 func (builder *NameForUpdateBuilder) FullName(fullName string) *NameForUpdateBuilder {
 	builder.fullName = fullName
 	builder.fullNameSet = true
 	return builder
 }
 
-// 示例值：
+// 名
+//
+// 示例值：一
 func (builder *NameForUpdateBuilder) FirstName(firstName string) *NameForUpdateBuilder {
 	builder.firstName = firstName
 	builder.firstNameSet = true
 	return builder
 }
 
-// 示例值：
+// 中间名
+//
+// 示例值：一
 func (builder *NameForUpdateBuilder) MiddleName(middleName string) *NameForUpdateBuilder {
 	builder.middleName = middleName
 	builder.middleNameSet = true
 	return builder
 }
 
-// 示例值：
+// 姓
+//
+// 示例值：李
 func (builder *NameForUpdateBuilder) NamePrimary(namePrimary string) *NameForUpdateBuilder {
 	builder.namePrimary = namePrimary
 	builder.namePrimarySet = true
 	return builder
 }
 
-// 示例值：
+// 名 - 本地文字
+//
+// 示例值：一
 func (builder *NameForUpdateBuilder) LocalFirstName(localFirstName string) *NameForUpdateBuilder {
 	builder.localFirstName = localFirstName
 	builder.localFirstNameSet = true
 	return builder
 }
 
-// 示例值：
+// 本地中间名
+//
+// 示例值：一
 func (builder *NameForUpdateBuilder) LocalMiddleName(localMiddleName string) *NameForUpdateBuilder {
 	builder.localMiddleName = localMiddleName
 	builder.localMiddleNameSet = true
 	return builder
 }
 
-// 示例值：
+// 姓 - 本地文字
+//
+// 示例值：李
 func (builder *NameForUpdateBuilder) LocalPrimary(localPrimary string) *NameForUpdateBuilder {
 	builder.localPrimary = localPrimary
 	builder.localPrimarySet = true
 	return builder
 }
 
-// 示例值：
+// 自定义姓名（本地文字）
+//
+// 示例值：李一一
 func (builder *NameForUpdateBuilder) CustomLocalName(customLocalName string) *NameForUpdateBuilder {
 	builder.customLocalName = customLocalName
 	builder.customLocalNameSet = true
 	return builder
 }
 
+// 自定义姓名（西方文字）
+//
 // 示例值：YiyiLi
 func (builder *NameForUpdateBuilder) CustomWesternName(customWesternName string) *NameForUpdateBuilder {
 	builder.customWesternName = customWesternName
@@ -37262,7 +43749,7 @@ func (builder *NameForUpdateBuilder) CustomWesternName(customWesternName string)
 	return builder
 }
 
-// 国家/地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+// 国家/地区
 //
 // 示例值：6862995757234914824
 func (builder *NameForUpdateBuilder) CountryRegion(countryRegion string) *NameForUpdateBuilder {
@@ -37271,15 +43758,17 @@ func (builder *NameForUpdateBuilder) CountryRegion(countryRegion string) *NameFo
 	return builder
 }
 
-// 姓名类型，枚举值如下：;;- legal_name：法定姓名;- preferred_name：常用名;- former_name：曾用名;- additional_name：别名
+// 姓名类型，枚举值
 //
-// 示例值：legal_name
+// 示例值：legal_name，preferred_name，additional_name
 func (builder *NameForUpdateBuilder) NameType(nameType string) *NameForUpdateBuilder {
 	builder.nameType = nameType
 	builder.nameTypeSet = true
 	return builder
 }
 
+// 别名
+//
 // 示例值：别名
 func (builder *NameForUpdateBuilder) AdditionalName(additionalName string) *NameForUpdateBuilder {
 	builder.additionalName = additionalName
@@ -37688,9 +44177,9 @@ type NationalIdForUpdate struct {
 
 	NationalIdNumber *string `json:"national_id_number,omitempty"` // 证件号码
 
-	IssueDate *string `json:"issue_date,omitempty"` // 证件签发日期，格式："YYYY-MM-DD"
+	IssueDate *string `json:"issue_date,omitempty"` // 证件签发日期
 
-	ExpirationDate *string `json:"expiration_date,omitempty"` // 证件到期日期，格式："YYYY-MM-DD"
+	ExpirationDate *string `json:"expiration_date,omitempty"` // 证件到期日期
 
 	IssuedBy *string `json:"issued_by,omitempty"` // 证件签发机构
 
@@ -37713,10 +44202,10 @@ type NationalIdForUpdateBuilder struct {
 	nationalIdNumber    string // 证件号码
 	nationalIdNumberSet bool
 
-	issueDate    string // 证件签发日期，格式："YYYY-MM-DD"
+	issueDate    string // 证件签发日期
 	issueDateSet bool
 
-	expirationDate    string // 证件到期日期，格式："YYYY-MM-DD"
+	expirationDate    string // 证件到期日期
 	expirationDateSet bool
 
 	issuedBy    string // 证件签发机构
@@ -37742,7 +44231,7 @@ func NewNationalIdForUpdateBuilder() *NationalIdForUpdateBuilder {
 
 // 国家 / 地区
 //
-// 示例值：
+// 示例值：6862995757234914824
 func (builder *NationalIdForUpdateBuilder) CountryRegionId(countryRegionId string) *NationalIdForUpdateBuilder {
 	builder.countryRegionId = countryRegionId
 	builder.countryRegionIdSet = true
@@ -37751,7 +44240,7 @@ func (builder *NationalIdForUpdateBuilder) CountryRegionId(countryRegionId strin
 
 // 国家证件类型
 //
-// 示例值：
+// 示例值：6863330041896371725
 func (builder *NationalIdForUpdateBuilder) NationalIdTypeId(nationalIdTypeId string) *NationalIdForUpdateBuilder {
 	builder.nationalIdTypeId = nationalIdTypeId
 	builder.nationalIdTypeIdSet = true
@@ -37760,25 +44249,25 @@ func (builder *NationalIdForUpdateBuilder) NationalIdTypeId(nationalIdTypeId str
 
 // 证件号码
 //
-// 示例值：
+// 示例值：1231131333
 func (builder *NationalIdForUpdateBuilder) NationalIdNumber(nationalIdNumber string) *NationalIdForUpdateBuilder {
 	builder.nationalIdNumber = nationalIdNumber
 	builder.nationalIdNumberSet = true
 	return builder
 }
 
-// 证件签发日期，格式："YYYY-MM-DD"
+// 证件签发日期
 //
-// 示例值：
+// 示例值：2020-04-01
 func (builder *NationalIdForUpdateBuilder) IssueDate(issueDate string) *NationalIdForUpdateBuilder {
 	builder.issueDate = issueDate
 	builder.issueDateSet = true
 	return builder
 }
 
-// 证件到期日期，格式："YYYY-MM-DD"
+// 证件到期日期
 //
-// 示例值：
+// 示例值：2020-05-21
 func (builder *NationalIdForUpdateBuilder) ExpirationDate(expirationDate string) *NationalIdForUpdateBuilder {
 	builder.expirationDate = expirationDate
 	builder.expirationDateSet = true
@@ -37787,7 +44276,7 @@ func (builder *NationalIdForUpdateBuilder) ExpirationDate(expirationDate string)
 
 // 证件签发机构
 //
-// 示例值：
+// 示例值：北京市公安局
 func (builder *NationalIdForUpdateBuilder) IssuedBy(issuedBy string) *NationalIdForUpdateBuilder {
 	builder.issuedBy = issuedBy
 	builder.issuedBySet = true
@@ -38214,7 +44703,7 @@ func (builder *ObjectFieldDataBuilder) FieldName(fieldName string) *ObjectFieldD
 
 // 字段值，是json转义后的字符串，根据元数据定义不同，字段格式不同(123, 123.23, true, [\"id1\",\"id2\], 2006-01-02 15:04:05])
 //
-// 示例值：Sandy
+// 示例值：\"Sandy\"
 func (builder *ObjectFieldDataBuilder) Value(value string) *ObjectFieldDataBuilder {
 	builder.value = value
 	builder.valueSet = true
@@ -38335,11 +44824,11 @@ type OfferInfo struct {
 
 	NoticePeriodProbationVoluntary *NoticePeriodDetail `json:"notice_period_probation_voluntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
-	NoticePeriodProbationInvoluntary *NoticePeriodDetail `json:"notice_period_probation_involuntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodProbationInvoluntary *NoticePeriodDetail `json:"notice_period_probation_involuntary,omitempty"` // 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
-	NoticePeriodPositiveVoluntary *NoticePeriodDetail `json:"notice_period_positive_voluntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodPositiveVoluntary *NoticePeriodDetail `json:"notice_period_positive_voluntary,omitempty"` // 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
-	NoticePeriodPositiveInvoluntary *NoticePeriodDetail `json:"notice_period_positive_involuntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodPositiveInvoluntary *NoticePeriodDetail `json:"notice_period_positive_involuntary,omitempty"` // 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
 	ConditionWorker *bool `json:"condition_worker,omitempty"` //
 
@@ -38362,6 +44851,8 @@ type OfferInfo struct {
 	ReuseFeishuAccount *string `json:"reuse_feishu_account,omitempty"` // 是否复用飞书账号，支持传入“reuse”或者“not_reuse”，当字段为“reuse”时，需要传入reused_feishu_account_id;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
 	ReusedFeishuAccountId *string `json:"reused_feishu_account_id,omitempty"` // 复用的飞书账号，仅支持Lark Union ID，可以通过[搜索员工信息;](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/search)接口获取;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+
+	ProbationUnit *string `json:"probation_unit,omitempty"` // 试用期时长单位
 }
 
 type OfferInfoBuilder struct {
@@ -38515,13 +45006,13 @@ type OfferInfoBuilder struct {
 	noticePeriodProbationVoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	noticePeriodProbationVoluntarySet bool
 
-	noticePeriodProbationInvoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodProbationInvoluntary    *NoticePeriodDetail // 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	noticePeriodProbationInvoluntarySet bool
 
-	noticePeriodPositiveVoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodPositiveVoluntary    *NoticePeriodDetail // 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	noticePeriodPositiveVoluntarySet bool
 
-	noticePeriodPositiveInvoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodPositiveInvoluntary    *NoticePeriodDetail // 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	noticePeriodPositiveInvoluntarySet bool
 
 	conditionWorker    bool //
@@ -38556,6 +45047,9 @@ type OfferInfoBuilder struct {
 
 	reusedFeishuAccountId    string // 复用的飞书账号，仅支持Lark Union ID，可以通过[搜索员工信息;](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/search)接口获取;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	reusedFeishuAccountIdSet bool
+
+	probationUnit    string // 试用期时长单位
+	probationUnitSet bool
 }
 
 func NewOfferInfoBuilder() *OfferInfoBuilder {
@@ -39005,7 +45499,7 @@ func (builder *OfferInfoBuilder) NoticePeriodProbationVoluntary(noticePeriodProb
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 //
 // 示例值：xxx
 func (builder *OfferInfoBuilder) NoticePeriodProbationInvoluntary(noticePeriodProbationInvoluntary *NoticePeriodDetail) *OfferInfoBuilder {
@@ -39014,7 +45508,7 @@ func (builder *OfferInfoBuilder) NoticePeriodProbationInvoluntary(noticePeriodPr
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 //
 // 示例值：xxx
 func (builder *OfferInfoBuilder) NoticePeriodPositiveVoluntary(noticePeriodPositiveVoluntary *NoticePeriodDetail) *OfferInfoBuilder {
@@ -39023,7 +45517,7 @@ func (builder *OfferInfoBuilder) NoticePeriodPositiveVoluntary(noticePeriodPosit
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 //
 // 示例值：xxx
 func (builder *OfferInfoBuilder) NoticePeriodPositiveInvoluntary(noticePeriodPositiveInvoluntary *NoticePeriodDetail) *OfferInfoBuilder {
@@ -39120,6 +45614,15 @@ func (builder *OfferInfoBuilder) ReuseFeishuAccount(reuseFeishuAccount string) *
 func (builder *OfferInfoBuilder) ReusedFeishuAccountId(reusedFeishuAccountId string) *OfferInfoBuilder {
 	builder.reusedFeishuAccountId = reusedFeishuAccountId
 	builder.reusedFeishuAccountIdSet = true
+	return builder
+}
+
+// 试用期时长单位
+//
+// 示例值：day
+func (builder *OfferInfoBuilder) ProbationUnit(probationUnit string) *OfferInfoBuilder {
+	builder.probationUnit = probationUnit
+	builder.probationUnitSet = true
 	return builder
 }
 
@@ -39372,6 +45875,10 @@ func (builder *OfferInfoBuilder) Build() *OfferInfo {
 		req.ReusedFeishuAccountId = &builder.reusedFeishuAccountId
 
 	}
+	if builder.probationUnitSet {
+		req.ProbationUnit = &builder.probationUnit
+
+	}
 	return req
 }
 
@@ -39466,11 +45973,11 @@ type OfferInfoUpdate struct {
 
 	NoticePeriodProbationVoluntary *NoticePeriodDetail `json:"notice_period_probation_voluntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
-	NoticePeriodProbationInvoluntary *NoticePeriodDetail `json:"notice_period_probation_involuntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodProbationInvoluntary *NoticePeriodDetail `json:"notice_period_probation_involuntary,omitempty"` // 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
-	NoticePeriodPositiveVoluntary *NoticePeriodDetail `json:"notice_period_positive_voluntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodPositiveVoluntary *NoticePeriodDetail `json:"notice_period_positive_voluntary,omitempty"` // 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
-	NoticePeriodPositiveInvoluntary *NoticePeriodDetail `json:"notice_period_positive_involuntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodPositiveInvoluntary *NoticePeriodDetail `json:"notice_period_positive_involuntary,omitempty"` // 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
 	ConditionWorker *bool `json:"condition_worker,omitempty"` //
 
@@ -39495,6 +46002,8 @@ type OfferInfoUpdate struct {
 	ReuseFeishuAccount *string `json:"reuse_feishu_account,omitempty"` // 是否复用飞书账号，支持传入“reuse”或者“not_resue”，当字段为“reuse”时，需要传入reused_feishu_account_id;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 
 	ReusedFeishuAccountId *string `json:"reused_feishu_account_id,omitempty"` // 复用的飞书账号，仅支持Lark Union ID，可以通过[搜索员工信息;](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/search)接口获取;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+
+	ProbationUnit *string `json:"probation_unit,omitempty"` // 试用期时长单位
 }
 
 type OfferInfoUpdateBuilder struct {
@@ -39633,13 +46142,13 @@ type OfferInfoUpdateBuilder struct {
 	noticePeriodProbationVoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	noticePeriodProbationVoluntarySet bool
 
-	noticePeriodProbationInvoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodProbationInvoluntary    *NoticePeriodDetail // 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	noticePeriodProbationInvoluntarySet bool
 
-	noticePeriodPositiveVoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodPositiveVoluntary    *NoticePeriodDetail // 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	noticePeriodPositiveVoluntarySet bool
 
-	noticePeriodPositiveInvoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodPositiveInvoluntary    *NoticePeriodDetail // 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	noticePeriodPositiveInvoluntarySet bool
 
 	conditionWorker    bool //
@@ -39677,6 +46186,9 @@ type OfferInfoUpdateBuilder struct {
 
 	reusedFeishuAccountId    string // 复用的飞书账号，仅支持Lark Union ID，可以通过[搜索员工信息;](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/search)接口获取;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 	reusedFeishuAccountIdSet bool
+
+	probationUnit    string // 试用期时长单位
+	probationUnitSet bool
 }
 
 func NewOfferInfoUpdateBuilder() *OfferInfoUpdateBuilder {
@@ -40079,7 +46591,7 @@ func (builder *OfferInfoUpdateBuilder) NoticePeriodProbationVoluntary(noticePeri
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 //
 // 示例值：xxx
 func (builder *OfferInfoUpdateBuilder) NoticePeriodProbationInvoluntary(noticePeriodProbationInvoluntary *NoticePeriodDetail) *OfferInfoUpdateBuilder {
@@ -40088,7 +46600,7 @@ func (builder *OfferInfoUpdateBuilder) NoticePeriodProbationInvoluntary(noticePe
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 //
 // 示例值：xxx
 func (builder *OfferInfoUpdateBuilder) NoticePeriodPositiveVoluntary(noticePeriodPositiveVoluntary *NoticePeriodDetail) *OfferInfoUpdateBuilder {
@@ -40097,7 +46609,7 @@ func (builder *OfferInfoUpdateBuilder) NoticePeriodPositiveVoluntary(noticePerio
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
 //
 // 示例值：xxx
 func (builder *OfferInfoUpdateBuilder) NoticePeriodPositiveInvoluntary(noticePeriodPositiveInvoluntary *NoticePeriodDetail) *OfferInfoUpdateBuilder {
@@ -40201,6 +46713,15 @@ func (builder *OfferInfoUpdateBuilder) ReuseFeishuAccount(reuseFeishuAccount str
 func (builder *OfferInfoUpdateBuilder) ReusedFeishuAccountId(reusedFeishuAccountId string) *OfferInfoUpdateBuilder {
 	builder.reusedFeishuAccountId = reusedFeishuAccountId
 	builder.reusedFeishuAccountIdSet = true
+	return builder
+}
+
+// 试用期时长单位
+//
+// 示例值：day
+func (builder *OfferInfoUpdateBuilder) ProbationUnit(probationUnit string) *OfferInfoUpdateBuilder {
+	builder.probationUnit = probationUnit
+	builder.probationUnitSet = true
 	return builder
 }
 
@@ -40434,6 +46955,10 @@ func (builder *OfferInfoUpdateBuilder) Build() *OfferInfoUpdate {
 	}
 	if builder.reusedFeishuAccountIdSet {
 		req.ReusedFeishuAccountId = &builder.reusedFeishuAccountId
+
+	}
+	if builder.probationUnitSet {
+		req.ProbationUnit = &builder.probationUnit
 
 	}
 	return req
@@ -43033,6 +49558,8 @@ type PersonInfo struct {
 	RegionOfBirth *string `json:"region_of_birth,omitempty"` // 出生省份
 
 	TaxInfoMys *TaxInfoMys `json:"tax_info_mys,omitempty"` // 马来税务信息
+
+	CityOfBirthText *string `json:"city_of_birth_text,omitempty"` // 出生城市文本
 }
 
 type PersonInfoBuilder struct {
@@ -43248,6 +49775,9 @@ type PersonInfoBuilder struct {
 
 	taxInfoMys    *TaxInfoMys // 马来税务信息
 	taxInfoMysSet bool
+
+	cityOfBirthText    string // 出生城市文本
+	cityOfBirthTextSet bool
 }
 
 func NewPersonInfoBuilder() *PersonInfoBuilder {
@@ -43894,6 +50424,15 @@ func (builder *PersonInfoBuilder) TaxInfoMys(taxInfoMys *TaxInfoMys) *PersonInfo
 	return builder
 }
 
+// 出生城市文本
+//
+// 示例值：example
+func (builder *PersonInfoBuilder) CityOfBirthText(cityOfBirthText string) *PersonInfoBuilder {
+	builder.cityOfBirthText = cityOfBirthText
+	builder.cityOfBirthTextSet = true
+	return builder
+}
+
 func (builder *PersonInfoBuilder) Build() *PersonInfo {
 	req := &PersonInfo{}
 	if builder.personIdSet {
@@ -44147,6 +50686,10 @@ func (builder *PersonInfoBuilder) Build() *PersonInfo {
 	if builder.taxInfoMysSet {
 		req.TaxInfoMys = builder.taxInfoMys
 	}
+	if builder.cityOfBirthTextSet {
+		req.CityOfBirthText = &builder.cityOfBirthText
+
+	}
 	return req
 }
 
@@ -44245,6 +50788,8 @@ type PersonInfoBt struct {
 
 	IsOldAlone *bool `json:"is_old_alone,omitempty"` // 是否孤老
 
+	TaxInfoMys *TaxInfoMys `json:"tax_info_mys,omitempty"` // 马来算税信息
+
 	ResidentTaxes []*ResidentTax `json:"resident_taxes,omitempty"` // 居民身份信息
 
 	FirstEntryTime *string `json:"first_entry_time,omitempty"` // 首次入境日期
@@ -44270,6 +50815,8 @@ type PersonInfoBt struct {
 	CityOfBirth *string `json:"city_of_birth,omitempty"` // 出生城市
 
 	RegionOfBirth *string `json:"region_of_birth,omitempty"` // 出生省份
+
+	CityOfBirthText *string `json:"city_of_birth_text,omitempty"` // 出生城市文本
 }
 
 type PersonInfoBtBuilder struct {
@@ -44414,6 +50961,9 @@ type PersonInfoBtBuilder struct {
 	isOldAlone    bool // 是否孤老
 	isOldAloneSet bool
 
+	taxInfoMys    *TaxInfoMys // 马来算税信息
+	taxInfoMysSet bool
+
 	residentTaxes    []*ResidentTax // 居民身份信息
 	residentTaxesSet bool
 
@@ -44452,6 +51002,9 @@ type PersonInfoBtBuilder struct {
 
 	regionOfBirth    string // 出生省份
 	regionOfBirthSet bool
+
+	cityOfBirthText    string // 出生城市文本
+	cityOfBirthTextSet bool
 }
 
 func NewPersonInfoBtBuilder() *PersonInfoBtBuilder {
@@ -44882,6 +51435,15 @@ func (builder *PersonInfoBtBuilder) IsOldAlone(isOldAlone bool) *PersonInfoBtBui
 	return builder
 }
 
+// 马来算税信息
+//
+// 示例值：6863326262618752123
+func (builder *PersonInfoBtBuilder) TaxInfoMys(taxInfoMys *TaxInfoMys) *PersonInfoBtBuilder {
+	builder.taxInfoMys = taxInfoMys
+	builder.taxInfoMysSet = true
+	return builder
+}
+
 // 居民身份信息
 //
 // 示例值：6863326262618752123
@@ -44996,6 +51558,15 @@ func (builder *PersonInfoBtBuilder) CityOfBirth(cityOfBirth string) *PersonInfoB
 func (builder *PersonInfoBtBuilder) RegionOfBirth(regionOfBirth string) *PersonInfoBtBuilder {
 	builder.regionOfBirth = regionOfBirth
 	builder.regionOfBirthSet = true
+	return builder
+}
+
+// 出生城市文本
+//
+// 示例值：example
+func (builder *PersonInfoBtBuilder) CityOfBirthText(cityOfBirthText string) *PersonInfoBtBuilder {
+	builder.cityOfBirthText = cityOfBirthText
+	builder.cityOfBirthTextSet = true
 	return builder
 }
 
@@ -45168,6 +51739,9 @@ func (builder *PersonInfoBtBuilder) Build() *PersonInfoBt {
 		req.IsOldAlone = &builder.isOldAlone
 
 	}
+	if builder.taxInfoMysSet {
+		req.TaxInfoMys = builder.taxInfoMys
+	}
 	if builder.residentTaxesSet {
 		req.ResidentTaxes = builder.residentTaxes
 	}
@@ -45211,6 +51785,10 @@ func (builder *PersonInfoBtBuilder) Build() *PersonInfoBt {
 	}
 	if builder.regionOfBirthSet {
 		req.RegionOfBirth = &builder.regionOfBirth
+
+	}
+	if builder.cityOfBirthTextSet {
+		req.CityOfBirthText = &builder.cityOfBirthText
 
 	}
 	return req
@@ -46423,16 +53001,16 @@ func (builder *PersonalProfileBuilder) Build() *PersonalProfile {
 }
 
 type PersonalProfileForUpdate struct {
-	PersonalProfileType *string `json:"personal_profile_type,omitempty"` // 资料类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：personal_profile;- custom_api_name：profile_type
+	PersonalProfileType *string `json:"personal_profile_type,omitempty"` // 资料类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "personal_profile" - custom_api_name = "profile_type"
 
-	Files []*File `json:"files,omitempty"` //
+	Files []*File `json:"files,omitempty"` // 资料文件列表
 }
 
 type PersonalProfileForUpdateBuilder struct {
-	personalProfileType    string // 资料类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：personal_profile;- custom_api_name：profile_type
+	personalProfileType    string // 资料类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "personal_profile" - custom_api_name = "profile_type"
 	personalProfileTypeSet bool
 
-	files    []*File //
+	files    []*File // 资料文件列表
 	filesSet bool
 }
 
@@ -46441,15 +53019,17 @@ func NewPersonalProfileForUpdateBuilder() *PersonalProfileForUpdateBuilder {
 	return builder
 }
 
-// 资料类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：personal_profile;- custom_api_name：profile_type
+// 资料类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "personal_profile" - custom_api_name = "profile_type"
 //
-// 示例值：profile_type_1_101_101011
+// 示例值：1
 func (builder *PersonalProfileForUpdateBuilder) PersonalProfileType(personalProfileType string) *PersonalProfileForUpdateBuilder {
 	builder.personalProfileType = personalProfileType
 	builder.personalProfileTypeSet = true
 	return builder
 }
 
+// 资料文件列表
+//
 // 示例值：
 func (builder *PersonalProfileForUpdateBuilder) Files(files []*File) *PersonalProfileForUpdateBuilder {
 	builder.files = files
@@ -46607,36 +53187,36 @@ func (builder *PhoneBuilder) Build() *Phone {
 }
 
 type PhoneForUpdate struct {
-	InternationalAreaCode *string `json:"international_area_code,omitempty"` // 手机区号，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：phone;- custom_api_name：international_area_code
+	InternationalAreaCode *string `json:"international_area_code,omitempty"` // 国家区号,枚举值
 
-	PhoneNumber *string `json:"phone_number,omitempty"` //
+	PhoneNumber *string `json:"phone_number,omitempty"` // 电话号码
 
-	DeviceType *string `json:"device_type,omitempty"` // 设备类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：phone;- custom_api_name：device_type
+	DeviceType *string `json:"device_type,omitempty"` // 设备类型，枚举值
 
-	PhoneUsage *string `json:"phone_usage,omitempty"` // 电话用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- custom_api_name：phone_usage;- object_api_name：phone
+	PhoneUsage *string `json:"phone_usage,omitempty"` // 电话用途,枚举值
 
-	IsPrimary *bool `json:"is_primary,omitempty"` // 主要电话，若有多个电话，只能有一个电话的「is_primary」为true
+	IsPrimary *bool `json:"is_primary,omitempty"` // 主要电话,若有多个电话，只能有一个电话的「is_primary」为true
 
-	IsPublic *bool `json:"is_public,omitempty"` //
+	IsPublic *bool `json:"is_public,omitempty"` // 公开电话
 }
 
 type PhoneForUpdateBuilder struct {
-	internationalAreaCode    string // 手机区号，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：phone;- custom_api_name：international_area_code
+	internationalAreaCode    string // 国家区号,枚举值
 	internationalAreaCodeSet bool
 
-	phoneNumber    string //
+	phoneNumber    string // 电话号码
 	phoneNumberSet bool
 
-	deviceType    string // 设备类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：phone;- custom_api_name：device_type
+	deviceType    string // 设备类型，枚举值
 	deviceTypeSet bool
 
-	phoneUsage    string // 电话用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- custom_api_name：phone_usage;- object_api_name：phone
+	phoneUsage    string // 电话用途,枚举值
 	phoneUsageSet bool
 
-	isPrimary    bool // 主要电话，若有多个电话，只能有一个电话的「is_primary」为true
+	isPrimary    bool // 主要电话,若有多个电话，只能有一个电话的「is_primary」为true
 	isPrimarySet bool
 
-	isPublic    bool //
+	isPublic    bool // 公开电话
 	isPublicSet bool
 }
 
@@ -46645,23 +53225,25 @@ func NewPhoneForUpdateBuilder() *PhoneForUpdateBuilder {
 	return builder
 }
 
-// 手机区号，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：phone;- custom_api_name：international_area_code
+// 国家区号,枚举值
 //
-// 示例值：
+// 示例值：86_china
 func (builder *PhoneForUpdateBuilder) InternationalAreaCode(internationalAreaCode string) *PhoneForUpdateBuilder {
 	builder.internationalAreaCode = internationalAreaCode
 	builder.internationalAreaCodeSet = true
 	return builder
 }
 
-// 示例值：178xxxx1234
+// 电话号码
+//
+// 示例值：010-12345678
 func (builder *PhoneForUpdateBuilder) PhoneNumber(phoneNumber string) *PhoneForUpdateBuilder {
 	builder.phoneNumber = phoneNumber
 	builder.phoneNumberSet = true
 	return builder
 }
 
-// 设备类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- object_api_name：phone;- custom_api_name：device_type
+// 设备类型，枚举值
 //
 // 示例值：mobile_phone
 func (builder *PhoneForUpdateBuilder) DeviceType(deviceType string) *PhoneForUpdateBuilder {
@@ -46670,25 +53252,27 @@ func (builder *PhoneForUpdateBuilder) DeviceType(deviceType string) *PhoneForUpd
 	return builder
 }
 
-// 电话用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;- custom_api_name：phone_usage;- object_api_name：phone
+// 电话用途,枚举值
 //
-// 示例值：work
+// 示例值：home
 func (builder *PhoneForUpdateBuilder) PhoneUsage(phoneUsage string) *PhoneForUpdateBuilder {
 	builder.phoneUsage = phoneUsage
 	builder.phoneUsageSet = true
 	return builder
 }
 
-// 主要电话，若有多个电话，只能有一个电话的「is_primary」为true
+// 主要电话,若有多个电话，只能有一个电话的「is_primary」为true
 //
-// 示例值：
+// 示例值：true
 func (builder *PhoneForUpdateBuilder) IsPrimary(isPrimary bool) *PhoneForUpdateBuilder {
 	builder.isPrimary = isPrimary
 	builder.isPrimarySet = true
 	return builder
 }
 
-// 示例值：
+// 公开电话
+//
+// 示例值：true
 func (builder *PhoneForUpdateBuilder) IsPublic(isPublic bool) *PhoneForUpdateBuilder {
 	builder.isPublic = isPublic
 	builder.isPublicSet = true
@@ -48713,6 +55297,708 @@ func (builder *PreHireAbnormalReasonBuilder) Build() *PreHireAbnormalReason {
 	return req
 }
 
+type PreHireAddressForAi struct {
+	AddressId *string `json:"address_id,omitempty"` // 地址记录 ID
+
+	CountryRegion *PreHireField `json:"country_region,omitempty"` // 国家或地区，包含 ID 和多语名称
+
+	Region *PreHireField `json:"region,omitempty"` // 省、州或区域，包含 ID 和多语名称
+
+	LocalAddressLine1 *string `json:"local_address_line1,omitempty"` // 本地地址行 1
+
+	LocalAddressLine2 *string `json:"local_address_line2,omitempty"` // 本地地址行 2
+
+	LocalAddressLine3 *string `json:"local_address_line3,omitempty"` // 本地地址行 3
+
+	LocalAddressLine4 *string `json:"local_address_line4,omitempty"` // 本地地址行 4
+
+	LocalAddressLine5 *string `json:"local_address_line5,omitempty"` // 本地地址行 5
+
+	LocalAddressLine6 *string `json:"local_address_line6,omitempty"` // 本地地址行 6
+
+	LocalAddressLine7 *string `json:"local_address_line7,omitempty"` // 本地地址行 7
+
+	LocalAddressLine8 *string `json:"local_address_line8,omitempty"` // 本地地址行 8
+
+	LocalAddressLine9 *string `json:"local_address_line9,omitempty"` // 本地地址行 9
+
+	PostalCode *string `json:"postal_code,omitempty"` // 邮政编码
+
+	AddressTypeList []*Enum `json:"address_type_list,omitempty"` // 地址类型列表
+
+	IsPrimary *bool `json:"is_primary,omitempty"` // 是否为主要地址
+
+	IsPublic *bool `json:"is_public,omitempty"` // 是否为公开地址
+
+	FullAddressLocalScript *string `json:"full_address_local_script,omitempty"` // 本地文字完整地址
+
+	FullAddressWesternScript *string `json:"full_address_western_script,omitempty"` // 西文完整地址
+
+	CityV2 *PreHireField `json:"city_v2,omitempty"` // 城市，包含 ID 和多语名称
+
+	DistrictV2 *PreHireField `json:"district_v2,omitempty"` // 区或县，包含 ID 和多语名称
+
+	AddressLine1 *string `json:"address_line1,omitempty"` // 地址行 1
+
+	AddressLine2 *string `json:"address_line2,omitempty"` // 地址行 2
+
+	AddressLine3 *string `json:"address_line3,omitempty"` // 地址行 3
+
+	AddressLine4 *string `json:"address_line4,omitempty"` // 地址行 4
+
+	AddressLine5 *string `json:"address_line5,omitempty"` // 地址行 5
+
+	AddressLine6 *string `json:"address_line6,omitempty"` // 地址行 6
+
+	AddressLine7 *string `json:"address_line7,omitempty"` // 地址行 7
+
+	AddressLine8 *string `json:"address_line8,omitempty"` // 地址行 8
+
+	AddressLine9 *string `json:"address_line9,omitempty"` // 地址行 9
+
+	CustomFields []*CustomFieldData `json:"custom_fields,omitempty"` // 自定义字段列表
+}
+
+type PreHireAddressForAiBuilder struct {
+	addressId    string // 地址记录 ID
+	addressIdSet bool
+
+	countryRegion    *PreHireField // 国家或地区，包含 ID 和多语名称
+	countryRegionSet bool
+
+	region    *PreHireField // 省、州或区域，包含 ID 和多语名称
+	regionSet bool
+
+	localAddressLine1    string // 本地地址行 1
+	localAddressLine1Set bool
+
+	localAddressLine2    string // 本地地址行 2
+	localAddressLine2Set bool
+
+	localAddressLine3    string // 本地地址行 3
+	localAddressLine3Set bool
+
+	localAddressLine4    string // 本地地址行 4
+	localAddressLine4Set bool
+
+	localAddressLine5    string // 本地地址行 5
+	localAddressLine5Set bool
+
+	localAddressLine6    string // 本地地址行 6
+	localAddressLine6Set bool
+
+	localAddressLine7    string // 本地地址行 7
+	localAddressLine7Set bool
+
+	localAddressLine8    string // 本地地址行 8
+	localAddressLine8Set bool
+
+	localAddressLine9    string // 本地地址行 9
+	localAddressLine9Set bool
+
+	postalCode    string // 邮政编码
+	postalCodeSet bool
+
+	addressTypeList    []*Enum // 地址类型列表
+	addressTypeListSet bool
+
+	isPrimary    bool // 是否为主要地址
+	isPrimarySet bool
+
+	isPublic    bool // 是否为公开地址
+	isPublicSet bool
+
+	fullAddressLocalScript    string // 本地文字完整地址
+	fullAddressLocalScriptSet bool
+
+	fullAddressWesternScript    string // 西文完整地址
+	fullAddressWesternScriptSet bool
+
+	cityV2    *PreHireField // 城市，包含 ID 和多语名称
+	cityV2Set bool
+
+	districtV2    *PreHireField // 区或县，包含 ID 和多语名称
+	districtV2Set bool
+
+	addressLine1    string // 地址行 1
+	addressLine1Set bool
+
+	addressLine2    string // 地址行 2
+	addressLine2Set bool
+
+	addressLine3    string // 地址行 3
+	addressLine3Set bool
+
+	addressLine4    string // 地址行 4
+	addressLine4Set bool
+
+	addressLine5    string // 地址行 5
+	addressLine5Set bool
+
+	addressLine6    string // 地址行 6
+	addressLine6Set bool
+
+	addressLine7    string // 地址行 7
+	addressLine7Set bool
+
+	addressLine8    string // 地址行 8
+	addressLine8Set bool
+
+	addressLine9    string // 地址行 9
+	addressLine9Set bool
+
+	customFields    []*CustomFieldData // 自定义字段列表
+	customFieldsSet bool
+}
+
+func NewPreHireAddressForAiBuilder() *PreHireAddressForAiBuilder {
+	builder := &PreHireAddressForAiBuilder{}
+	return builder
+}
+
+// 地址记录 ID
+//
+// 示例值：6989822217869624863
+func (builder *PreHireAddressForAiBuilder) AddressId(addressId string) *PreHireAddressForAiBuilder {
+	builder.addressId = addressId
+	builder.addressIdSet = true
+	return builder
+}
+
+// 国家或地区，包含 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHireAddressForAiBuilder) CountryRegion(countryRegion *PreHireField) *PreHireAddressForAiBuilder {
+	builder.countryRegion = countryRegion
+	builder.countryRegionSet = true
+	return builder
+}
+
+// 省、州或区域，包含 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHireAddressForAiBuilder) Region(region *PreHireField) *PreHireAddressForAiBuilder {
+	builder.region = region
+	builder.regionSet = true
+	return builder
+}
+
+// 本地地址行 1
+//
+// 示例值：北京市海淀区
+func (builder *PreHireAddressForAiBuilder) LocalAddressLine1(localAddressLine1 string) *PreHireAddressForAiBuilder {
+	builder.localAddressLine1 = localAddressLine1
+	builder.localAddressLine1Set = true
+	return builder
+}
+
+// 本地地址行 2
+//
+// 示例值：学院路 1 号
+func (builder *PreHireAddressForAiBuilder) LocalAddressLine2(localAddressLine2 string) *PreHireAddressForAiBuilder {
+	builder.localAddressLine2 = localAddressLine2
+	builder.localAddressLine2Set = true
+	return builder
+}
+
+// 本地地址行 3
+//
+// 示例值：A 座
+func (builder *PreHireAddressForAiBuilder) LocalAddressLine3(localAddressLine3 string) *PreHireAddressForAiBuilder {
+	builder.localAddressLine3 = localAddressLine3
+	builder.localAddressLine3Set = true
+	return builder
+}
+
+// 本地地址行 4
+//
+// 示例值：4 层
+func (builder *PreHireAddressForAiBuilder) LocalAddressLine4(localAddressLine4 string) *PreHireAddressForAiBuilder {
+	builder.localAddressLine4 = localAddressLine4
+	builder.localAddressLine4Set = true
+	return builder
+}
+
+// 本地地址行 5
+//
+// 示例值：401 室
+func (builder *PreHireAddressForAiBuilder) LocalAddressLine5(localAddressLine5 string) *PreHireAddressForAiBuilder {
+	builder.localAddressLine5 = localAddressLine5
+	builder.localAddressLine5Set = true
+	return builder
+}
+
+// 本地地址行 6
+//
+// 示例值：地址补充信息 6
+func (builder *PreHireAddressForAiBuilder) LocalAddressLine6(localAddressLine6 string) *PreHireAddressForAiBuilder {
+	builder.localAddressLine6 = localAddressLine6
+	builder.localAddressLine6Set = true
+	return builder
+}
+
+// 本地地址行 7
+//
+// 示例值：地址补充信息 7
+func (builder *PreHireAddressForAiBuilder) LocalAddressLine7(localAddressLine7 string) *PreHireAddressForAiBuilder {
+	builder.localAddressLine7 = localAddressLine7
+	builder.localAddressLine7Set = true
+	return builder
+}
+
+// 本地地址行 8
+//
+// 示例值：地址补充信息 8
+func (builder *PreHireAddressForAiBuilder) LocalAddressLine8(localAddressLine8 string) *PreHireAddressForAiBuilder {
+	builder.localAddressLine8 = localAddressLine8
+	builder.localAddressLine8Set = true
+	return builder
+}
+
+// 本地地址行 9
+//
+// 示例值：地址补充信息 9
+func (builder *PreHireAddressForAiBuilder) LocalAddressLine9(localAddressLine9 string) *PreHireAddressForAiBuilder {
+	builder.localAddressLine9 = localAddressLine9
+	builder.localAddressLine9Set = true
+	return builder
+}
+
+// 邮政编码
+//
+// 示例值：100083
+func (builder *PreHireAddressForAiBuilder) PostalCode(postalCode string) *PreHireAddressForAiBuilder {
+	builder.postalCode = postalCode
+	builder.postalCodeSet = true
+	return builder
+}
+
+// 地址类型列表
+//
+// 示例值：
+func (builder *PreHireAddressForAiBuilder) AddressTypeList(addressTypeList []*Enum) *PreHireAddressForAiBuilder {
+	builder.addressTypeList = addressTypeList
+	builder.addressTypeListSet = true
+	return builder
+}
+
+// 是否为主要地址
+//
+// 示例值：true
+func (builder *PreHireAddressForAiBuilder) IsPrimary(isPrimary bool) *PreHireAddressForAiBuilder {
+	builder.isPrimary = isPrimary
+	builder.isPrimarySet = true
+	return builder
+}
+
+// 是否为公开地址
+//
+// 示例值：false
+func (builder *PreHireAddressForAiBuilder) IsPublic(isPublic bool) *PreHireAddressForAiBuilder {
+	builder.isPublic = isPublic
+	builder.isPublicSet = true
+	return builder
+}
+
+// 本地文字完整地址
+//
+// 示例值：中国北京市海淀区学院路 1 号
+func (builder *PreHireAddressForAiBuilder) FullAddressLocalScript(fullAddressLocalScript string) *PreHireAddressForAiBuilder {
+	builder.fullAddressLocalScript = fullAddressLocalScript
+	builder.fullAddressLocalScriptSet = true
+	return builder
+}
+
+// 西文完整地址
+//
+// 示例值：1 Xueyuan Road, Haidian District, Beijing, China
+func (builder *PreHireAddressForAiBuilder) FullAddressWesternScript(fullAddressWesternScript string) *PreHireAddressForAiBuilder {
+	builder.fullAddressWesternScript = fullAddressWesternScript
+	builder.fullAddressWesternScriptSet = true
+	return builder
+}
+
+// 城市，包含 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHireAddressForAiBuilder) CityV2(cityV2 *PreHireField) *PreHireAddressForAiBuilder {
+	builder.cityV2 = cityV2
+	builder.cityV2Set = true
+	return builder
+}
+
+// 区或县，包含 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHireAddressForAiBuilder) DistrictV2(districtV2 *PreHireField) *PreHireAddressForAiBuilder {
+	builder.districtV2 = districtV2
+	builder.districtV2Set = true
+	return builder
+}
+
+// 地址行 1
+//
+// 示例值：1 Xueyuan Road
+func (builder *PreHireAddressForAiBuilder) AddressLine1(addressLine1 string) *PreHireAddressForAiBuilder {
+	builder.addressLine1 = addressLine1
+	builder.addressLine1Set = true
+	return builder
+}
+
+// 地址行 2
+//
+// 示例值：Building A
+func (builder *PreHireAddressForAiBuilder) AddressLine2(addressLine2 string) *PreHireAddressForAiBuilder {
+	builder.addressLine2 = addressLine2
+	builder.addressLine2Set = true
+	return builder
+}
+
+// 地址行 3
+//
+// 示例值：Floor 4
+func (builder *PreHireAddressForAiBuilder) AddressLine3(addressLine3 string) *PreHireAddressForAiBuilder {
+	builder.addressLine3 = addressLine3
+	builder.addressLine3Set = true
+	return builder
+}
+
+// 地址行 4
+//
+// 示例值：Room 401
+func (builder *PreHireAddressForAiBuilder) AddressLine4(addressLine4 string) *PreHireAddressForAiBuilder {
+	builder.addressLine4 = addressLine4
+	builder.addressLine4Set = true
+	return builder
+}
+
+// 地址行 5
+//
+// 示例值：Address line 5
+func (builder *PreHireAddressForAiBuilder) AddressLine5(addressLine5 string) *PreHireAddressForAiBuilder {
+	builder.addressLine5 = addressLine5
+	builder.addressLine5Set = true
+	return builder
+}
+
+// 地址行 6
+//
+// 示例值：Address line 6
+func (builder *PreHireAddressForAiBuilder) AddressLine6(addressLine6 string) *PreHireAddressForAiBuilder {
+	builder.addressLine6 = addressLine6
+	builder.addressLine6Set = true
+	return builder
+}
+
+// 地址行 7
+//
+// 示例值：Address line 7
+func (builder *PreHireAddressForAiBuilder) AddressLine7(addressLine7 string) *PreHireAddressForAiBuilder {
+	builder.addressLine7 = addressLine7
+	builder.addressLine7Set = true
+	return builder
+}
+
+// 地址行 8
+//
+// 示例值：Address line 8
+func (builder *PreHireAddressForAiBuilder) AddressLine8(addressLine8 string) *PreHireAddressForAiBuilder {
+	builder.addressLine8 = addressLine8
+	builder.addressLine8Set = true
+	return builder
+}
+
+// 地址行 9
+//
+// 示例值：Address line 9
+func (builder *PreHireAddressForAiBuilder) AddressLine9(addressLine9 string) *PreHireAddressForAiBuilder {
+	builder.addressLine9 = addressLine9
+	builder.addressLine9Set = true
+	return builder
+}
+
+// 自定义字段列表
+//
+// 示例值：
+func (builder *PreHireAddressForAiBuilder) CustomFields(customFields []*CustomFieldData) *PreHireAddressForAiBuilder {
+	builder.customFields = customFields
+	builder.customFieldsSet = true
+	return builder
+}
+
+func (builder *PreHireAddressForAiBuilder) Build() *PreHireAddressForAi {
+	req := &PreHireAddressForAi{}
+	if builder.addressIdSet {
+		req.AddressId = &builder.addressId
+
+	}
+	if builder.countryRegionSet {
+		req.CountryRegion = builder.countryRegion
+	}
+	if builder.regionSet {
+		req.Region = builder.region
+	}
+	if builder.localAddressLine1Set {
+		req.LocalAddressLine1 = &builder.localAddressLine1
+
+	}
+	if builder.localAddressLine2Set {
+		req.LocalAddressLine2 = &builder.localAddressLine2
+
+	}
+	if builder.localAddressLine3Set {
+		req.LocalAddressLine3 = &builder.localAddressLine3
+
+	}
+	if builder.localAddressLine4Set {
+		req.LocalAddressLine4 = &builder.localAddressLine4
+
+	}
+	if builder.localAddressLine5Set {
+		req.LocalAddressLine5 = &builder.localAddressLine5
+
+	}
+	if builder.localAddressLine6Set {
+		req.LocalAddressLine6 = &builder.localAddressLine6
+
+	}
+	if builder.localAddressLine7Set {
+		req.LocalAddressLine7 = &builder.localAddressLine7
+
+	}
+	if builder.localAddressLine8Set {
+		req.LocalAddressLine8 = &builder.localAddressLine8
+
+	}
+	if builder.localAddressLine9Set {
+		req.LocalAddressLine9 = &builder.localAddressLine9
+
+	}
+	if builder.postalCodeSet {
+		req.PostalCode = &builder.postalCode
+
+	}
+	if builder.addressTypeListSet {
+		req.AddressTypeList = builder.addressTypeList
+	}
+	if builder.isPrimarySet {
+		req.IsPrimary = &builder.isPrimary
+
+	}
+	if builder.isPublicSet {
+		req.IsPublic = &builder.isPublic
+
+	}
+	if builder.fullAddressLocalScriptSet {
+		req.FullAddressLocalScript = &builder.fullAddressLocalScript
+
+	}
+	if builder.fullAddressWesternScriptSet {
+		req.FullAddressWesternScript = &builder.fullAddressWesternScript
+
+	}
+	if builder.cityV2Set {
+		req.CityV2 = builder.cityV2
+	}
+	if builder.districtV2Set {
+		req.DistrictV2 = builder.districtV2
+	}
+	if builder.addressLine1Set {
+		req.AddressLine1 = &builder.addressLine1
+
+	}
+	if builder.addressLine2Set {
+		req.AddressLine2 = &builder.addressLine2
+
+	}
+	if builder.addressLine3Set {
+		req.AddressLine3 = &builder.addressLine3
+
+	}
+	if builder.addressLine4Set {
+		req.AddressLine4 = &builder.addressLine4
+
+	}
+	if builder.addressLine5Set {
+		req.AddressLine5 = &builder.addressLine5
+
+	}
+	if builder.addressLine6Set {
+		req.AddressLine6 = &builder.addressLine6
+
+	}
+	if builder.addressLine7Set {
+		req.AddressLine7 = &builder.addressLine7
+
+	}
+	if builder.addressLine8Set {
+		req.AddressLine8 = &builder.addressLine8
+
+	}
+	if builder.addressLine9Set {
+		req.AddressLine9 = &builder.addressLine9
+
+	}
+	if builder.customFieldsSet {
+		req.CustomFields = builder.customFields
+	}
+	return req
+}
+
+type PreHireBankAccountForAi struct {
+	BankName *string `json:"bank_name,omitempty"` // 旧版银行名称文本
+
+	BranchName *string `json:"branch_name,omitempty"` // 开户行或支行名称
+
+	BankAccountNumber *string `json:"bank_account_number,omitempty"` // 银行账号
+
+	AccountHolder *string `json:"account_holder,omitempty"` // 户名
+
+	CountryRegion *PreHireField `json:"country_region,omitempty"` // 国家或地区，包含 ID 和多语名称
+
+	BankAccountUsage []*Enum `json:"bank_account_usage,omitempty"` // 银行账户用途列表
+
+	BankAccountType *Enum `json:"bank_account_type,omitempty"` // 银行账户类型
+
+	CustomFields []*CustomFieldData `json:"custom_fields,omitempty"` // 自定义字段列表
+}
+
+type PreHireBankAccountForAiBuilder struct {
+	bankName    string // 旧版银行名称文本
+	bankNameSet bool
+
+	branchName    string // 开户行或支行名称
+	branchNameSet bool
+
+	bankAccountNumber    string // 银行账号
+	bankAccountNumberSet bool
+
+	accountHolder    string // 户名
+	accountHolderSet bool
+
+	countryRegion    *PreHireField // 国家或地区，包含 ID 和多语名称
+	countryRegionSet bool
+
+	bankAccountUsage    []*Enum // 银行账户用途列表
+	bankAccountUsageSet bool
+
+	bankAccountType    *Enum // 银行账户类型
+	bankAccountTypeSet bool
+
+	customFields    []*CustomFieldData // 自定义字段列表
+	customFieldsSet bool
+}
+
+func NewPreHireBankAccountForAiBuilder() *PreHireBankAccountForAiBuilder {
+	builder := &PreHireBankAccountForAiBuilder{}
+	return builder
+}
+
+// 旧版银行名称文本
+//
+// 示例值：中国农业银行
+func (builder *PreHireBankAccountForAiBuilder) BankName(bankName string) *PreHireBankAccountForAiBuilder {
+	builder.bankName = bankName
+	builder.bankNameSet = true
+	return builder
+}
+
+// 开户行或支行名称
+//
+// 示例值：中国农业银行北京分行
+func (builder *PreHireBankAccountForAiBuilder) BranchName(branchName string) *PreHireBankAccountForAiBuilder {
+	builder.branchName = branchName
+	builder.branchNameSet = true
+	return builder
+}
+
+// 银行账号
+//
+// 示例值：6231200000001223
+func (builder *PreHireBankAccountForAiBuilder) BankAccountNumber(bankAccountNumber string) *PreHireBankAccountForAiBuilder {
+	builder.bankAccountNumber = bankAccountNumber
+	builder.bankAccountNumberSet = true
+	return builder
+}
+
+// 户名
+//
+// 示例值：张三
+func (builder *PreHireBankAccountForAiBuilder) AccountHolder(accountHolder string) *PreHireBankAccountForAiBuilder {
+	builder.accountHolder = accountHolder
+	builder.accountHolderSet = true
+	return builder
+}
+
+// 国家或地区，包含 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHireBankAccountForAiBuilder) CountryRegion(countryRegion *PreHireField) *PreHireBankAccountForAiBuilder {
+	builder.countryRegion = countryRegion
+	builder.countryRegionSet = true
+	return builder
+}
+
+// 银行账户用途列表
+//
+// 示例值：
+func (builder *PreHireBankAccountForAiBuilder) BankAccountUsage(bankAccountUsage []*Enum) *PreHireBankAccountForAiBuilder {
+	builder.bankAccountUsage = bankAccountUsage
+	builder.bankAccountUsageSet = true
+	return builder
+}
+
+// 银行账户类型
+//
+// 示例值：
+func (builder *PreHireBankAccountForAiBuilder) BankAccountType(bankAccountType *Enum) *PreHireBankAccountForAiBuilder {
+	builder.bankAccountType = bankAccountType
+	builder.bankAccountTypeSet = true
+	return builder
+}
+
+// 自定义字段列表
+//
+// 示例值：
+func (builder *PreHireBankAccountForAiBuilder) CustomFields(customFields []*CustomFieldData) *PreHireBankAccountForAiBuilder {
+	builder.customFields = customFields
+	builder.customFieldsSet = true
+	return builder
+}
+
+func (builder *PreHireBankAccountForAiBuilder) Build() *PreHireBankAccountForAi {
+	req := &PreHireBankAccountForAi{}
+	if builder.bankNameSet {
+		req.BankName = &builder.bankName
+
+	}
+	if builder.branchNameSet {
+		req.BranchName = &builder.branchName
+
+	}
+	if builder.bankAccountNumberSet {
+		req.BankAccountNumber = &builder.bankAccountNumber
+
+	}
+	if builder.accountHolderSet {
+		req.AccountHolder = &builder.accountHolder
+
+	}
+	if builder.countryRegionSet {
+		req.CountryRegion = builder.countryRegion
+	}
+	if builder.bankAccountUsageSet {
+		req.BankAccountUsage = builder.bankAccountUsage
+	}
+	if builder.bankAccountTypeSet {
+		req.BankAccountType = builder.bankAccountType
+	}
+	if builder.customFieldsSet {
+		req.CustomFields = builder.customFields
+	}
+	return req
+}
+
 type PreHireContractInfo struct {
 	ContractStartDate *string `json:"contract_start_date,omitempty"` // 合同开始日期
 
@@ -48879,6 +56165,210 @@ func (builder *PreHireDepartmentBuilder) Build() *PreHireDepartment {
 	}
 	if builder.namesSet {
 		req.Names = builder.names
+	}
+	return req
+}
+
+type PreHireEducationForAi struct {
+	CountryRegion *PreHireField `json:"country_region,omitempty"` // 国家或地区，包含 ID 和多语名称
+
+	SchoolName *Enum `json:"school_name,omitempty"` // 学校枚举，包含枚举值及多语展示名
+
+	FieldOfStudyName *Enum `json:"field_of_study_name,omitempty"` // 专业枚举，包含枚举值及多语展示名
+
+	School []*I18n `json:"school,omitempty"` // 自定义学校名称
+
+	Degree *Enum `json:"degree,omitempty"` // 学位，包含枚举值及多语展示名
+
+	LevelOfEducation *Enum `json:"level_of_education,omitempty"` // 学历，包含枚举值及多语展示名
+
+	FieldOfStudy []*I18n `json:"field_of_study,omitempty"` // 自定义专业名称
+
+	StartDate *string `json:"start_date,omitempty"` // 开始日期
+
+	EndDate *string `json:"end_date,omitempty"` // 结束日期
+
+	ExpectedEndDate *string `json:"expected_end_date,omitempty"` // 预计结束日期
+
+	CustomFields []*CustomFieldData `json:"custom_fields,omitempty"` // 自定义字段列表
+}
+
+type PreHireEducationForAiBuilder struct {
+	countryRegion    *PreHireField // 国家或地区，包含 ID 和多语名称
+	countryRegionSet bool
+
+	schoolName    *Enum // 学校枚举，包含枚举值及多语展示名
+	schoolNameSet bool
+
+	fieldOfStudyName    *Enum // 专业枚举，包含枚举值及多语展示名
+	fieldOfStudyNameSet bool
+
+	school    []*I18n // 自定义学校名称
+	schoolSet bool
+
+	degree    *Enum // 学位，包含枚举值及多语展示名
+	degreeSet bool
+
+	levelOfEducation    *Enum // 学历，包含枚举值及多语展示名
+	levelOfEducationSet bool
+
+	fieldOfStudy    []*I18n // 自定义专业名称
+	fieldOfStudySet bool
+
+	startDate    string // 开始日期
+	startDateSet bool
+
+	endDate    string // 结束日期
+	endDateSet bool
+
+	expectedEndDate    string // 预计结束日期
+	expectedEndDateSet bool
+
+	customFields    []*CustomFieldData // 自定义字段列表
+	customFieldsSet bool
+}
+
+func NewPreHireEducationForAiBuilder() *PreHireEducationForAiBuilder {
+	builder := &PreHireEducationForAiBuilder{}
+	return builder
+}
+
+// 国家或地区，包含 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHireEducationForAiBuilder) CountryRegion(countryRegion *PreHireField) *PreHireEducationForAiBuilder {
+	builder.countryRegion = countryRegion
+	builder.countryRegionSet = true
+	return builder
+}
+
+// 学校枚举，包含枚举值及多语展示名
+//
+// 示例值：
+func (builder *PreHireEducationForAiBuilder) SchoolName(schoolName *Enum) *PreHireEducationForAiBuilder {
+	builder.schoolName = schoolName
+	builder.schoolNameSet = true
+	return builder
+}
+
+// 专业枚举，包含枚举值及多语展示名
+//
+// 示例值：
+func (builder *PreHireEducationForAiBuilder) FieldOfStudyName(fieldOfStudyName *Enum) *PreHireEducationForAiBuilder {
+	builder.fieldOfStudyName = fieldOfStudyName
+	builder.fieldOfStudyNameSet = true
+	return builder
+}
+
+// 自定义学校名称
+//
+// 示例值：
+func (builder *PreHireEducationForAiBuilder) School(school []*I18n) *PreHireEducationForAiBuilder {
+	builder.school = school
+	builder.schoolSet = true
+	return builder
+}
+
+// 学位，包含枚举值及多语展示名
+//
+// 示例值：
+func (builder *PreHireEducationForAiBuilder) Degree(degree *Enum) *PreHireEducationForAiBuilder {
+	builder.degree = degree
+	builder.degreeSet = true
+	return builder
+}
+
+// 学历，包含枚举值及多语展示名
+//
+// 示例值：
+func (builder *PreHireEducationForAiBuilder) LevelOfEducation(levelOfEducation *Enum) *PreHireEducationForAiBuilder {
+	builder.levelOfEducation = levelOfEducation
+	builder.levelOfEducationSet = true
+	return builder
+}
+
+// 自定义专业名称
+//
+// 示例值：
+func (builder *PreHireEducationForAiBuilder) FieldOfStudy(fieldOfStudy []*I18n) *PreHireEducationForAiBuilder {
+	builder.fieldOfStudy = fieldOfStudy
+	builder.fieldOfStudySet = true
+	return builder
+}
+
+// 开始日期
+//
+// 示例值：2018-09-01
+func (builder *PreHireEducationForAiBuilder) StartDate(startDate string) *PreHireEducationForAiBuilder {
+	builder.startDate = startDate
+	builder.startDateSet = true
+	return builder
+}
+
+// 结束日期
+//
+// 示例值：2022-06-30
+func (builder *PreHireEducationForAiBuilder) EndDate(endDate string) *PreHireEducationForAiBuilder {
+	builder.endDate = endDate
+	builder.endDateSet = true
+	return builder
+}
+
+// 预计结束日期
+//
+// 示例值：2022-06-30
+func (builder *PreHireEducationForAiBuilder) ExpectedEndDate(expectedEndDate string) *PreHireEducationForAiBuilder {
+	builder.expectedEndDate = expectedEndDate
+	builder.expectedEndDateSet = true
+	return builder
+}
+
+// 自定义字段列表
+//
+// 示例值：
+func (builder *PreHireEducationForAiBuilder) CustomFields(customFields []*CustomFieldData) *PreHireEducationForAiBuilder {
+	builder.customFields = customFields
+	builder.customFieldsSet = true
+	return builder
+}
+
+func (builder *PreHireEducationForAiBuilder) Build() *PreHireEducationForAi {
+	req := &PreHireEducationForAi{}
+	if builder.countryRegionSet {
+		req.CountryRegion = builder.countryRegion
+	}
+	if builder.schoolNameSet {
+		req.SchoolName = builder.schoolName
+	}
+	if builder.fieldOfStudyNameSet {
+		req.FieldOfStudyName = builder.fieldOfStudyName
+	}
+	if builder.schoolSet {
+		req.School = builder.school
+	}
+	if builder.degreeSet {
+		req.Degree = builder.degree
+	}
+	if builder.levelOfEducationSet {
+		req.LevelOfEducation = builder.levelOfEducation
+	}
+	if builder.fieldOfStudySet {
+		req.FieldOfStudy = builder.fieldOfStudy
+	}
+	if builder.startDateSet {
+		req.StartDate = &builder.startDate
+
+	}
+	if builder.endDateSet {
+		req.EndDate = &builder.endDate
+
+	}
+	if builder.expectedEndDateSet {
+		req.ExpectedEndDate = &builder.expectedEndDate
+
+	}
+	if builder.customFieldsSet {
+		req.CustomFields = builder.customFields
 	}
 	return req
 }
@@ -49095,13 +56585,13 @@ type PreHireEmploymentInfo struct {
 
 	SeniorityAdjustInformationList []*PrehireSeniorityAdjustInformationQuery `json:"seniority_adjust_information_list,omitempty"` // 司龄调整信息
 
-	NoticePeriodPositiveVoluntary *NoticePeriodDetail `json:"notice_period_positive_voluntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodPositiveVoluntary *NoticePeriodDetail `json:"notice_period_positive_voluntary,omitempty"` // 转正后通知期（主动离职）
 
-	NoticePeriodProbationInvoluntary *NoticePeriodDetail `json:"notice_period_probation_involuntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodProbationInvoluntary *NoticePeriodDetail `json:"notice_period_probation_involuntary,omitempty"` // 试用期内通知期（被动离职）
 
-	NoticePeriodPositiveInvoluntary *NoticePeriodDetail `json:"notice_period_positive_involuntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodPositiveInvoluntary *NoticePeriodDetail `json:"notice_period_positive_involuntary,omitempty"` // 转正后通知期（被动离职）
 
-	NoticePeriodProbationVoluntary *NoticePeriodDetail `json:"notice_period_probation_voluntary,omitempty"` // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	NoticePeriodProbationVoluntary *NoticePeriodDetail `json:"notice_period_probation_voluntary,omitempty"` // 试用期内通知期（主动离职)
 
 	WorkingHoursTypeManualUpdated *bool `json:"working_hours_type_manual_updated,omitempty"` // 工时制度是否被手动修改
 
@@ -49117,7 +56607,7 @@ type PreHireEmploymentInfo struct {
 
 	DefaultCostCenter *DefaultCostCenter `json:"default_cost_center,omitempty"` // 默认成本中心
 
-	CostAllocation *CostAllocation `json:"cost_allocation,omitempty"` // 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	CostAllocation *CostAllocation `json:"cost_allocation,omitempty"` // 成本分摊
 
 	ReuseFeishuAccount *string `json:"reuse_feishu_account,omitempty"` // 是否复用飞书账号
 
@@ -49289,16 +56779,16 @@ type PreHireEmploymentInfoBuilder struct {
 	seniorityAdjustInformationList    []*PrehireSeniorityAdjustInformationQuery // 司龄调整信息
 	seniorityAdjustInformationListSet bool
 
-	noticePeriodPositiveVoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodPositiveVoluntary    *NoticePeriodDetail // 转正后通知期（主动离职）
 	noticePeriodPositiveVoluntarySet bool
 
-	noticePeriodProbationInvoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodProbationInvoluntary    *NoticePeriodDetail // 试用期内通知期（被动离职）
 	noticePeriodProbationInvoluntarySet bool
 
-	noticePeriodPositiveInvoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodPositiveInvoluntary    *NoticePeriodDetail // 转正后通知期（被动离职）
 	noticePeriodPositiveInvoluntarySet bool
 
-	noticePeriodProbationVoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	noticePeriodProbationVoluntary    *NoticePeriodDetail // 试用期内通知期（主动离职)
 	noticePeriodProbationVoluntarySet bool
 
 	workingHoursTypeManualUpdated    bool // 工时制度是否被手动修改
@@ -49322,7 +56812,7 @@ type PreHireEmploymentInfoBuilder struct {
 	defaultCostCenter    *DefaultCostCenter // 默认成本中心
 	defaultCostCenterSet bool
 
-	costAllocation    *CostAllocation // 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	costAllocation    *CostAllocation // 成本分摊
 	costAllocationSet bool
 
 	reuseFeishuAccount    string // 是否复用飞书账号
@@ -49826,7 +57316,7 @@ func (builder *PreHireEmploymentInfoBuilder) SeniorityAdjustInformationList(seni
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 转正后通知期（主动离职）
 //
 // 示例值：
 func (builder *PreHireEmploymentInfoBuilder) NoticePeriodPositiveVoluntary(noticePeriodPositiveVoluntary *NoticePeriodDetail) *PreHireEmploymentInfoBuilder {
@@ -49835,7 +57325,7 @@ func (builder *PreHireEmploymentInfoBuilder) NoticePeriodPositiveVoluntary(notic
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 试用期内通知期（被动离职）
 //
 // 示例值：
 func (builder *PreHireEmploymentInfoBuilder) NoticePeriodProbationInvoluntary(noticePeriodProbationInvoluntary *NoticePeriodDetail) *PreHireEmploymentInfoBuilder {
@@ -49844,7 +57334,7 @@ func (builder *PreHireEmploymentInfoBuilder) NoticePeriodProbationInvoluntary(no
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 转正后通知期（被动离职）
 //
 // 示例值：
 func (builder *PreHireEmploymentInfoBuilder) NoticePeriodPositiveInvoluntary(noticePeriodPositiveInvoluntary *NoticePeriodDetail) *PreHireEmploymentInfoBuilder {
@@ -49853,7 +57343,7 @@ func (builder *PreHireEmploymentInfoBuilder) NoticePeriodPositiveInvoluntary(not
 	return builder
 }
 
-// 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 试用期内通知期（主动离职)
 //
 // 示例值：
 func (builder *PreHireEmploymentInfoBuilder) NoticePeriodProbationVoluntary(noticePeriodProbationVoluntary *NoticePeriodDetail) *PreHireEmploymentInfoBuilder {
@@ -49925,7 +57415,7 @@ func (builder *PreHireEmploymentInfoBuilder) DefaultCostCenter(defaultCostCenter
 	return builder
 }
 
-// 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 成本分摊
 //
 // 示例值：
 func (builder *PreHireEmploymentInfoBuilder) CostAllocation(costAllocation *CostAllocation) *PreHireEmploymentInfoBuilder {
@@ -50420,6 +57910,8 @@ type PreHireForAi struct {
 	AssigneeToPreHire *bool `json:"assignee_to_pre_hire,omitempty"` // 是否分配至待入职人员
 
 	FlowInstanceName *PreHireField `json:"flow_instance_name,omitempty"` // 流程名称
+
+	PreHireTasks []*PreHireTaskForAi `json:"pre_hire_tasks,omitempty"` // 待入职任务列表，包含状态、当前处理人和驳回原因
 }
 
 type PreHireForAiBuilder struct {
@@ -50638,6 +58130,9 @@ type PreHireForAiBuilder struct {
 
 	flowInstanceName    *PreHireField // 流程名称
 	flowInstanceNameSet bool
+
+	preHireTasks    []*PreHireTaskForAi // 待入职任务列表，包含状态、当前处理人和驳回原因
+	preHireTasksSet bool
 }
 
 func NewPreHireForAiBuilder() *PreHireForAiBuilder {
@@ -51293,6 +58788,15 @@ func (builder *PreHireForAiBuilder) FlowInstanceName(flowInstanceName *PreHireFi
 	return builder
 }
 
+// 待入职任务列表，包含状态、当前处理人和驳回原因
+//
+// 示例值：
+func (builder *PreHireForAiBuilder) PreHireTasks(preHireTasks []*PreHireTaskForAi) *PreHireForAiBuilder {
+	builder.preHireTasks = preHireTasks
+	builder.preHireTasksSet = true
+	return builder
+}
+
 func (builder *PreHireForAiBuilder) Build() *PreHireForAi {
 	req := &PreHireForAi{}
 	if builder.preHireIdSet {
@@ -51532,6 +59036,182 @@ func (builder *PreHireForAiBuilder) Build() *PreHireForAi {
 	if builder.flowInstanceNameSet {
 		req.FlowInstanceName = builder.flowInstanceName
 	}
+	if builder.preHireTasksSet {
+		req.PreHireTasks = builder.preHireTasks
+	}
+	return req
+}
+
+type PreHireNationalIdForAi struct {
+	CountryRegion *PreHireField `json:"country_region,omitempty"` // 国家或地区，包含 ID 和多语名称
+
+	NationalIdType *PreHireField `json:"national_id_type,omitempty"` // 证件类型，包含 ID 和多语名称
+
+	NationalIdNumber *string `json:"national_id_number,omitempty"` // 证件号码
+
+	IssueDate *string `json:"issue_date,omitempty"` // 签发日期
+
+	ExpirationDate *string `json:"expiration_date,omitempty"` // 到期日期
+
+	IssuedBy *string `json:"issued_by,omitempty"` // 签发机关
+
+	Series *string `json:"series,omitempty"` // 序列号
+
+	EffectiveForALongTime *bool `json:"effective_for_a_long_time,omitempty"` // 是否长期有效
+
+	CustomFields []*CustomFieldData `json:"custom_fields,omitempty"` // 自定义字段列表
+}
+
+type PreHireNationalIdForAiBuilder struct {
+	countryRegion    *PreHireField // 国家或地区，包含 ID 和多语名称
+	countryRegionSet bool
+
+	nationalIdType    *PreHireField // 证件类型，包含 ID 和多语名称
+	nationalIdTypeSet bool
+
+	nationalIdNumber    string // 证件号码
+	nationalIdNumberSet bool
+
+	issueDate    string // 签发日期
+	issueDateSet bool
+
+	expirationDate    string // 到期日期
+	expirationDateSet bool
+
+	issuedBy    string // 签发机关
+	issuedBySet bool
+
+	series    string // 序列号
+	seriesSet bool
+
+	effectiveForALongTime    bool // 是否长期有效
+	effectiveForALongTimeSet bool
+
+	customFields    []*CustomFieldData // 自定义字段列表
+	customFieldsSet bool
+}
+
+func NewPreHireNationalIdForAiBuilder() *PreHireNationalIdForAiBuilder {
+	builder := &PreHireNationalIdForAiBuilder{}
+	return builder
+}
+
+// 国家或地区，包含 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHireNationalIdForAiBuilder) CountryRegion(countryRegion *PreHireField) *PreHireNationalIdForAiBuilder {
+	builder.countryRegion = countryRegion
+	builder.countryRegionSet = true
+	return builder
+}
+
+// 证件类型，包含 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHireNationalIdForAiBuilder) NationalIdType(nationalIdType *PreHireField) *PreHireNationalIdForAiBuilder {
+	builder.nationalIdType = nationalIdType
+	builder.nationalIdTypeSet = true
+	return builder
+}
+
+// 证件号码
+//
+// 示例值：110101199001011234
+func (builder *PreHireNationalIdForAiBuilder) NationalIdNumber(nationalIdNumber string) *PreHireNationalIdForAiBuilder {
+	builder.nationalIdNumber = nationalIdNumber
+	builder.nationalIdNumberSet = true
+	return builder
+}
+
+// 签发日期
+//
+// 示例值：2020-04-01
+func (builder *PreHireNationalIdForAiBuilder) IssueDate(issueDate string) *PreHireNationalIdForAiBuilder {
+	builder.issueDate = issueDate
+	builder.issueDateSet = true
+	return builder
+}
+
+// 到期日期
+//
+// 示例值：2030-04-01
+func (builder *PreHireNationalIdForAiBuilder) ExpirationDate(expirationDate string) *PreHireNationalIdForAiBuilder {
+	builder.expirationDate = expirationDate
+	builder.expirationDateSet = true
+	return builder
+}
+
+// 签发机关
+//
+// 示例值：北京市公安局
+func (builder *PreHireNationalIdForAiBuilder) IssuedBy(issuedBy string) *PreHireNationalIdForAiBuilder {
+	builder.issuedBy = issuedBy
+	builder.issuedBySet = true
+	return builder
+}
+
+// 序列号
+//
+// 示例值：A123456
+func (builder *PreHireNationalIdForAiBuilder) Series(series string) *PreHireNationalIdForAiBuilder {
+	builder.series = series
+	builder.seriesSet = true
+	return builder
+}
+
+// 是否长期有效
+//
+// 示例值：true
+func (builder *PreHireNationalIdForAiBuilder) EffectiveForALongTime(effectiveForALongTime bool) *PreHireNationalIdForAiBuilder {
+	builder.effectiveForALongTime = effectiveForALongTime
+	builder.effectiveForALongTimeSet = true
+	return builder
+}
+
+// 自定义字段列表
+//
+// 示例值：
+func (builder *PreHireNationalIdForAiBuilder) CustomFields(customFields []*CustomFieldData) *PreHireNationalIdForAiBuilder {
+	builder.customFields = customFields
+	builder.customFieldsSet = true
+	return builder
+}
+
+func (builder *PreHireNationalIdForAiBuilder) Build() *PreHireNationalIdForAi {
+	req := &PreHireNationalIdForAi{}
+	if builder.countryRegionSet {
+		req.CountryRegion = builder.countryRegion
+	}
+	if builder.nationalIdTypeSet {
+		req.NationalIdType = builder.nationalIdType
+	}
+	if builder.nationalIdNumberSet {
+		req.NationalIdNumber = &builder.nationalIdNumber
+
+	}
+	if builder.issueDateSet {
+		req.IssueDate = &builder.issueDate
+
+	}
+	if builder.expirationDateSet {
+		req.ExpirationDate = &builder.expirationDate
+
+	}
+	if builder.issuedBySet {
+		req.IssuedBy = &builder.issuedBy
+
+	}
+	if builder.seriesSet {
+		req.Series = &builder.series
+
+	}
+	if builder.effectiveForALongTimeSet {
+		req.EffectiveForALongTime = &builder.effectiveForALongTime
+
+	}
+	if builder.customFieldsSet {
+		req.CustomFields = builder.customFields
+	}
 	return req
 }
 
@@ -51569,6 +59249,8 @@ type PreHireOnboardingInfo struct {
 	CheckInMethod *Enum `json:"check_in_method,omitempty"` // -| 招聘来源 ，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可： - object_api_name = "pre_hire" - custom_api_name = "check_in_method"
 
 	WithdrawnReason *string `json:"withdrawn_reason,omitempty"` // 撤销原因：当流程状态为撤销时,在fields中传入onboarding_info.withdrawn_reason字段，可获取撤销原因
+
+	FlowType *Enum `json:"flow_type,omitempty"` // 流程类型
 }
 
 type PreHireOnboardingInfoBuilder struct {
@@ -51622,6 +59304,9 @@ type PreHireOnboardingInfoBuilder struct {
 
 	withdrawnReason    string // 撤销原因：当流程状态为撤销时,在fields中传入onboarding_info.withdrawn_reason字段，可获取撤销原因
 	withdrawnReasonSet bool
+
+	flowType    *Enum // 流程类型
+	flowTypeSet bool
 }
 
 func NewPreHireOnboardingInfoBuilder() *PreHireOnboardingInfoBuilder {
@@ -51782,6 +59467,15 @@ func (builder *PreHireOnboardingInfoBuilder) WithdrawnReason(withdrawnReason str
 	return builder
 }
 
+// 流程类型
+//
+// 示例值：
+func (builder *PreHireOnboardingInfoBuilder) FlowType(flowType *Enum) *PreHireOnboardingInfoBuilder {
+	builder.flowType = flowType
+	builder.flowTypeSet = true
+	return builder
+}
+
 func (builder *PreHireOnboardingInfoBuilder) Build() *PreHireOnboardingInfo {
 	req := &PreHireOnboardingInfo{}
 	if builder.offerIdSet {
@@ -51847,6 +59541,9 @@ func (builder *PreHireOnboardingInfoBuilder) Build() *PreHireOnboardingInfo {
 	if builder.withdrawnReasonSet {
 		req.WithdrawnReason = &builder.withdrawnReason
 
+	}
+	if builder.flowTypeSet {
+		req.FlowType = builder.flowType
 	}
 	return req
 }
@@ -51948,6 +59645,18 @@ type PreHirePersonId struct {
 	PersonInfoChn *PersonInfoChnForAi `json:"person_info_chn,omitempty"` // 中国籍人员信息
 
 	CustomFields []*CustomFieldData `json:"custom_fields,omitempty"` // 自定义字段
+
+	Addresses []*PreHireAddressForAi `json:"addresses,omitempty"` // 地址列表，lookup 字段同时返回 ID 和多语名称
+
+	Educations []*PreHireEducationForAi `json:"educations,omitempty"` // 教育经历列表，国家或地区同时返回 ID 和多语名称
+
+	WorkExperiences []*WorkExperienceInfo `json:"work_experiences,omitempty"` // 工作履历列表
+
+	BankAccounts []*PreHireBankAccountForAi `json:"bank_accounts,omitempty"` // 银行账户列表，银行、国家或地区及币种同时返回 ID 和多语名称
+
+	NationalIds []*PreHireNationalIdForAi `json:"national_ids,omitempty"` // 国家证件列表，国家或地区和证件类型同时返回 ID 和多语名称
+
+	PersonalProfiles []*PreHirePersonalProfileForAi `json:"personal_profiles,omitempty"` // 个人资料及带下载 token 的附件元信息
 }
 
 type PreHirePersonIdBuilder struct {
@@ -52022,6 +59731,24 @@ type PreHirePersonIdBuilder struct {
 
 	customFields    []*CustomFieldData // 自定义字段
 	customFieldsSet bool
+
+	addresses    []*PreHireAddressForAi // 地址列表，lookup 字段同时返回 ID 和多语名称
+	addressesSet bool
+
+	educations    []*PreHireEducationForAi // 教育经历列表，国家或地区同时返回 ID 和多语名称
+	educationsSet bool
+
+	workExperiences    []*WorkExperienceInfo // 工作履历列表
+	workExperiencesSet bool
+
+	bankAccounts    []*PreHireBankAccountForAi // 银行账户列表，银行、国家或地区及币种同时返回 ID 和多语名称
+	bankAccountsSet bool
+
+	nationalIds    []*PreHireNationalIdForAi // 国家证件列表，国家或地区和证件类型同时返回 ID 和多语名称
+	nationalIdsSet bool
+
+	personalProfiles    []*PreHirePersonalProfileForAi // 个人资料及带下载 token 的附件元信息
+	personalProfilesSet bool
 }
 
 func NewPreHirePersonIdBuilder() *PreHirePersonIdBuilder {
@@ -52245,6 +59972,60 @@ func (builder *PreHirePersonIdBuilder) CustomFields(customFields []*CustomFieldD
 	return builder
 }
 
+// 地址列表，lookup 字段同时返回 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHirePersonIdBuilder) Addresses(addresses []*PreHireAddressForAi) *PreHirePersonIdBuilder {
+	builder.addresses = addresses
+	builder.addressesSet = true
+	return builder
+}
+
+// 教育经历列表，国家或地区同时返回 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHirePersonIdBuilder) Educations(educations []*PreHireEducationForAi) *PreHirePersonIdBuilder {
+	builder.educations = educations
+	builder.educationsSet = true
+	return builder
+}
+
+// 工作履历列表
+//
+// 示例值：
+func (builder *PreHirePersonIdBuilder) WorkExperiences(workExperiences []*WorkExperienceInfo) *PreHirePersonIdBuilder {
+	builder.workExperiences = workExperiences
+	builder.workExperiencesSet = true
+	return builder
+}
+
+// 银行账户列表，银行、国家或地区及币种同时返回 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHirePersonIdBuilder) BankAccounts(bankAccounts []*PreHireBankAccountForAi) *PreHirePersonIdBuilder {
+	builder.bankAccounts = bankAccounts
+	builder.bankAccountsSet = true
+	return builder
+}
+
+// 国家证件列表，国家或地区和证件类型同时返回 ID 和多语名称
+//
+// 示例值：
+func (builder *PreHirePersonIdBuilder) NationalIds(nationalIds []*PreHireNationalIdForAi) *PreHirePersonIdBuilder {
+	builder.nationalIds = nationalIds
+	builder.nationalIdsSet = true
+	return builder
+}
+
+// 个人资料及带下载 token 的附件元信息
+//
+// 示例值：
+func (builder *PreHirePersonIdBuilder) PersonalProfiles(personalProfiles []*PreHirePersonalProfileForAi) *PreHirePersonIdBuilder {
+	builder.personalProfiles = personalProfiles
+	builder.personalProfilesSet = true
+	return builder
+}
+
 func (builder *PreHirePersonIdBuilder) Build() *PreHirePersonId {
 	req := &PreHirePersonId{}
 	if builder.preferredNamesSet {
@@ -52327,6 +60108,72 @@ func (builder *PreHirePersonIdBuilder) Build() *PreHirePersonId {
 	if builder.customFieldsSet {
 		req.CustomFields = builder.customFields
 	}
+	if builder.addressesSet {
+		req.Addresses = builder.addresses
+	}
+	if builder.educationsSet {
+		req.Educations = builder.educations
+	}
+	if builder.workExperiencesSet {
+		req.WorkExperiences = builder.workExperiences
+	}
+	if builder.bankAccountsSet {
+		req.BankAccounts = builder.bankAccounts
+	}
+	if builder.nationalIdsSet {
+		req.NationalIds = builder.nationalIds
+	}
+	if builder.personalProfilesSet {
+		req.PersonalProfiles = builder.personalProfiles
+	}
+	return req
+}
+
+type PreHirePersonalProfileForAi struct {
+	PersonalProfileType *Enum `json:"personal_profile_type,omitempty"` // 资料类型，包含枚举值及多语展示名
+
+	Files []*AttachmentFieldValue `json:"files,omitempty"` // 附件元信息列表，包含授权下载所需的 token
+}
+
+type PreHirePersonalProfileForAiBuilder struct {
+	personalProfileType    *Enum // 资料类型，包含枚举值及多语展示名
+	personalProfileTypeSet bool
+
+	files    []*AttachmentFieldValue // 附件元信息列表，包含授权下载所需的 token
+	filesSet bool
+}
+
+func NewPreHirePersonalProfileForAiBuilder() *PreHirePersonalProfileForAiBuilder {
+	builder := &PreHirePersonalProfileForAiBuilder{}
+	return builder
+}
+
+// 资料类型，包含枚举值及多语展示名
+//
+// 示例值：
+func (builder *PreHirePersonalProfileForAiBuilder) PersonalProfileType(personalProfileType *Enum) *PreHirePersonalProfileForAiBuilder {
+	builder.personalProfileType = personalProfileType
+	builder.personalProfileTypeSet = true
+	return builder
+}
+
+// 附件元信息列表，包含授权下载所需的 token
+//
+// 示例值：
+func (builder *PreHirePersonalProfileForAiBuilder) Files(files []*AttachmentFieldValue) *PreHirePersonalProfileForAiBuilder {
+	builder.files = files
+	builder.filesSet = true
+	return builder
+}
+
+func (builder *PreHirePersonalProfileForAiBuilder) Build() *PreHirePersonalProfileForAi {
+	req := &PreHirePersonalProfileForAi{}
+	if builder.personalProfileTypeSet {
+		req.PersonalProfileType = builder.personalProfileType
+	}
+	if builder.filesSet {
+		req.Files = builder.files
+	}
 	return req
 }
 
@@ -52335,7 +60182,9 @@ type PreHireProbationInfo struct {
 
 	ProbationEndDate *string `json:"probation_end_date,omitempty"` // 试用期结束日期
 
-	ProbationPeriod *int `json:"probation_period,omitempty"` // 试用期时长（单位：天）
+	ProbationPeriod *int `json:"probation_period,omitempty"` // 试用期时长（默认单位：月）
+
+	ProbationUnit *Enum `json:"probation_unit,omitempty"` // 试用期时长单位
 }
 
 type PreHireProbationInfoBuilder struct {
@@ -52345,8 +60194,11 @@ type PreHireProbationInfoBuilder struct {
 	probationEndDate    string // 试用期结束日期
 	probationEndDateSet bool
 
-	probationPeriod    int // 试用期时长（单位：天）
+	probationPeriod    int // 试用期时长（默认单位：月）
 	probationPeriodSet bool
+
+	probationUnit    *Enum // 试用期时长单位
+	probationUnitSet bool
 }
 
 func NewPreHireProbationInfoBuilder() *PreHireProbationInfoBuilder {
@@ -52372,12 +60224,21 @@ func (builder *PreHireProbationInfoBuilder) ProbationEndDate(probationEndDate st
 	return builder
 }
 
-// 试用期时长（单位：天）
+// 试用期时长（默认单位：月）
 //
 // 示例值：6
 func (builder *PreHireProbationInfoBuilder) ProbationPeriod(probationPeriod int) *PreHireProbationInfoBuilder {
 	builder.probationPeriod = probationPeriod
 	builder.probationPeriodSet = true
+	return builder
+}
+
+// 试用期时长单位
+//
+// 示例值：
+func (builder *PreHireProbationInfoBuilder) ProbationUnit(probationUnit *Enum) *PreHireProbationInfoBuilder {
+	builder.probationUnit = probationUnit
+	builder.probationUnitSet = true
 	return builder
 }
 
@@ -52395,6 +60256,110 @@ func (builder *PreHireProbationInfoBuilder) Build() *PreHireProbationInfo {
 		req.ProbationPeriod = &builder.probationPeriod
 
 	}
+	if builder.probationUnitSet {
+		req.ProbationUnit = builder.probationUnit
+	}
+	return req
+}
+
+type PreHireTaskForAi struct {
+	TaskName []*I18n `json:"task_name,omitempty"` // 任务名称，多语文本
+
+	TaskStatus *Enum `json:"task_status,omitempty"` // 任务状态，包含枚举值及多语展示名
+
+	TaskCode *string `json:"task_code,omitempty"` // 任务编码
+
+	CurrentAssignees []*PreHireEmployee `json:"current_assignees,omitempty"` // 当前处理人列表，解析直接指定员工和角色组后返回员工信息
+
+	TaskRejectionReason *string `json:"task_rejection_reason,omitempty"` // 任务驳回原因
+}
+
+type PreHireTaskForAiBuilder struct {
+	taskName    []*I18n // 任务名称，多语文本
+	taskNameSet bool
+
+	taskStatus    *Enum // 任务状态，包含枚举值及多语展示名
+	taskStatusSet bool
+
+	taskCode    string // 任务编码
+	taskCodeSet bool
+
+	currentAssignees    []*PreHireEmployee // 当前处理人列表，解析直接指定员工和角色组后返回员工信息
+	currentAssigneesSet bool
+
+	taskRejectionReason    string // 任务驳回原因
+	taskRejectionReasonSet bool
+}
+
+func NewPreHireTaskForAiBuilder() *PreHireTaskForAiBuilder {
+	builder := &PreHireTaskForAiBuilder{}
+	return builder
+}
+
+// 任务名称，多语文本
+//
+// 示例值：
+func (builder *PreHireTaskForAiBuilder) TaskName(taskName []*I18n) *PreHireTaskForAiBuilder {
+	builder.taskName = taskName
+	builder.taskNameSet = true
+	return builder
+}
+
+// 任务状态，包含枚举值及多语展示名
+//
+// 示例值：
+func (builder *PreHireTaskForAiBuilder) TaskStatus(taskStatus *Enum) *PreHireTaskForAiBuilder {
+	builder.taskStatus = taskStatus
+	builder.taskStatusSet = true
+	return builder
+}
+
+// 任务编码
+//
+// 示例值：collect_personal_information
+func (builder *PreHireTaskForAiBuilder) TaskCode(taskCode string) *PreHireTaskForAiBuilder {
+	builder.taskCode = taskCode
+	builder.taskCodeSet = true
+	return builder
+}
+
+// 当前处理人列表，解析直接指定员工和角色组后返回员工信息
+//
+// 示例值：
+func (builder *PreHireTaskForAiBuilder) CurrentAssignees(currentAssignees []*PreHireEmployee) *PreHireTaskForAiBuilder {
+	builder.currentAssignees = currentAssignees
+	builder.currentAssigneesSet = true
+	return builder
+}
+
+// 任务驳回原因
+//
+// 示例值：信息不完整，请补充后重新提交
+func (builder *PreHireTaskForAiBuilder) TaskRejectionReason(taskRejectionReason string) *PreHireTaskForAiBuilder {
+	builder.taskRejectionReason = taskRejectionReason
+	builder.taskRejectionReasonSet = true
+	return builder
+}
+
+func (builder *PreHireTaskForAiBuilder) Build() *PreHireTaskForAi {
+	req := &PreHireTaskForAi{}
+	if builder.taskNameSet {
+		req.TaskName = builder.taskName
+	}
+	if builder.taskStatusSet {
+		req.TaskStatus = builder.taskStatus
+	}
+	if builder.taskCodeSet {
+		req.TaskCode = &builder.taskCode
+
+	}
+	if builder.currentAssigneesSet {
+		req.CurrentAssignees = builder.currentAssignees
+	}
+	if builder.taskRejectionReasonSet {
+		req.TaskRejectionReason = &builder.taskRejectionReason
+
+	}
 	return req
 }
 
@@ -52407,11 +60372,11 @@ type PrehireCreate struct {
 
 	WorkExperience []*WorkExperience `json:"work_experience,omitempty"` // 工作经历
 
-	AtsApplicationId *string `json:"ats_application_id,omitempty"` // 招聘应用 ID，仅支持飞书招聘 ID，可以通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
+	AtsApplicationId *string `json:"ats_application_id,omitempty"` // 招聘应用ID
 
 	Application *string `json:"application,omitempty"` // 查找类型招聘应用ID
 
-	OutBizId *string `json:"out_biz_id,omitempty"` // 外部业务唯一编码，用于支持幂等创建;- 外部接入方需要保证id的唯一，相同id最多唯一对应一个待入职数据;- 如果id对应的待入职数据已经存在，执行创建操作则直接返回待入职id，且不会更新本次传入的数据到待入职
+	OutBizId *string `json:"out_biz_id,omitempty"` // 外部业务唯一编码
 }
 
 type PrehireCreateBuilder struct {
@@ -52427,13 +60392,13 @@ type PrehireCreateBuilder struct {
 	workExperience    []*WorkExperience // 工作经历
 	workExperienceSet bool
 
-	atsApplicationId    string // 招聘应用 ID，仅支持飞书招聘 ID，可以通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
+	atsApplicationId    string // 招聘应用ID
 	atsApplicationIdSet bool
 
 	application    string // 查找类型招聘应用ID
 	applicationSet bool
 
-	outBizId    string // 外部业务唯一编码，用于支持幂等创建;- 外部接入方需要保证id的唯一，相同id最多唯一对应一个待入职数据;- 如果id对应的待入职数据已经存在，执行创建操作则直接返回待入职id，且不会更新本次传入的数据到待入职
+	outBizId    string // 外部业务唯一编码
 	outBizIdSet bool
 }
 
@@ -52478,7 +60443,7 @@ func (builder *PrehireCreateBuilder) WorkExperience(workExperience []*WorkExperi
 	return builder
 }
 
-// 招聘应用 ID，仅支持飞书招聘 ID，可以通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
+// 招聘应用ID
 //
 // 示例值：7140946969586010376
 func (builder *PrehireCreateBuilder) AtsApplicationId(atsApplicationId string) *PrehireCreateBuilder {
@@ -52496,7 +60461,7 @@ func (builder *PrehireCreateBuilder) Application(application string) *PrehireCre
 	return builder
 }
 
-// 外部业务唯一编码，用于支持幂等创建;- 外部接入方需要保证id的唯一，相同id最多唯一对应一个待入职数据;- 如果id对应的待入职数据已经存在，执行创建操作则直接返回待入职id，且不会更新本次传入的数据到待入职
+// 外部业务唯一编码
 //
 // 示例值：7140946969586010376
 func (builder *PrehireCreateBuilder) OutBizId(outBizId string) *PrehireCreateBuilder {
@@ -52535,16 +60500,16 @@ func (builder *PrehireCreateBuilder) Build() *PrehireCreate {
 }
 
 type PrehireDefaultCostCenterUpdate struct {
-	CostCenterId *string `json:"cost_center_id,omitempty"` // 成本中心 ID，可以通过[搜索成本中心信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/cost_center/search)接口获取
+	CostCenterId *string `json:"cost_center_id,omitempty"` // 成本中心 ID，可以通过【查询单个成本中心信息】接口获取对应的成本中心信息
 
-	IsHerit *bool `json:"is_herit,omitempty"` //
+	IsHerit *bool `json:"is_herit,omitempty"` // 是否继承岗位/部门的默认成本中心
 }
 
 type PrehireDefaultCostCenterUpdateBuilder struct {
-	costCenterId    string // 成本中心 ID，可以通过[搜索成本中心信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/cost_center/search)接口获取
+	costCenterId    string // 成本中心 ID，可以通过【查询单个成本中心信息】接口获取对应的成本中心信息
 	costCenterIdSet bool
 
-	isHerit    bool //
+	isHerit    bool // 是否继承岗位/部门的默认成本中心
 	isHeritSet bool
 }
 
@@ -52553,7 +60518,7 @@ func NewPrehireDefaultCostCenterUpdateBuilder() *PrehireDefaultCostCenterUpdateB
 	return builder
 }
 
-// 成本中心 ID，可以通过[搜索成本中心信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/cost_center/search)接口获取
+// 成本中心 ID，可以通过【查询单个成本中心信息】接口获取对应的成本中心信息
 //
 // 示例值：6950635856373745165
 func (builder *PrehireDefaultCostCenterUpdateBuilder) CostCenterId(costCenterId string) *PrehireDefaultCostCenterUpdateBuilder {
@@ -52562,6 +60527,8 @@ func (builder *PrehireDefaultCostCenterUpdateBuilder) CostCenterId(costCenterId 
 	return builder
 }
 
+// 是否继承岗位/部门的默认成本中心
+//
 // 示例值：false
 func (builder *PrehireDefaultCostCenterUpdateBuilder) IsHerit(isHerit bool) *PrehireDefaultCostCenterUpdateBuilder {
 	builder.isHerit = isHerit
@@ -52583,33 +60550,33 @@ func (builder *PrehireDefaultCostCenterUpdateBuilder) Build() *PrehireDefaultCos
 }
 
 type PrehireSeniorityAdjustInformation struct {
-	SeniorityAdjustment *float64 `json:"seniority_adjustment,omitempty"` //
+	SeniorityAdjustment *float64 `json:"seniority_adjustment,omitempty"` // 调整值;- 精确度：两位小数;- 单位：年;- 自动计算逻辑：如果这个值为空，司龄调整的开始日期和结束日期均不为空，会自动计算出调整值
 
-	SeniorityAdjustmentType *string `json:"seniority_adjustment_type,omitempty"` //
+	SeniorityAdjustmentType *string `json:"seniority_adjustment_type,omitempty"` // 调整类型;- 可通过[【获取字段详情】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口查询，查询参数如下：; - object_api_name：seniority_adjust_information; - custom_api_name：seniority_adjustment_type
 
-	ReasonsForSeniorityAdjustment *string `json:"reasons_for_seniority_adjustment,omitempty"` //
+	ReasonsForSeniorityAdjustment *string `json:"reasons_for_seniority_adjustment,omitempty"` // 司龄调整原因
 
-	StartDate *string `json:"start_date,omitempty"` //
+	StartDate *string `json:"start_date,omitempty"` // 开始日期;- 格式： yyyy-mm-dd
 
-	EndDate *string `json:"end_date,omitempty"` //
+	EndDate *string `json:"end_date,omitempty"` // 结束日期;- 格式： yyyy-mm-dd
 
 	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 }
 
 type PrehireSeniorityAdjustInformationBuilder struct {
-	seniorityAdjustment    float64 //
+	seniorityAdjustment    float64 // 调整值;- 精确度：两位小数;- 单位：年;- 自动计算逻辑：如果这个值为空，司龄调整的开始日期和结束日期均不为空，会自动计算出调整值
 	seniorityAdjustmentSet bool
 
-	seniorityAdjustmentType    string //
+	seniorityAdjustmentType    string // 调整类型;- 可通过[【获取字段详情】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口查询，查询参数如下：; - object_api_name：seniority_adjust_information; - custom_api_name：seniority_adjustment_type
 	seniorityAdjustmentTypeSet bool
 
-	reasonsForSeniorityAdjustment    string //
+	reasonsForSeniorityAdjustment    string // 司龄调整原因
 	reasonsForSeniorityAdjustmentSet bool
 
-	startDate    string //
+	startDate    string // 开始日期;- 格式： yyyy-mm-dd
 	startDateSet bool
 
-	endDate    string //
+	endDate    string // 结束日期;- 格式： yyyy-mm-dd
 	endDateSet bool
 
 	customFields    []*ObjectFieldData // 自定义字段
@@ -52621,6 +60588,8 @@ func NewPrehireSeniorityAdjustInformationBuilder() *PrehireSeniorityAdjustInform
 	return builder
 }
 
+// 调整值;- 精确度：两位小数;- 单位：年;- 自动计算逻辑：如果这个值为空，司龄调整的开始日期和结束日期均不为空，会自动计算出调整值
+//
 // 示例值：0.5
 func (builder *PrehireSeniorityAdjustInformationBuilder) SeniorityAdjustment(seniorityAdjustment float64) *PrehireSeniorityAdjustInformationBuilder {
 	builder.seniorityAdjustment = seniorityAdjustment
@@ -52628,6 +60597,8 @@ func (builder *PrehireSeniorityAdjustInformationBuilder) SeniorityAdjustment(sen
 	return builder
 }
 
+// 调整类型;- 可通过[【获取字段详情】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口查询，查询参数如下：; - object_api_name：seniority_adjust_information; - custom_api_name：seniority_adjustment_type
+//
 // 示例值：增加
 func (builder *PrehireSeniorityAdjustInformationBuilder) SeniorityAdjustmentType(seniorityAdjustmentType string) *PrehireSeniorityAdjustInformationBuilder {
 	builder.seniorityAdjustmentType = seniorityAdjustmentType
@@ -52635,6 +60606,8 @@ func (builder *PrehireSeniorityAdjustInformationBuilder) SeniorityAdjustmentType
 	return builder
 }
 
+// 司龄调整原因
+//
 // 示例值：工厂停产需要减去半年工龄
 func (builder *PrehireSeniorityAdjustInformationBuilder) ReasonsForSeniorityAdjustment(reasonsForSeniorityAdjustment string) *PrehireSeniorityAdjustInformationBuilder {
 	builder.reasonsForSeniorityAdjustment = reasonsForSeniorityAdjustment
@@ -52642,6 +60615,8 @@ func (builder *PrehireSeniorityAdjustInformationBuilder) ReasonsForSeniorityAdju
 	return builder
 }
 
+// 开始日期;- 格式： yyyy-mm-dd
+//
 // 示例值：2024-05-19
 func (builder *PrehireSeniorityAdjustInformationBuilder) StartDate(startDate string) *PrehireSeniorityAdjustInformationBuilder {
 	builder.startDate = startDate
@@ -52649,6 +60624,8 @@ func (builder *PrehireSeniorityAdjustInformationBuilder) StartDate(startDate str
 	return builder
 }
 
+// 结束日期;- 格式： yyyy-mm-dd
+//
 // 示例值：2024-11-18
 func (builder *PrehireSeniorityAdjustInformationBuilder) EndDate(endDate string) *PrehireSeniorityAdjustInformationBuilder {
 	builder.endDate = endDate
@@ -52814,33 +60791,33 @@ func (builder *PrehireSeniorityAdjustInformationQueryBuilder) Build() *PrehireSe
 }
 
 type PrehireSeniorityAdjustInformationUpdate struct {
-	SeniorityAdjustment *float64 `json:"seniority_adjustment,omitempty"` //
+	SeniorityAdjustment *float64 `json:"seniority_adjustment,omitempty"` // 调整值;- 精确度：两位小数;- 单位：年;- 自动计算逻辑：如果这个值为空，司龄调整的开始日期和结束日期均不为空，会自动计算出调整值
 
-	SeniorityAdjustmentType *string `json:"seniority_adjustment_type,omitempty"` //
+	SeniorityAdjustmentType *string `json:"seniority_adjustment_type,omitempty"` // 调整类型;- 可通过[【获取字段详情】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口查询，查询参数如下：; - object_api_name：seniority_adjust_information; - custom_api_name：seniority_adjustment_type
 
-	ReasonsForSeniorityAdjustment *string `json:"reasons_for_seniority_adjustment,omitempty"` //
+	ReasonsForSeniorityAdjustment *string `json:"reasons_for_seniority_adjustment,omitempty"` // 司龄调整原因
 
-	StartDate *string `json:"start_date,omitempty"` //
+	StartDate *string `json:"start_date,omitempty"` // 开始日期;- 格式： yyyy-mm-dd
 
-	EndDate *string `json:"end_date,omitempty"` //
+	EndDate *string `json:"end_date,omitempty"` // 结束日期;- 格式： yyyy-mm-dd
 
 	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 }
 
 type PrehireSeniorityAdjustInformationUpdateBuilder struct {
-	seniorityAdjustment    float64 //
+	seniorityAdjustment    float64 // 调整值;- 精确度：两位小数;- 单位：年;- 自动计算逻辑：如果这个值为空，司龄调整的开始日期和结束日期均不为空，会自动计算出调整值
 	seniorityAdjustmentSet bool
 
-	seniorityAdjustmentType    string //
+	seniorityAdjustmentType    string // 调整类型;- 可通过[【获取字段详情】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口查询，查询参数如下：; - object_api_name：seniority_adjust_information; - custom_api_name：seniority_adjustment_type
 	seniorityAdjustmentTypeSet bool
 
-	reasonsForSeniorityAdjustment    string //
+	reasonsForSeniorityAdjustment    string // 司龄调整原因
 	reasonsForSeniorityAdjustmentSet bool
 
-	startDate    string //
+	startDate    string // 开始日期;- 格式： yyyy-mm-dd
 	startDateSet bool
 
-	endDate    string //
+	endDate    string // 结束日期;- 格式： yyyy-mm-dd
 	endDateSet bool
 
 	customFields    []*ObjectFieldData // 自定义字段
@@ -52852,35 +60829,45 @@ func NewPrehireSeniorityAdjustInformationUpdateBuilder() *PrehireSeniorityAdjust
 	return builder
 }
 
-// 示例值：
+// 调整值;- 精确度：两位小数;- 单位：年;- 自动计算逻辑：如果这个值为空，司龄调整的开始日期和结束日期均不为空，会自动计算出调整值
+//
+// 示例值：0.5
 func (builder *PrehireSeniorityAdjustInformationUpdateBuilder) SeniorityAdjustment(seniorityAdjustment float64) *PrehireSeniorityAdjustInformationUpdateBuilder {
 	builder.seniorityAdjustment = seniorityAdjustment
 	builder.seniorityAdjustmentSet = true
 	return builder
 }
 
-// 示例值：
+// 调整类型;- 可通过[【获取字段详情】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口查询，查询参数如下：; - object_api_name：seniority_adjust_information; - custom_api_name：seniority_adjustment_type
+//
+// 示例值：增加
 func (builder *PrehireSeniorityAdjustInformationUpdateBuilder) SeniorityAdjustmentType(seniorityAdjustmentType string) *PrehireSeniorityAdjustInformationUpdateBuilder {
 	builder.seniorityAdjustmentType = seniorityAdjustmentType
 	builder.seniorityAdjustmentTypeSet = true
 	return builder
 }
 
-// 示例值：
+// 司龄调整原因
+//
+// 示例值：工厂停产需要减去半年工龄
 func (builder *PrehireSeniorityAdjustInformationUpdateBuilder) ReasonsForSeniorityAdjustment(reasonsForSeniorityAdjustment string) *PrehireSeniorityAdjustInformationUpdateBuilder {
 	builder.reasonsForSeniorityAdjustment = reasonsForSeniorityAdjustment
 	builder.reasonsForSeniorityAdjustmentSet = true
 	return builder
 }
 
-// 示例值：
+// 开始日期;- 格式： yyyy-mm-dd
+//
+// 示例值：2024-05-19
 func (builder *PrehireSeniorityAdjustInformationUpdateBuilder) StartDate(startDate string) *PrehireSeniorityAdjustInformationUpdateBuilder {
 	builder.startDate = startDate
 	builder.startDateSet = true
 	return builder
 }
 
-// 示例值：
+// 结束日期;- 格式： yyyy-mm-dd
+//
+// 示例值：2024-11-18
 func (builder *PrehireSeniorityAdjustInformationUpdateBuilder) EndDate(endDate string) *PrehireSeniorityAdjustInformationUpdateBuilder {
 	builder.endDate = endDate
 	builder.endDateSet = true
@@ -52929,11 +60916,11 @@ type PrehireUpdate struct {
 
 	OfferInfoUpdate *OfferInfoUpdate `json:"offer_info_update,omitempty"` // 更新待入职（prehire）信息
 
-	StandardUpdateFields []string `json:"standard_update_fields,omitempty"` // 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; - basic_info_update字段：basic_info_update.names（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）; - offer_info_update字段：offer_info_update.onboarding_method;;注意，如果指定了要更新的系统字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+	StandardUpdateFields []string `json:"standard_update_fields,omitempty"` // 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; - basic_info_update字段：basic_info_update.name（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）; - offer_info_update字段：offer_info_update.onboarding_method; - 招聘ID：ats_application_id
 
-	CustomUpdateFields []string `json:"custom_update_fields,omitempty"` // 指定需要更新的pre_hire对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+	CustomUpdateFields []string `json:"custom_update_fields,omitempty"` // 指定需要更新的PreHire对象上的自定义字段，格式如下：; - custom_field1__c
 
-	PersonCustomUpdateFields []string `json:"person_custom_update_fields,omitempty"` // 指定需要更新的person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+	PersonCustomUpdateFields []string `json:"person_custom_update_fields,omitempty"` // 指定需要更新的Person对象上的自定义字段，格式如下：; - custom_field1__c
 }
 
 type PrehireUpdateBuilder struct {
@@ -52943,13 +60930,13 @@ type PrehireUpdateBuilder struct {
 	offerInfoUpdate    *OfferInfoUpdate // 更新待入职（prehire）信息
 	offerInfoUpdateSet bool
 
-	standardUpdateFields    []string // 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; - basic_info_update字段：basic_info_update.names（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）; - offer_info_update字段：offer_info_update.onboarding_method;;注意，如果指定了要更新的系统字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+	standardUpdateFields    []string // 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; - basic_info_update字段：basic_info_update.name（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）; - offer_info_update字段：offer_info_update.onboarding_method; - 招聘ID：ats_application_id
 	standardUpdateFieldsSet bool
 
-	customUpdateFields    []string // 指定需要更新的pre_hire对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+	customUpdateFields    []string // 指定需要更新的PreHire对象上的自定义字段，格式如下：; - custom_field1__c
 	customUpdateFieldsSet bool
 
-	personCustomUpdateFields    []string // 指定需要更新的person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+	personCustomUpdateFields    []string // 指定需要更新的Person对象上的自定义字段，格式如下：; - custom_field1__c
 	personCustomUpdateFieldsSet bool
 }
 
@@ -52976,7 +60963,7 @@ func (builder *PrehireUpdateBuilder) OfferInfoUpdate(offerInfoUpdate *OfferInfoU
 	return builder
 }
 
-// 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; - basic_info_update字段：basic_info_update.names（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）; - offer_info_update字段：offer_info_update.onboarding_method;;注意，如果指定了要更新的系统字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+// 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; - basic_info_update字段：basic_info_update.name（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）; - offer_info_update字段：offer_info_update.onboarding_method; - 招聘ID：ats_application_id
 //
 // 示例值：\["basic_info_update.names","offer_info_update.onboarding_method"\]
 func (builder *PrehireUpdateBuilder) StandardUpdateFields(standardUpdateFields []string) *PrehireUpdateBuilder {
@@ -52985,7 +60972,7 @@ func (builder *PrehireUpdateBuilder) StandardUpdateFields(standardUpdateFields [
 	return builder
 }
 
-// 指定需要更新的pre_hire对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+// 指定需要更新的PreHire对象上的自定义字段，格式如下：; - custom_field1__c
 //
 // 示例值：\["custom_field1__c","custom_field2__c"\]
 func (builder *PrehireUpdateBuilder) CustomUpdateFields(customUpdateFields []string) *PrehireUpdateBuilder {
@@ -52994,7 +60981,7 @@ func (builder *PrehireUpdateBuilder) CustomUpdateFields(customUpdateFields []str
 	return builder
 }
 
-// 指定需要更新的person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+// 指定需要更新的Person对象上的自定义字段，格式如下：; - custom_field1__c
 //
 // 示例值：\["custom_field1__c","custom_field2__c"\]
 func (builder *PrehireUpdateBuilder) PersonCustomUpdateFields(personCustomUpdateFields []string) *PrehireUpdateBuilder {
@@ -53073,6 +61060,8 @@ type ProbationInfo struct {
 	ExtendedProbationPeriodUnit *Enum `json:"extended_probation_period_unit,omitempty"` // 试用期延长时间单位
 
 	ProbationOutcome *Enum `json:"probation_outcome,omitempty"` // 试用期结果
+
+	FeedbackDueDate *string `json:"feedback_due_date,omitempty"` // 试用期审批截止日期，业务日期格式 yyyy-MM-dd；无值时该字段不返回。
 }
 
 type ProbationInfoBuilder struct {
@@ -53150,6 +61139,9 @@ type ProbationInfoBuilder struct {
 
 	probationOutcome    *Enum // 试用期结果
 	probationOutcomeSet bool
+
+	feedbackDueDate    string // 试用期审批截止日期，业务日期格式 yyyy-MM-dd；无值时该字段不返回。
+	feedbackDueDateSet bool
 }
 
 func NewProbationInfoBuilder() *ProbationInfoBuilder {
@@ -53382,6 +61374,15 @@ func (builder *ProbationInfoBuilder) ProbationOutcome(probationOutcome *Enum) *P
 	return builder
 }
 
+// 试用期审批截止日期，业务日期格式 yyyy-MM-dd；无值时该字段不返回。
+//
+// 示例值：2026-01-01
+func (builder *ProbationInfoBuilder) FeedbackDueDate(feedbackDueDate string) *ProbationInfoBuilder {
+	builder.feedbackDueDate = feedbackDueDate
+	builder.feedbackDueDateSet = true
+	return builder
+}
+
 func (builder *ProbationInfoBuilder) Build() *ProbationInfo {
 	req := &ProbationInfo{}
 	if builder.employmentIdSet {
@@ -53474,6 +61475,10 @@ func (builder *ProbationInfoBuilder) Build() *ProbationInfo {
 	}
 	if builder.probationOutcomeSet {
 		req.ProbationOutcome = builder.probationOutcome
+	}
+	if builder.feedbackDueDateSet {
+		req.FeedbackDueDate = &builder.feedbackDueDate
+
 	}
 	return req
 }
@@ -54943,6 +62948,108 @@ func (builder *ProcessLinkBuilder) Build() *ProcessLink {
 	return req
 }
 
+type ProcessNode struct {
+	NodeId *string `json:"node_id,omitempty"` // 节点id
+
+	NodeDefinitionId *string `json:"node_definition_id,omitempty"` // 节点定义id
+
+	NodeName *DataengineI18n `json:"node_name,omitempty"` // 节点名称
+
+	Pos *int `json:"pos,omitempty"` // 次序
+
+	Approvers []*ProcessApprover `json:"approvers,omitempty"` // 审批任务列表
+}
+
+type ProcessNodeBuilder struct {
+	nodeId    string // 节点id
+	nodeIdSet bool
+
+	nodeDefinitionId    string // 节点定义id
+	nodeDefinitionIdSet bool
+
+	nodeName    *DataengineI18n // 节点名称
+	nodeNameSet bool
+
+	pos    int // 次序
+	posSet bool
+
+	approvers    []*ProcessApprover // 审批任务列表
+	approversSet bool
+}
+
+func NewProcessNodeBuilder() *ProcessNodeBuilder {
+	builder := &ProcessNodeBuilder{}
+	return builder
+}
+
+// 节点id
+//
+// 示例值：
+func (builder *ProcessNodeBuilder) NodeId(nodeId string) *ProcessNodeBuilder {
+	builder.nodeId = nodeId
+	builder.nodeIdSet = true
+	return builder
+}
+
+// 节点定义id
+//
+// 示例值：
+func (builder *ProcessNodeBuilder) NodeDefinitionId(nodeDefinitionId string) *ProcessNodeBuilder {
+	builder.nodeDefinitionId = nodeDefinitionId
+	builder.nodeDefinitionIdSet = true
+	return builder
+}
+
+// 节点名称
+//
+// 示例值：
+func (builder *ProcessNodeBuilder) NodeName(nodeName *DataengineI18n) *ProcessNodeBuilder {
+	builder.nodeName = nodeName
+	builder.nodeNameSet = true
+	return builder
+}
+
+// 次序
+//
+// 示例值：
+func (builder *ProcessNodeBuilder) Pos(pos int) *ProcessNodeBuilder {
+	builder.pos = pos
+	builder.posSet = true
+	return builder
+}
+
+// 审批任务列表
+//
+// 示例值：
+func (builder *ProcessNodeBuilder) Approvers(approvers []*ProcessApprover) *ProcessNodeBuilder {
+	builder.approvers = approvers
+	builder.approversSet = true
+	return builder
+}
+
+func (builder *ProcessNodeBuilder) Build() *ProcessNode {
+	req := &ProcessNode{}
+	if builder.nodeIdSet {
+		req.NodeId = &builder.nodeId
+
+	}
+	if builder.nodeDefinitionIdSet {
+		req.NodeDefinitionId = &builder.nodeDefinitionId
+
+	}
+	if builder.nodeNameSet {
+		req.NodeName = builder.nodeName
+	}
+	if builder.posSet {
+		req.Pos = &builder.pos
+
+	}
+	if builder.approversSet {
+		req.Approvers = builder.approvers
+	}
+	return req
+}
+
 type ProcessSystemDoneItem struct {
 	ApproverId *string `json:"approver_id,omitempty"` // 单据ID
 
@@ -55523,6 +63630,2636 @@ func (builder *ProcessTransferBuilder) Build() *ProcessTransfer {
 	if builder.systemUserSet {
 		req.SystemUser = &builder.systemUser
 
+	}
+	return req
+}
+
+type Profile struct {
+	EmploymentId *string `json:"employment_id,omitempty"` // 目标员工的雇佣 ID，必填，由服务端校验。
+
+	Identify *string `json:"identify,omitempty"` // 档案分组标识，必须为分组发现接口返回的已开放分组。
+
+	Records []*ProfileRecord `json:"records,omitempty"` // 当前调用者有权读取的档案记录列表。
+}
+
+type ProfileBuilder struct {
+	employmentId    string // 目标员工的雇佣 ID，必填，由服务端校验。
+	employmentIdSet bool
+
+	identify    string // 档案分组标识，必须为分组发现接口返回的已开放分组。
+	identifySet bool
+
+	records    []*ProfileRecord // 当前调用者有权读取的档案记录列表。
+	recordsSet bool
+}
+
+func NewProfileBuilder() *ProfileBuilder {
+	builder := &ProfileBuilder{}
+	return builder
+}
+
+// 目标员工的雇佣 ID，必填，由服务端校验。
+//
+// 示例值：7140964208476371111
+func (builder *ProfileBuilder) EmploymentId(employmentId string) *ProfileBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// 档案分组标识，必须为分组发现接口返回的已开放分组。
+//
+// 示例值：work_experience
+func (builder *ProfileBuilder) Identify(identify string) *ProfileBuilder {
+	builder.identify = identify
+	builder.identifySet = true
+	return builder
+}
+
+// 当前调用者有权读取的档案记录列表。
+//
+// 示例值：
+func (builder *ProfileBuilder) Records(records []*ProfileRecord) *ProfileBuilder {
+	builder.records = records
+	builder.recordsSet = true
+	return builder
+}
+
+func (builder *ProfileBuilder) Build() *Profile {
+	req := &Profile{}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	if builder.identifySet {
+		req.Identify = &builder.identify
+
+	}
+	if builder.recordsSet {
+		req.Records = builder.records
+	}
+	return req
+}
+
+type ProfileAttachmentFieldValue struct {
+	FileId *string `json:"file_id,omitempty"` // FileID，沿用 Profile 已有展示语义。
+
+	MimeType *string `json:"mime_type,omitempty"` // MimeType，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	Size *string `json:"size,omitempty"` // 附件大小，单位为字节；RPC 使用 i64，OGW 按 int64 规范输出十进制字符串。
+
+	Token *string `json:"token,omitempty"` // 查询接口中同一附件项返回的 token，必填，由服务端校验；不得使用空 token。
+}
+
+type ProfileAttachmentFieldValueBuilder struct {
+	fileId    string // FileID，沿用 Profile 已有展示语义。
+	fileIdSet bool
+
+	mimeType    string // MimeType，沿用 Profile 已有展示语义。
+	mimeTypeSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	size    string // 附件大小，单位为字节；RPC 使用 i64，OGW 按 int64 规范输出十进制字符串。
+	sizeSet bool
+
+	token    string // 查询接口中同一附件项返回的 token，必填，由服务端校验；不得使用空 token。
+	tokenSet bool
+}
+
+func NewProfileAttachmentFieldValueBuilder() *ProfileAttachmentFieldValueBuilder {
+	builder := &ProfileAttachmentFieldValueBuilder{}
+	return builder
+}
+
+// FileID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileAttachmentFieldValueBuilder) FileId(fileId string) *ProfileAttachmentFieldValueBuilder {
+	builder.fileId = fileId
+	builder.fileIdSet = true
+	return builder
+}
+
+// MimeType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileAttachmentFieldValueBuilder) MimeType(mimeType string) *ProfileAttachmentFieldValueBuilder {
+	builder.mimeType = mimeType
+	builder.mimeTypeSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileAttachmentFieldValueBuilder) Name(name *I18nV2) *ProfileAttachmentFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 附件大小，单位为字节；RPC 使用 i64，OGW 按 int64 规范输出十进制字符串。
+//
+// 示例值：1
+func (builder *ProfileAttachmentFieldValueBuilder) Size(size string) *ProfileAttachmentFieldValueBuilder {
+	builder.size = size
+	builder.sizeSet = true
+	return builder
+}
+
+// 查询接口中同一附件项返回的 token，必填，由服务端校验；不得使用空 token。
+//
+// 示例值：example_attachment_token
+func (builder *ProfileAttachmentFieldValueBuilder) Token(token string) *ProfileAttachmentFieldValueBuilder {
+	builder.token = token
+	builder.tokenSet = true
+	return builder
+}
+
+func (builder *ProfileAttachmentFieldValueBuilder) Build() *ProfileAttachmentFieldValue {
+	req := &ProfileAttachmentFieldValue{}
+	if builder.fileIdSet {
+		req.FileId = &builder.fileId
+
+	}
+	if builder.mimeTypeSet {
+		req.MimeType = &builder.mimeType
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.sizeSet {
+		req.Size = &builder.size
+
+	}
+	if builder.tokenSet {
+		req.Token = &builder.token
+
+	}
+	return req
+}
+
+type ProfileChangeFieldValue struct {
+	OriginalVal *ProfileFieldView `json:"original_val,omitempty"` // OriginalValue，沿用 Profile 已有展示语义。
+
+	CurrentVal *ProfileFieldView `json:"current_val,omitempty"` // CurrentValue，沿用 Profile 已有展示语义。
+}
+
+type ProfileChangeFieldValueBuilder struct {
+	originalVal    *ProfileFieldView // OriginalValue，沿用 Profile 已有展示语义。
+	originalValSet bool
+
+	currentVal    *ProfileFieldView // CurrentValue，沿用 Profile 已有展示语义。
+	currentValSet bool
+}
+
+func NewProfileChangeFieldValueBuilder() *ProfileChangeFieldValueBuilder {
+	builder := &ProfileChangeFieldValueBuilder{}
+	return builder
+}
+
+// OriginalValue，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileChangeFieldValueBuilder) OriginalVal(originalVal *ProfileFieldView) *ProfileChangeFieldValueBuilder {
+	builder.originalVal = originalVal
+	builder.originalValSet = true
+	return builder
+}
+
+// CurrentValue，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileChangeFieldValueBuilder) CurrentVal(currentVal *ProfileFieldView) *ProfileChangeFieldValueBuilder {
+	builder.currentVal = currentVal
+	builder.currentValSet = true
+	return builder
+}
+
+func (builder *ProfileChangeFieldValueBuilder) Build() *ProfileChangeFieldValue {
+	req := &ProfileChangeFieldValue{}
+	if builder.originalValSet {
+		req.OriginalVal = builder.originalVal
+	}
+	if builder.currentValSet {
+		req.CurrentVal = builder.currentVal
+	}
+	return req
+}
+
+type ProfileCommonOrgFieldValue struct {
+	Id *string `json:"id,omitempty"` // ID，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	ObjApiName *string `json:"obj_api_name,omitempty"` // ObjApiName，沿用 Profile 已有展示语义。
+
+	OrgChangedType *string `json:"org_changed_type,omitempty"` // OrgChangedType，沿用 Profile 已有展示语义。
+}
+
+type ProfileCommonOrgFieldValueBuilder struct {
+	id    string // ID，沿用 Profile 已有展示语义。
+	idSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	objApiName    string // ObjApiName，沿用 Profile 已有展示语义。
+	objApiNameSet bool
+
+	orgChangedType    string // OrgChangedType，沿用 Profile 已有展示语义。
+	orgChangedTypeSet bool
+}
+
+func NewProfileCommonOrgFieldValueBuilder() *ProfileCommonOrgFieldValueBuilder {
+	builder := &ProfileCommonOrgFieldValueBuilder{}
+	return builder
+}
+
+// ID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCommonOrgFieldValueBuilder) Id(id string) *ProfileCommonOrgFieldValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileCommonOrgFieldValueBuilder) Name(name *I18nV2) *ProfileCommonOrgFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// ObjApiName，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCommonOrgFieldValueBuilder) ObjApiName(objApiName string) *ProfileCommonOrgFieldValueBuilder {
+	builder.objApiName = objApiName
+	builder.objApiNameSet = true
+	return builder
+}
+
+// OrgChangedType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCommonOrgFieldValueBuilder) OrgChangedType(orgChangedType string) *ProfileCommonOrgFieldValueBuilder {
+	builder.orgChangedType = orgChangedType
+	builder.orgChangedTypeSet = true
+	return builder
+}
+
+func (builder *ProfileCommonOrgFieldValueBuilder) Build() *ProfileCommonOrgFieldValue {
+	req := &ProfileCommonOrgFieldValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.objApiNameSet {
+		req.ObjApiName = &builder.objApiName
+
+	}
+	if builder.orgChangedTypeSet {
+		req.OrgChangedType = &builder.orgChangedType
+
+	}
+	return req
+}
+
+type ProfileCostCenterFieldValue struct {
+	Id *string `json:"id,omitempty"` // ID，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	HasPermission *bool `json:"has_permission,omitempty"` // HasPermission，沿用 Profile 已有展示语义。
+
+	Rate *string `json:"rate,omitempty"` // Rate，沿用 Profile 已有展示语义。
+
+	ObjApiName *string `json:"obj_api_name,omitempty"` // ObjApiName，沿用 Profile 已有展示语义。
+
+	OrgChangedType *string `json:"org_changed_type,omitempty"` // OrgChangedType，沿用 Profile 已有展示语义。
+}
+
+type ProfileCostCenterFieldValueBuilder struct {
+	id    string // ID，沿用 Profile 已有展示语义。
+	idSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	hasPermission    bool // HasPermission，沿用 Profile 已有展示语义。
+	hasPermissionSet bool
+
+	rate    string // Rate，沿用 Profile 已有展示语义。
+	rateSet bool
+
+	objApiName    string // ObjApiName，沿用 Profile 已有展示语义。
+	objApiNameSet bool
+
+	orgChangedType    string // OrgChangedType，沿用 Profile 已有展示语义。
+	orgChangedTypeSet bool
+}
+
+func NewProfileCostCenterFieldValueBuilder() *ProfileCostCenterFieldValueBuilder {
+	builder := &ProfileCostCenterFieldValueBuilder{}
+	return builder
+}
+
+// ID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCostCenterFieldValueBuilder) Id(id string) *ProfileCostCenterFieldValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileCostCenterFieldValueBuilder) Name(name *I18nV2) *ProfileCostCenterFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// HasPermission，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileCostCenterFieldValueBuilder) HasPermission(hasPermission bool) *ProfileCostCenterFieldValueBuilder {
+	builder.hasPermission = hasPermission
+	builder.hasPermissionSet = true
+	return builder
+}
+
+// Rate，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCostCenterFieldValueBuilder) Rate(rate string) *ProfileCostCenterFieldValueBuilder {
+	builder.rate = rate
+	builder.rateSet = true
+	return builder
+}
+
+// ObjApiName，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCostCenterFieldValueBuilder) ObjApiName(objApiName string) *ProfileCostCenterFieldValueBuilder {
+	builder.objApiName = objApiName
+	builder.objApiNameSet = true
+	return builder
+}
+
+// OrgChangedType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCostCenterFieldValueBuilder) OrgChangedType(orgChangedType string) *ProfileCostCenterFieldValueBuilder {
+	builder.orgChangedType = orgChangedType
+	builder.orgChangedTypeSet = true
+	return builder
+}
+
+func (builder *ProfileCostCenterFieldValueBuilder) Build() *ProfileCostCenterFieldValue {
+	req := &ProfileCostCenterFieldValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.hasPermissionSet {
+		req.HasPermission = &builder.hasPermission
+
+	}
+	if builder.rateSet {
+		req.Rate = &builder.rate
+
+	}
+	if builder.objApiNameSet {
+		req.ObjApiName = &builder.objApiName
+
+	}
+	if builder.orgChangedTypeSet {
+		req.OrgChangedType = &builder.orgChangedType
+
+	}
+	return req
+}
+
+type ProfileCustomOrgFieldValue struct {
+	Id *string `json:"id,omitempty"` // ID，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	HasPermission *bool `json:"has_permission,omitempty"` // HasPermission，沿用 Profile 已有展示语义。
+
+	Rate *string `json:"rate,omitempty"` // Rate，沿用 Profile 已有展示语义。
+
+	ObjApiName *string `json:"obj_api_name,omitempty"` // ObjApiName，沿用 Profile 已有展示语义。
+
+	OrgChangedType *string `json:"org_changed_type,omitempty"` // OrgChangedType，沿用 Profile 已有展示语义。
+}
+
+type ProfileCustomOrgFieldValueBuilder struct {
+	id    string // ID，沿用 Profile 已有展示语义。
+	idSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	hasPermission    bool // HasPermission，沿用 Profile 已有展示语义。
+	hasPermissionSet bool
+
+	rate    string // Rate，沿用 Profile 已有展示语义。
+	rateSet bool
+
+	objApiName    string // ObjApiName，沿用 Profile 已有展示语义。
+	objApiNameSet bool
+
+	orgChangedType    string // OrgChangedType，沿用 Profile 已有展示语义。
+	orgChangedTypeSet bool
+}
+
+func NewProfileCustomOrgFieldValueBuilder() *ProfileCustomOrgFieldValueBuilder {
+	builder := &ProfileCustomOrgFieldValueBuilder{}
+	return builder
+}
+
+// ID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCustomOrgFieldValueBuilder) Id(id string) *ProfileCustomOrgFieldValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileCustomOrgFieldValueBuilder) Name(name *I18nV2) *ProfileCustomOrgFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// HasPermission，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileCustomOrgFieldValueBuilder) HasPermission(hasPermission bool) *ProfileCustomOrgFieldValueBuilder {
+	builder.hasPermission = hasPermission
+	builder.hasPermissionSet = true
+	return builder
+}
+
+// Rate，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCustomOrgFieldValueBuilder) Rate(rate string) *ProfileCustomOrgFieldValueBuilder {
+	builder.rate = rate
+	builder.rateSet = true
+	return builder
+}
+
+// ObjApiName，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCustomOrgFieldValueBuilder) ObjApiName(objApiName string) *ProfileCustomOrgFieldValueBuilder {
+	builder.objApiName = objApiName
+	builder.objApiNameSet = true
+	return builder
+}
+
+// OrgChangedType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileCustomOrgFieldValueBuilder) OrgChangedType(orgChangedType string) *ProfileCustomOrgFieldValueBuilder {
+	builder.orgChangedType = orgChangedType
+	builder.orgChangedTypeSet = true
+	return builder
+}
+
+func (builder *ProfileCustomOrgFieldValueBuilder) Build() *ProfileCustomOrgFieldValue {
+	req := &ProfileCustomOrgFieldValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.hasPermissionSet {
+		req.HasPermission = &builder.hasPermission
+
+	}
+	if builder.rateSet {
+		req.Rate = &builder.rate
+
+	}
+	if builder.objApiNameSet {
+		req.ObjApiName = &builder.objApiName
+
+	}
+	if builder.orgChangedTypeSet {
+		req.OrgChangedType = &builder.orgChangedType
+
+	}
+	return req
+}
+
+type ProfileDepartmentFieldValue struct {
+	Id *string `json:"id,omitempty"` // ID，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	Permission *ProfileDepartmentPermission `json:"permission,omitempty"` // Permission，沿用 Profile 已有展示语义。
+
+	ObjApiName *string `json:"obj_api_name,omitempty"` // ObjApiName，沿用 Profile 已有展示语义。
+
+	OrgChangedType *string `json:"org_changed_type,omitempty"` // OrgChangedType，沿用 Profile 已有展示语义。
+}
+
+type ProfileDepartmentFieldValueBuilder struct {
+	id    string // ID，沿用 Profile 已有展示语义。
+	idSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	permission    *ProfileDepartmentPermission // Permission，沿用 Profile 已有展示语义。
+	permissionSet bool
+
+	objApiName    string // ObjApiName，沿用 Profile 已有展示语义。
+	objApiNameSet bool
+
+	orgChangedType    string // OrgChangedType，沿用 Profile 已有展示语义。
+	orgChangedTypeSet bool
+}
+
+func NewProfileDepartmentFieldValueBuilder() *ProfileDepartmentFieldValueBuilder {
+	builder := &ProfileDepartmentFieldValueBuilder{}
+	return builder
+}
+
+// ID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileDepartmentFieldValueBuilder) Id(id string) *ProfileDepartmentFieldValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileDepartmentFieldValueBuilder) Name(name *I18nV2) *ProfileDepartmentFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// Permission，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileDepartmentFieldValueBuilder) Permission(permission *ProfileDepartmentPermission) *ProfileDepartmentFieldValueBuilder {
+	builder.permission = permission
+	builder.permissionSet = true
+	return builder
+}
+
+// ObjApiName，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileDepartmentFieldValueBuilder) ObjApiName(objApiName string) *ProfileDepartmentFieldValueBuilder {
+	builder.objApiName = objApiName
+	builder.objApiNameSet = true
+	return builder
+}
+
+// OrgChangedType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileDepartmentFieldValueBuilder) OrgChangedType(orgChangedType string) *ProfileDepartmentFieldValueBuilder {
+	builder.orgChangedType = orgChangedType
+	builder.orgChangedTypeSet = true
+	return builder
+}
+
+func (builder *ProfileDepartmentFieldValueBuilder) Build() *ProfileDepartmentFieldValue {
+	req := &ProfileDepartmentFieldValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.permissionSet {
+		req.Permission = builder.permission
+	}
+	if builder.objApiNameSet {
+		req.ObjApiName = &builder.objApiName
+
+	}
+	if builder.orgChangedTypeSet {
+		req.OrgChangedType = &builder.orgChangedType
+
+	}
+	return req
+}
+
+type ProfileDepartmentPermission struct {
+	AllPermission *bool `json:"all_permission,omitempty"` // AllPermission，沿用 Profile 已有展示语义。
+
+	AppPermission map[string]bool `json:"app_permission,omitempty"` // AppPermissions，沿用 Profile 已有展示语义。
+}
+
+type ProfileDepartmentPermissionBuilder struct {
+	allPermission    bool // AllPermission，沿用 Profile 已有展示语义。
+	allPermissionSet bool
+
+	appPermission    map[string]bool // AppPermissions，沿用 Profile 已有展示语义。
+	appPermissionSet bool
+}
+
+func NewProfileDepartmentPermissionBuilder() *ProfileDepartmentPermissionBuilder {
+	builder := &ProfileDepartmentPermissionBuilder{}
+	return builder
+}
+
+// AllPermission，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileDepartmentPermissionBuilder) AllPermission(allPermission bool) *ProfileDepartmentPermissionBuilder {
+	builder.allPermission = allPermission
+	builder.allPermissionSet = true
+	return builder
+}
+
+// AppPermissions，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileDepartmentPermissionBuilder) AppPermission(appPermission map[string]bool) *ProfileDepartmentPermissionBuilder {
+	builder.appPermission = appPermission
+	builder.appPermissionSet = true
+	return builder
+}
+
+func (builder *ProfileDepartmentPermissionBuilder) Build() *ProfileDepartmentPermission {
+	req := &ProfileDepartmentPermission{}
+	if builder.allPermissionSet {
+		req.AllPermission = &builder.allPermission
+
+	}
+	if builder.appPermissionSet {
+		req.AppPermission = builder.appPermission
+	}
+	return req
+}
+
+type ProfileEmployeeNameValue struct {
+	CountryRegion *string `json:"country_region,omitempty"` // CountryRegion，沿用 Profile 已有展示语义。
+
+	DisplayName *string `json:"display_name,omitempty"` // DisplayName，沿用 Profile 已有展示语义。
+
+	IsPrimary *string `json:"is_primary,omitempty"` // IsPrimary，沿用 Profile 已有展示语义。
+
+	IsDefaultShow *string `json:"is_default_show,omitempty"` // IsDefaultShow，沿用 Profile 已有展示语义。
+}
+
+type ProfileEmployeeNameValueBuilder struct {
+	countryRegion    string // CountryRegion，沿用 Profile 已有展示语义。
+	countryRegionSet bool
+
+	displayName    string // DisplayName，沿用 Profile 已有展示语义。
+	displayNameSet bool
+
+	isPrimary    string // IsPrimary，沿用 Profile 已有展示语义。
+	isPrimarySet bool
+
+	isDefaultShow    string // IsDefaultShow，沿用 Profile 已有展示语义。
+	isDefaultShowSet bool
+}
+
+func NewProfileEmployeeNameValueBuilder() *ProfileEmployeeNameValueBuilder {
+	builder := &ProfileEmployeeNameValueBuilder{}
+	return builder
+}
+
+// CountryRegion，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileEmployeeNameValueBuilder) CountryRegion(countryRegion string) *ProfileEmployeeNameValueBuilder {
+	builder.countryRegion = countryRegion
+	builder.countryRegionSet = true
+	return builder
+}
+
+// DisplayName，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileEmployeeNameValueBuilder) DisplayName(displayName string) *ProfileEmployeeNameValueBuilder {
+	builder.displayName = displayName
+	builder.displayNameSet = true
+	return builder
+}
+
+// IsPrimary，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileEmployeeNameValueBuilder) IsPrimary(isPrimary string) *ProfileEmployeeNameValueBuilder {
+	builder.isPrimary = isPrimary
+	builder.isPrimarySet = true
+	return builder
+}
+
+// IsDefaultShow，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileEmployeeNameValueBuilder) IsDefaultShow(isDefaultShow string) *ProfileEmployeeNameValueBuilder {
+	builder.isDefaultShow = isDefaultShow
+	builder.isDefaultShowSet = true
+	return builder
+}
+
+func (builder *ProfileEmployeeNameValueBuilder) Build() *ProfileEmployeeNameValue {
+	req := &ProfileEmployeeNameValue{}
+	if builder.countryRegionSet {
+		req.CountryRegion = &builder.countryRegion
+
+	}
+	if builder.displayNameSet {
+		req.DisplayName = &builder.displayName
+
+	}
+	if builder.isPrimarySet {
+		req.IsPrimary = &builder.isPrimary
+
+	}
+	if builder.isDefaultShowSet {
+		req.IsDefaultShow = &builder.isDefaultShow
+
+	}
+	return req
+}
+
+type ProfileEmployeePhoneValue struct {
+	FormattedPhoneNumber *string `json:"formatted_phone_number,omitempty"` // FormattedPhoneNumber，沿用 Profile 已有展示语义。
+
+	IsPrimary *string `json:"is_primary,omitempty"` // IsPrimary，沿用 Profile 已有展示语义。
+}
+
+type ProfileEmployeePhoneValueBuilder struct {
+	formattedPhoneNumber    string // FormattedPhoneNumber，沿用 Profile 已有展示语义。
+	formattedPhoneNumberSet bool
+
+	isPrimary    string // IsPrimary，沿用 Profile 已有展示语义。
+	isPrimarySet bool
+}
+
+func NewProfileEmployeePhoneValueBuilder() *ProfileEmployeePhoneValueBuilder {
+	builder := &ProfileEmployeePhoneValueBuilder{}
+	return builder
+}
+
+// FormattedPhoneNumber，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileEmployeePhoneValueBuilder) FormattedPhoneNumber(formattedPhoneNumber string) *ProfileEmployeePhoneValueBuilder {
+	builder.formattedPhoneNumber = formattedPhoneNumber
+	builder.formattedPhoneNumberSet = true
+	return builder
+}
+
+// IsPrimary，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileEmployeePhoneValueBuilder) IsPrimary(isPrimary string) *ProfileEmployeePhoneValueBuilder {
+	builder.isPrimary = isPrimary
+	builder.isPrimarySet = true
+	return builder
+}
+
+func (builder *ProfileEmployeePhoneValueBuilder) Build() *ProfileEmployeePhoneValue {
+	req := &ProfileEmployeePhoneValue{}
+	if builder.formattedPhoneNumberSet {
+		req.FormattedPhoneNumber = &builder.formattedPhoneNumber
+
+	}
+	if builder.isPrimarySet {
+		req.IsPrimary = &builder.isPrimary
+
+	}
+	return req
+}
+
+type ProfileEntityDataView struct {
+	RecordId *string `json:"record_id,omitempty"` // 底层档案记录 ID。
+
+	Fields []*ProfileFieldView `json:"fields,omitempty"` // 当前调用者有权读取的档案字段。
+
+	OperationInfo *ProfileOperationInfo `json:"operation_info,omitempty"` // OperationInfo，沿用 Profile 已有展示语义。
+
+	OtherInfo *ProfileOtherInfo `json:"other_info,omitempty"` // OtherInfo，沿用 Profile 已有展示语义。
+
+	Tid *string `json:"tid,omitempty"` // TID，沿用 Profile 已有展示语义。
+}
+
+type ProfileEntityDataViewBuilder struct {
+	recordId    string // 底层档案记录 ID。
+	recordIdSet bool
+
+	fields    []*ProfileFieldView // 当前调用者有权读取的档案字段。
+	fieldsSet bool
+
+	operationInfo    *ProfileOperationInfo // OperationInfo，沿用 Profile 已有展示语义。
+	operationInfoSet bool
+
+	otherInfo    *ProfileOtherInfo // OtherInfo，沿用 Profile 已有展示语义。
+	otherInfoSet bool
+
+	tid    string // TID，沿用 Profile 已有展示语义。
+	tidSet bool
+}
+
+func NewProfileEntityDataViewBuilder() *ProfileEntityDataViewBuilder {
+	builder := &ProfileEntityDataViewBuilder{}
+	return builder
+}
+
+// 底层档案记录 ID。
+//
+// 示例值：7140964208476371122
+func (builder *ProfileEntityDataViewBuilder) RecordId(recordId string) *ProfileEntityDataViewBuilder {
+	builder.recordId = recordId
+	builder.recordIdSet = true
+	return builder
+}
+
+// 当前调用者有权读取的档案字段。
+//
+// 示例值：
+func (builder *ProfileEntityDataViewBuilder) Fields(fields []*ProfileFieldView) *ProfileEntityDataViewBuilder {
+	builder.fields = fields
+	builder.fieldsSet = true
+	return builder
+}
+
+// OperationInfo，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileEntityDataViewBuilder) OperationInfo(operationInfo *ProfileOperationInfo) *ProfileEntityDataViewBuilder {
+	builder.operationInfo = operationInfo
+	builder.operationInfoSet = true
+	return builder
+}
+
+// OtherInfo，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileEntityDataViewBuilder) OtherInfo(otherInfo *ProfileOtherInfo) *ProfileEntityDataViewBuilder {
+	builder.otherInfo = otherInfo
+	builder.otherInfoSet = true
+	return builder
+}
+
+// TID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileEntityDataViewBuilder) Tid(tid string) *ProfileEntityDataViewBuilder {
+	builder.tid = tid
+	builder.tidSet = true
+	return builder
+}
+
+func (builder *ProfileEntityDataViewBuilder) Build() *ProfileEntityDataView {
+	req := &ProfileEntityDataView{}
+	if builder.recordIdSet {
+		req.RecordId = &builder.recordId
+
+	}
+	if builder.fieldsSet {
+		req.Fields = builder.fields
+	}
+	if builder.operationInfoSet {
+		req.OperationInfo = builder.operationInfo
+	}
+	if builder.otherInfoSet {
+		req.OtherInfo = builder.otherInfo
+	}
+	if builder.tidSet {
+		req.Tid = &builder.tid
+
+	}
+	return req
+}
+
+type ProfileField struct {
+	Key *string `json:"key,omitempty"` // 租户档案配置中的字段标识。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	Type *string `json:"type,omitempty"` // 已有档案字段类型。
+
+	Active *bool `json:"active,omitempty"` // 字段是否启用；Profile 2.0 可返回有权读取的停用字段。
+
+	Value *ProfileFieldValue `json:"value,omitempty"` // 复用 Profile FieldValue 的展示值。
+}
+
+type ProfileFieldBuilder struct {
+	key    string // 租户档案配置中的字段标识。
+	keySet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	type_    string // 已有档案字段类型。
+	type_Set bool
+
+	active    bool // 字段是否启用；Profile 2.0 可返回有权读取的停用字段。
+	activeSet bool
+
+	value    *ProfileFieldValue // 复用 Profile FieldValue 的展示值。
+	valueSet bool
+}
+
+func NewProfileFieldBuilder() *ProfileFieldBuilder {
+	builder := &ProfileFieldBuilder{}
+	return builder
+}
+
+// 租户档案配置中的字段标识。
+//
+// 示例值：company
+func (builder *ProfileFieldBuilder) Key(key string) *ProfileFieldBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileFieldBuilder) Name(name *I18nV2) *ProfileFieldBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 已有档案字段类型。
+//
+// 示例值：text
+func (builder *ProfileFieldBuilder) Type(type_ string) *ProfileFieldBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 字段是否启用；Profile 2.0 可返回有权读取的停用字段。
+//
+// 示例值：true
+func (builder *ProfileFieldBuilder) Active(active bool) *ProfileFieldBuilder {
+	builder.active = active
+	builder.activeSet = true
+	return builder
+}
+
+// 复用 Profile FieldValue 的展示值。
+//
+// 示例值：
+func (builder *ProfileFieldBuilder) Value(value *ProfileFieldValue) *ProfileFieldBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+func (builder *ProfileFieldBuilder) Build() *ProfileField {
+	req := &ProfileField{}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.activeSet {
+		req.Active = &builder.active
+
+	}
+	if builder.valueSet {
+		req.Value = builder.value
+	}
+	return req
+}
+
+type ProfileFieldSetting struct {
+	LookupSetting *ProfileLookupSetting `json:"lookup_setting,omitempty"` // LookupSetting，沿用 Profile 已有展示语义。
+
+	FormulaSetting *ProfileFormulaSetting `json:"formula_setting,omitempty"` // FormulaSetting，沿用 Profile 已有展示语义。
+
+	IsSecret *bool `json:"is_secret,omitempty"` // IsSecret，沿用 Profile 已有展示语义。
+
+	IsMultiple *bool `json:"is_multiple,omitempty"` // IsMultiple，沿用 Profile 已有展示语义。
+
+	WithoutLabel *bool `json:"without_label,omitempty"` // WithoutLabel，沿用 Profile 已有展示语义。
+
+	ComponentType *string `json:"component_type,omitempty"` // ComponentType，沿用 Profile 已有展示语义。
+}
+
+type ProfileFieldSettingBuilder struct {
+	lookupSetting    *ProfileLookupSetting // LookupSetting，沿用 Profile 已有展示语义。
+	lookupSettingSet bool
+
+	formulaSetting    *ProfileFormulaSetting // FormulaSetting，沿用 Profile 已有展示语义。
+	formulaSettingSet bool
+
+	isSecret    bool // IsSecret，沿用 Profile 已有展示语义。
+	isSecretSet bool
+
+	isMultiple    bool // IsMultiple，沿用 Profile 已有展示语义。
+	isMultipleSet bool
+
+	withoutLabel    bool // WithoutLabel，沿用 Profile 已有展示语义。
+	withoutLabelSet bool
+
+	componentType    string // ComponentType，沿用 Profile 已有展示语义。
+	componentTypeSet bool
+}
+
+func NewProfileFieldSettingBuilder() *ProfileFieldSettingBuilder {
+	builder := &ProfileFieldSettingBuilder{}
+	return builder
+}
+
+// LookupSetting，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldSettingBuilder) LookupSetting(lookupSetting *ProfileLookupSetting) *ProfileFieldSettingBuilder {
+	builder.lookupSetting = lookupSetting
+	builder.lookupSettingSet = true
+	return builder
+}
+
+// FormulaSetting，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldSettingBuilder) FormulaSetting(formulaSetting *ProfileFormulaSetting) *ProfileFieldSettingBuilder {
+	builder.formulaSetting = formulaSetting
+	builder.formulaSettingSet = true
+	return builder
+}
+
+// IsSecret，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileFieldSettingBuilder) IsSecret(isSecret bool) *ProfileFieldSettingBuilder {
+	builder.isSecret = isSecret
+	builder.isSecretSet = true
+	return builder
+}
+
+// IsMultiple，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileFieldSettingBuilder) IsMultiple(isMultiple bool) *ProfileFieldSettingBuilder {
+	builder.isMultiple = isMultiple
+	builder.isMultipleSet = true
+	return builder
+}
+
+// WithoutLabel，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileFieldSettingBuilder) WithoutLabel(withoutLabel bool) *ProfileFieldSettingBuilder {
+	builder.withoutLabel = withoutLabel
+	builder.withoutLabelSet = true
+	return builder
+}
+
+// ComponentType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileFieldSettingBuilder) ComponentType(componentType string) *ProfileFieldSettingBuilder {
+	builder.componentType = componentType
+	builder.componentTypeSet = true
+	return builder
+}
+
+func (builder *ProfileFieldSettingBuilder) Build() *ProfileFieldSetting {
+	req := &ProfileFieldSetting{}
+	if builder.lookupSettingSet {
+		req.LookupSetting = builder.lookupSetting
+	}
+	if builder.formulaSettingSet {
+		req.FormulaSetting = builder.formulaSetting
+	}
+	if builder.isSecretSet {
+		req.IsSecret = &builder.isSecret
+
+	}
+	if builder.isMultipleSet {
+		req.IsMultiple = &builder.isMultiple
+
+	}
+	if builder.withoutLabelSet {
+		req.WithoutLabel = &builder.withoutLabel
+
+	}
+	if builder.componentTypeSet {
+		req.ComponentType = &builder.componentType
+
+	}
+	return req
+}
+
+type ProfileFieldValue struct {
+	StrVals []string `json:"str_vals,omitempty"` // StrVals，沿用 Profile 已有展示语义。
+
+	UserVals []*ProfileUserFieldValue `json:"user_vals,omitempty"` // UserVals，沿用 Profile 已有展示语义。
+
+	DepartmentVals []*ProfileDepartmentFieldValue `json:"department_vals,omitempty"` // DepartmentVals，沿用 Profile 已有展示语义。
+
+	PositionVals []*ProfilePositionFieldValue `json:"position_vals,omitempty"` // PositionVals，沿用 Profile 已有展示语义。
+
+	CostCenterVals []*ProfileCostCenterFieldValue `json:"cost_center_vals,omitempty"` // CostCenterVals，沿用 Profile 已有展示语义。
+
+	CustomOrgVals []*ProfileCustomOrgFieldValue `json:"custom_org_vals,omitempty"` // CustomOrgVals，沿用 Profile 已有展示语义。
+
+	LookupVals []*ProfileLookupFieldValue `json:"lookup_vals,omitempty"` // LookupVals，沿用 Profile 已有展示语义。
+
+	LinkVals []*ProfileLinkFieldValue `json:"link_vals,omitempty"` // LinkVals，沿用 Profile 已有展示语义。
+
+	AttachmentVals []*ProfileAttachmentFieldValue `json:"attachment_vals,omitempty"` // AttachmentVals，沿用 Profile 已有展示语义。
+
+	ChangeVals []*ProfileChangeFieldValue `json:"change_vals,omitempty"` // ChangeVals，沿用 Profile 已有展示语义。
+
+	SpecialVals []*ProfileSpecialFieldValue `json:"special_vals,omitempty"` // SpecialVals，沿用 Profile 已有展示语义。
+
+	CommonOrgVals []*ProfileCommonOrgFieldValue `json:"common_org_vals,omitempty"` // CommonOrgVals，沿用 Profile 已有展示语义。
+
+	EmployeeVals []*ProfileEmployeeNameValue `json:"employee_vals,omitempty"` // EmployeeNameVals，沿用 Profile 已有展示语义。
+
+	EmployeePhoneVals []*ProfileEmployeePhoneValue `json:"employee_phone_vals,omitempty"` // EmployeePhoneVals，沿用 Profile 已有展示语义。
+
+	JsonVals []string `json:"json_vals,omitempty"` // JsonVals，沿用 Profile 已有展示语义。
+
+	TalentPoolVals []*ProfileTalentPoolValue `json:"talent_pool_vals,omitempty"` // TalenPoolVals，沿用 Profile 已有展示语义。
+
+	DataVals []*ProfileEntityDataView `json:"data_vals,omitempty"` // DataVals，沿用 Profile 已有展示语义。
+
+	ManagedDepartmentVals *ProfileManagedDepartmentFieldValue `json:"managed_department_vals,omitempty"` // ManagedDepartmentVals，沿用 Profile 已有展示语义。
+}
+
+type ProfileFieldValueBuilder struct {
+	strVals    []string // StrVals，沿用 Profile 已有展示语义。
+	strValsSet bool
+
+	userVals    []*ProfileUserFieldValue // UserVals，沿用 Profile 已有展示语义。
+	userValsSet bool
+
+	departmentVals    []*ProfileDepartmentFieldValue // DepartmentVals，沿用 Profile 已有展示语义。
+	departmentValsSet bool
+
+	positionVals    []*ProfilePositionFieldValue // PositionVals，沿用 Profile 已有展示语义。
+	positionValsSet bool
+
+	costCenterVals    []*ProfileCostCenterFieldValue // CostCenterVals，沿用 Profile 已有展示语义。
+	costCenterValsSet bool
+
+	customOrgVals    []*ProfileCustomOrgFieldValue // CustomOrgVals，沿用 Profile 已有展示语义。
+	customOrgValsSet bool
+
+	lookupVals    []*ProfileLookupFieldValue // LookupVals，沿用 Profile 已有展示语义。
+	lookupValsSet bool
+
+	linkVals    []*ProfileLinkFieldValue // LinkVals，沿用 Profile 已有展示语义。
+	linkValsSet bool
+
+	attachmentVals    []*ProfileAttachmentFieldValue // AttachmentVals，沿用 Profile 已有展示语义。
+	attachmentValsSet bool
+
+	changeVals    []*ProfileChangeFieldValue // ChangeVals，沿用 Profile 已有展示语义。
+	changeValsSet bool
+
+	specialVals    []*ProfileSpecialFieldValue // SpecialVals，沿用 Profile 已有展示语义。
+	specialValsSet bool
+
+	commonOrgVals    []*ProfileCommonOrgFieldValue // CommonOrgVals，沿用 Profile 已有展示语义。
+	commonOrgValsSet bool
+
+	employeeVals    []*ProfileEmployeeNameValue // EmployeeNameVals，沿用 Profile 已有展示语义。
+	employeeValsSet bool
+
+	employeePhoneVals    []*ProfileEmployeePhoneValue // EmployeePhoneVals，沿用 Profile 已有展示语义。
+	employeePhoneValsSet bool
+
+	jsonVals    []string // JsonVals，沿用 Profile 已有展示语义。
+	jsonValsSet bool
+
+	talentPoolVals    []*ProfileTalentPoolValue // TalenPoolVals，沿用 Profile 已有展示语义。
+	talentPoolValsSet bool
+
+	dataVals    []*ProfileEntityDataView // DataVals，沿用 Profile 已有展示语义。
+	dataValsSet bool
+
+	managedDepartmentVals    *ProfileManagedDepartmentFieldValue // ManagedDepartmentVals，沿用 Profile 已有展示语义。
+	managedDepartmentValsSet bool
+}
+
+func NewProfileFieldValueBuilder() *ProfileFieldValueBuilder {
+	builder := &ProfileFieldValueBuilder{}
+	return builder
+}
+
+// StrVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) StrVals(strVals []string) *ProfileFieldValueBuilder {
+	builder.strVals = strVals
+	builder.strValsSet = true
+	return builder
+}
+
+// UserVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) UserVals(userVals []*ProfileUserFieldValue) *ProfileFieldValueBuilder {
+	builder.userVals = userVals
+	builder.userValsSet = true
+	return builder
+}
+
+// DepartmentVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) DepartmentVals(departmentVals []*ProfileDepartmentFieldValue) *ProfileFieldValueBuilder {
+	builder.departmentVals = departmentVals
+	builder.departmentValsSet = true
+	return builder
+}
+
+// PositionVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) PositionVals(positionVals []*ProfilePositionFieldValue) *ProfileFieldValueBuilder {
+	builder.positionVals = positionVals
+	builder.positionValsSet = true
+	return builder
+}
+
+// CostCenterVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) CostCenterVals(costCenterVals []*ProfileCostCenterFieldValue) *ProfileFieldValueBuilder {
+	builder.costCenterVals = costCenterVals
+	builder.costCenterValsSet = true
+	return builder
+}
+
+// CustomOrgVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) CustomOrgVals(customOrgVals []*ProfileCustomOrgFieldValue) *ProfileFieldValueBuilder {
+	builder.customOrgVals = customOrgVals
+	builder.customOrgValsSet = true
+	return builder
+}
+
+// LookupVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) LookupVals(lookupVals []*ProfileLookupFieldValue) *ProfileFieldValueBuilder {
+	builder.lookupVals = lookupVals
+	builder.lookupValsSet = true
+	return builder
+}
+
+// LinkVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) LinkVals(linkVals []*ProfileLinkFieldValue) *ProfileFieldValueBuilder {
+	builder.linkVals = linkVals
+	builder.linkValsSet = true
+	return builder
+}
+
+// AttachmentVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) AttachmentVals(attachmentVals []*ProfileAttachmentFieldValue) *ProfileFieldValueBuilder {
+	builder.attachmentVals = attachmentVals
+	builder.attachmentValsSet = true
+	return builder
+}
+
+// ChangeVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) ChangeVals(changeVals []*ProfileChangeFieldValue) *ProfileFieldValueBuilder {
+	builder.changeVals = changeVals
+	builder.changeValsSet = true
+	return builder
+}
+
+// SpecialVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) SpecialVals(specialVals []*ProfileSpecialFieldValue) *ProfileFieldValueBuilder {
+	builder.specialVals = specialVals
+	builder.specialValsSet = true
+	return builder
+}
+
+// CommonOrgVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) CommonOrgVals(commonOrgVals []*ProfileCommonOrgFieldValue) *ProfileFieldValueBuilder {
+	builder.commonOrgVals = commonOrgVals
+	builder.commonOrgValsSet = true
+	return builder
+}
+
+// EmployeeNameVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) EmployeeVals(employeeVals []*ProfileEmployeeNameValue) *ProfileFieldValueBuilder {
+	builder.employeeVals = employeeVals
+	builder.employeeValsSet = true
+	return builder
+}
+
+// EmployeePhoneVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) EmployeePhoneVals(employeePhoneVals []*ProfileEmployeePhoneValue) *ProfileFieldValueBuilder {
+	builder.employeePhoneVals = employeePhoneVals
+	builder.employeePhoneValsSet = true
+	return builder
+}
+
+// JsonVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) JsonVals(jsonVals []string) *ProfileFieldValueBuilder {
+	builder.jsonVals = jsonVals
+	builder.jsonValsSet = true
+	return builder
+}
+
+// TalenPoolVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) TalentPoolVals(talentPoolVals []*ProfileTalentPoolValue) *ProfileFieldValueBuilder {
+	builder.talentPoolVals = talentPoolVals
+	builder.talentPoolValsSet = true
+	return builder
+}
+
+// DataVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) DataVals(dataVals []*ProfileEntityDataView) *ProfileFieldValueBuilder {
+	builder.dataVals = dataVals
+	builder.dataValsSet = true
+	return builder
+}
+
+// ManagedDepartmentVals，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueBuilder) ManagedDepartmentVals(managedDepartmentVals *ProfileManagedDepartmentFieldValue) *ProfileFieldValueBuilder {
+	builder.managedDepartmentVals = managedDepartmentVals
+	builder.managedDepartmentValsSet = true
+	return builder
+}
+
+func (builder *ProfileFieldValueBuilder) Build() *ProfileFieldValue {
+	req := &ProfileFieldValue{}
+	if builder.strValsSet {
+		req.StrVals = builder.strVals
+	}
+	if builder.userValsSet {
+		req.UserVals = builder.userVals
+	}
+	if builder.departmentValsSet {
+		req.DepartmentVals = builder.departmentVals
+	}
+	if builder.positionValsSet {
+		req.PositionVals = builder.positionVals
+	}
+	if builder.costCenterValsSet {
+		req.CostCenterVals = builder.costCenterVals
+	}
+	if builder.customOrgValsSet {
+		req.CustomOrgVals = builder.customOrgVals
+	}
+	if builder.lookupValsSet {
+		req.LookupVals = builder.lookupVals
+	}
+	if builder.linkValsSet {
+		req.LinkVals = builder.linkVals
+	}
+	if builder.attachmentValsSet {
+		req.AttachmentVals = builder.attachmentVals
+	}
+	if builder.changeValsSet {
+		req.ChangeVals = builder.changeVals
+	}
+	if builder.specialValsSet {
+		req.SpecialVals = builder.specialVals
+	}
+	if builder.commonOrgValsSet {
+		req.CommonOrgVals = builder.commonOrgVals
+	}
+	if builder.employeeValsSet {
+		req.EmployeeVals = builder.employeeVals
+	}
+	if builder.employeePhoneValsSet {
+		req.EmployeePhoneVals = builder.employeePhoneVals
+	}
+	if builder.jsonValsSet {
+		req.JsonVals = builder.jsonVals
+	}
+	if builder.talentPoolValsSet {
+		req.TalentPoolVals = builder.talentPoolVals
+	}
+	if builder.dataValsSet {
+		req.DataVals = builder.dataVals
+	}
+	if builder.managedDepartmentValsSet {
+		req.ManagedDepartmentVals = builder.managedDepartmentVals
+	}
+	return req
+}
+
+type ProfileFieldValueTips struct {
+	LabelTooltip *I18nV2 `json:"label_tooltip,omitempty"` // LabelTooltip，沿用 Profile 已有展示语义。
+
+	Url *string `json:"url,omitempty"` // Url，沿用 Profile 已有展示语义。
+
+	ExtraValueInfo *string `json:"extra_value_info,omitempty"` // ExtraValueInfo，沿用 Profile 已有展示语义。
+
+	IconType *string `json:"icon_type,omitempty"` // IconType，沿用 Profile 已有展示语义。
+
+	ValueTips *ProfileValueTips `json:"value_tips,omitempty"` // ValueTips，沿用 Profile 已有展示语义。
+}
+
+type ProfileFieldValueTipsBuilder struct {
+	labelTooltip    *I18nV2 // LabelTooltip，沿用 Profile 已有展示语义。
+	labelTooltipSet bool
+
+	url    string // Url，沿用 Profile 已有展示语义。
+	urlSet bool
+
+	extraValueInfo    string // ExtraValueInfo，沿用 Profile 已有展示语义。
+	extraValueInfoSet bool
+
+	iconType    string // IconType，沿用 Profile 已有展示语义。
+	iconTypeSet bool
+
+	valueTips    *ProfileValueTips // ValueTips，沿用 Profile 已有展示语义。
+	valueTipsSet bool
+}
+
+func NewProfileFieldValueTipsBuilder() *ProfileFieldValueTipsBuilder {
+	builder := &ProfileFieldValueTipsBuilder{}
+	return builder
+}
+
+// LabelTooltip，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueTipsBuilder) LabelTooltip(labelTooltip *I18nV2) *ProfileFieldValueTipsBuilder {
+	builder.labelTooltip = labelTooltip
+	builder.labelTooltipSet = true
+	return builder
+}
+
+// Url，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileFieldValueTipsBuilder) Url(url string) *ProfileFieldValueTipsBuilder {
+	builder.url = url
+	builder.urlSet = true
+	return builder
+}
+
+// ExtraValueInfo，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileFieldValueTipsBuilder) ExtraValueInfo(extraValueInfo string) *ProfileFieldValueTipsBuilder {
+	builder.extraValueInfo = extraValueInfo
+	builder.extraValueInfoSet = true
+	return builder
+}
+
+// IconType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileFieldValueTipsBuilder) IconType(iconType string) *ProfileFieldValueTipsBuilder {
+	builder.iconType = iconType
+	builder.iconTypeSet = true
+	return builder
+}
+
+// ValueTips，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldValueTipsBuilder) ValueTips(valueTips *ProfileValueTips) *ProfileFieldValueTipsBuilder {
+	builder.valueTips = valueTips
+	builder.valueTipsSet = true
+	return builder
+}
+
+func (builder *ProfileFieldValueTipsBuilder) Build() *ProfileFieldValueTips {
+	req := &ProfileFieldValueTips{}
+	if builder.labelTooltipSet {
+		req.LabelTooltip = builder.labelTooltip
+	}
+	if builder.urlSet {
+		req.Url = &builder.url
+
+	}
+	if builder.extraValueInfoSet {
+		req.ExtraValueInfo = &builder.extraValueInfo
+
+	}
+	if builder.iconTypeSet {
+		req.IconType = &builder.iconType
+
+	}
+	if builder.valueTipsSet {
+		req.ValueTips = builder.valueTips
+	}
+	return req
+}
+
+type ProfileFieldView struct {
+	FieldPath *string `json:"field_path,omitempty"` // FieldPath，沿用 Profile 已有展示语义。
+
+	Type *string `json:"type,omitempty"` // 已有档案字段类型。
+
+	Value *ProfileFieldValue `json:"value,omitempty"` // 复用 Profile FieldValue 的展示值。
+
+	Setting *ProfileFieldSetting `json:"setting,omitempty"` // Setting，沿用 Profile 已有展示语义。
+
+	Tips *ProfileFieldValueTips `json:"tips,omitempty"` // Tips，沿用 Profile 已有展示语义。
+
+	Label *I18nV2 `json:"label,omitempty"` // Label，沿用 Profile 已有展示语义。
+
+	Tags []*ProfileTag `json:"tags,omitempty"` // Tags，沿用 Profile 已有展示语义。
+
+	TipItems []*ProfileFieldValueTips `json:"tip_items,omitempty"` // TipsList，沿用 Profile 已有展示语义。
+}
+
+type ProfileFieldViewBuilder struct {
+	fieldPath    string // FieldPath，沿用 Profile 已有展示语义。
+	fieldPathSet bool
+
+	type_    string // 已有档案字段类型。
+	type_Set bool
+
+	value    *ProfileFieldValue // 复用 Profile FieldValue 的展示值。
+	valueSet bool
+
+	setting    *ProfileFieldSetting // Setting，沿用 Profile 已有展示语义。
+	settingSet bool
+
+	tips    *ProfileFieldValueTips // Tips，沿用 Profile 已有展示语义。
+	tipsSet bool
+
+	label    *I18nV2 // Label，沿用 Profile 已有展示语义。
+	labelSet bool
+
+	tags    []*ProfileTag // Tags，沿用 Profile 已有展示语义。
+	tagsSet bool
+
+	tipItems    []*ProfileFieldValueTips // TipsList，沿用 Profile 已有展示语义。
+	tipItemsSet bool
+}
+
+func NewProfileFieldViewBuilder() *ProfileFieldViewBuilder {
+	builder := &ProfileFieldViewBuilder{}
+	return builder
+}
+
+// FieldPath，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileFieldViewBuilder) FieldPath(fieldPath string) *ProfileFieldViewBuilder {
+	builder.fieldPath = fieldPath
+	builder.fieldPathSet = true
+	return builder
+}
+
+// 已有档案字段类型。
+//
+// 示例值：text
+func (builder *ProfileFieldViewBuilder) Type(type_ string) *ProfileFieldViewBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 复用 Profile FieldValue 的展示值。
+//
+// 示例值：
+func (builder *ProfileFieldViewBuilder) Value(value *ProfileFieldValue) *ProfileFieldViewBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+// Setting，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldViewBuilder) Setting(setting *ProfileFieldSetting) *ProfileFieldViewBuilder {
+	builder.setting = setting
+	builder.settingSet = true
+	return builder
+}
+
+// Tips，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldViewBuilder) Tips(tips *ProfileFieldValueTips) *ProfileFieldViewBuilder {
+	builder.tips = tips
+	builder.tipsSet = true
+	return builder
+}
+
+// Label，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldViewBuilder) Label(label *I18nV2) *ProfileFieldViewBuilder {
+	builder.label = label
+	builder.labelSet = true
+	return builder
+}
+
+// Tags，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldViewBuilder) Tags(tags []*ProfileTag) *ProfileFieldViewBuilder {
+	builder.tags = tags
+	builder.tagsSet = true
+	return builder
+}
+
+// TipsList，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileFieldViewBuilder) TipItems(tipItems []*ProfileFieldValueTips) *ProfileFieldViewBuilder {
+	builder.tipItems = tipItems
+	builder.tipItemsSet = true
+	return builder
+}
+
+func (builder *ProfileFieldViewBuilder) Build() *ProfileFieldView {
+	req := &ProfileFieldView{}
+	if builder.fieldPathSet {
+		req.FieldPath = &builder.fieldPath
+
+	}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.valueSet {
+		req.Value = builder.value
+	}
+	if builder.settingSet {
+		req.Setting = builder.setting
+	}
+	if builder.tipsSet {
+		req.Tips = builder.tips
+	}
+	if builder.labelSet {
+		req.Label = builder.label
+	}
+	if builder.tagsSet {
+		req.Tags = builder.tags
+	}
+	if builder.tipItemsSet {
+		req.TipItems = builder.tipItems
+	}
+	return req
+}
+
+type ProfileFormulaSetting struct {
+	FormulaReturnType *string `json:"formula_return_type,omitempty"` // FormulaReturnType，沿用 Profile 已有展示语义。
+}
+
+type ProfileFormulaSettingBuilder struct {
+	formulaReturnType    string // FormulaReturnType，沿用 Profile 已有展示语义。
+	formulaReturnTypeSet bool
+}
+
+func NewProfileFormulaSettingBuilder() *ProfileFormulaSettingBuilder {
+	builder := &ProfileFormulaSettingBuilder{}
+	return builder
+}
+
+// FormulaReturnType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileFormulaSettingBuilder) FormulaReturnType(formulaReturnType string) *ProfileFormulaSettingBuilder {
+	builder.formulaReturnType = formulaReturnType
+	builder.formulaReturnTypeSet = true
+	return builder
+}
+
+func (builder *ProfileFormulaSettingBuilder) Build() *ProfileFormulaSetting {
+	req := &ProfileFormulaSetting{}
+	if builder.formulaReturnTypeSet {
+		req.FormulaReturnType = &builder.formulaReturnType
+
+	}
+	return req
+}
+
+type ProfileIdentify struct {
+	Identify *string `json:"identify,omitempty"` // 档案分组标识，必须为分组发现接口返回的已开放分组。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+}
+
+type ProfileIdentifyBuilder struct {
+	identify    string // 档案分组标识，必须为分组发现接口返回的已开放分组。
+	identifySet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+}
+
+func NewProfileIdentifyBuilder() *ProfileIdentifyBuilder {
+	builder := &ProfileIdentifyBuilder{}
+	return builder
+}
+
+// 档案分组标识，必须为分组发现接口返回的已开放分组。
+//
+// 示例值：work_experience
+func (builder *ProfileIdentifyBuilder) Identify(identify string) *ProfileIdentifyBuilder {
+	builder.identify = identify
+	builder.identifySet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileIdentifyBuilder) Name(name *I18nV2) *ProfileIdentifyBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+func (builder *ProfileIdentifyBuilder) Build() *ProfileIdentify {
+	req := &ProfileIdentify{}
+	if builder.identifySet {
+		req.Identify = &builder.identify
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	return req
+}
+
+type ProfileIframeContext struct {
+	EmploymentId *string `json:"employment_id,omitempty"` // 授权码对应的当前查看人 employment ID
+}
+
+type ProfileIframeContextBuilder struct {
+	employmentId    string // 授权码对应的当前查看人 employment ID
+	employmentIdSet bool
+}
+
+func NewProfileIframeContextBuilder() *ProfileIframeContextBuilder {
+	builder := &ProfileIframeContextBuilder{}
+	return builder
+}
+
+// 授权码对应的当前查看人 employment ID
+//
+// 示例值：7140964208476371111
+func (builder *ProfileIframeContextBuilder) EmploymentId(employmentId string) *ProfileIframeContextBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+func (builder *ProfileIframeContextBuilder) Build() *ProfileIframeContext {
+	req := &ProfileIframeContext{}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	return req
+}
+
+type ProfileLinkFieldValue struct {
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	Link *string `json:"link,omitempty"` // Link，沿用 Profile 已有展示语义。
+
+	Target *string `json:"target,omitempty"` // Target，沿用 Profile 已有展示语义。
+}
+
+type ProfileLinkFieldValueBuilder struct {
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	link    string // Link，沿用 Profile 已有展示语义。
+	linkSet bool
+
+	target    string // Target，沿用 Profile 已有展示语义。
+	targetSet bool
+}
+
+func NewProfileLinkFieldValueBuilder() *ProfileLinkFieldValueBuilder {
+	builder := &ProfileLinkFieldValueBuilder{}
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileLinkFieldValueBuilder) Name(name *I18nV2) *ProfileLinkFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// Link，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileLinkFieldValueBuilder) Link(link string) *ProfileLinkFieldValueBuilder {
+	builder.link = link
+	builder.linkSet = true
+	return builder
+}
+
+// Target，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileLinkFieldValueBuilder) Target(target string) *ProfileLinkFieldValueBuilder {
+	builder.target = target
+	builder.targetSet = true
+	return builder
+}
+
+func (builder *ProfileLinkFieldValueBuilder) Build() *ProfileLinkFieldValue {
+	req := &ProfileLinkFieldValue{}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.linkSet {
+		req.Link = &builder.link
+
+	}
+	if builder.targetSet {
+		req.Target = &builder.target
+
+	}
+	return req
+}
+
+type ProfileLookupFieldValue struct {
+	Id *string `json:"id,omitempty"` // ID，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	Permission *ProfileDepartmentPermission `json:"permission,omitempty"` // Permission，沿用 Profile 已有展示语义。
+
+	HasPermission *bool `json:"has_permission,omitempty"` // HasPermission，沿用 Profile 已有展示语义。
+
+	OrgChangedType *string `json:"org_changed_type,omitempty"` // OrgChangedType，沿用 Profile 已有展示语义。
+}
+
+type ProfileLookupFieldValueBuilder struct {
+	id    string // ID，沿用 Profile 已有展示语义。
+	idSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	permission    *ProfileDepartmentPermission // Permission，沿用 Profile 已有展示语义。
+	permissionSet bool
+
+	hasPermission    bool // HasPermission，沿用 Profile 已有展示语义。
+	hasPermissionSet bool
+
+	orgChangedType    string // OrgChangedType，沿用 Profile 已有展示语义。
+	orgChangedTypeSet bool
+}
+
+func NewProfileLookupFieldValueBuilder() *ProfileLookupFieldValueBuilder {
+	builder := &ProfileLookupFieldValueBuilder{}
+	return builder
+}
+
+// ID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileLookupFieldValueBuilder) Id(id string) *ProfileLookupFieldValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileLookupFieldValueBuilder) Name(name *I18nV2) *ProfileLookupFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// Permission，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileLookupFieldValueBuilder) Permission(permission *ProfileDepartmentPermission) *ProfileLookupFieldValueBuilder {
+	builder.permission = permission
+	builder.permissionSet = true
+	return builder
+}
+
+// HasPermission，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileLookupFieldValueBuilder) HasPermission(hasPermission bool) *ProfileLookupFieldValueBuilder {
+	builder.hasPermission = hasPermission
+	builder.hasPermissionSet = true
+	return builder
+}
+
+// OrgChangedType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileLookupFieldValueBuilder) OrgChangedType(orgChangedType string) *ProfileLookupFieldValueBuilder {
+	builder.orgChangedType = orgChangedType
+	builder.orgChangedTypeSet = true
+	return builder
+}
+
+func (builder *ProfileLookupFieldValueBuilder) Build() *ProfileLookupFieldValue {
+	req := &ProfileLookupFieldValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.permissionSet {
+		req.Permission = builder.permission
+	}
+	if builder.hasPermissionSet {
+		req.HasPermission = &builder.hasPermission
+
+	}
+	if builder.orgChangedTypeSet {
+		req.OrgChangedType = &builder.orgChangedType
+
+	}
+	return req
+}
+
+type ProfileLookupSetting struct {
+	LookupType *string `json:"lookup_type,omitempty"` // LookupType，沿用 Profile 已有展示语义。
+
+	LookupSubType *string `json:"lookup_sub_type,omitempty"` // LookupSubType，沿用 Profile 已有展示语义。
+}
+
+type ProfileLookupSettingBuilder struct {
+	lookupType    string // LookupType，沿用 Profile 已有展示语义。
+	lookupTypeSet bool
+
+	lookupSubType    string // LookupSubType，沿用 Profile 已有展示语义。
+	lookupSubTypeSet bool
+}
+
+func NewProfileLookupSettingBuilder() *ProfileLookupSettingBuilder {
+	builder := &ProfileLookupSettingBuilder{}
+	return builder
+}
+
+// LookupType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileLookupSettingBuilder) LookupType(lookupType string) *ProfileLookupSettingBuilder {
+	builder.lookupType = lookupType
+	builder.lookupTypeSet = true
+	return builder
+}
+
+// LookupSubType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileLookupSettingBuilder) LookupSubType(lookupSubType string) *ProfileLookupSettingBuilder {
+	builder.lookupSubType = lookupSubType
+	builder.lookupSubTypeSet = true
+	return builder
+}
+
+func (builder *ProfileLookupSettingBuilder) Build() *ProfileLookupSetting {
+	req := &ProfileLookupSetting{}
+	if builder.lookupTypeSet {
+		req.LookupType = &builder.lookupType
+
+	}
+	if builder.lookupSubTypeSet {
+		req.LookupSubType = &builder.lookupSubType
+
+	}
+	return req
+}
+
+type ProfileManagedDepartmentDetail struct {
+	SourceType *int `json:"source_type,omitempty"` // SourceType，沿用 Profile 已有展示语义。
+
+	VisibilityType *int `json:"visibility_type,omitempty"` // VisibilityType，沿用 Profile 已有展示语义。
+
+	Items []*ProfileManagedDepartmentItem `json:"items,omitempty"` // 当前租户已开放的档案分组列表。
+}
+
+type ProfileManagedDepartmentDetailBuilder struct {
+	sourceType    int // SourceType，沿用 Profile 已有展示语义。
+	sourceTypeSet bool
+
+	visibilityType    int // VisibilityType，沿用 Profile 已有展示语义。
+	visibilityTypeSet bool
+
+	items    []*ProfileManagedDepartmentItem // 当前租户已开放的档案分组列表。
+	itemsSet bool
+}
+
+func NewProfileManagedDepartmentDetailBuilder() *ProfileManagedDepartmentDetailBuilder {
+	builder := &ProfileManagedDepartmentDetailBuilder{}
+	return builder
+}
+
+// SourceType，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileManagedDepartmentDetailBuilder) SourceType(sourceType int) *ProfileManagedDepartmentDetailBuilder {
+	builder.sourceType = sourceType
+	builder.sourceTypeSet = true
+	return builder
+}
+
+// VisibilityType，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileManagedDepartmentDetailBuilder) VisibilityType(visibilityType int) *ProfileManagedDepartmentDetailBuilder {
+	builder.visibilityType = visibilityType
+	builder.visibilityTypeSet = true
+	return builder
+}
+
+// 当前租户已开放的档案分组列表。
+//
+// 示例值：
+func (builder *ProfileManagedDepartmentDetailBuilder) Items(items []*ProfileManagedDepartmentItem) *ProfileManagedDepartmentDetailBuilder {
+	builder.items = items
+	builder.itemsSet = true
+	return builder
+}
+
+func (builder *ProfileManagedDepartmentDetailBuilder) Build() *ProfileManagedDepartmentDetail {
+	req := &ProfileManagedDepartmentDetail{}
+	if builder.sourceTypeSet {
+		req.SourceType = &builder.sourceType
+
+	}
+	if builder.visibilityTypeSet {
+		req.VisibilityType = &builder.visibilityType
+
+	}
+	if builder.itemsSet {
+		req.Items = builder.items
+	}
+	return req
+}
+
+type ProfileManagedDepartmentFieldValue struct {
+	Departments []*ProfileDepartmentFieldValue `json:"departments,omitempty"` // Departments，沿用 Profile 已有展示语义。
+
+	Details []*ProfileManagedDepartmentDetail `json:"details,omitempty"` // Details，沿用 Profile 已有展示语义。
+
+	ShowHiddenDepartmentTip *bool `json:"show_hidden_department_tip,omitempty"` // ShowHiddenDepartmentTip，沿用 Profile 已有展示语义。
+
+	ActionTips *ProfileFieldValueTips `json:"action_tips,omitempty"` // ActionTips，沿用 Profile 已有展示语义。
+}
+
+type ProfileManagedDepartmentFieldValueBuilder struct {
+	departments    []*ProfileDepartmentFieldValue // Departments，沿用 Profile 已有展示语义。
+	departmentsSet bool
+
+	details    []*ProfileManagedDepartmentDetail // Details，沿用 Profile 已有展示语义。
+	detailsSet bool
+
+	showHiddenDepartmentTip    bool // ShowHiddenDepartmentTip，沿用 Profile 已有展示语义。
+	showHiddenDepartmentTipSet bool
+
+	actionTips    *ProfileFieldValueTips // ActionTips，沿用 Profile 已有展示语义。
+	actionTipsSet bool
+}
+
+func NewProfileManagedDepartmentFieldValueBuilder() *ProfileManagedDepartmentFieldValueBuilder {
+	builder := &ProfileManagedDepartmentFieldValueBuilder{}
+	return builder
+}
+
+// Departments，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileManagedDepartmentFieldValueBuilder) Departments(departments []*ProfileDepartmentFieldValue) *ProfileManagedDepartmentFieldValueBuilder {
+	builder.departments = departments
+	builder.departmentsSet = true
+	return builder
+}
+
+// Details，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileManagedDepartmentFieldValueBuilder) Details(details []*ProfileManagedDepartmentDetail) *ProfileManagedDepartmentFieldValueBuilder {
+	builder.details = details
+	builder.detailsSet = true
+	return builder
+}
+
+// ShowHiddenDepartmentTip，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileManagedDepartmentFieldValueBuilder) ShowHiddenDepartmentTip(showHiddenDepartmentTip bool) *ProfileManagedDepartmentFieldValueBuilder {
+	builder.showHiddenDepartmentTip = showHiddenDepartmentTip
+	builder.showHiddenDepartmentTipSet = true
+	return builder
+}
+
+// ActionTips，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileManagedDepartmentFieldValueBuilder) ActionTips(actionTips *ProfileFieldValueTips) *ProfileManagedDepartmentFieldValueBuilder {
+	builder.actionTips = actionTips
+	builder.actionTipsSet = true
+	return builder
+}
+
+func (builder *ProfileManagedDepartmentFieldValueBuilder) Build() *ProfileManagedDepartmentFieldValue {
+	req := &ProfileManagedDepartmentFieldValue{}
+	if builder.departmentsSet {
+		req.Departments = builder.departments
+	}
+	if builder.detailsSet {
+		req.Details = builder.details
+	}
+	if builder.showHiddenDepartmentTipSet {
+		req.ShowHiddenDepartmentTip = &builder.showHiddenDepartmentTip
+
+	}
+	if builder.actionTipsSet {
+		req.ActionTips = builder.actionTips
+	}
+	return req
+}
+
+type ProfileManagedDepartmentItem struct {
+	Department *ProfileDepartmentFieldValue `json:"department,omitempty"` // Department，沿用 Profile 已有展示语义。
+
+	Manager *ProfileUserFieldValue `json:"manager,omitempty"` // Manager，沿用 Profile 已有展示语义。
+}
+
+type ProfileManagedDepartmentItemBuilder struct {
+	department    *ProfileDepartmentFieldValue // Department，沿用 Profile 已有展示语义。
+	departmentSet bool
+
+	manager    *ProfileUserFieldValue // Manager，沿用 Profile 已有展示语义。
+	managerSet bool
+}
+
+func NewProfileManagedDepartmentItemBuilder() *ProfileManagedDepartmentItemBuilder {
+	builder := &ProfileManagedDepartmentItemBuilder{}
+	return builder
+}
+
+// Department，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileManagedDepartmentItemBuilder) Department(department *ProfileDepartmentFieldValue) *ProfileManagedDepartmentItemBuilder {
+	builder.department = department
+	builder.departmentSet = true
+	return builder
+}
+
+// Manager，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileManagedDepartmentItemBuilder) Manager(manager *ProfileUserFieldValue) *ProfileManagedDepartmentItemBuilder {
+	builder.manager = manager
+	builder.managerSet = true
+	return builder
+}
+
+func (builder *ProfileManagedDepartmentItemBuilder) Build() *ProfileManagedDepartmentItem {
+	req := &ProfileManagedDepartmentItem{}
+	if builder.departmentSet {
+		req.Department = builder.department
+	}
+	if builder.managerSet {
+		req.Manager = builder.manager
+	}
+	return req
+}
+
+type ProfileOperation struct {
+	Type *string `json:"type,omitempty"` // 已有档案字段类型。
+
+	Disable *bool `json:"disable,omitempty"` // Disable，沿用 Profile 已有展示语义。
+
+	DisableLabel *I18nV2 `json:"disable_label,omitempty"` // DisableLabel，沿用 Profile 已有展示语义。
+}
+
+type ProfileOperationBuilder struct {
+	type_    string // 已有档案字段类型。
+	type_Set bool
+
+	disable    bool // Disable，沿用 Profile 已有展示语义。
+	disableSet bool
+
+	disableLabel    *I18nV2 // DisableLabel，沿用 Profile 已有展示语义。
+	disableLabelSet bool
+}
+
+func NewProfileOperationBuilder() *ProfileOperationBuilder {
+	builder := &ProfileOperationBuilder{}
+	return builder
+}
+
+// 已有档案字段类型。
+//
+// 示例值：text
+func (builder *ProfileOperationBuilder) Type(type_ string) *ProfileOperationBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// Disable，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileOperationBuilder) Disable(disable bool) *ProfileOperationBuilder {
+	builder.disable = disable
+	builder.disableSet = true
+	return builder
+}
+
+// DisableLabel，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileOperationBuilder) DisableLabel(disableLabel *I18nV2) *ProfileOperationBuilder {
+	builder.disableLabel = disableLabel
+	builder.disableLabelSet = true
+	return builder
+}
+
+func (builder *ProfileOperationBuilder) Build() *ProfileOperation {
+	req := &ProfileOperation{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.disableSet {
+		req.Disable = &builder.disable
+
+	}
+	if builder.disableLabelSet {
+		req.DisableLabel = builder.disableLabel
+	}
+	return req
+}
+
+type ProfileOperationInfo struct {
+	Operations []*ProfileOperation `json:"operations,omitempty"` // Operations，沿用 Profile 已有展示语义。
+
+	Type *string `json:"type,omitempty"` // 已有档案字段类型。
+
+	Status *string `json:"status,omitempty"` // Status，沿用 Profile 已有展示语义。
+}
+
+type ProfileOperationInfoBuilder struct {
+	operations    []*ProfileOperation // Operations，沿用 Profile 已有展示语义。
+	operationsSet bool
+
+	type_    string // 已有档案字段类型。
+	type_Set bool
+
+	status    string // Status，沿用 Profile 已有展示语义。
+	statusSet bool
+}
+
+func NewProfileOperationInfoBuilder() *ProfileOperationInfoBuilder {
+	builder := &ProfileOperationInfoBuilder{}
+	return builder
+}
+
+// Operations，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileOperationInfoBuilder) Operations(operations []*ProfileOperation) *ProfileOperationInfoBuilder {
+	builder.operations = operations
+	builder.operationsSet = true
+	return builder
+}
+
+// 已有档案字段类型。
+//
+// 示例值：text
+func (builder *ProfileOperationInfoBuilder) Type(type_ string) *ProfileOperationInfoBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// Status，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileOperationInfoBuilder) Status(status string) *ProfileOperationInfoBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+func (builder *ProfileOperationInfoBuilder) Build() *ProfileOperationInfo {
+	req := &ProfileOperationInfo{}
+	if builder.operationsSet {
+		req.Operations = builder.operations
+	}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	return req
+}
+
+type ProfileOtherInfo struct {
+	ProfileType *string `json:"profile_type,omitempty"` // ProfileType，沿用 Profile 已有展示语义。
+
+	Title *string `json:"title,omitempty"` // Title，沿用 Profile 已有展示语义。
+
+	Subtitle *string `json:"subtitle,omitempty"` // SubTitle，沿用 Profile 已有展示语义。
+
+	Subtitles []string `json:"subtitles,omitempty"` // SubTitles，沿用 Profile 已有展示语义。
+}
+
+type ProfileOtherInfoBuilder struct {
+	profileType    string // ProfileType，沿用 Profile 已有展示语义。
+	profileTypeSet bool
+
+	title    string // Title，沿用 Profile 已有展示语义。
+	titleSet bool
+
+	subtitle    string // SubTitle，沿用 Profile 已有展示语义。
+	subtitleSet bool
+
+	subtitles    []string // SubTitles，沿用 Profile 已有展示语义。
+	subtitlesSet bool
+}
+
+func NewProfileOtherInfoBuilder() *ProfileOtherInfoBuilder {
+	builder := &ProfileOtherInfoBuilder{}
+	return builder
+}
+
+// ProfileType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileOtherInfoBuilder) ProfileType(profileType string) *ProfileOtherInfoBuilder {
+	builder.profileType = profileType
+	builder.profileTypeSet = true
+	return builder
+}
+
+// Title，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileOtherInfoBuilder) Title(title string) *ProfileOtherInfoBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+// SubTitle，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileOtherInfoBuilder) Subtitle(subtitle string) *ProfileOtherInfoBuilder {
+	builder.subtitle = subtitle
+	builder.subtitleSet = true
+	return builder
+}
+
+// SubTitles，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileOtherInfoBuilder) Subtitles(subtitles []string) *ProfileOtherInfoBuilder {
+	builder.subtitles = subtitles
+	builder.subtitlesSet = true
+	return builder
+}
+
+func (builder *ProfileOtherInfoBuilder) Build() *ProfileOtherInfo {
+	req := &ProfileOtherInfo{}
+	if builder.profileTypeSet {
+		req.ProfileType = &builder.profileType
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	if builder.subtitleSet {
+		req.Subtitle = &builder.subtitle
+
+	}
+	if builder.subtitlesSet {
+		req.Subtitles = builder.subtitles
+	}
+	return req
+}
+
+type ProfilePositionFieldValue struct {
+	Id *string `json:"id,omitempty"` // ID，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	HasPermission *bool `json:"has_permission,omitempty"` // HasPermission，沿用 Profile 已有展示语义。
+
+	ObjApiName *string `json:"obj_api_name,omitempty"` // ObjApiName，沿用 Profile 已有展示语义。
+
+	OrgChangedType *string `json:"org_changed_type,omitempty"` // OrgChangedType，沿用 Profile 已有展示语义。
+}
+
+type ProfilePositionFieldValueBuilder struct {
+	id    string // ID，沿用 Profile 已有展示语义。
+	idSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	hasPermission    bool // HasPermission，沿用 Profile 已有展示语义。
+	hasPermissionSet bool
+
+	objApiName    string // ObjApiName，沿用 Profile 已有展示语义。
+	objApiNameSet bool
+
+	orgChangedType    string // OrgChangedType，沿用 Profile 已有展示语义。
+	orgChangedTypeSet bool
+}
+
+func NewProfilePositionFieldValueBuilder() *ProfilePositionFieldValueBuilder {
+	builder := &ProfilePositionFieldValueBuilder{}
+	return builder
+}
+
+// ID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfilePositionFieldValueBuilder) Id(id string) *ProfilePositionFieldValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfilePositionFieldValueBuilder) Name(name *I18nV2) *ProfilePositionFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// HasPermission，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfilePositionFieldValueBuilder) HasPermission(hasPermission bool) *ProfilePositionFieldValueBuilder {
+	builder.hasPermission = hasPermission
+	builder.hasPermissionSet = true
+	return builder
+}
+
+// ObjApiName，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfilePositionFieldValueBuilder) ObjApiName(objApiName string) *ProfilePositionFieldValueBuilder {
+	builder.objApiName = objApiName
+	builder.objApiNameSet = true
+	return builder
+}
+
+// OrgChangedType，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfilePositionFieldValueBuilder) OrgChangedType(orgChangedType string) *ProfilePositionFieldValueBuilder {
+	builder.orgChangedType = orgChangedType
+	builder.orgChangedTypeSet = true
+	return builder
+}
+
+func (builder *ProfilePositionFieldValueBuilder) Build() *ProfilePositionFieldValue {
+	req := &ProfilePositionFieldValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.hasPermissionSet {
+		req.HasPermission = &builder.hasPermission
+
+	}
+	if builder.objApiNameSet {
+		req.ObjApiName = &builder.objApiName
+
+	}
+	if builder.orgChangedTypeSet {
+		req.OrgChangedType = &builder.orgChangedType
+
+	}
+	return req
+}
+
+type ProfileRecord struct {
+	RecordId *string `json:"record_id,omitempty"` // 底层档案记录 ID。
+
+	Fields []*ProfileField `json:"fields,omitempty"` // 当前调用者有权读取的档案字段。
+}
+
+type ProfileRecordBuilder struct {
+	recordId    string // 底层档案记录 ID。
+	recordIdSet bool
+
+	fields    []*ProfileField // 当前调用者有权读取的档案字段。
+	fieldsSet bool
+}
+
+func NewProfileRecordBuilder() *ProfileRecordBuilder {
+	builder := &ProfileRecordBuilder{}
+	return builder
+}
+
+// 底层档案记录 ID。
+//
+// 示例值：7140964208476371122
+func (builder *ProfileRecordBuilder) RecordId(recordId string) *ProfileRecordBuilder {
+	builder.recordId = recordId
+	builder.recordIdSet = true
+	return builder
+}
+
+// 当前调用者有权读取的档案字段。
+//
+// 示例值：
+func (builder *ProfileRecordBuilder) Fields(fields []*ProfileField) *ProfileRecordBuilder {
+	builder.fields = fields
+	builder.fieldsSet = true
+	return builder
+}
+
+func (builder *ProfileRecordBuilder) Build() *ProfileRecord {
+	req := &ProfileRecord{}
+	if builder.recordIdSet {
+		req.RecordId = &builder.recordId
+
+	}
+	if builder.fieldsSet {
+		req.Fields = builder.fields
 	}
 	return req
 }
@@ -57709,6 +68446,12 @@ type ProfileSettingEmploymentBasicInfo struct {
 
 	UserGeo *string `json:"user_geo,omitempty"` // 数据驻留地;;开通了飞书数据驻留服务的企业，该字段为必填
 
+	DigitalWorkerBrand *string `json:"digital_worker_brand,omitempty"` // 数字员工品牌
+
+	DigitalWorkerIdentityId *string `json:"digital_worker_identity_id,omitempty"` // 数字员工身份 ID
+
+	DigitalWorkerGeo *string `json:"digital_worker_geo,omitempty"` // 数字员工数据驻留地
+
 	CustomFields []*ProfileSettingCustomField `json:"custom_fields,omitempty"` // 自定义字段;- 请参考[自定义字段说明](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom-fields-guide)
 }
 
@@ -57739,6 +68482,15 @@ type ProfileSettingEmploymentBasicInfoBuilder struct {
 
 	userGeo    string // 数据驻留地;;开通了飞书数据驻留服务的企业，该字段为必填
 	userGeoSet bool
+
+	digitalWorkerBrand    string // 数字员工品牌
+	digitalWorkerBrandSet bool
+
+	digitalWorkerIdentityId    string // 数字员工身份 ID
+	digitalWorkerIdentityIdSet bool
+
+	digitalWorkerGeo    string // 数字员工数据驻留地
+	digitalWorkerGeoSet bool
 
 	customFields    []*ProfileSettingCustomField // 自定义字段;- 请参考[自定义字段说明](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom-fields-guide)
 	customFieldsSet bool
@@ -57830,6 +68582,33 @@ func (builder *ProfileSettingEmploymentBasicInfoBuilder) UserGeo(userGeo string)
 	return builder
 }
 
+// 数字员工品牌
+//
+// 示例值：dot
+func (builder *ProfileSettingEmploymentBasicInfoBuilder) DigitalWorkerBrand(digitalWorkerBrand string) *ProfileSettingEmploymentBasicInfoBuilder {
+	builder.digitalWorkerBrand = digitalWorkerBrand
+	builder.digitalWorkerBrandSet = true
+	return builder
+}
+
+// 数字员工身份 ID
+//
+// 示例值：dwid-001
+func (builder *ProfileSettingEmploymentBasicInfoBuilder) DigitalWorkerIdentityId(digitalWorkerIdentityId string) *ProfileSettingEmploymentBasicInfoBuilder {
+	builder.digitalWorkerIdentityId = digitalWorkerIdentityId
+	builder.digitalWorkerIdentityIdSet = true
+	return builder
+}
+
+// 数字员工数据驻留地
+//
+// 示例值：cn
+func (builder *ProfileSettingEmploymentBasicInfoBuilder) DigitalWorkerGeo(digitalWorkerGeo string) *ProfileSettingEmploymentBasicInfoBuilder {
+	builder.digitalWorkerGeo = digitalWorkerGeo
+	builder.digitalWorkerGeoSet = true
+	return builder
+}
+
 // 自定义字段;- 请参考[自定义字段说明](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom-fields-guide)
 //
 // 示例值：
@@ -57876,6 +68655,18 @@ func (builder *ProfileSettingEmploymentBasicInfoBuilder) Build() *ProfileSetting
 		req.UserGeo = &builder.userGeo
 
 	}
+	if builder.digitalWorkerBrandSet {
+		req.DigitalWorkerBrand = &builder.digitalWorkerBrand
+
+	}
+	if builder.digitalWorkerIdentityIdSet {
+		req.DigitalWorkerIdentityId = &builder.digitalWorkerIdentityId
+
+	}
+	if builder.digitalWorkerGeoSet {
+		req.DigitalWorkerGeo = &builder.digitalWorkerGeo
+
+	}
 	if builder.customFieldsSet {
 		req.CustomFields = builder.customFields
 	}
@@ -57899,7 +68690,7 @@ type ProfileSettingEmploymentInfo struct {
 
 	DefaultCostCenter *DefaultCostCenterRecord `json:"default_cost_center,omitempty"` // 默认成本中心
 
-	CostAllocation *CostAllocation `json:"cost_allocation,omitempty"` // 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	CostAllocation *CostAllocation `json:"cost_allocation,omitempty"` // 成本分摊
 }
 
 type ProfileSettingEmploymentInfoBuilder struct {
@@ -57927,7 +68718,7 @@ type ProfileSettingEmploymentInfoBuilder struct {
 	defaultCostCenter    *DefaultCostCenterRecord // 默认成本中心
 	defaultCostCenterSet bool
 
-	costAllocation    *CostAllocation // 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	costAllocation    *CostAllocation // 成本分摊
 	costAllocationSet bool
 }
 
@@ -58008,7 +68799,7 @@ func (builder *ProfileSettingEmploymentInfoBuilder) DefaultCostCenter(defaultCos
 	return builder
 }
 
-// 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 成本分摊
 //
 // 示例值：
 func (builder *ProfileSettingEmploymentInfoBuilder) CostAllocation(costAllocation *CostAllocation) *ProfileSettingEmploymentInfoBuilder {
@@ -60615,6 +71406,602 @@ func (builder *ProfileSettingWorkExperienceBuilder) Build() *ProfileSettingWorkE
 	return req
 }
 
+type ProfileSpecialFieldValue struct {
+	DimissionDate *string `json:"dimission_date,omitempty"` // DimissionDate，沿用 Profile 已有展示语义。
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 目标员工的雇佣 ID，必填，由服务端校验。
+
+	EmploymentStatus *string `json:"employment_status,omitempty"` // EmploymentStatus，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	DownloadUrl *string `json:"download_url,omitempty"` // DownloadUrl，沿用 Profile 已有展示语义。
+
+	Id *string `json:"id,omitempty"` // ID，沿用 Profile 已有展示语义。
+
+	Mime *string `json:"mime,omitempty"` // Mime，沿用 Profile 已有展示语义。
+
+	PreviewMime *string `json:"preview_mime,omitempty"` // PreviewMime，沿用 Profile 已有展示语义。
+
+	PreviewUrl *string `json:"preview_url,omitempty"` // PreviewUrl，沿用 Profile 已有展示语义。
+
+	PreviewXml *string `json:"preview_xml,omitempty"` // PreviewXml，沿用 Profile 已有展示语义。
+
+	Title *string `json:"title,omitempty"` // Title，沿用 Profile 已有展示语义。
+
+	Url *string `json:"url,omitempty"` // Url，沿用 Profile 已有展示语义。
+
+	TipsSubtitle *ProfileTipsSubtitle `json:"tips_subtitle,omitempty"` // TipsSubtitle，沿用 Profile 已有展示语义。
+}
+
+type ProfileSpecialFieldValueBuilder struct {
+	dimissionDate    string // DimissionDate，沿用 Profile 已有展示语义。
+	dimissionDateSet bool
+
+	employmentId    string // 目标员工的雇佣 ID，必填，由服务端校验。
+	employmentIdSet bool
+
+	employmentStatus    string // EmploymentStatus，沿用 Profile 已有展示语义。
+	employmentStatusSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	downloadUrl    string // DownloadUrl，沿用 Profile 已有展示语义。
+	downloadUrlSet bool
+
+	id    string // ID，沿用 Profile 已有展示语义。
+	idSet bool
+
+	mime    string // Mime，沿用 Profile 已有展示语义。
+	mimeSet bool
+
+	previewMime    string // PreviewMime，沿用 Profile 已有展示语义。
+	previewMimeSet bool
+
+	previewUrl    string // PreviewUrl，沿用 Profile 已有展示语义。
+	previewUrlSet bool
+
+	previewXml    string // PreviewXml，沿用 Profile 已有展示语义。
+	previewXmlSet bool
+
+	title    string // Title，沿用 Profile 已有展示语义。
+	titleSet bool
+
+	url    string // Url，沿用 Profile 已有展示语义。
+	urlSet bool
+
+	tipsSubtitle    *ProfileTipsSubtitle // TipsSubtitle，沿用 Profile 已有展示语义。
+	tipsSubtitleSet bool
+}
+
+func NewProfileSpecialFieldValueBuilder() *ProfileSpecialFieldValueBuilder {
+	builder := &ProfileSpecialFieldValueBuilder{}
+	return builder
+}
+
+// DimissionDate，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) DimissionDate(dimissionDate string) *ProfileSpecialFieldValueBuilder {
+	builder.dimissionDate = dimissionDate
+	builder.dimissionDateSet = true
+	return builder
+}
+
+// 目标员工的雇佣 ID，必填，由服务端校验。
+//
+// 示例值：7140964208476371111
+func (builder *ProfileSpecialFieldValueBuilder) EmploymentId(employmentId string) *ProfileSpecialFieldValueBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// EmploymentStatus，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) EmploymentStatus(employmentStatus string) *ProfileSpecialFieldValueBuilder {
+	builder.employmentStatus = employmentStatus
+	builder.employmentStatusSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileSpecialFieldValueBuilder) Name(name *I18nV2) *ProfileSpecialFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// DownloadUrl，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) DownloadUrl(downloadUrl string) *ProfileSpecialFieldValueBuilder {
+	builder.downloadUrl = downloadUrl
+	builder.downloadUrlSet = true
+	return builder
+}
+
+// ID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) Id(id string) *ProfileSpecialFieldValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// Mime，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) Mime(mime string) *ProfileSpecialFieldValueBuilder {
+	builder.mime = mime
+	builder.mimeSet = true
+	return builder
+}
+
+// PreviewMime，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) PreviewMime(previewMime string) *ProfileSpecialFieldValueBuilder {
+	builder.previewMime = previewMime
+	builder.previewMimeSet = true
+	return builder
+}
+
+// PreviewUrl，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) PreviewUrl(previewUrl string) *ProfileSpecialFieldValueBuilder {
+	builder.previewUrl = previewUrl
+	builder.previewUrlSet = true
+	return builder
+}
+
+// PreviewXml，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) PreviewXml(previewXml string) *ProfileSpecialFieldValueBuilder {
+	builder.previewXml = previewXml
+	builder.previewXmlSet = true
+	return builder
+}
+
+// Title，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) Title(title string) *ProfileSpecialFieldValueBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+// Url，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileSpecialFieldValueBuilder) Url(url string) *ProfileSpecialFieldValueBuilder {
+	builder.url = url
+	builder.urlSet = true
+	return builder
+}
+
+// TipsSubtitle，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileSpecialFieldValueBuilder) TipsSubtitle(tipsSubtitle *ProfileTipsSubtitle) *ProfileSpecialFieldValueBuilder {
+	builder.tipsSubtitle = tipsSubtitle
+	builder.tipsSubtitleSet = true
+	return builder
+}
+
+func (builder *ProfileSpecialFieldValueBuilder) Build() *ProfileSpecialFieldValue {
+	req := &ProfileSpecialFieldValue{}
+	if builder.dimissionDateSet {
+		req.DimissionDate = &builder.dimissionDate
+
+	}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+
+	}
+	if builder.employmentStatusSet {
+		req.EmploymentStatus = &builder.employmentStatus
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.downloadUrlSet {
+		req.DownloadUrl = &builder.downloadUrl
+
+	}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.mimeSet {
+		req.Mime = &builder.mime
+
+	}
+	if builder.previewMimeSet {
+		req.PreviewMime = &builder.previewMime
+
+	}
+	if builder.previewUrlSet {
+		req.PreviewUrl = &builder.previewUrl
+
+	}
+	if builder.previewXmlSet {
+		req.PreviewXml = &builder.previewXml
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	if builder.urlSet {
+		req.Url = &builder.url
+
+	}
+	if builder.tipsSubtitleSet {
+		req.TipsSubtitle = builder.tipsSubtitle
+	}
+	return req
+}
+
+type ProfileTag struct {
+	Text *I18nV2 `json:"text,omitempty"` // Text，沿用 Profile 已有展示语义。
+
+	Color *string `json:"color,omitempty"` // Color，沿用 Profile 已有展示语义。
+}
+
+type ProfileTagBuilder struct {
+	text    *I18nV2 // Text，沿用 Profile 已有展示语义。
+	textSet bool
+
+	color    string // Color，沿用 Profile 已有展示语义。
+	colorSet bool
+}
+
+func NewProfileTagBuilder() *ProfileTagBuilder {
+	builder := &ProfileTagBuilder{}
+	return builder
+}
+
+// Text，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileTagBuilder) Text(text *I18nV2) *ProfileTagBuilder {
+	builder.text = text
+	builder.textSet = true
+	return builder
+}
+
+// Color，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileTagBuilder) Color(color string) *ProfileTagBuilder {
+	builder.color = color
+	builder.colorSet = true
+	return builder
+}
+
+func (builder *ProfileTagBuilder) Build() *ProfileTag {
+	req := &ProfileTag{}
+	if builder.textSet {
+		req.Text = builder.text
+	}
+	if builder.colorSet {
+		req.Color = &builder.color
+
+	}
+	return req
+}
+
+type ProfileTalentPoolValue struct {
+	Id *string `json:"id,omitempty"` // ID，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	HasPermission *bool `json:"has_permission,omitempty"` // HasPermission，沿用 Profile 已有展示语义。
+}
+
+type ProfileTalentPoolValueBuilder struct {
+	id    string // ID，沿用 Profile 已有展示语义。
+	idSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	hasPermission    bool // HasPermission，沿用 Profile 已有展示语义。
+	hasPermissionSet bool
+}
+
+func NewProfileTalentPoolValueBuilder() *ProfileTalentPoolValueBuilder {
+	builder := &ProfileTalentPoolValueBuilder{}
+	return builder
+}
+
+// ID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileTalentPoolValueBuilder) Id(id string) *ProfileTalentPoolValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileTalentPoolValueBuilder) Name(name *I18nV2) *ProfileTalentPoolValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// HasPermission，沿用 Profile 已有展示语义。
+//
+// 示例值：true
+func (builder *ProfileTalentPoolValueBuilder) HasPermission(hasPermission bool) *ProfileTalentPoolValueBuilder {
+	builder.hasPermission = hasPermission
+	builder.hasPermissionSet = true
+	return builder
+}
+
+func (builder *ProfileTalentPoolValueBuilder) Build() *ProfileTalentPoolValue {
+	req := &ProfileTalentPoolValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.hasPermissionSet {
+		req.HasPermission = &builder.hasPermission
+
+	}
+	return req
+}
+
+type ProfileTipsSubtitle struct {
+	LabelTooltip *I18nV2 `json:"label_tooltip,omitempty"` // LabelTooltip，沿用 Profile 已有展示语义。
+
+	ExtraValueInfo *string `json:"extra_value_info,omitempty"` // ExtraValueInfo，沿用 Profile 已有展示语义。
+}
+
+type ProfileTipsSubtitleBuilder struct {
+	labelTooltip    *I18nV2 // LabelTooltip，沿用 Profile 已有展示语义。
+	labelTooltipSet bool
+
+	extraValueInfo    string // ExtraValueInfo，沿用 Profile 已有展示语义。
+	extraValueInfoSet bool
+}
+
+func NewProfileTipsSubtitleBuilder() *ProfileTipsSubtitleBuilder {
+	builder := &ProfileTipsSubtitleBuilder{}
+	return builder
+}
+
+// LabelTooltip，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileTipsSubtitleBuilder) LabelTooltip(labelTooltip *I18nV2) *ProfileTipsSubtitleBuilder {
+	builder.labelTooltip = labelTooltip
+	builder.labelTooltipSet = true
+	return builder
+}
+
+// ExtraValueInfo，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileTipsSubtitleBuilder) ExtraValueInfo(extraValueInfo string) *ProfileTipsSubtitleBuilder {
+	builder.extraValueInfo = extraValueInfo
+	builder.extraValueInfoSet = true
+	return builder
+}
+
+func (builder *ProfileTipsSubtitleBuilder) Build() *ProfileTipsSubtitle {
+	req := &ProfileTipsSubtitle{}
+	if builder.labelTooltipSet {
+		req.LabelTooltip = builder.labelTooltip
+	}
+	if builder.extraValueInfoSet {
+		req.ExtraValueInfo = &builder.extraValueInfo
+
+	}
+	return req
+}
+
+type ProfileUserFieldValue struct {
+	Id *string `json:"id,omitempty"` // ID，沿用 Profile 已有展示语义。
+
+	Name *I18nV2 `json:"name,omitempty"` // 租户当前配置或数据对应的展示名称。
+
+	Avatar *string `json:"avatar,omitempty"` // Avatar，沿用 Profile 已有展示语义。
+
+	SaasUserId *string `json:"saas_user_id,omitempty"` // SaasUserID，沿用 Profile 已有展示语义。
+
+	Tips *ProfileFieldValueTips `json:"tips,omitempty"` // Tips，沿用 Profile 已有展示语义。
+
+	TipItems []*ProfileFieldValueTips `json:"tip_items,omitempty"` // TipsList，沿用 Profile 已有展示语义。
+}
+
+type ProfileUserFieldValueBuilder struct {
+	id    string // ID，沿用 Profile 已有展示语义。
+	idSet bool
+
+	name    *I18nV2 // 租户当前配置或数据对应的展示名称。
+	nameSet bool
+
+	avatar    string // Avatar，沿用 Profile 已有展示语义。
+	avatarSet bool
+
+	saasUserId    string // SaasUserID，沿用 Profile 已有展示语义。
+	saasUserIdSet bool
+
+	tips    *ProfileFieldValueTips // Tips，沿用 Profile 已有展示语义。
+	tipsSet bool
+
+	tipItems    []*ProfileFieldValueTips // TipsList，沿用 Profile 已有展示语义。
+	tipItemsSet bool
+}
+
+func NewProfileUserFieldValueBuilder() *ProfileUserFieldValueBuilder {
+	builder := &ProfileUserFieldValueBuilder{}
+	return builder
+}
+
+// ID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileUserFieldValueBuilder) Id(id string) *ProfileUserFieldValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 租户当前配置或数据对应的展示名称。
+//
+// 示例值：
+func (builder *ProfileUserFieldValueBuilder) Name(name *I18nV2) *ProfileUserFieldValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// Avatar，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileUserFieldValueBuilder) Avatar(avatar string) *ProfileUserFieldValueBuilder {
+	builder.avatar = avatar
+	builder.avatarSet = true
+	return builder
+}
+
+// SaasUserID，沿用 Profile 已有展示语义。
+//
+// 示例值：example
+func (builder *ProfileUserFieldValueBuilder) SaasUserId(saasUserId string) *ProfileUserFieldValueBuilder {
+	builder.saasUserId = saasUserId
+	builder.saasUserIdSet = true
+	return builder
+}
+
+// Tips，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileUserFieldValueBuilder) Tips(tips *ProfileFieldValueTips) *ProfileUserFieldValueBuilder {
+	builder.tips = tips
+	builder.tipsSet = true
+	return builder
+}
+
+// TipsList，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileUserFieldValueBuilder) TipItems(tipItems []*ProfileFieldValueTips) *ProfileUserFieldValueBuilder {
+	builder.tipItems = tipItems
+	builder.tipItemsSet = true
+	return builder
+}
+
+func (builder *ProfileUserFieldValueBuilder) Build() *ProfileUserFieldValue {
+	req := &ProfileUserFieldValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.avatarSet {
+		req.Avatar = &builder.avatar
+
+	}
+	if builder.saasUserIdSet {
+		req.SaasUserId = &builder.saasUserId
+
+	}
+	if builder.tipsSet {
+		req.Tips = builder.tips
+	}
+	if builder.tipItemsSet {
+		req.TipItems = builder.tipItems
+	}
+	return req
+}
+
+type ProfileValueTips struct {
+	Label *I18nV2 `json:"label,omitempty"` // Label，沿用 Profile 已有展示语义。
+
+	Value *ProfileFieldValue `json:"value,omitempty"` // 复用 Profile FieldValue 的展示值。
+
+	Type *string `json:"type,omitempty"` // 已有档案字段类型。
+}
+
+type ProfileValueTipsBuilder struct {
+	label    *I18nV2 // Label，沿用 Profile 已有展示语义。
+	labelSet bool
+
+	value    *ProfileFieldValue // 复用 Profile FieldValue 的展示值。
+	valueSet bool
+
+	type_    string // 已有档案字段类型。
+	type_Set bool
+}
+
+func NewProfileValueTipsBuilder() *ProfileValueTipsBuilder {
+	builder := &ProfileValueTipsBuilder{}
+	return builder
+}
+
+// Label，沿用 Profile 已有展示语义。
+//
+// 示例值：
+func (builder *ProfileValueTipsBuilder) Label(label *I18nV2) *ProfileValueTipsBuilder {
+	builder.label = label
+	builder.labelSet = true
+	return builder
+}
+
+// 复用 Profile FieldValue 的展示值。
+//
+// 示例值：
+func (builder *ProfileValueTipsBuilder) Value(value *ProfileFieldValue) *ProfileValueTipsBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+// 已有档案字段类型。
+//
+// 示例值：text
+func (builder *ProfileValueTipsBuilder) Type(type_ string) *ProfileValueTipsBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+func (builder *ProfileValueTipsBuilder) Build() *ProfileValueTips {
+	req := &ProfileValueTips{}
+	if builder.labelSet {
+		req.Label = builder.label
+	}
+	if builder.valueSet {
+		req.Value = builder.value
+	}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	return req
+}
+
 type QrCode struct {
 	Id *string `json:"id,omitempty"` // 二维码id
 
@@ -62565,33 +73952,33 @@ func (builder *ResidentTaxBuilder) Build() *ResidentTax {
 }
 
 type ResidentTaxForUpdate struct {
-	TaxCountryRegion *string `json:"tax_country_region,omitempty"` // 国家 / 地区ID，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+	TaxCountryRegion *string `json:"tax_country_region,omitempty"` // 国家 / 地区ID
 
-	ResidentStatus *string `json:"resident_status,omitempty"` // 居民身份，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可： ;- object_api_name = resident_tax;- custom_api_name = resident_status
+	ResidentStatus *string `json:"resident_status,omitempty"` // 居民身份
 
 	TaxAddress *AddressForUpdate `json:"tax_address,omitempty"` // 纳税地址
 
-	ResidentStatusSpecification *string `json:"resident_status_specification,omitempty"` //
+	ResidentStatusSpecification *string `json:"resident_status_specification,omitempty"` // 居民纳税身份说明
 
-	YearResidentTax *string `json:"year_resident_tax,omitempty"` //
+	YearResidentTax *string `json:"year_resident_tax,omitempty"` // 年度
 
 	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 }
 
 type ResidentTaxForUpdateBuilder struct {
-	taxCountryRegion    string // 国家 / 地区ID，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+	taxCountryRegion    string // 国家 / 地区ID
 	taxCountryRegionSet bool
 
-	residentStatus    string // 居民身份，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可： ;- object_api_name = resident_tax;- custom_api_name = resident_status
+	residentStatus    string // 居民身份
 	residentStatusSet bool
 
 	taxAddress    *AddressForUpdate // 纳税地址
 	taxAddressSet bool
 
-	residentStatusSpecification    string //
+	residentStatusSpecification    string // 居民纳税身份说明
 	residentStatusSpecificationSet bool
 
-	yearResidentTax    string //
+	yearResidentTax    string // 年度
 	yearResidentTaxSet bool
 
 	customFields    []*ObjectFieldData // 自定义字段
@@ -62603,18 +73990,18 @@ func NewResidentTaxForUpdateBuilder() *ResidentTaxForUpdateBuilder {
 	return builder
 }
 
-// 国家 / 地区ID，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+// 国家 / 地区ID
 //
-// 示例值：
+// 示例值：6862995757234914824
 func (builder *ResidentTaxForUpdateBuilder) TaxCountryRegion(taxCountryRegion string) *ResidentTaxForUpdateBuilder {
 	builder.taxCountryRegion = taxCountryRegion
 	builder.taxCountryRegionSet = true
 	return builder
 }
 
-// 居民身份，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可： ;- object_api_name = resident_tax;- custom_api_name = resident_status
+// 居民身份
 //
-// 示例值：
+// 示例值：tax_residence
 func (builder *ResidentTaxForUpdateBuilder) ResidentStatus(residentStatus string) *ResidentTaxForUpdateBuilder {
 	builder.residentStatus = residentStatus
 	builder.residentStatusSet = true
@@ -62630,14 +74017,18 @@ func (builder *ResidentTaxForUpdateBuilder) TaxAddress(taxAddress *AddressForUpd
 	return builder
 }
 
-// 示例值：文本内容，对纳税身份的补充说明信息
+// 居民纳税身份说明
+//
+// 示例值：xxx
 func (builder *ResidentTaxForUpdateBuilder) ResidentStatusSpecification(residentStatusSpecification string) *ResidentTaxForUpdateBuilder {
 	builder.residentStatusSpecification = residentStatusSpecification
 	builder.residentStatusSpecificationSet = true
 	return builder
 }
 
-// 示例值：
+// 年度
+//
+// 示例值：2006-01-01
 func (builder *ResidentTaxForUpdateBuilder) YearResidentTax(yearResidentTax string) *ResidentTaxForUpdateBuilder {
 	builder.yearResidentTax = yearResidentTax
 	builder.yearResidentTaxSet = true
@@ -62997,6 +74388,10 @@ type SeverancePay struct {
 	UpdatedTime *string `json:"updated_time,omitempty"` // 更新时间，Unix 秒级时间戳
 
 	CustomFields []*CustomFieldData `json:"custom_fields,omitempty"` // 自定义字段
+
+	SignatureFileIds []string `json:"signature_file_ids,omitempty"` // 签署文件 ID 列表，重签场景可能包含多个文件 ID
+
+	ReasonChain []string `json:"reason_chain,omitempty"` // 从一级离职原因到当前 reason 末级的 APIName 列表
 }
 
 type SeverancePayBuilder struct {
@@ -63065,6 +74460,12 @@ type SeverancePayBuilder struct {
 
 	customFields    []*CustomFieldData // 自定义字段
 	customFieldsSet bool
+
+	signatureFileIds    []string // 签署文件 ID 列表，重签场景可能包含多个文件 ID
+	signatureFileIdsSet bool
+
+	reasonChain    []string // 从一级离职原因到当前 reason 末级的 APIName 列表
+	reasonChainSet bool
 }
 
 func NewSeverancePayBuilder() *SeverancePayBuilder {
@@ -63270,6 +74671,24 @@ func (builder *SeverancePayBuilder) CustomFields(customFields []*CustomFieldData
 	return builder
 }
 
+// 签署文件 ID 列表，重签场景可能包含多个文件 ID
+//
+// 示例值：
+func (builder *SeverancePayBuilder) SignatureFileIds(signatureFileIds []string) *SeverancePayBuilder {
+	builder.signatureFileIds = signatureFileIds
+	builder.signatureFileIdsSet = true
+	return builder
+}
+
+// 从一级离职原因到当前 reason 末级的 APIName 列表
+//
+// 示例值：
+func (builder *SeverancePayBuilder) ReasonChain(reasonChain []string) *SeverancePayBuilder {
+	builder.reasonChain = reasonChain
+	builder.reasonChainSet = true
+	return builder
+}
+
 func (builder *SeverancePayBuilder) Build() *SeverancePay {
 	req := &SeverancePay{}
 	if builder.severancePayIdSet {
@@ -63352,6 +74771,12 @@ func (builder *SeverancePayBuilder) Build() *SeverancePay {
 	if builder.customFieldsSet {
 		req.CustomFields = builder.customFields
 	}
+	if builder.signatureFileIdsSet {
+		req.SignatureFileIds = builder.signatureFileIds
+	}
+	if builder.reasonChainSet {
+		req.ReasonChain = builder.reasonChain
+	}
 	return req
 }
 
@@ -63417,6 +74842,14 @@ type SeverancePayInfo struct {
 	SeverancePayUpperLimit *string `json:"severance_pay_upper_limit,omitempty"` // 补偿金金额上限
 
 	SeverancePayCalculateExplanation *string `json:"severance_pay_calculate_explanation,omitempty"` // 补偿金信息说明
+
+	StandardCompensationUnit *Enum `json:"standard_compensation_unit,omitempty"` // 经济补偿系数单位
+
+	OtherCompensationUnit *Enum `json:"other_compensation_unit,omitempty"` // 代通知金系数单位
+
+	ExceedingCompensationUnit *Enum `json:"exceeding_compensation_unit,omitempty"` // 超额补偿系数单位
+
+	OtherFloatingUnit *Enum `json:"other_floating_unit,omitempty"` // 其他浮动系数单位
 }
 
 type SeverancePayInfoBuilder struct {
@@ -63512,6 +74945,18 @@ type SeverancePayInfoBuilder struct {
 
 	severancePayCalculateExplanation    string // 补偿金信息说明
 	severancePayCalculateExplanationSet bool
+
+	standardCompensationUnit    *Enum // 经济补偿系数单位
+	standardCompensationUnitSet bool
+
+	otherCompensationUnit    *Enum // 代通知金系数单位
+	otherCompensationUnitSet bool
+
+	exceedingCompensationUnit    *Enum // 超额补偿系数单位
+	exceedingCompensationUnitSet bool
+
+	otherFloatingUnit    *Enum // 其他浮动系数单位
+	otherFloatingUnitSet bool
 }
 
 func NewSeverancePayInfoBuilder() *SeverancePayInfoBuilder {
@@ -63798,6 +75243,42 @@ func (builder *SeverancePayInfoBuilder) SeverancePayCalculateExplanation(severan
 	return builder
 }
 
+// 经济补偿系数单位
+//
+// 示例值：
+func (builder *SeverancePayInfoBuilder) StandardCompensationUnit(standardCompensationUnit *Enum) *SeverancePayInfoBuilder {
+	builder.standardCompensationUnit = standardCompensationUnit
+	builder.standardCompensationUnitSet = true
+	return builder
+}
+
+// 代通知金系数单位
+//
+// 示例值：
+func (builder *SeverancePayInfoBuilder) OtherCompensationUnit(otherCompensationUnit *Enum) *SeverancePayInfoBuilder {
+	builder.otherCompensationUnit = otherCompensationUnit
+	builder.otherCompensationUnitSet = true
+	return builder
+}
+
+// 超额补偿系数单位
+//
+// 示例值：
+func (builder *SeverancePayInfoBuilder) ExceedingCompensationUnit(exceedingCompensationUnit *Enum) *SeverancePayInfoBuilder {
+	builder.exceedingCompensationUnit = exceedingCompensationUnit
+	builder.exceedingCompensationUnitSet = true
+	return builder
+}
+
+// 其他浮动系数单位
+//
+// 示例值：
+func (builder *SeverancePayInfoBuilder) OtherFloatingUnit(otherFloatingUnit *Enum) *SeverancePayInfoBuilder {
+	builder.otherFloatingUnit = otherFloatingUnit
+	builder.otherFloatingUnitSet = true
+	return builder
+}
+
 func (builder *SeverancePayInfoBuilder) Build() *SeverancePayInfo {
 	req := &SeverancePayInfo{}
 	if builder.severancePayTypeSet {
@@ -63922,6 +75403,18 @@ func (builder *SeverancePayInfoBuilder) Build() *SeverancePayInfo {
 	if builder.severancePayCalculateExplanationSet {
 		req.SeverancePayCalculateExplanation = &builder.severancePayCalculateExplanation
 
+	}
+	if builder.standardCompensationUnitSet {
+		req.StandardCompensationUnit = builder.standardCompensationUnit
+	}
+	if builder.otherCompensationUnitSet {
+		req.OtherCompensationUnit = builder.otherCompensationUnit
+	}
+	if builder.exceedingCompensationUnitSet {
+		req.ExceedingCompensationUnit = builder.exceedingCompensationUnit
+	}
+	if builder.otherFloatingUnitSet {
+		req.OtherFloatingUnit = builder.otherFloatingUnit
 	}
 	return req
 }
@@ -64253,6 +75746,8 @@ type SignatureFile struct {
 	TemplateId *string `json:"template_id,omitempty"` // 电子签模板ID
 
 	SignUrl *string `json:"sign_url,omitempty"` // 签署链接
+
+	UsingFields []*SignatureFileUsingFieldInfo `json:"using_fields,omitempty"` // 电子签文件使用的字段信息列表
 }
 
 type SignatureFileBuilder struct {
@@ -64288,6 +75783,9 @@ type SignatureFileBuilder struct {
 
 	signUrl    string // 签署链接
 	signUrlSet bool
+
+	usingFields    []*SignatureFileUsingFieldInfo // 电子签文件使用的字段信息列表
+	usingFieldsSet bool
 }
 
 func NewSignatureFileBuilder() *SignatureFileBuilder {
@@ -64394,6 +75892,15 @@ func (builder *SignatureFileBuilder) SignUrl(signUrl string) *SignatureFileBuild
 	return builder
 }
 
+// 电子签文件使用的字段信息列表
+//
+// 示例值：
+func (builder *SignatureFileBuilder) UsingFields(usingFields []*SignatureFileUsingFieldInfo) *SignatureFileBuilder {
+	builder.usingFields = usingFields
+	builder.usingFieldsSet = true
+	return builder
+}
+
 func (builder *SignatureFileBuilder) Build() *SignatureFile {
 	req := &SignatureFile{}
 	if builder.signatureFileIdSet {
@@ -64437,6 +75944,9 @@ func (builder *SignatureFileBuilder) Build() *SignatureFile {
 	if builder.signUrlSet {
 		req.SignUrl = &builder.signUrl
 
+	}
+	if builder.usingFieldsSet {
+		req.UsingFields = builder.usingFields
 	}
 	return req
 }
@@ -64553,6 +76063,73 @@ func (builder *SignatureFileSystemFieldBuilder) Build() *SignatureFileSystemFiel
 	}
 	if builder.approvalRoleSet {
 		req.ApprovalRole = &builder.approvalRole
+
+	}
+	return req
+}
+
+type SignatureFileUsingFieldInfo struct {
+	Source *Enum `json:"source,omitempty"` // 文件字段来源类型；枚举值填到enum_name中，如："System" "MainData"
+
+	Apiname *string `json:"apiname,omitempty"` // 字段apiname
+
+	Formula *string `json:"formula,omitempty"` // 自定义计算字段的公式
+}
+
+type SignatureFileUsingFieldInfoBuilder struct {
+	source    *Enum // 文件字段来源类型；枚举值填到enum_name中，如："System" "MainData"
+	sourceSet bool
+
+	apiname    string // 字段apiname
+	apinameSet bool
+
+	formula    string // 自定义计算字段的公式
+	formulaSet bool
+}
+
+func NewSignatureFileUsingFieldInfoBuilder() *SignatureFileUsingFieldInfoBuilder {
+	builder := &SignatureFileUsingFieldInfoBuilder{}
+	return builder
+}
+
+// 文件字段来源类型；枚举值填到enum_name中，如："System" "MainData"
+//
+// 示例值：
+func (builder *SignatureFileUsingFieldInfoBuilder) Source(source *Enum) *SignatureFileUsingFieldInfoBuilder {
+	builder.source = source
+	builder.sourceSet = true
+	return builder
+}
+
+// 字段apiname
+//
+// 示例值：status
+func (builder *SignatureFileUsingFieldInfoBuilder) Apiname(apiname string) *SignatureFileUsingFieldInfoBuilder {
+	builder.apiname = apiname
+	builder.apinameSet = true
+	return builder
+}
+
+// 自定义计算字段的公式
+//
+// 示例值：find("2@employment.field_a") + find("4@custom_field_b")
+func (builder *SignatureFileUsingFieldInfoBuilder) Formula(formula string) *SignatureFileUsingFieldInfoBuilder {
+	builder.formula = formula
+	builder.formulaSet = true
+	return builder
+}
+
+func (builder *SignatureFileUsingFieldInfoBuilder) Build() *SignatureFileUsingFieldInfo {
+	req := &SignatureFileUsingFieldInfo{}
+	if builder.sourceSet {
+		req.Source = builder.source
+	}
+	if builder.apinameSet {
+		req.Apiname = &builder.apiname
+
+	}
+	if builder.formulaSet {
+		req.Formula = &builder.formula
 
 	}
 	return req
@@ -66576,6 +78153,8 @@ type SignatureTemplateInfoWithThumbnail struct {
 	TemplateDesc *string `json:"template_desc,omitempty"` // 模板描述
 
 	TemplateRegionInfo *SignatureTemplateRegionInfo `json:"template_region_info,omitempty"` // 模板适用区域
+
+	TemplateSource *Enum `json:"template_source,omitempty"` // 模版来源
 }
 
 type SignatureTemplateInfoWithThumbnailBuilder struct {
@@ -66617,6 +78196,9 @@ type SignatureTemplateInfoWithThumbnailBuilder struct {
 
 	templateRegionInfo    *SignatureTemplateRegionInfo // 模板适用区域
 	templateRegionInfoSet bool
+
+	templateSource    *Enum // 模版来源
+	templateSourceSet bool
 }
 
 func NewSignatureTemplateInfoWithThumbnailBuilder() *SignatureTemplateInfoWithThumbnailBuilder {
@@ -66741,6 +78323,15 @@ func (builder *SignatureTemplateInfoWithThumbnailBuilder) TemplateRegionInfo(tem
 	return builder
 }
 
+// 模版来源
+//
+// 示例值：
+func (builder *SignatureTemplateInfoWithThumbnailBuilder) TemplateSource(templateSource *Enum) *SignatureTemplateInfoWithThumbnailBuilder {
+	builder.templateSource = templateSource
+	builder.templateSourceSet = true
+	return builder
+}
+
 func (builder *SignatureTemplateInfoWithThumbnailBuilder) Build() *SignatureTemplateInfoWithThumbnail {
 	req := &SignatureTemplateInfoWithThumbnail{}
 	if builder.idSet {
@@ -66787,6 +78378,9 @@ func (builder *SignatureTemplateInfoWithThumbnailBuilder) Build() *SignatureTemp
 	}
 	if builder.templateRegionInfoSet {
 		req.TemplateRegionInfo = builder.templateRegionInfo
+	}
+	if builder.templateSourceSet {
+		req.TemplateSource = builder.templateSource
 	}
 	return req
 }
@@ -67636,62 +79230,77 @@ func (builder *TalentPoolUpdateRefsReqMaskBuilder) Build() *TalentPoolUpdateRefs
 }
 
 type TaxInfoMys struct {
-	EpfEeTp3 *string `json:"epf_ee_tp3,omitempty"` // epf_ee_tp3
+	EpfEeTp3 *string `json:"epf_ee_tp3,omitempty"` // 员工就业公积金
 
-	FreshGraduate *bool `json:"fresh_graduate,omitempty"` // fresh_graduate
+	FreshGraduate *bool `json:"fresh_graduate,omitempty"` // 应届毕业生
 
-	MonthlyGross *string `json:"monthly_gross,omitempty"` // monthly_gross
+	MonthlyGross *string `json:"monthly_gross,omitempty"` // 每月总收入
 
-	Mtd *string `json:"mtd,omitempty"` // mtd
+	Mtd *string `json:"mtd,omitempty"` // 每月减税
 
-	PreviousIncomeInTheCurrentYear *bool `json:"previous_income_in_the_current_year,omitempty"` // previous_income_in_the_current_year
+	PreviousIncomeInTheCurrentYear *bool `json:"previous_income_in_the_current_year,omitempty"` // 本年度在马来西亚已有工作收入
 
-	Socso *string `json:"socso,omitempty"` // socso
+	Socso *string `json:"socso,omitempty"` // 社会保险金缴款
 
-	TaxRelief1 *string `json:"tax_relief_1,omitempty"` // tax_relief_1
+	TaxRelief1 *string `json:"tax_relief_1,omitempty"` // 税收减免一
 
-	TaxRelief2 *string `json:"tax_relief_2,omitempty"` // tax_relief_2
+	TaxRelief2 *string `json:"tax_relief_2,omitempty"` // 税收减免二
 
-	TaxRelief3 *string `json:"tax_relief_3,omitempty"` // tax_relief_3
+	TaxRelief3 *string `json:"tax_relief_3,omitempty"` // 税收减免三
 
-	TaxRelief4 *string `json:"tax_relief_4,omitempty"` // tax_relief_4
+	TaxRelief4 *string `json:"tax_relief_4,omitempty"` // 税收减免四
 
-	TaxRelief5 *string `json:"tax_relief_5,omitempty"` // tax_relief_5
+	TaxRelief5 *string `json:"tax_relief_5,omitempty"` // 税收减免五
+
+	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
+
+	AccumulatedSkbbk *string `json:"accumulated_skbbk,omitempty"` // 累计 SKBBK 金额
+
+	WkId *string `json:"wk_id,omitempty"` // ID
 }
 
 type TaxInfoMysBuilder struct {
-	epfEeTp3    string // epf_ee_tp3
+	epfEeTp3    string // 员工就业公积金
 	epfEeTp3Set bool
 
-	freshGraduate    bool // fresh_graduate
+	freshGraduate    bool // 应届毕业生
 	freshGraduateSet bool
 
-	monthlyGross    string // monthly_gross
+	monthlyGross    string // 每月总收入
 	monthlyGrossSet bool
 
-	mtd    string // mtd
+	mtd    string // 每月减税
 	mtdSet bool
 
-	previousIncomeInTheCurrentYear    bool // previous_income_in_the_current_year
+	previousIncomeInTheCurrentYear    bool // 本年度在马来西亚已有工作收入
 	previousIncomeInTheCurrentYearSet bool
 
-	socso    string // socso
+	socso    string // 社会保险金缴款
 	socsoSet bool
 
-	taxRelief1    string // tax_relief_1
+	taxRelief1    string // 税收减免一
 	taxRelief1Set bool
 
-	taxRelief2    string // tax_relief_2
+	taxRelief2    string // 税收减免二
 	taxRelief2Set bool
 
-	taxRelief3    string // tax_relief_3
+	taxRelief3    string // 税收减免三
 	taxRelief3Set bool
 
-	taxRelief4    string // tax_relief_4
+	taxRelief4    string // 税收减免四
 	taxRelief4Set bool
 
-	taxRelief5    string // tax_relief_5
+	taxRelief5    string // 税收减免五
 	taxRelief5Set bool
+
+	customFields    []*ObjectFieldData // 自定义字段
+	customFieldsSet bool
+
+	accumulatedSkbbk    string // 累计 SKBBK 金额
+	accumulatedSkbbkSet bool
+
+	wkId    string // ID
+	wkIdSet bool
 }
 
 func NewTaxInfoMysBuilder() *TaxInfoMysBuilder {
@@ -67699,7 +79308,7 @@ func NewTaxInfoMysBuilder() *TaxInfoMysBuilder {
 	return builder
 }
 
-// epf_ee_tp3
+// 员工就业公积金
 //
 // 示例值：1.1
 func (builder *TaxInfoMysBuilder) EpfEeTp3(epfEeTp3 string) *TaxInfoMysBuilder {
@@ -67708,7 +79317,7 @@ func (builder *TaxInfoMysBuilder) EpfEeTp3(epfEeTp3 string) *TaxInfoMysBuilder {
 	return builder
 }
 
-// fresh_graduate
+// 应届毕业生
 //
 // 示例值：true
 func (builder *TaxInfoMysBuilder) FreshGraduate(freshGraduate bool) *TaxInfoMysBuilder {
@@ -67717,7 +79326,7 @@ func (builder *TaxInfoMysBuilder) FreshGraduate(freshGraduate bool) *TaxInfoMysB
 	return builder
 }
 
-// monthly_gross
+// 每月总收入
 //
 // 示例值：1.1
 func (builder *TaxInfoMysBuilder) MonthlyGross(monthlyGross string) *TaxInfoMysBuilder {
@@ -67726,7 +79335,7 @@ func (builder *TaxInfoMysBuilder) MonthlyGross(monthlyGross string) *TaxInfoMysB
 	return builder
 }
 
-// mtd
+// 每月减税
 //
 // 示例值：1.1
 func (builder *TaxInfoMysBuilder) Mtd(mtd string) *TaxInfoMysBuilder {
@@ -67735,7 +79344,7 @@ func (builder *TaxInfoMysBuilder) Mtd(mtd string) *TaxInfoMysBuilder {
 	return builder
 }
 
-// previous_income_in_the_current_year
+// 本年度在马来西亚已有工作收入
 //
 // 示例值：true
 func (builder *TaxInfoMysBuilder) PreviousIncomeInTheCurrentYear(previousIncomeInTheCurrentYear bool) *TaxInfoMysBuilder {
@@ -67744,7 +79353,7 @@ func (builder *TaxInfoMysBuilder) PreviousIncomeInTheCurrentYear(previousIncomeI
 	return builder
 }
 
-// socso
+// 社会保险金缴款
 //
 // 示例值：1.1
 func (builder *TaxInfoMysBuilder) Socso(socso string) *TaxInfoMysBuilder {
@@ -67753,7 +79362,7 @@ func (builder *TaxInfoMysBuilder) Socso(socso string) *TaxInfoMysBuilder {
 	return builder
 }
 
-// tax_relief_1
+// 税收减免一
 //
 // 示例值：1.1
 func (builder *TaxInfoMysBuilder) TaxRelief1(taxRelief1 string) *TaxInfoMysBuilder {
@@ -67762,7 +79371,7 @@ func (builder *TaxInfoMysBuilder) TaxRelief1(taxRelief1 string) *TaxInfoMysBuild
 	return builder
 }
 
-// tax_relief_2
+// 税收减免二
 //
 // 示例值：1.1
 func (builder *TaxInfoMysBuilder) TaxRelief2(taxRelief2 string) *TaxInfoMysBuilder {
@@ -67771,7 +79380,7 @@ func (builder *TaxInfoMysBuilder) TaxRelief2(taxRelief2 string) *TaxInfoMysBuild
 	return builder
 }
 
-// tax_relief_3
+// 税收减免三
 //
 // 示例值：1.1
 func (builder *TaxInfoMysBuilder) TaxRelief3(taxRelief3 string) *TaxInfoMysBuilder {
@@ -67780,7 +79389,7 @@ func (builder *TaxInfoMysBuilder) TaxRelief3(taxRelief3 string) *TaxInfoMysBuild
 	return builder
 }
 
-// tax_relief_4
+// 税收减免四
 //
 // 示例值：1.1
 func (builder *TaxInfoMysBuilder) TaxRelief4(taxRelief4 string) *TaxInfoMysBuilder {
@@ -67789,12 +79398,39 @@ func (builder *TaxInfoMysBuilder) TaxRelief4(taxRelief4 string) *TaxInfoMysBuild
 	return builder
 }
 
-// tax_relief_5
+// 税收减免五
 //
 // 示例值：1.1
 func (builder *TaxInfoMysBuilder) TaxRelief5(taxRelief5 string) *TaxInfoMysBuilder {
 	builder.taxRelief5 = taxRelief5
 	builder.taxRelief5Set = true
+	return builder
+}
+
+// 自定义字段
+//
+// 示例值：
+func (builder *TaxInfoMysBuilder) CustomFields(customFields []*ObjectFieldData) *TaxInfoMysBuilder {
+	builder.customFields = customFields
+	builder.customFieldsSet = true
+	return builder
+}
+
+// 累计 SKBBK 金额
+//
+// 示例值：example
+func (builder *TaxInfoMysBuilder) AccumulatedSkbbk(accumulatedSkbbk string) *TaxInfoMysBuilder {
+	builder.accumulatedSkbbk = accumulatedSkbbk
+	builder.accumulatedSkbbkSet = true
+	return builder
+}
+
+// ID
+//
+// 示例值：wk_id_xxx
+func (builder *TaxInfoMysBuilder) WkId(wkId string) *TaxInfoMysBuilder {
+	builder.wkId = wkId
+	builder.wkIdSet = true
 	return builder
 }
 
@@ -67844,66 +79480,92 @@ func (builder *TaxInfoMysBuilder) Build() *TaxInfoMys {
 		req.TaxRelief5 = &builder.taxRelief5
 
 	}
+	if builder.customFieldsSet {
+		req.CustomFields = builder.customFields
+	}
+	if builder.accumulatedSkbbkSet {
+		req.AccumulatedSkbbk = &builder.accumulatedSkbbk
+
+	}
+	if builder.wkIdSet {
+		req.WkId = &builder.wkId
+
+	}
 	return req
 }
 
 type TaxInfoMysForUpdate struct {
-	EpfEeTp3 *string `json:"epf_ee_tp3,omitempty"` // epf_ee_tp3
+	EpfEeTp3 *string `json:"epf_ee_tp3,omitempty"` // 员工就业公积金
 
-	FreshGraduate *bool `json:"fresh_graduate,omitempty"` // fresh_graduate
+	FreshGraduate *bool `json:"fresh_graduate,omitempty"` // 应届毕业生
 
-	MonthlyGross *string `json:"monthly_gross,omitempty"` // monthly_gross
+	MonthlyGross *string `json:"monthly_gross,omitempty"` // 每月总收入
 
-	Mtd *string `json:"mtd,omitempty"` // mtd
+	Mtd *string `json:"mtd,omitempty"` // 每月减税
 
-	PreviousIncomeInTheCurrentYear *bool `json:"previous_income_in_the_current_year,omitempty"` // previous_income_in_the_current_year
+	PreviousIncomeInTheCurrentYear *bool `json:"previous_income_in_the_current_year,omitempty"` // 本年度在马来西亚已有工作收入
 
-	Socso *string `json:"socso,omitempty"` // socso
+	Socso *string `json:"socso,omitempty"` // 社会保险金缴款
 
-	TaxRelief1 *string `json:"tax_relief_1,omitempty"` // tax_relief_1
+	TaxRelief1 *string `json:"tax_relief_1,omitempty"` // 税收减免一
 
-	TaxRelief2 *string `json:"tax_relief_2,omitempty"` // tax_relief_2
+	TaxRelief2 *string `json:"tax_relief_2,omitempty"` // 税收减免二
 
-	TaxRelief3 *string `json:"tax_relief_3,omitempty"` // tax_relief_3
+	TaxRelief3 *string `json:"tax_relief_3,omitempty"` // 税收减免三
 
-	TaxRelief4 *string `json:"tax_relief_4,omitempty"` // tax_relief_4
+	TaxRelief4 *string `json:"tax_relief_4,omitempty"` // 税收减免四
 
-	TaxRelief5 *string `json:"tax_relief_5,omitempty"` // tax_relief_5
+	TaxRelief5 *string `json:"tax_relief_5,omitempty"` // 税收减免五
+
+	AccumulatedSkbbk *string `json:"accumulated_skbbk,omitempty"` // 累计 SKBBK 金额
+
+	WkId *string `json:"wk_id,omitempty"` // ID
+
+	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // custom_fields
 }
 
 type TaxInfoMysForUpdateBuilder struct {
-	epfEeTp3    string // epf_ee_tp3
+	epfEeTp3    string // 员工就业公积金
 	epfEeTp3Set bool
 
-	freshGraduate    bool // fresh_graduate
+	freshGraduate    bool // 应届毕业生
 	freshGraduateSet bool
 
-	monthlyGross    string // monthly_gross
+	monthlyGross    string // 每月总收入
 	monthlyGrossSet bool
 
-	mtd    string // mtd
+	mtd    string // 每月减税
 	mtdSet bool
 
-	previousIncomeInTheCurrentYear    bool // previous_income_in_the_current_year
+	previousIncomeInTheCurrentYear    bool // 本年度在马来西亚已有工作收入
 	previousIncomeInTheCurrentYearSet bool
 
-	socso    string // socso
+	socso    string // 社会保险金缴款
 	socsoSet bool
 
-	taxRelief1    string // tax_relief_1
+	taxRelief1    string // 税收减免一
 	taxRelief1Set bool
 
-	taxRelief2    string // tax_relief_2
+	taxRelief2    string // 税收减免二
 	taxRelief2Set bool
 
-	taxRelief3    string // tax_relief_3
+	taxRelief3    string // 税收减免三
 	taxRelief3Set bool
 
-	taxRelief4    string // tax_relief_4
+	taxRelief4    string // 税收减免四
 	taxRelief4Set bool
 
-	taxRelief5    string // tax_relief_5
+	taxRelief5    string // 税收减免五
 	taxRelief5Set bool
+
+	accumulatedSkbbk    string // 累计 SKBBK 金额
+	accumulatedSkbbkSet bool
+
+	wkId    string // ID
+	wkIdSet bool
+
+	customFields    []*ObjectFieldData // custom_fields
+	customFieldsSet bool
 }
 
 func NewTaxInfoMysForUpdateBuilder() *TaxInfoMysForUpdateBuilder {
@@ -67911,7 +79573,7 @@ func NewTaxInfoMysForUpdateBuilder() *TaxInfoMysForUpdateBuilder {
 	return builder
 }
 
-// epf_ee_tp3
+// 员工就业公积金
 //
 // 示例值：1.1
 func (builder *TaxInfoMysForUpdateBuilder) EpfEeTp3(epfEeTp3 string) *TaxInfoMysForUpdateBuilder {
@@ -67920,7 +79582,7 @@ func (builder *TaxInfoMysForUpdateBuilder) EpfEeTp3(epfEeTp3 string) *TaxInfoMys
 	return builder
 }
 
-// fresh_graduate
+// 应届毕业生
 //
 // 示例值：true
 func (builder *TaxInfoMysForUpdateBuilder) FreshGraduate(freshGraduate bool) *TaxInfoMysForUpdateBuilder {
@@ -67929,7 +79591,7 @@ func (builder *TaxInfoMysForUpdateBuilder) FreshGraduate(freshGraduate bool) *Ta
 	return builder
 }
 
-// monthly_gross
+// 每月总收入
 //
 // 示例值：1.1
 func (builder *TaxInfoMysForUpdateBuilder) MonthlyGross(monthlyGross string) *TaxInfoMysForUpdateBuilder {
@@ -67938,7 +79600,7 @@ func (builder *TaxInfoMysForUpdateBuilder) MonthlyGross(monthlyGross string) *Ta
 	return builder
 }
 
-// mtd
+// 每月减税
 //
 // 示例值：1.1
 func (builder *TaxInfoMysForUpdateBuilder) Mtd(mtd string) *TaxInfoMysForUpdateBuilder {
@@ -67947,7 +79609,7 @@ func (builder *TaxInfoMysForUpdateBuilder) Mtd(mtd string) *TaxInfoMysForUpdateB
 	return builder
 }
 
-// previous_income_in_the_current_year
+// 本年度在马来西亚已有工作收入
 //
 // 示例值：true
 func (builder *TaxInfoMysForUpdateBuilder) PreviousIncomeInTheCurrentYear(previousIncomeInTheCurrentYear bool) *TaxInfoMysForUpdateBuilder {
@@ -67956,7 +79618,7 @@ func (builder *TaxInfoMysForUpdateBuilder) PreviousIncomeInTheCurrentYear(previo
 	return builder
 }
 
-// socso
+// 社会保险金缴款
 //
 // 示例值：1.1
 func (builder *TaxInfoMysForUpdateBuilder) Socso(socso string) *TaxInfoMysForUpdateBuilder {
@@ -67965,7 +79627,7 @@ func (builder *TaxInfoMysForUpdateBuilder) Socso(socso string) *TaxInfoMysForUpd
 	return builder
 }
 
-// tax_relief_1
+// 税收减免一
 //
 // 示例值：1.1
 func (builder *TaxInfoMysForUpdateBuilder) TaxRelief1(taxRelief1 string) *TaxInfoMysForUpdateBuilder {
@@ -67974,7 +79636,7 @@ func (builder *TaxInfoMysForUpdateBuilder) TaxRelief1(taxRelief1 string) *TaxInf
 	return builder
 }
 
-// tax_relief_2
+// 税收减免二
 //
 // 示例值：1.1
 func (builder *TaxInfoMysForUpdateBuilder) TaxRelief2(taxRelief2 string) *TaxInfoMysForUpdateBuilder {
@@ -67983,7 +79645,7 @@ func (builder *TaxInfoMysForUpdateBuilder) TaxRelief2(taxRelief2 string) *TaxInf
 	return builder
 }
 
-// tax_relief_3
+// 税收减免三
 //
 // 示例值：1.1
 func (builder *TaxInfoMysForUpdateBuilder) TaxRelief3(taxRelief3 string) *TaxInfoMysForUpdateBuilder {
@@ -67992,7 +79654,7 @@ func (builder *TaxInfoMysForUpdateBuilder) TaxRelief3(taxRelief3 string) *TaxInf
 	return builder
 }
 
-// tax_relief_4
+// 税收减免四
 //
 // 示例值：1.1
 func (builder *TaxInfoMysForUpdateBuilder) TaxRelief4(taxRelief4 string) *TaxInfoMysForUpdateBuilder {
@@ -68001,12 +79663,39 @@ func (builder *TaxInfoMysForUpdateBuilder) TaxRelief4(taxRelief4 string) *TaxInf
 	return builder
 }
 
-// tax_relief_5
+// 税收减免五
 //
 // 示例值：1.1
 func (builder *TaxInfoMysForUpdateBuilder) TaxRelief5(taxRelief5 string) *TaxInfoMysForUpdateBuilder {
 	builder.taxRelief5 = taxRelief5
 	builder.taxRelief5Set = true
+	return builder
+}
+
+// 累计 SKBBK 金额
+//
+// 示例值：example
+func (builder *TaxInfoMysForUpdateBuilder) AccumulatedSkbbk(accumulatedSkbbk string) *TaxInfoMysForUpdateBuilder {
+	builder.accumulatedSkbbk = accumulatedSkbbk
+	builder.accumulatedSkbbkSet = true
+	return builder
+}
+
+// ID
+//
+// 示例值：wk_id_xxx
+func (builder *TaxInfoMysForUpdateBuilder) WkId(wkId string) *TaxInfoMysForUpdateBuilder {
+	builder.wkId = wkId
+	builder.wkIdSet = true
+	return builder
+}
+
+// custom_fields
+//
+// 示例值：
+func (builder *TaxInfoMysForUpdateBuilder) CustomFields(customFields []*ObjectFieldData) *TaxInfoMysForUpdateBuilder {
+	builder.customFields = customFields
+	builder.customFieldsSet = true
 	return builder
 }
 
@@ -68055,6 +79744,17 @@ func (builder *TaxInfoMysForUpdateBuilder) Build() *TaxInfoMysForUpdate {
 	if builder.taxRelief5Set {
 		req.TaxRelief5 = &builder.taxRelief5
 
+	}
+	if builder.accumulatedSkbbkSet {
+		req.AccumulatedSkbbk = &builder.accumulatedSkbbk
+
+	}
+	if builder.wkIdSet {
+		req.WkId = &builder.wkId
+
+	}
+	if builder.customFieldsSet {
+		req.CustomFields = builder.customFields
 	}
 	return req
 }
@@ -68652,6 +80352,8 @@ type TransferInfo struct {
 	TransformSource *I18nV2 `json:"transform_source,omitempty"` // 数据来源
 
 	DetailsOfJobStatusChange []*I18nV2 `json:"details_of_job_status_change,omitempty"` // 异动变更内容
+
+	JobRequirementId *string `json:"job_requirement_id,omitempty"` // 招聘需求ID
 }
 
 type TransferInfoBuilder struct {
@@ -69032,6 +80734,9 @@ type TransferInfoBuilder struct {
 
 	detailsOfJobStatusChange    []*I18nV2 // 异动变更内容
 	detailsOfJobStatusChangeSet bool
+
+	jobRequirementId    string // 招聘需求ID
+	jobRequirementIdSet bool
 }
 
 func NewTransferInfoBuilder() *TransferInfoBuilder {
@@ -70173,6 +81878,15 @@ func (builder *TransferInfoBuilder) DetailsOfJobStatusChange(detailsOfJobStatusC
 	return builder
 }
 
+// 招聘需求ID
+//
+// 示例值：7712639566377863468
+func (builder *TransferInfoBuilder) JobRequirementId(jobRequirementId string) *TransferInfoBuilder {
+	builder.jobRequirementId = jobRequirementId
+	builder.jobRequirementIdSet = true
+	return builder
+}
+
 func (builder *TransferInfoBuilder) Build() *TransferInfo {
 	req := &TransferInfo{}
 	if builder.remarkSet {
@@ -70622,6 +82336,10 @@ func (builder *TransferInfoBuilder) Build() *TransferInfo {
 	}
 	if builder.detailsOfJobStatusChangeSet {
 		req.DetailsOfJobStatusChange = builder.detailsOfJobStatusChange
+	}
+	if builder.jobRequirementIdSet {
+		req.JobRequirementId = &builder.jobRequirementId
+
 	}
 	return req
 }
@@ -71264,6 +82982,8 @@ type WorkEmailCheckResult struct {
 	WorkEmail *string `json:"work_email,omitempty"` // 工作邮箱，入参相同值
 
 	Success *bool `json:"success,omitempty"` // 校验结果是否通过;- true 邮箱合法;- false 邮箱非法
+
+	Code *int `json:"code,omitempty"` // 校验结果码
 }
 
 type WorkEmailCheckResultBuilder struct {
@@ -71272,6 +82992,9 @@ type WorkEmailCheckResultBuilder struct {
 
 	success    bool // 校验结果是否通过;- true 邮箱合法;- false 邮箱非法
 	successSet bool
+
+	code    int // 校验结果码
+	codeSet bool
 }
 
 func NewWorkEmailCheckResultBuilder() *WorkEmailCheckResultBuilder {
@@ -71297,6 +83020,15 @@ func (builder *WorkEmailCheckResultBuilder) Success(success bool) *WorkEmailChec
 	return builder
 }
 
+// 校验结果码
+//
+// 示例值：1
+func (builder *WorkEmailCheckResultBuilder) Code(code int) *WorkEmailCheckResultBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
 func (builder *WorkEmailCheckResultBuilder) Build() *WorkEmailCheckResult {
 	req := &WorkEmailCheckResult{}
 	if builder.workEmailSet {
@@ -71305,6 +83037,10 @@ func (builder *WorkEmailCheckResultBuilder) Build() *WorkEmailCheckResult {
 	}
 	if builder.successSet {
 		req.Success = &builder.success
+
+	}
+	if builder.codeSet {
+		req.Code = &builder.code
 
 	}
 	return req
@@ -71381,27 +83117,27 @@ func (builder *WorkEmailInfoListBuilder) Build() *WorkEmailInfoList {
 type WorkExperience struct {
 	CompanyName *string `json:"company_name,omitempty"` // 公司名称
 
-	StartTime *string `json:"start_time,omitempty"` // 开始时间，格式："YYYY-MM-DD"
+	StartTime *string `json:"start_time,omitempty"` // 开始时间
 
-	EndTime *string `json:"end_time,omitempty"` // 结束时间，格式："YYYY-MM-DD"
+	EndTime *string `json:"end_time,omitempty"` // 结束时间
 
 	JobTitle *string `json:"job_title,omitempty"` // 岗位
 
 	Description *string `json:"description,omitempty"` // 工作描述
 
-	Department *string `json:"department,omitempty"` //
+	Department *string `json:"department,omitempty"` // 部门
 
-	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` //
+	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 }
 
 type WorkExperienceBuilder struct {
 	companyName    string // 公司名称
 	companyNameSet bool
 
-	startTime    string // 开始时间，格式："YYYY-MM-DD"
+	startTime    string // 开始时间
 	startTimeSet bool
 
-	endTime    string // 结束时间，格式："YYYY-MM-DD"
+	endTime    string // 结束时间
 	endTimeSet bool
 
 	jobTitle    string // 岗位
@@ -71410,10 +83146,10 @@ type WorkExperienceBuilder struct {
 	description    string // 工作描述
 	descriptionSet bool
 
-	department    string //
+	department    string // 部门
 	departmentSet bool
 
-	customFields    []*ObjectFieldData //
+	customFields    []*ObjectFieldData // 自定义字段
 	customFieldsSet bool
 }
 
@@ -71431,7 +83167,7 @@ func (builder *WorkExperienceBuilder) CompanyName(companyName string) *WorkExper
 	return builder
 }
 
-// 开始时间，格式："YYYY-MM-DD"
+// 开始时间
 //
 // 示例值：2015-02-01
 func (builder *WorkExperienceBuilder) StartTime(startTime string) *WorkExperienceBuilder {
@@ -71440,7 +83176,7 @@ func (builder *WorkExperienceBuilder) StartTime(startTime string) *WorkExperienc
 	return builder
 }
 
-// 结束时间，格式："YYYY-MM-DD"
+// 结束时间
 //
 // 示例值：2017-02-01
 func (builder *WorkExperienceBuilder) EndTime(endTime string) *WorkExperienceBuilder {
@@ -71460,20 +83196,24 @@ func (builder *WorkExperienceBuilder) JobTitle(jobTitle string) *WorkExperienceB
 
 // 工作描述
 //
-// 示例值：负责岗位日常工作，遵守公司制度，确保工作按时保质完成
+// 示例值：app
 func (builder *WorkExperienceBuilder) Description(description string) *WorkExperienceBuilder {
 	builder.description = description
 	builder.descriptionSet = true
 	return builder
 }
 
-// 示例值：
+// 部门
+//
+// 示例值：部门名称
 func (builder *WorkExperienceBuilder) Department(department string) *WorkExperienceBuilder {
 	builder.department = department
 	builder.departmentSet = true
 	return builder
 }
 
+// 自定义字段
+//
 // 示例值：
 func (builder *WorkExperienceBuilder) CustomFields(customFields []*ObjectFieldData) *WorkExperienceBuilder {
 	builder.customFields = customFields
@@ -71514,38 +83254,38 @@ func (builder *WorkExperienceBuilder) Build() *WorkExperience {
 }
 
 type WorkExperienceForUpdate struct {
-	CompanyName *string `json:"company_name,omitempty"` //
+	CompanyName *string `json:"company_name,omitempty"` // 公司名称
 
-	StartTime *string `json:"start_time,omitempty"` //
+	StartTime *string `json:"start_time,omitempty"` // 开始时间
 
-	EndTime *string `json:"end_time,omitempty"` //
+	EndTime *string `json:"end_time,omitempty"` // 结束时间
 
-	JobTitle *string `json:"job_title,omitempty"` //
+	JobTitle *string `json:"job_title,omitempty"` // 岗位
 
-	Description *string `json:"description,omitempty"` //
+	Description *string `json:"description,omitempty"` // 工作描述
 
-	Department *string `json:"department,omitempty"` //
+	Department *string `json:"department,omitempty"` // 部门
 
 	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段
 }
 
 type WorkExperienceForUpdateBuilder struct {
-	companyName    string //
+	companyName    string // 公司名称
 	companyNameSet bool
 
-	startTime    string //
+	startTime    string // 开始时间
 	startTimeSet bool
 
-	endTime    string //
+	endTime    string // 结束时间
 	endTimeSet bool
 
-	jobTitle    string //
+	jobTitle    string // 岗位
 	jobTitleSet bool
 
-	description    string //
+	description    string // 工作描述
 	descriptionSet bool
 
-	department    string //
+	department    string // 部门
 	departmentSet bool
 
 	customFields    []*ObjectFieldData // 自定义字段
@@ -71557,42 +83297,54 @@ func NewWorkExperienceForUpdateBuilder() *WorkExperienceForUpdateBuilder {
 	return builder
 }
 
-// 示例值：
+// 公司名称
+//
+// 示例值：猎豹
 func (builder *WorkExperienceForUpdateBuilder) CompanyName(companyName string) *WorkExperienceForUpdateBuilder {
 	builder.companyName = companyName
 	builder.companyNameSet = true
 	return builder
 }
 
-// 示例值：
+// 开始时间
+//
+// 示例值：2015-02-01
 func (builder *WorkExperienceForUpdateBuilder) StartTime(startTime string) *WorkExperienceForUpdateBuilder {
 	builder.startTime = startTime
 	builder.startTimeSet = true
 	return builder
 }
 
-// 示例值：
+// 结束时间
+//
+// 示例值：2017-02-01
 func (builder *WorkExperienceForUpdateBuilder) EndTime(endTime string) *WorkExperienceForUpdateBuilder {
 	builder.endTime = endTime
 	builder.endTimeSet = true
 	return builder
 }
 
-// 示例值：
+// 岗位
+//
+// 示例值：产品经理
 func (builder *WorkExperienceForUpdateBuilder) JobTitle(jobTitle string) *WorkExperienceForUpdateBuilder {
 	builder.jobTitle = jobTitle
 	builder.jobTitleSet = true
 	return builder
 }
 
-// 示例值：
+// 工作描述
+//
+// 示例值：app
 func (builder *WorkExperienceForUpdateBuilder) Description(description string) *WorkExperienceForUpdateBuilder {
 	builder.description = description
 	builder.descriptionSet = true
 	return builder
 }
 
-// 示例值：
+// 部门
+//
+// 示例值：部门名称
 func (builder *WorkExperienceForUpdateBuilder) Department(department string) *WorkExperienceForUpdateBuilder {
 	builder.department = department
 	builder.departmentSet = true
@@ -72380,7 +84132,7 @@ type WorkforcePlanDetailV2 struct {
 
 	EstimatedActiveIndividualsDetails []*WorkforcePlanEaiDetail `json:"estimated_active_individuals_details,omitempty"` // 预估在职人数明细
 
-	MultiPeriodValues []*WorkforcePlanMultiPeriodValue `json:"multi_period_values,omitempty"` // 自然周期的编制规划信息。功能灰度中，有需要请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	MultiPeriodValues []*WorkforcePlanMultiPeriodValue `json:"multi_period_values,omitempty"` // 自然周期的编制规划信息
 
 	IsMissingDimension *bool `json:"is_missing_dimension,omitempty"` // 是否为缺维度的明细行，true为缺维度明细行，false为非缺维度明细行
 
@@ -72421,7 +84173,7 @@ type WorkforcePlanDetailV2Builder struct {
 	estimatedActiveIndividualsDetails    []*WorkforcePlanEaiDetail // 预估在职人数明细
 	estimatedActiveIndividualsDetailsSet bool
 
-	multiPeriodValues    []*WorkforcePlanMultiPeriodValue // 自然周期的编制规划信息。功能灰度中，有需要请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+	multiPeriodValues    []*WorkforcePlanMultiPeriodValue // 自然周期的编制规划信息
 	multiPeriodValuesSet bool
 
 	isMissingDimension    bool // 是否为缺维度的明细行，true为缺维度明细行，false为非缺维度明细行
@@ -72535,7 +84287,7 @@ func (builder *WorkforcePlanDetailV2Builder) EstimatedActiveIndividualsDetails(e
 	return builder
 }
 
-// 自然周期的编制规划信息。功能灰度中，有需要请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+// 自然周期的编制规划信息
 //
 // 示例值：
 func (builder *WorkforcePlanDetailV2Builder) MultiPeriodValues(multiPeriodValues []*WorkforcePlanMultiPeriodValue) *WorkforcePlanDetailV2Builder {
@@ -72720,7 +84472,7 @@ func (builder *WorkforcePlanEaiDetailBuilder) Build() *WorkforcePlanEaiDetail {
 }
 
 type WorkforcePlanMultiPeriodValue struct {
-	PeriodDate *string `json:"period_date,omitempty"` // 周期的最后一天。注意需要在填报选择的周期范围内。
+	PeriodDate *string `json:"period_date,omitempty"` // 周期的最后一天。注意需要在填报选择的周期范围内。“填写自然周期编制规划信息时，此字段必填”
 
 	WorkforcePlan *string `json:"workforce_plan,omitempty"` // 对应自然周期的编制规划值。编制规划值需与创建编制规划时指定的小数位数相匹配，若不匹配，则无法更新。小数位查看方式：「设置-编制规划-编制规划XXX」查看编制规划的小数位数。
 
@@ -72730,7 +84482,7 @@ type WorkforcePlanMultiPeriodValue struct {
 }
 
 type WorkforcePlanMultiPeriodValueBuilder struct {
-	periodDate    string // 周期的最后一天。注意需要在填报选择的周期范围内。
+	periodDate    string // 周期的最后一天。注意需要在填报选择的周期范围内。“填写自然周期编制规划信息时，此字段必填”
 	periodDateSet bool
 
 	workforcePlan    string // 对应自然周期的编制规划值。编制规划值需与创建编制规划时指定的小数位数相匹配，若不匹配，则无法更新。小数位查看方式：「设置-编制规划-编制规划XXX」查看编制规划的小数位数。
@@ -72748,7 +84500,7 @@ func NewWorkforcePlanMultiPeriodValueBuilder() *WorkforcePlanMultiPeriodValueBui
 	return builder
 }
 
-// 周期的最后一天。注意需要在填报选择的周期范围内。
+// 周期的最后一天。注意需要在填报选择的周期范围内。“填写自然周期编制规划信息时，此字段必填”
 //
 // 示例值：2022-10-31
 func (builder *WorkforcePlanMultiPeriodValueBuilder) PeriodDate(periodDate string) *WorkforcePlanMultiPeriodValueBuilder {
@@ -82031,7 +93783,7 @@ type SearchDepartmentRespData struct {
 
 	RejectExport *bool `json:"reject_export,omitempty"` // 是否拒绝导出(user_access_token 场景下使用)
 
-	TotalCount *string `json:"total_count,omitempty"` // 搜索到数据的总数
+	TotalCount *int `json:"total_count,omitempty"` // 搜索到数据的总数
 }
 
 type SearchDepartmentResp struct {
@@ -91354,6 +103106,60 @@ func (resp *SubmitV2OffboardingResp) Success() bool {
 	return resp.Code == 0
 }
 
+type ListOnboardingFlowReqBuilder struct {
+	apiReq *larkcore.ApiReq
+}
+
+func NewListOnboardingFlowReqBuilder() *ListOnboardingFlowReqBuilder {
+	builder := &ListOnboardingFlowReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该page_token 获取查询结果
+//
+// 示例值：
+func (builder *ListOnboardingFlowReqBuilder) PageToken(pageToken string) *ListOnboardingFlowReqBuilder {
+	builder.apiReq.QueryParams.Set("page_token", fmt.Sprint(pageToken))
+	return builder
+}
+
+// 分页大小
+//
+// 示例值：
+func (builder *ListOnboardingFlowReqBuilder) PageSize(pageSize int) *ListOnboardingFlowReqBuilder {
+	builder.apiReq.QueryParams.Set("page_size", fmt.Sprint(pageSize))
+	return builder
+}
+
+func (builder *ListOnboardingFlowReqBuilder) Build() *ListOnboardingFlowReq {
+	req := &ListOnboardingFlowReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	return req
+}
+
+type ListOnboardingFlowReq struct {
+	apiReq *larkcore.ApiReq
+}
+
+type ListOnboardingFlowRespData struct {
+	FlowList []*OnboardingFlow `json:"flow_list,omitempty"` // 入职流程信息列表
+}
+
+type ListOnboardingFlowResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *ListOnboardingFlowRespData `json:"data"` // 业务数据
+}
+
+func (resp *ListOnboardingFlowResp) Success() bool {
+	return resp.Code == 0
+}
+
 type ActivePathwayReqBodyBuilder struct {
 	pathwayId    string // 通道ID。ID获取方式;- 调用[创建通道接口](/document-mod/index?fullPath=%2FuAjLw4CM%2FukTMukTMukTM%2Fcorehr-v2%2Fpathway%2Fcreate)后，从响应结果的`pathway_id`获取。;- 监听[通道创建事件](/document-mod/index?fullPath=/uAjLw4CM/ukTMukTMukTM/corehr-v2/pathway/events/created)，当触发该事件后可从事件体内获取`pathway_id`;- 监听[通道更新事件](/document-mod/index?fullPath=/uAjLw4CM/ukTMukTMukTM/corehr-v2/pathway/events/updated)，当触发该事件后可从事件体内获取`pathway_id`;- 监听[通道删除事件](/document-mod/index?fullPath=%2FuAjLw4CM%2FukTMukTMukTM%2Fcorehr-v2%2Fpathway%2Fevents%2Fdeleted)，当触发该事件后可从事件体内获取`pathway_id`
 	pathwayIdSet bool
@@ -92712,6 +104518,243 @@ type QueryRecentChangePositionResp struct {
 }
 
 func (resp *QueryRecentChangePositionResp) Success() bool {
+	return resp.Code == 0
+}
+
+type AddOrRemoveApproverPreHireReqBodyBuilder struct {
+	approveType    string // 类型标识，用于区分进行加签或减签操作，add_approver表示加签，remove_approver表示减签。
+	approveTypeSet bool
+
+	taskId    string // 任务的标识ID,入职系统的任务分为预置任务和自定义任务，预置任务的task_id是系统写死的，如职位信息任务的task_id为1，自定义任务的task_id为一串UUID。待入职人员任务的task_id可以通过查询待入职接口获取。
+	taskIdSet bool
+
+	addApproverReasons    []string // 加签原因，当类型标识为add_approver时，必填。文本匹配入职流程中设置的加签原因。
+	addApproverReasonsSet bool
+
+	approverEmploymentIds    []string // 加签/减签审批人的雇佣 ID，当进行加签/减签动作时，必填，可从飞书人事网站获取。
+	approverEmploymentIdsSet bool
+
+	note    string // 备注，中英文文本输入，最长支持500字符
+	noteSet bool
+}
+
+func NewAddOrRemoveApproverPreHireReqBodyBuilder() *AddOrRemoveApproverPreHireReqBodyBuilder {
+	builder := &AddOrRemoveApproverPreHireReqBodyBuilder{}
+	return builder
+}
+
+// 类型标识，用于区分进行加签或减签操作，add_approver表示加签，remove_approver表示减签。
+//
+// 示例值：add_approver
+func (builder *AddOrRemoveApproverPreHireReqBodyBuilder) ApproveType(approveType string) *AddOrRemoveApproverPreHireReqBodyBuilder {
+	builder.approveType = approveType
+	builder.approveTypeSet = true
+	return builder
+}
+
+// 任务的标识ID,入职系统的任务分为预置任务和自定义任务，预置任务的task_id是系统写死的，如职位信息任务的task_id为1，自定义任务的task_id为一串UUID。待入职人员任务的task_id可以通过查询待入职接口获取。
+//
+// 示例值：1
+func (builder *AddOrRemoveApproverPreHireReqBodyBuilder) TaskId(taskId string) *AddOrRemoveApproverPreHireReqBodyBuilder {
+	builder.taskId = taskId
+	builder.taskIdSet = true
+	return builder
+}
+
+// 加签原因，当类型标识为add_approver时，必填。文本匹配入职流程中设置的加签原因。
+//
+// 示例值：
+func (builder *AddOrRemoveApproverPreHireReqBodyBuilder) AddApproverReasons(addApproverReasons []string) *AddOrRemoveApproverPreHireReqBodyBuilder {
+	builder.addApproverReasons = addApproverReasons
+	builder.addApproverReasonsSet = true
+	return builder
+}
+
+// 加签/减签审批人的雇佣 ID，当进行加签/减签动作时，必填，可从飞书人事网站获取。
+//
+// 示例值：
+func (builder *AddOrRemoveApproverPreHireReqBodyBuilder) ApproverEmploymentIds(approverEmploymentIds []string) *AddOrRemoveApproverPreHireReqBodyBuilder {
+	builder.approverEmploymentIds = approverEmploymentIds
+	builder.approverEmploymentIdsSet = true
+	return builder
+}
+
+// 备注，中英文文本输入，最长支持500字符
+//
+// 示例值：需行政准备新人工
+func (builder *AddOrRemoveApproverPreHireReqBodyBuilder) Note(note string) *AddOrRemoveApproverPreHireReqBodyBuilder {
+	builder.note = note
+	builder.noteSet = true
+	return builder
+}
+
+func (builder *AddOrRemoveApproverPreHireReqBodyBuilder) Build() *AddOrRemoveApproverPreHireReqBody {
+	req := &AddOrRemoveApproverPreHireReqBody{}
+	if builder.approveTypeSet {
+		req.ApproveType = &builder.approveType
+	}
+	if builder.taskIdSet {
+		req.TaskId = &builder.taskId
+	}
+	if builder.addApproverReasonsSet {
+		req.AddApproverReasons = builder.addApproverReasons
+	}
+	if builder.approverEmploymentIdsSet {
+		req.ApproverEmploymentIds = builder.approverEmploymentIds
+	}
+	if builder.noteSet {
+		req.Note = &builder.note
+	}
+	return req
+}
+
+type AddOrRemoveApproverPreHirePathReqBodyBuilder struct {
+	approveType              string
+	approveTypeSet           bool
+	taskId                   string
+	taskIdSet                bool
+	addApproverReasons       []string
+	addApproverReasonsSet    bool
+	approverEmploymentIds    []string
+	approverEmploymentIdsSet bool
+	note                     string
+	noteSet                  bool
+}
+
+func NewAddOrRemoveApproverPreHirePathReqBodyBuilder() *AddOrRemoveApproverPreHirePathReqBodyBuilder {
+	builder := &AddOrRemoveApproverPreHirePathReqBodyBuilder{}
+	return builder
+}
+
+// 类型标识，用于区分进行加签或减签操作，add_approver表示加签，remove_approver表示减签。
+//
+// 示例值：add_approver
+func (builder *AddOrRemoveApproverPreHirePathReqBodyBuilder) ApproveType(approveType string) *AddOrRemoveApproverPreHirePathReqBodyBuilder {
+	builder.approveType = approveType
+	builder.approveTypeSet = true
+	return builder
+}
+
+// 任务的标识ID,入职系统的任务分为预置任务和自定义任务，预置任务的task_id是系统写死的，如职位信息任务的task_id为1，自定义任务的task_id为一串UUID。待入职人员任务的task_id可以通过查询待入职接口获取。
+//
+// 示例值：1
+func (builder *AddOrRemoveApproverPreHirePathReqBodyBuilder) TaskId(taskId string) *AddOrRemoveApproverPreHirePathReqBodyBuilder {
+	builder.taskId = taskId
+	builder.taskIdSet = true
+	return builder
+}
+
+// 加签原因，当类型标识为add_approver时，必填。文本匹配入职流程中设置的加签原因。
+//
+// 示例值：
+func (builder *AddOrRemoveApproverPreHirePathReqBodyBuilder) AddApproverReasons(addApproverReasons []string) *AddOrRemoveApproverPreHirePathReqBodyBuilder {
+	builder.addApproverReasons = addApproverReasons
+	builder.addApproverReasonsSet = true
+	return builder
+}
+
+// 加签/减签审批人的雇佣 ID，当进行加签/减签动作时，必填，可从飞书人事网站获取。
+//
+// 示例值：
+func (builder *AddOrRemoveApproverPreHirePathReqBodyBuilder) ApproverEmploymentIds(approverEmploymentIds []string) *AddOrRemoveApproverPreHirePathReqBodyBuilder {
+	builder.approverEmploymentIds = approverEmploymentIds
+	builder.approverEmploymentIdsSet = true
+	return builder
+}
+
+// 备注，中英文文本输入，最长支持500字符
+//
+// 示例值：需行政准备新人工
+func (builder *AddOrRemoveApproverPreHirePathReqBodyBuilder) Note(note string) *AddOrRemoveApproverPreHirePathReqBodyBuilder {
+	builder.note = note
+	builder.noteSet = true
+	return builder
+}
+
+func (builder *AddOrRemoveApproverPreHirePathReqBodyBuilder) Build() (*AddOrRemoveApproverPreHireReqBody, error) {
+	req := &AddOrRemoveApproverPreHireReqBody{}
+	if builder.approveTypeSet {
+		req.ApproveType = &builder.approveType
+	}
+	if builder.taskIdSet {
+		req.TaskId = &builder.taskId
+	}
+	if builder.addApproverReasonsSet {
+		req.AddApproverReasons = builder.addApproverReasons
+	}
+	if builder.approverEmploymentIdsSet {
+		req.ApproverEmploymentIds = builder.approverEmploymentIds
+	}
+	if builder.noteSet {
+		req.Note = &builder.note
+	}
+	return req, nil
+}
+
+type AddOrRemoveApproverPreHireReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *AddOrRemoveApproverPreHireReqBody
+}
+
+func NewAddOrRemoveApproverPreHireReqBuilder() *AddOrRemoveApproverPreHireReqBuilder {
+	builder := &AddOrRemoveApproverPreHireReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 待入职ID，可从待入职列表接口获取。
+//
+// 示例值：7639732616695367212
+func (builder *AddOrRemoveApproverPreHireReqBuilder) PreHireId(preHireId string) *AddOrRemoveApproverPreHireReqBuilder {
+	builder.apiReq.PathParams.Set("pre_hire_id", fmt.Sprint(preHireId))
+	return builder
+}
+
+// 在员工入职流程的审批流转环节中，支持对当前审批节点执行添加审批人、移除已有审批人操作。
+func (builder *AddOrRemoveApproverPreHireReqBuilder) Body(body *AddOrRemoveApproverPreHireReqBody) *AddOrRemoveApproverPreHireReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *AddOrRemoveApproverPreHireReqBuilder) Build() *AddOrRemoveApproverPreHireReq {
+	req := &AddOrRemoveApproverPreHireReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type AddOrRemoveApproverPreHireReqBody struct {
+	ApproveType *string `json:"approve_type,omitempty"` // 类型标识，用于区分进行加签或减签操作，add_approver表示加签，remove_approver表示减签。
+
+	TaskId *string `json:"task_id,omitempty"` // 任务的标识ID,入职系统的任务分为预置任务和自定义任务，预置任务的task_id是系统写死的，如职位信息任务的task_id为1，自定义任务的task_id为一串UUID。待入职人员任务的task_id可以通过查询待入职接口获取。
+
+	AddApproverReasons []string `json:"add_approver_reasons,omitempty"` // 加签原因，当类型标识为add_approver时，必填。文本匹配入职流程中设置的加签原因。
+
+	ApproverEmploymentIds []string `json:"approver_employment_ids,omitempty"` // 加签/减签审批人的雇佣 ID，当进行加签/减签动作时，必填，可从飞书人事网站获取。
+
+	Note *string `json:"note,omitempty"` // 备注，中英文文本输入，最长支持500字符
+}
+
+type AddOrRemoveApproverPreHireReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *AddOrRemoveApproverPreHireReqBody `body:""`
+}
+
+type AddOrRemoveApproverPreHireRespData struct {
+	Success *bool `json:"success,omitempty"` // 是否成功加签/减签
+}
+
+type AddOrRemoveApproverPreHireResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *AddOrRemoveApproverPreHireRespData `json:"data"` // 业务数据
+}
+
+func (resp *AddOrRemoveApproverPreHireResp) Success() bool {
 	return resp.Code == 0
 }
 
@@ -97010,6 +109053,1032 @@ func (resp *BatchSaveReportDetailRowResp) Success() bool {
 	return resp.Code == 0
 }
 
+type EditSeverancePayReqBodyBuilder struct {
+	severancePayId    string // 补偿金/被动解除业务单 ID
+	severancePayIdSet bool
+
+	operatorId    string // 操作人雇佣 ID，为空默认为系统操作。
+	operatorIdSet bool
+
+	updateData    []*ObjectFieldData // 编辑字段数据信息
+	updateDataSet bool
+}
+
+func NewEditSeverancePayReqBodyBuilder() *EditSeverancePayReqBodyBuilder {
+	builder := &EditSeverancePayReqBodyBuilder{}
+	return builder
+}
+
+// 补偿金/被动解除业务单 ID
+//
+// 示例值：7660423757252773420
+func (builder *EditSeverancePayReqBodyBuilder) SeverancePayId(severancePayId string) *EditSeverancePayReqBodyBuilder {
+	builder.severancePayId = severancePayId
+	builder.severancePayIdSet = true
+	return builder
+}
+
+// 操作人雇佣 ID，为空默认为系统操作。
+//
+// 示例值：7659617611689510444
+func (builder *EditSeverancePayReqBodyBuilder) OperatorId(operatorId string) *EditSeverancePayReqBodyBuilder {
+	builder.operatorId = operatorId
+	builder.operatorIdSet = true
+	return builder
+}
+
+// 编辑字段数据信息
+//
+// 示例值：
+func (builder *EditSeverancePayReqBodyBuilder) UpdateData(updateData []*ObjectFieldData) *EditSeverancePayReqBodyBuilder {
+	builder.updateData = updateData
+	builder.updateDataSet = true
+	return builder
+}
+
+func (builder *EditSeverancePayReqBodyBuilder) Build() *EditSeverancePayReqBody {
+	req := &EditSeverancePayReqBody{}
+	if builder.severancePayIdSet {
+		req.SeverancePayId = &builder.severancePayId
+	}
+	if builder.operatorIdSet {
+		req.OperatorId = &builder.operatorId
+	}
+	if builder.updateDataSet {
+		req.UpdateData = builder.updateData
+	}
+	return req
+}
+
+type EditSeverancePayPathReqBodyBuilder struct {
+	severancePayId    string
+	severancePayIdSet bool
+	operatorId        string
+	operatorIdSet     bool
+	updateData        []*ObjectFieldData
+	updateDataSet     bool
+}
+
+func NewEditSeverancePayPathReqBodyBuilder() *EditSeverancePayPathReqBodyBuilder {
+	builder := &EditSeverancePayPathReqBodyBuilder{}
+	return builder
+}
+
+// 补偿金/被动解除业务单 ID
+//
+// 示例值：7660423757252773420
+func (builder *EditSeverancePayPathReqBodyBuilder) SeverancePayId(severancePayId string) *EditSeverancePayPathReqBodyBuilder {
+	builder.severancePayId = severancePayId
+	builder.severancePayIdSet = true
+	return builder
+}
+
+// 操作人雇佣 ID，为空默认为系统操作。
+//
+// 示例值：7659617611689510444
+func (builder *EditSeverancePayPathReqBodyBuilder) OperatorId(operatorId string) *EditSeverancePayPathReqBodyBuilder {
+	builder.operatorId = operatorId
+	builder.operatorIdSet = true
+	return builder
+}
+
+// 编辑字段数据信息
+//
+// 示例值：
+func (builder *EditSeverancePayPathReqBodyBuilder) UpdateData(updateData []*ObjectFieldData) *EditSeverancePayPathReqBodyBuilder {
+	builder.updateData = updateData
+	builder.updateDataSet = true
+	return builder
+}
+
+func (builder *EditSeverancePayPathReqBodyBuilder) Build() (*EditSeverancePayReqBody, error) {
+	req := &EditSeverancePayReqBody{}
+	if builder.severancePayIdSet {
+		req.SeverancePayId = &builder.severancePayId
+	}
+	if builder.operatorIdSet {
+		req.OperatorId = &builder.operatorId
+	}
+	if builder.updateDataSet {
+		req.UpdateData = builder.updateData
+	}
+	return req, nil
+}
+
+type EditSeverancePayReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *EditSeverancePayReqBody
+}
+
+func NewEditSeverancePayReqBuilder() *EditSeverancePayReqBuilder {
+	builder := &EditSeverancePayReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户 ID 类型
+//
+// 示例值：people_corehr_id
+func (builder *EditSeverancePayReqBuilder) UserIdType(userIdType string) *EditSeverancePayReqBuilder {
+	builder.apiReq.QueryParams.Set("user_id_type", fmt.Sprint(userIdType))
+	return builder
+}
+
+// 该接口用于编辑已创建的被动解除补偿金记录。调用方需要传入补偿金记录 ID 和待更新字段列表，字段名使用补偿金对象字段 APIName。
+func (builder *EditSeverancePayReqBuilder) Body(body *EditSeverancePayReqBody) *EditSeverancePayReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *EditSeverancePayReqBuilder) Build() *EditSeverancePayReq {
+	req := &EditSeverancePayReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type EditSeverancePayReqBody struct {
+	SeverancePayId *string `json:"severance_pay_id,omitempty"` // 补偿金/被动解除业务单 ID
+
+	OperatorId *string `json:"operator_id,omitempty"` // 操作人雇佣 ID，为空默认为系统操作。
+
+	UpdateData []*ObjectFieldData `json:"update_data,omitempty"` // 编辑字段数据信息
+}
+
+type EditSeverancePayReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *EditSeverancePayReqBody `body:""`
+}
+
+type EditSeverancePayRespData struct {
+	Data []*ObjectFieldData `json:"data,omitempty"` // 编辑字段数据信息
+}
+
+type EditSeverancePayResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *EditSeverancePayRespData `json:"data"` // 业务数据
+}
+
+func (resp *EditSeverancePayResp) Success() bool {
+	return resp.Code == 0
+}
+
+type QuerySeverancePayReqBodyBuilder struct {
+	employmentIds    []string // 员工雇佣ID列表
+	employmentIdsSet bool
+
+	severancePayIds    []string // 补偿金业务单ID列表
+	severancePayIdsSet bool
+
+	statuses    []string // 补偿金状态过滤
+	statusesSet bool
+
+	calculateStatuses    []string // 测算状态过滤
+	calculateStatusesSet bool
+
+	applyInitiatingTimeStart    string // 申请发起时间起，Unix 秒级时间戳
+	applyInitiatingTimeStartSet bool
+
+	applyInitiatingTimeEnd    string // 申请发起时间止，Unix 秒级时间戳
+	applyInitiatingTimeEndSet bool
+
+	offboardingDateStart    string // 离职日期起
+	offboardingDateStartSet bool
+
+	offboardingDateEnd    string // 离职日期止
+	offboardingDateEndSet bool
+
+	selectFields    []string // 指定返回字段
+	selectFieldsSet bool
+}
+
+func NewQuerySeverancePayReqBodyBuilder() *QuerySeverancePayReqBodyBuilder {
+	builder := &QuerySeverancePayReqBodyBuilder{}
+	return builder
+}
+
+// 员工雇佣ID列表
+//
+// 示例值：
+func (builder *QuerySeverancePayReqBodyBuilder) EmploymentIds(employmentIds []string) *QuerySeverancePayReqBodyBuilder {
+	builder.employmentIds = employmentIds
+	builder.employmentIdsSet = true
+	return builder
+}
+
+// 补偿金业务单ID列表
+//
+// 示例值：
+func (builder *QuerySeverancePayReqBodyBuilder) SeverancePayIds(severancePayIds []string) *QuerySeverancePayReqBodyBuilder {
+	builder.severancePayIds = severancePayIds
+	builder.severancePayIdsSet = true
+	return builder
+}
+
+// 补偿金状态过滤
+//
+// 示例值：
+func (builder *QuerySeverancePayReqBodyBuilder) Statuses(statuses []string) *QuerySeverancePayReqBodyBuilder {
+	builder.statuses = statuses
+	builder.statusesSet = true
+	return builder
+}
+
+// 测算状态过滤
+//
+// 示例值：
+func (builder *QuerySeverancePayReqBodyBuilder) CalculateStatuses(calculateStatuses []string) *QuerySeverancePayReqBodyBuilder {
+	builder.calculateStatuses = calculateStatuses
+	builder.calculateStatusesSet = true
+	return builder
+}
+
+// 申请发起时间起，Unix 秒级时间戳
+//
+// 示例值：1783994400
+func (builder *QuerySeverancePayReqBodyBuilder) ApplyInitiatingTimeStart(applyInitiatingTimeStart string) *QuerySeverancePayReqBodyBuilder {
+	builder.applyInitiatingTimeStart = applyInitiatingTimeStart
+	builder.applyInitiatingTimeStartSet = true
+	return builder
+}
+
+// 申请发起时间止，Unix 秒级时间戳
+//
+// 示例值：1783994400
+func (builder *QuerySeverancePayReqBodyBuilder) ApplyInitiatingTimeEnd(applyInitiatingTimeEnd string) *QuerySeverancePayReqBodyBuilder {
+	builder.applyInitiatingTimeEnd = applyInitiatingTimeEnd
+	builder.applyInitiatingTimeEndSet = true
+	return builder
+}
+
+// 离职日期起
+//
+// 示例值：2026-08-26
+func (builder *QuerySeverancePayReqBodyBuilder) OffboardingDateStart(offboardingDateStart string) *QuerySeverancePayReqBodyBuilder {
+	builder.offboardingDateStart = offboardingDateStart
+	builder.offboardingDateStartSet = true
+	return builder
+}
+
+// 离职日期止
+//
+// 示例值：2026-08-26
+func (builder *QuerySeverancePayReqBodyBuilder) OffboardingDateEnd(offboardingDateEnd string) *QuerySeverancePayReqBodyBuilder {
+	builder.offboardingDateEnd = offboardingDateEnd
+	builder.offboardingDateEndSet = true
+	return builder
+}
+
+// 指定返回字段
+//
+// 示例值：
+func (builder *QuerySeverancePayReqBodyBuilder) SelectFields(selectFields []string) *QuerySeverancePayReqBodyBuilder {
+	builder.selectFields = selectFields
+	builder.selectFieldsSet = true
+	return builder
+}
+
+func (builder *QuerySeverancePayReqBodyBuilder) Build() *QuerySeverancePayReqBody {
+	req := &QuerySeverancePayReqBody{}
+	if builder.employmentIdsSet {
+		req.EmploymentIds = builder.employmentIds
+	}
+	if builder.severancePayIdsSet {
+		req.SeverancePayIds = builder.severancePayIds
+	}
+	if builder.statusesSet {
+		req.Statuses = builder.statuses
+	}
+	if builder.calculateStatusesSet {
+		req.CalculateStatuses = builder.calculateStatuses
+	}
+	if builder.applyInitiatingTimeStartSet {
+		req.ApplyInitiatingTimeStart = &builder.applyInitiatingTimeStart
+	}
+	if builder.applyInitiatingTimeEndSet {
+		req.ApplyInitiatingTimeEnd = &builder.applyInitiatingTimeEnd
+	}
+	if builder.offboardingDateStartSet {
+		req.OffboardingDateStart = &builder.offboardingDateStart
+	}
+	if builder.offboardingDateEndSet {
+		req.OffboardingDateEnd = &builder.offboardingDateEnd
+	}
+	if builder.selectFieldsSet {
+		req.SelectFields = builder.selectFields
+	}
+	return req
+}
+
+type QuerySeverancePayPathReqBodyBuilder struct {
+	employmentIds               []string
+	employmentIdsSet            bool
+	severancePayIds             []string
+	severancePayIdsSet          bool
+	statuses                    []string
+	statusesSet                 bool
+	calculateStatuses           []string
+	calculateStatusesSet        bool
+	applyInitiatingTimeStart    string
+	applyInitiatingTimeStartSet bool
+	applyInitiatingTimeEnd      string
+	applyInitiatingTimeEndSet   bool
+	offboardingDateStart        string
+	offboardingDateStartSet     bool
+	offboardingDateEnd          string
+	offboardingDateEndSet       bool
+	selectFields                []string
+	selectFieldsSet             bool
+}
+
+func NewQuerySeverancePayPathReqBodyBuilder() *QuerySeverancePayPathReqBodyBuilder {
+	builder := &QuerySeverancePayPathReqBodyBuilder{}
+	return builder
+}
+
+// 员工雇佣ID列表
+//
+// 示例值：
+func (builder *QuerySeverancePayPathReqBodyBuilder) EmploymentIds(employmentIds []string) *QuerySeverancePayPathReqBodyBuilder {
+	builder.employmentIds = employmentIds
+	builder.employmentIdsSet = true
+	return builder
+}
+
+// 补偿金业务单ID列表
+//
+// 示例值：
+func (builder *QuerySeverancePayPathReqBodyBuilder) SeverancePayIds(severancePayIds []string) *QuerySeverancePayPathReqBodyBuilder {
+	builder.severancePayIds = severancePayIds
+	builder.severancePayIdsSet = true
+	return builder
+}
+
+// 补偿金状态过滤
+//
+// 示例值：
+func (builder *QuerySeverancePayPathReqBodyBuilder) Statuses(statuses []string) *QuerySeverancePayPathReqBodyBuilder {
+	builder.statuses = statuses
+	builder.statusesSet = true
+	return builder
+}
+
+// 测算状态过滤
+//
+// 示例值：
+func (builder *QuerySeverancePayPathReqBodyBuilder) CalculateStatuses(calculateStatuses []string) *QuerySeverancePayPathReqBodyBuilder {
+	builder.calculateStatuses = calculateStatuses
+	builder.calculateStatusesSet = true
+	return builder
+}
+
+// 申请发起时间起，Unix 秒级时间戳
+//
+// 示例值：1783994400
+func (builder *QuerySeverancePayPathReqBodyBuilder) ApplyInitiatingTimeStart(applyInitiatingTimeStart string) *QuerySeverancePayPathReqBodyBuilder {
+	builder.applyInitiatingTimeStart = applyInitiatingTimeStart
+	builder.applyInitiatingTimeStartSet = true
+	return builder
+}
+
+// 申请发起时间止，Unix 秒级时间戳
+//
+// 示例值：1783994400
+func (builder *QuerySeverancePayPathReqBodyBuilder) ApplyInitiatingTimeEnd(applyInitiatingTimeEnd string) *QuerySeverancePayPathReqBodyBuilder {
+	builder.applyInitiatingTimeEnd = applyInitiatingTimeEnd
+	builder.applyInitiatingTimeEndSet = true
+	return builder
+}
+
+// 离职日期起
+//
+// 示例值：2026-08-26
+func (builder *QuerySeverancePayPathReqBodyBuilder) OffboardingDateStart(offboardingDateStart string) *QuerySeverancePayPathReqBodyBuilder {
+	builder.offboardingDateStart = offboardingDateStart
+	builder.offboardingDateStartSet = true
+	return builder
+}
+
+// 离职日期止
+//
+// 示例值：2026-08-26
+func (builder *QuerySeverancePayPathReqBodyBuilder) OffboardingDateEnd(offboardingDateEnd string) *QuerySeverancePayPathReqBodyBuilder {
+	builder.offboardingDateEnd = offboardingDateEnd
+	builder.offboardingDateEndSet = true
+	return builder
+}
+
+// 指定返回字段
+//
+// 示例值：
+func (builder *QuerySeverancePayPathReqBodyBuilder) SelectFields(selectFields []string) *QuerySeverancePayPathReqBodyBuilder {
+	builder.selectFields = selectFields
+	builder.selectFieldsSet = true
+	return builder
+}
+
+func (builder *QuerySeverancePayPathReqBodyBuilder) Build() (*QuerySeverancePayReqBody, error) {
+	req := &QuerySeverancePayReqBody{}
+	if builder.employmentIdsSet {
+		req.EmploymentIds = builder.employmentIds
+	}
+	if builder.severancePayIdsSet {
+		req.SeverancePayIds = builder.severancePayIds
+	}
+	if builder.statusesSet {
+		req.Statuses = builder.statuses
+	}
+	if builder.calculateStatusesSet {
+		req.CalculateStatuses = builder.calculateStatuses
+	}
+	if builder.applyInitiatingTimeStartSet {
+		req.ApplyInitiatingTimeStart = &builder.applyInitiatingTimeStart
+	}
+	if builder.applyInitiatingTimeEndSet {
+		req.ApplyInitiatingTimeEnd = &builder.applyInitiatingTimeEnd
+	}
+	if builder.offboardingDateStartSet {
+		req.OffboardingDateStart = &builder.offboardingDateStart
+	}
+	if builder.offboardingDateEndSet {
+		req.OffboardingDateEnd = &builder.offboardingDateEnd
+	}
+	if builder.selectFieldsSet {
+		req.SelectFields = builder.selectFields
+	}
+	return req, nil
+}
+
+type QuerySeverancePayReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *QuerySeverancePayReqBody
+	limit  int // 最大返回多少记录，当使用迭代器访问时才有效
+}
+
+func NewQuerySeverancePayReqBuilder() *QuerySeverancePayReqBuilder {
+	builder := &QuerySeverancePayReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 最大返回多少记录，当使用迭代器访问时才有效
+func (builder *QuerySeverancePayReqBuilder) Limit(limit int) *QuerySeverancePayReqBuilder {
+	builder.limit = limit
+	return builder
+}
+
+// 分页大小，最大 100
+//
+// 示例值：100
+func (builder *QuerySeverancePayReqBuilder) PageSize(pageSize int) *QuerySeverancePayReqBuilder {
+	builder.apiReq.QueryParams.Set("page_size", fmt.Sprint(pageSize))
+	return builder
+}
+
+// 分页游标
+//
+// 示例值：page_token_xxx
+func (builder *QuerySeverancePayReqBuilder) PageToken(pageToken string) *QuerySeverancePayReqBuilder {
+	builder.apiReq.QueryParams.Set("page_token", fmt.Sprint(pageToken))
+	return builder
+}
+
+// 用户 ID 类型
+//
+// 示例值：open_id
+func (builder *QuerySeverancePayReqBuilder) UserIdType(userIdType string) *QuerySeverancePayReqBuilder {
+	builder.apiReq.QueryParams.Set("user_id_type", fmt.Sprint(userIdType))
+	return builder
+}
+
+// 部门 ID 类型
+//
+// 示例值：open_department_id
+func (builder *QuerySeverancePayReqBuilder) DepartmentIdType(departmentIdType string) *QuerySeverancePayReqBuilder {
+	builder.apiReq.QueryParams.Set("department_id_type", fmt.Sprint(departmentIdType))
+	return builder
+}
+
+// 该接口用于按员工、补偿金记录 ID、状态、测算状态、时间范围和返回字段搜索被动解除补偿金记录。
+func (builder *QuerySeverancePayReqBuilder) Body(body *QuerySeverancePayReqBody) *QuerySeverancePayReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *QuerySeverancePayReqBuilder) Build() *QuerySeverancePayReq {
+	req := &QuerySeverancePayReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.Limit = builder.limit
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type QuerySeverancePayReqBody struct {
+	EmploymentIds []string `json:"employment_ids,omitempty"` // 员工雇佣ID列表
+
+	SeverancePayIds []string `json:"severance_pay_ids,omitempty"` // 补偿金业务单ID列表
+
+	Statuses []string `json:"statuses,omitempty"` // 补偿金状态过滤
+
+	CalculateStatuses []string `json:"calculate_statuses,omitempty"` // 测算状态过滤
+
+	ApplyInitiatingTimeStart *string `json:"apply_initiating_time_start,omitempty"` // 申请发起时间起，Unix 秒级时间戳
+
+	ApplyInitiatingTimeEnd *string `json:"apply_initiating_time_end,omitempty"` // 申请发起时间止，Unix 秒级时间戳
+
+	OffboardingDateStart *string `json:"offboarding_date_start,omitempty"` // 离职日期起
+
+	OffboardingDateEnd *string `json:"offboarding_date_end,omitempty"` // 离职日期止
+
+	SelectFields []string `json:"select_fields,omitempty"` // 指定返回字段
+}
+
+type QuerySeverancePayReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *QuerySeverancePayReqBody `body:""`
+	Limit  int                       // 最多返回多少记录，只有在使用迭代器访问时，才有效
+
+}
+
+type QuerySeverancePayRespData struct {
+	Items []*SeverancePay `json:"items,omitempty"` // 补偿金明细列表
+
+	PageToken *string `json:"page_token,omitempty"` // 下一页游标
+
+	HasMore *bool `json:"has_more,omitempty"` // 是否还有下一页
+
+	Total *string `json:"total,omitempty"` // 符合条件的总数
+}
+
+type QuerySeverancePayResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *QuerySeverancePayRespData `json:"data"` // 业务数据
+}
+
+func (resp *QuerySeverancePayResp) Success() bool {
+	return resp.Code == 0
+}
+
+type RevokeSeverancePayReqBodyBuilder struct {
+	severancePayId    string // 当前租户下待撤销的被动解除补偿金业务单 ID，可通过搜索被动解除补偿金信息接口获取。不能为空，长度为 1～64 个字符。
+	severancePayIdSet bool
+
+	operatorId    string // 当前租户内的操作人 ID，类型由查询参数 `user_id_type` 指定，默认使用飞书人事雇佣 ID（`people_corehr_id`）。未传时由系统操作；传入时须为能够识别为本租户用户的有效 ID，不能传空字符串，长度为 1～64 个字符。
+	operatorIdSet bool
+
+	withdrawnReason    string // 撤销原因，最多 255 个 Unicode 字符。未传或传空字符串时保留单据已有的撤销原因；传入非空值时覆盖原原因。
+	withdrawnReasonSet bool
+}
+
+func NewRevokeSeverancePayReqBodyBuilder() *RevokeSeverancePayReqBodyBuilder {
+	builder := &RevokeSeverancePayReqBodyBuilder{}
+	return builder
+}
+
+// 当前租户下待撤销的被动解除补偿金业务单 ID，可通过搜索被动解除补偿金信息接口获取。不能为空，长度为 1～64 个字符。
+//
+// 示例值：1000000000000000001
+func (builder *RevokeSeverancePayReqBodyBuilder) SeverancePayId(severancePayId string) *RevokeSeverancePayReqBodyBuilder {
+	builder.severancePayId = severancePayId
+	builder.severancePayIdSet = true
+	return builder
+}
+
+// 当前租户内的操作人 ID，类型由查询参数 `user_id_type` 指定，默认使用飞书人事雇佣 ID（`people_corehr_id`）。未传时由系统操作；传入时须为能够识别为本租户用户的有效 ID，不能传空字符串，长度为 1～64 个字符。
+//
+// 示例值：1000000000000000002
+func (builder *RevokeSeverancePayReqBodyBuilder) OperatorId(operatorId string) *RevokeSeverancePayReqBodyBuilder {
+	builder.operatorId = operatorId
+	builder.operatorIdSet = true
+	return builder
+}
+
+// 撤销原因，最多 255 个 Unicode 字符。未传或传空字符串时保留单据已有的撤销原因；传入非空值时覆盖原原因。
+//
+// 示例值：补偿金方案调整
+func (builder *RevokeSeverancePayReqBodyBuilder) WithdrawnReason(withdrawnReason string) *RevokeSeverancePayReqBodyBuilder {
+	builder.withdrawnReason = withdrawnReason
+	builder.withdrawnReasonSet = true
+	return builder
+}
+
+func (builder *RevokeSeverancePayReqBodyBuilder) Build() *RevokeSeverancePayReqBody {
+	req := &RevokeSeverancePayReqBody{}
+	if builder.severancePayIdSet {
+		req.SeverancePayId = &builder.severancePayId
+	}
+	if builder.operatorIdSet {
+		req.OperatorId = &builder.operatorId
+	}
+	if builder.withdrawnReasonSet {
+		req.WithdrawnReason = &builder.withdrawnReason
+	}
+	return req
+}
+
+type RevokeSeverancePayPathReqBodyBuilder struct {
+	severancePayId     string
+	severancePayIdSet  bool
+	operatorId         string
+	operatorIdSet      bool
+	withdrawnReason    string
+	withdrawnReasonSet bool
+}
+
+func NewRevokeSeverancePayPathReqBodyBuilder() *RevokeSeverancePayPathReqBodyBuilder {
+	builder := &RevokeSeverancePayPathReqBodyBuilder{}
+	return builder
+}
+
+// 当前租户下待撤销的被动解除补偿金业务单 ID，可通过搜索被动解除补偿金信息接口获取。不能为空，长度为 1～64 个字符。
+//
+// 示例值：1000000000000000001
+func (builder *RevokeSeverancePayPathReqBodyBuilder) SeverancePayId(severancePayId string) *RevokeSeverancePayPathReqBodyBuilder {
+	builder.severancePayId = severancePayId
+	builder.severancePayIdSet = true
+	return builder
+}
+
+// 当前租户内的操作人 ID，类型由查询参数 `user_id_type` 指定，默认使用飞书人事雇佣 ID（`people_corehr_id`）。未传时由系统操作；传入时须为能够识别为本租户用户的有效 ID，不能传空字符串，长度为 1～64 个字符。
+//
+// 示例值：1000000000000000002
+func (builder *RevokeSeverancePayPathReqBodyBuilder) OperatorId(operatorId string) *RevokeSeverancePayPathReqBodyBuilder {
+	builder.operatorId = operatorId
+	builder.operatorIdSet = true
+	return builder
+}
+
+// 撤销原因，最多 255 个 Unicode 字符。未传或传空字符串时保留单据已有的撤销原因；传入非空值时覆盖原原因。
+//
+// 示例值：补偿金方案调整
+func (builder *RevokeSeverancePayPathReqBodyBuilder) WithdrawnReason(withdrawnReason string) *RevokeSeverancePayPathReqBodyBuilder {
+	builder.withdrawnReason = withdrawnReason
+	builder.withdrawnReasonSet = true
+	return builder
+}
+
+func (builder *RevokeSeverancePayPathReqBodyBuilder) Build() (*RevokeSeverancePayReqBody, error) {
+	req := &RevokeSeverancePayReqBody{}
+	if builder.severancePayIdSet {
+		req.SeverancePayId = &builder.severancePayId
+	}
+	if builder.operatorIdSet {
+		req.OperatorId = &builder.operatorId
+	}
+	if builder.withdrawnReasonSet {
+		req.WithdrawnReason = &builder.withdrawnReason
+	}
+	return req, nil
+}
+
+type RevokeSeverancePayReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *RevokeSeverancePayReqBody
+}
+
+func NewRevokeSeverancePayReqBuilder() *RevokeSeverancePayReqBuilder {
+	builder := &RevokeSeverancePayReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户 ID 类型，适用于 operator_id
+//
+// 示例值：people_corehr_id
+func (builder *RevokeSeverancePayReqBuilder) UserIdType(userIdType string) *RevokeSeverancePayReqBuilder {
+	builder.apiReq.QueryParams.Set("user_id_type", fmt.Sprint(userIdType))
+	return builder
+}
+
+// 撤销指定的被动解除补偿金业务单，将单据状态更新为已撤销（`withdrawn`）。每次调用处理一张单据。
+func (builder *RevokeSeverancePayReqBuilder) Body(body *RevokeSeverancePayReqBody) *RevokeSeverancePayReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *RevokeSeverancePayReqBuilder) Build() *RevokeSeverancePayReq {
+	req := &RevokeSeverancePayReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type RevokeSeverancePayReqBody struct {
+	SeverancePayId *string `json:"severance_pay_id,omitempty"` // 当前租户下待撤销的被动解除补偿金业务单 ID，可通过搜索被动解除补偿金信息接口获取。不能为空，长度为 1～64 个字符。
+
+	OperatorId *string `json:"operator_id,omitempty"` // 当前租户内的操作人 ID，类型由查询参数 `user_id_type` 指定，默认使用飞书人事雇佣 ID（`people_corehr_id`）。未传时由系统操作；传入时须为能够识别为本租户用户的有效 ID，不能传空字符串，长度为 1～64 个字符。
+
+	WithdrawnReason *string `json:"withdrawn_reason,omitempty"` // 撤销原因，最多 255 个 Unicode 字符。未传或传空字符串时保留单据已有的撤销原因；传入非空值时覆盖原原因。
+}
+
+type RevokeSeverancePayReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *RevokeSeverancePayReqBody `body:""`
+}
+
+type RevokeSeverancePayResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+}
+
+func (resp *RevokeSeverancePayResp) Success() bool {
+	return resp.Code == 0
+}
+
+type SubmitSeverancePayReqBodyBuilder struct {
+	employmentId    string // 被解除员工雇佣ID，可通过[搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取。
+	employmentIdSet bool
+
+	offboardingDate    string // 离职日期，格式 YYYY-MM-DD；未传时保持未填写
+	offboardingDateSet bool
+
+	offboardingReasonUniqueIdentifier    string // 离职原因唯一标识（被动解除原因），可通过[查询员工离职原因列表;](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/offboarding/query)接口获取
+	offboardingReasonUniqueIdentifierSet bool
+
+	initiatorId    string // 发起人雇佣ID（代发起），可通过[搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取。
+	initiatorIdSet bool
+
+	severancePayInfo    *SeverancePayInfo //
+	severancePayInfoSet bool
+
+	customFields    []*ObjectFieldData // 自定义字段。不同元数据类型按对应的数据结构传入，最多 1000 个
+	customFieldsSet bool
+}
+
+func NewSubmitSeverancePayReqBodyBuilder() *SubmitSeverancePayReqBodyBuilder {
+	builder := &SubmitSeverancePayReqBodyBuilder{}
+	return builder
+}
+
+// 被解除员工雇佣ID，可通过[搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取。
+//
+// 示例值：7659617611689510444
+func (builder *SubmitSeverancePayReqBodyBuilder) EmploymentId(employmentId string) *SubmitSeverancePayReqBodyBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// 离职日期，格式 YYYY-MM-DD；未传时保持未填写
+//
+// 示例值：2026-08-26
+func (builder *SubmitSeverancePayReqBodyBuilder) OffboardingDate(offboardingDate string) *SubmitSeverancePayReqBodyBuilder {
+	builder.offboardingDate = offboardingDate
+	builder.offboardingDateSet = true
+	return builder
+}
+
+// 离职原因唯一标识（被动解除原因），可通过[查询员工离职原因列表;](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/offboarding/query)接口获取
+//
+// 示例值：positive
+func (builder *SubmitSeverancePayReqBodyBuilder) OffboardingReasonUniqueIdentifier(offboardingReasonUniqueIdentifier string) *SubmitSeverancePayReqBodyBuilder {
+	builder.offboardingReasonUniqueIdentifier = offboardingReasonUniqueIdentifier
+	builder.offboardingReasonUniqueIdentifierSet = true
+	return builder
+}
+
+// 发起人雇佣ID（代发起），可通过[搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取。
+//
+// 示例值：7249355547343013420
+func (builder *SubmitSeverancePayReqBodyBuilder) InitiatorId(initiatorId string) *SubmitSeverancePayReqBodyBuilder {
+	builder.initiatorId = initiatorId
+	builder.initiatorIdSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *SubmitSeverancePayReqBodyBuilder) SeverancePayInfo(severancePayInfo *SeverancePayInfo) *SubmitSeverancePayReqBodyBuilder {
+	builder.severancePayInfo = severancePayInfo
+	builder.severancePayInfoSet = true
+	return builder
+}
+
+// 自定义字段。不同元数据类型按对应的数据结构传入，最多 1000 个
+//
+// 示例值：
+func (builder *SubmitSeverancePayReqBodyBuilder) CustomFields(customFields []*ObjectFieldData) *SubmitSeverancePayReqBodyBuilder {
+	builder.customFields = customFields
+	builder.customFieldsSet = true
+	return builder
+}
+
+func (builder *SubmitSeverancePayReqBodyBuilder) Build() *SubmitSeverancePayReqBody {
+	req := &SubmitSeverancePayReqBody{}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+	}
+	if builder.offboardingDateSet {
+		req.OffboardingDate = &builder.offboardingDate
+	}
+	if builder.offboardingReasonUniqueIdentifierSet {
+		req.OffboardingReasonUniqueIdentifier = &builder.offboardingReasonUniqueIdentifier
+	}
+	if builder.initiatorIdSet {
+		req.InitiatorId = &builder.initiatorId
+	}
+	if builder.severancePayInfoSet {
+		req.SeverancePayInfo = builder.severancePayInfo
+	}
+	if builder.customFieldsSet {
+		req.CustomFields = builder.customFields
+	}
+	return req
+}
+
+type SubmitSeverancePayPathReqBodyBuilder struct {
+	employmentId                         string
+	employmentIdSet                      bool
+	offboardingDate                      string
+	offboardingDateSet                   bool
+	offboardingReasonUniqueIdentifier    string
+	offboardingReasonUniqueIdentifierSet bool
+	initiatorId                          string
+	initiatorIdSet                       bool
+	severancePayInfo                     *SeverancePayInfo
+	severancePayInfoSet                  bool
+	customFields                         []*ObjectFieldData
+	customFieldsSet                      bool
+}
+
+func NewSubmitSeverancePayPathReqBodyBuilder() *SubmitSeverancePayPathReqBodyBuilder {
+	builder := &SubmitSeverancePayPathReqBodyBuilder{}
+	return builder
+}
+
+// 被解除员工雇佣ID，可通过[搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取。
+//
+// 示例值：7659617611689510444
+func (builder *SubmitSeverancePayPathReqBodyBuilder) EmploymentId(employmentId string) *SubmitSeverancePayPathReqBodyBuilder {
+	builder.employmentId = employmentId
+	builder.employmentIdSet = true
+	return builder
+}
+
+// 离职日期，格式 YYYY-MM-DD；未传时保持未填写
+//
+// 示例值：2026-08-26
+func (builder *SubmitSeverancePayPathReqBodyBuilder) OffboardingDate(offboardingDate string) *SubmitSeverancePayPathReqBodyBuilder {
+	builder.offboardingDate = offboardingDate
+	builder.offboardingDateSet = true
+	return builder
+}
+
+// 离职原因唯一标识（被动解除原因），可通过[查询员工离职原因列表;](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/offboarding/query)接口获取
+//
+// 示例值：positive
+func (builder *SubmitSeverancePayPathReqBodyBuilder) OffboardingReasonUniqueIdentifier(offboardingReasonUniqueIdentifier string) *SubmitSeverancePayPathReqBodyBuilder {
+	builder.offboardingReasonUniqueIdentifier = offboardingReasonUniqueIdentifier
+	builder.offboardingReasonUniqueIdentifierSet = true
+	return builder
+}
+
+// 发起人雇佣ID（代发起），可通过[搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取。
+//
+// 示例值：7249355547343013420
+func (builder *SubmitSeverancePayPathReqBodyBuilder) InitiatorId(initiatorId string) *SubmitSeverancePayPathReqBodyBuilder {
+	builder.initiatorId = initiatorId
+	builder.initiatorIdSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *SubmitSeverancePayPathReqBodyBuilder) SeverancePayInfo(severancePayInfo *SeverancePayInfo) *SubmitSeverancePayPathReqBodyBuilder {
+	builder.severancePayInfo = severancePayInfo
+	builder.severancePayInfoSet = true
+	return builder
+}
+
+// 自定义字段。不同元数据类型按对应的数据结构传入，最多 1000 个
+//
+// 示例值：
+func (builder *SubmitSeverancePayPathReqBodyBuilder) CustomFields(customFields []*ObjectFieldData) *SubmitSeverancePayPathReqBodyBuilder {
+	builder.customFields = customFields
+	builder.customFieldsSet = true
+	return builder
+}
+
+func (builder *SubmitSeverancePayPathReqBodyBuilder) Build() (*SubmitSeverancePayReqBody, error) {
+	req := &SubmitSeverancePayReqBody{}
+	if builder.employmentIdSet {
+		req.EmploymentId = &builder.employmentId
+	}
+	if builder.offboardingDateSet {
+		req.OffboardingDate = &builder.offboardingDate
+	}
+	if builder.offboardingReasonUniqueIdentifierSet {
+		req.OffboardingReasonUniqueIdentifier = &builder.offboardingReasonUniqueIdentifier
+	}
+	if builder.initiatorIdSet {
+		req.InitiatorId = &builder.initiatorId
+	}
+	if builder.severancePayInfoSet {
+		req.SeverancePayInfo = builder.severancePayInfo
+	}
+	if builder.customFieldsSet {
+		req.CustomFields = builder.customFields
+	}
+	return req, nil
+}
+
+type SubmitSeverancePayReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *SubmitSeverancePayReqBody
+}
+
+func NewSubmitSeverancePayReqBuilder() *SubmitSeverancePayReqBuilder {
+	builder := &SubmitSeverancePayReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 用户ID的类型
+//
+// 示例值：open_id
+func (builder *SubmitSeverancePayReqBuilder) UserIdType(userIdType string) *SubmitSeverancePayReqBuilder {
+	builder.apiReq.QueryParams.Set("user_id_type", fmt.Sprint(userIdType))
+	return builder
+}
+
+// 部门 ID 类型
+//
+// 示例值：people_corehr_department_id
+func (builder *SubmitSeverancePayReqBuilder) DepartmentIdType(departmentIdType string) *SubmitSeverancePayReqBuilder {
+	builder.apiReq.QueryParams.Set("department_id_type", fmt.Sprint(departmentIdType))
+	return builder
+}
+
+// 该接口用于为指定员工发起被动解除补偿金流程，并返回补偿金记录 ID、流程实例 ID 和当前状态。
+func (builder *SubmitSeverancePayReqBuilder) Body(body *SubmitSeverancePayReqBody) *SubmitSeverancePayReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *SubmitSeverancePayReqBuilder) Build() *SubmitSeverancePayReq {
+	req := &SubmitSeverancePayReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type SubmitSeverancePayReqBody struct {
+	EmploymentId *string `json:"employment_id,omitempty"` // 被解除员工雇佣ID，可通过[搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取。
+
+	OffboardingDate *string `json:"offboarding_date,omitempty"` // 离职日期，格式 YYYY-MM-DD；未传时保持未填写
+
+	OffboardingReasonUniqueIdentifier *string `json:"offboarding_reason_unique_identifier,omitempty"` // 离职原因唯一标识（被动解除原因），可通过[查询员工离职原因列表;](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/offboarding/query)接口获取
+
+	InitiatorId *string `json:"initiator_id,omitempty"` // 发起人雇佣ID（代发起），可通过[搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取。
+
+	SeverancePayInfo *SeverancePayInfo `json:"severance_pay_info,omitempty"` //
+
+	CustomFields []*ObjectFieldData `json:"custom_fields,omitempty"` // 自定义字段。不同元数据类型按对应的数据结构传入，最多 1000 个
+}
+
+type SubmitSeverancePayReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *SubmitSeverancePayReqBody `body:""`
+}
+
+type SubmitSeverancePayRespData struct {
+	SeverancePayId *string `json:"severance_pay_id,omitempty"` // 补偿金/被动解除业务单 ID
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 员工雇佣ID
+
+	Status *Enum `json:"status,omitempty"` // 补偿金状态（枚举）：;- approving：审批中;;- approved：审批通过;;- rejected：已拒绝;;- withdrawn：已撤销
+
+	ProcessId *string `json:"process_id,omitempty"` // BPM 流程 ID
+
+	CreatedTime *string `json:"created_time,omitempty"` // 创建时间，Unix 秒级时间戳
+}
+
+type SubmitSeverancePayResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *SubmitSeverancePayRespData `json:"data"` // 业务数据
+}
+
+func (resp *SubmitSeverancePayResp) Success() bool {
+	return resp.Code == 0
+}
+
 type DownloadSignatureFileReqBuilder struct {
 	apiReq *larkcore.ApiReq
 }
@@ -97158,6 +110227,14 @@ func (builder *ListSignatureFileReqBuilder) SelectSignUrl(selectSignUrl bool) *L
 	return builder
 }
 
+// 是否返回文件使用的字段信息
+//
+// 示例值：
+func (builder *ListSignatureFileReqBuilder) SelectUsingFields(selectUsingFields bool) *ListSignatureFileReqBuilder {
+	builder.apiReq.QueryParams.Set("select_using_fields", fmt.Sprint(selectUsingFields))
+	return builder
+}
+
 func (builder *ListSignatureFileReqBuilder) Build() *ListSignatureFileReq {
 	req := &ListSignatureFileReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -97232,6 +110309,14 @@ func (builder *ListByBizIdSignatureFileReqBuilder) UserIdType(userIdType string)
 // 示例值：
 func (builder *ListByBizIdSignatureFileReqBuilder) SelectSignUrl(selectSignUrl bool) *ListByBizIdSignatureFileReqBuilder {
 	builder.apiReq.QueryParams.Set("select_sign_url", fmt.Sprint(selectSignUrl))
+	return builder
+}
+
+// 是否返回文件使用的字段信息
+//
+// 示例值：
+func (builder *ListByBizIdSignatureFileReqBuilder) SelectUsingFields(selectUsingFields bool) *ListByBizIdSignatureFileReqBuilder {
+	builder.apiReq.QueryParams.Set("select_using_fields", fmt.Sprint(selectUsingFields))
 	return builder
 }
 
@@ -97419,6 +110504,14 @@ func (builder *QuerySignatureFileReqBuilder) UserIdType(userIdType string) *Quer
 // 示例值：
 func (builder *QuerySignatureFileReqBuilder) SelectSignUrl(selectSignUrl bool) *QuerySignatureFileReqBuilder {
 	builder.apiReq.QueryParams.Set("select_sign_url", fmt.Sprint(selectSignUrl))
+	return builder
+}
+
+// 是否返回文件使用的字段信息
+//
+// 示例值：
+func (builder *QuerySignatureFileReqBuilder) SelectUsingFields(selectUsingFields bool) *QuerySignatureFileReqBuilder {
+	builder.apiReq.QueryParams.Set("select_using_fields", fmt.Sprint(selectUsingFields))
 	return builder
 }
 
@@ -99467,6 +112560,22 @@ func (m *P2PreHireOnboardingTaskChangedV2) RawReq(req *larkevent.EventReq) {
 	m.EventReq = req
 }
 
+type P2PreHireUpdatedV2Data struct {
+	PrehireId *string `json:"prehire_id,omitempty"` // 待入职 ID，可通过[【搜索待入职人员】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/pre_hire/search)获取更详细信息
+
+	FieldChanges []string `json:"field_changes,omitempty"` // 变更的字段，可通过[【搜索待入职人员】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/pre_hire/search)获取更详细信息
+}
+
+type P2PreHireUpdatedV2 struct {
+	*larkevent.EventV2Base                         // 事件基础数据
+	*larkevent.EventReq                            // 请求原生数据
+	Event                  *P2PreHireUpdatedV2Data `json:"event"` // 事件内容
+}
+
+func (m *P2PreHireUpdatedV2) RawReq(req *larkevent.EventReq) {
+	m.EventReq = req
+}
+
 type P2ProbationUpdatedV2Data struct {
 	EmploymentId *string `json:"employment_id,omitempty"` // 雇佣 ID，可通过[【搜索员工信息】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)接口获取
 
@@ -99620,6 +112729,54 @@ type P2ProcessCommentInfoUpdatedV2 struct {
 }
 
 func (m *P2ProcessCommentInfoUpdatedV2) RawReq(req *larkevent.EventReq) {
+	m.EventReq = req
+}
+
+type P2SeverancePayCalculateStatusUpdateV2Data struct {
+	TenantId *string `json:"tenant_id,omitempty"` // 租户id
+
+	SeverancePayId *string `json:"severance_pay_id,omitempty"` // 补偿金业务单id
+
+	ProcessId *string `json:"process_id,omitempty"` // 流程id
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 员工id
+
+	TargetUserId *string `json:"target_user_id,omitempty"` // 飞书用户id
+
+	CalculateStatus *int `json:"calculate_status,omitempty"` // 变更后的测算状态（枚举）;- 1：未开始;- 2：测算中;- 3：测算完;- 4：测算失效
+}
+
+type P2SeverancePayCalculateStatusUpdateV2 struct {
+	*larkevent.EventV2Base                                            // 事件基础数据
+	*larkevent.EventReq                                               // 请求原生数据
+	Event                  *P2SeverancePayCalculateStatusUpdateV2Data `json:"event"` // 事件内容
+}
+
+func (m *P2SeverancePayCalculateStatusUpdateV2) RawReq(req *larkevent.EventReq) {
+	m.EventReq = req
+}
+
+type P2SeverancePayStatusUpdateV2Data struct {
+	TenantId *string `json:"tenant_id,omitempty"` // 租户id
+
+	SeverancePayId *string `json:"severance_pay_id,omitempty"` // 补偿金业务单id
+
+	ProcessId *string `json:"process_id,omitempty"` // 流程id
+
+	EmploymentId *string `json:"employment_id,omitempty"` // 员工id
+
+	TargetUserId *string `json:"target_user_id,omitempty"` // 飞书用户id
+
+	Status *int `json:"status,omitempty"` // 变更后的补偿金状态（枚举）;- 1：审批中;- 2：审批通过;- 3：已拒绝;- 4：已撤销
+}
+
+type P2SeverancePayStatusUpdateV2 struct {
+	*larkevent.EventV2Base                                   // 事件基础数据
+	*larkevent.EventReq                                      // 请求原生数据
+	Event                  *P2SeverancePayStatusUpdateV2Data `json:"event"` // 事件内容
+}
+
+func (m *P2SeverancePayStatusUpdateV2) RawReq(req *larkevent.EventReq) {
 	m.EventReq = req
 }
 
@@ -100774,6 +113931,60 @@ func (iterator *ListProcessIterator) Next() (bool, string, error) {
 }
 
 func (iterator *ListProcessIterator) NextPageToken() *string {
+	return iterator.nextPageToken
+}
+
+type QuerySeverancePayIterator struct {
+	nextPageToken *string
+	items         []*SeverancePay
+	index         int
+	limit         int
+	ctx           context.Context
+	req           *QuerySeverancePayReq
+	listFunc      func(ctx context.Context, req *QuerySeverancePayReq, options ...larkcore.RequestOptionFunc) (*QuerySeverancePayResp, error)
+	options       []larkcore.RequestOptionFunc
+	curlNum       int
+}
+
+func (iterator *QuerySeverancePayIterator) Next() (bool, *SeverancePay, error) {
+	// 达到最大量，则返回
+	if iterator.limit > 0 && iterator.curlNum >= iterator.limit {
+		return false, nil, nil
+	}
+
+	// 为0则拉取数据
+	if iterator.index == 0 || iterator.index >= len(iterator.items) {
+		if iterator.index != 0 && iterator.nextPageToken == nil {
+			return false, nil, nil
+		}
+		if iterator.nextPageToken != nil {
+			iterator.req.apiReq.QueryParams.Set("page_token", *iterator.nextPageToken)
+		}
+		resp, err := iterator.listFunc(iterator.ctx, iterator.req, iterator.options...)
+		if err != nil {
+			return false, nil, err
+		}
+
+		if resp.Code != 0 {
+			return false, nil, errors.New(fmt.Sprintf("Code:%d,Msg:%s", resp.Code, resp.Msg))
+		}
+
+		if len(resp.Data.Items) == 0 {
+			return false, nil, nil
+		}
+
+		iterator.nextPageToken = resp.Data.PageToken
+		iterator.items = resp.Data.Items
+		iterator.index = 0
+	}
+
+	block := iterator.items[iterator.index]
+	iterator.index++
+	iterator.curlNum++
+	return true, block, nil
+}
+
+func (iterator *QuerySeverancePayIterator) NextPageToken() *string {
 	return iterator.nextPageToken
 }
 

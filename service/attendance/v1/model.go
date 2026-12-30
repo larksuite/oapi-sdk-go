@@ -6576,6 +6576,8 @@ type OpenApiTimeRecordPeriodInfo struct {
 	ProcessStartTime *string `json:"process_start_time,omitempty"` // 流程发起时间 YYYY-MM-DD HH:mm，不传时默认用写入时间
 
 	ProcessPassTime *string `json:"process_pass_time,omitempty"` // 流程通过时间 YYYY-MM-DD HH:mm，不传时默认用写入时间
+
+	TimeZone *string `json:"time_zone,omitempty"` // 时区，如 Asia/Shanghai，未填写时，系统将默认按工作地时区记录；填写后，系统将按所填写的时区记录
 }
 
 type OpenApiTimeRecordPeriodInfoBuilder struct {
@@ -6602,6 +6604,9 @@ type OpenApiTimeRecordPeriodInfoBuilder struct {
 
 	processPassTime    string // 流程通过时间 YYYY-MM-DD HH:mm，不传时默认用写入时间
 	processPassTimeSet bool
+
+	timeZone    string // 时区，如 Asia/Shanghai，未填写时，系统将默认按工作地时区记录；填写后，系统将按所填写的时区记录
+	timeZoneSet bool
 }
 
 func NewOpenApiTimeRecordPeriodInfoBuilder() *OpenApiTimeRecordPeriodInfoBuilder {
@@ -6681,6 +6686,15 @@ func (builder *OpenApiTimeRecordPeriodInfoBuilder) ProcessPassTime(processPassTi
 	return builder
 }
 
+// 时区，如 Asia/Shanghai，未填写时，系统将默认按工作地时区记录；填写后，系统将按所填写的时区记录
+//
+// 示例值：Asia/Shanghai
+func (builder *OpenApiTimeRecordPeriodInfoBuilder) TimeZone(timeZone string) *OpenApiTimeRecordPeriodInfoBuilder {
+	builder.timeZone = timeZone
+	builder.timeZoneSet = true
+	return builder
+}
+
 func (builder *OpenApiTimeRecordPeriodInfoBuilder) Build() *OpenApiTimeRecordPeriodInfo {
 	req := &OpenApiTimeRecordPeriodInfo{}
 	if builder.timeCodeIdSet {
@@ -6713,6 +6727,10 @@ func (builder *OpenApiTimeRecordPeriodInfoBuilder) Build() *OpenApiTimeRecordPer
 	}
 	if builder.processPassTimeSet {
 		req.ProcessPassTime = &builder.processPassTime
+
+	}
+	if builder.timeZoneSet {
+		req.TimeZone = &builder.timeZone
 
 	}
 	return req
@@ -9845,21 +9863,21 @@ func (builder *ShiftBuilder) Build() *Shift {
 }
 
 type ShiftAttendanceTimeConfig struct {
-	AttendanceTime *float64 `json:"attendance_time,omitempty"` // 应出勤时长，单位为分钟。
+	AttendanceTime *float64 `json:"attendance_time,omitempty"` // 应出勤时长，单位为天。
 
-	OnAttendanceTime *float64 `json:"on_attendance_time,omitempty"` // 上半天应出勤时长，单位为分钟。
+	OnAttendanceTime *float64 `json:"on_attendance_time,omitempty"` // 上半天应出勤时长，单位为天。
 
-	OffAttendanceTime *float64 `json:"off_attendance_time,omitempty"` // 下半天应出勤时长，单位为分钟。
+	OffAttendanceTime *float64 `json:"off_attendance_time,omitempty"` // 下半天应出勤时长，单位为天。
 }
 
 type ShiftAttendanceTimeConfigBuilder struct {
-	attendanceTime    float64 // 应出勤时长，单位为分钟。
+	attendanceTime    float64 // 应出勤时长，单位为天。
 	attendanceTimeSet bool
 
-	onAttendanceTime    float64 // 上半天应出勤时长，单位为分钟。
+	onAttendanceTime    float64 // 上半天应出勤时长，单位为天。
 	onAttendanceTimeSet bool
 
-	offAttendanceTime    float64 // 下半天应出勤时长，单位为分钟。
+	offAttendanceTime    float64 // 下半天应出勤时长，单位为天。
 	offAttendanceTimeSet bool
 }
 
@@ -9868,7 +9886,7 @@ func NewShiftAttendanceTimeConfigBuilder() *ShiftAttendanceTimeConfigBuilder {
 	return builder
 }
 
-// 应出勤时长，单位为分钟。
+// 应出勤时长，单位为天。
 //
 // 示例值：1
 func (builder *ShiftAttendanceTimeConfigBuilder) AttendanceTime(attendanceTime float64) *ShiftAttendanceTimeConfigBuilder {
@@ -9877,7 +9895,7 @@ func (builder *ShiftAttendanceTimeConfigBuilder) AttendanceTime(attendanceTime f
 	return builder
 }
 
-// 上半天应出勤时长，单位为分钟。
+// 上半天应出勤时长，单位为天。
 //
 // 示例值：1
 func (builder *ShiftAttendanceTimeConfigBuilder) OnAttendanceTime(onAttendanceTime float64) *ShiftAttendanceTimeConfigBuilder {
@@ -9886,7 +9904,7 @@ func (builder *ShiftAttendanceTimeConfigBuilder) OnAttendanceTime(onAttendanceTi
 	return builder
 }
 
-// 下半天应出勤时长，单位为分钟。
+// 下半天应出勤时长，单位为天。
 //
 // 示例值：1
 func (builder *ShiftAttendanceTimeConfigBuilder) OffAttendanceTime(offAttendanceTime float64) *ShiftAttendanceTimeConfigBuilder {
@@ -10677,6 +10695,469 @@ func (builder *TaskResultBuilder) Build() *TaskResult {
 	}
 	if builder.taskShiftTypeSet {
 		req.TaskShiftType = &builder.taskShiftType
+
+	}
+	return req
+}
+
+type TimeBlockBusinessChangeDetail struct {
+	Id *string `json:"id,omitempty"` // TimeBlock wk_id；0 小时虚拟明细允许为空
+
+	EmpId *string `json:"emp_id,omitempty"` // 员工 ID
+
+	TimeType *int `json:"time_type,omitempty"` // 出勤或加班
+
+	InDate *string `json:"in_date,omitempty"` // 开始日期
+
+	OutDate *string `json:"out_date,omitempty"` // 结束日期
+
+	InTime *string `json:"in_time,omitempty"` // 开始时间
+
+	OutTime *string `json:"out_time,omitempty"` // 结束时间
+
+	BelongDate *string `json:"belong_date,omitempty"` // 归属日期
+
+	Duration *string `json:"duration,omitempty"` // 时长
+
+	Unit *int `json:"unit,omitempty"` // 单位
+
+	CalculationTagIds []string `json:"calculation_tag_ids,omitempty"` // 计算标签tag
+
+	TimeCodeId *string `json:"time_code_id,omitempty"` // 工时类型 ID
+
+	TimePeriodId *string `json:"time_period_id,omitempty"` // 提报时段 ID
+
+	TimePeriodStatus *int `json:"time_period_status,omitempty"` // TimeBlock 对应 SubPeriod 的 status
+
+	ProcessStartTime *string `json:"process_start_time,omitempty"` // 审批流程发起时间
+
+	ProcessPassTime *string `json:"process_pass_time,omitempty"` // 当前流程对应审批单的通过时间
+
+	Status *int `json:"status,omitempty"` // TimeBlock 状态
+
+	CreateTime *string `json:"create_time,omitempty"` // 创建时间
+
+	UpdateTime *string `json:"update_time,omitempty"` // 更新时间
+
+	TimeCodeGroupId *string `json:"time_code_group_id,omitempty"` // 工时类型组 ID，取 TimeBlock 原始字段
+
+	SourceSystem *int `json:"source_system,omitempty"` // 外部来源系统；仅在请求 with_source_system_and_report_source=true 时返回
+
+	ReportSource *int `json:"report_source,omitempty"` // 提报来源；仅在请求 with_source_system_and_report_source=true 时返回
+
+	DetailId *string `json:"detail_id,omitempty"` // 变更明细逻辑唯一标识；0 小时虚拟明细也使用该字段识别
+
+	ChangeDetailStatus *int `json:"change_detail_status,omitempty"` // 明细状态，与变更明细记录一致；2 审批中，3 已通过，7 已失效
+
+	ChangedDuration *string `json:"changed_duration,omitempty"` // 变更时长，与 unit 使用相同单位，可能为负数
+}
+
+type TimeBlockBusinessChangeDetailBuilder struct {
+	id    string // TimeBlock wk_id；0 小时虚拟明细允许为空
+	idSet bool
+
+	empId    string // 员工 ID
+	empIdSet bool
+
+	timeType    int // 出勤或加班
+	timeTypeSet bool
+
+	inDate    string // 开始日期
+	inDateSet bool
+
+	outDate    string // 结束日期
+	outDateSet bool
+
+	inTime    string // 开始时间
+	inTimeSet bool
+
+	outTime    string // 结束时间
+	outTimeSet bool
+
+	belongDate    string // 归属日期
+	belongDateSet bool
+
+	duration    string // 时长
+	durationSet bool
+
+	unit    int // 单位
+	unitSet bool
+
+	calculationTagIds    []string // 计算标签tag
+	calculationTagIdsSet bool
+
+	timeCodeId    string // 工时类型 ID
+	timeCodeIdSet bool
+
+	timePeriodId    string // 提报时段 ID
+	timePeriodIdSet bool
+
+	timePeriodStatus    int // TimeBlock 对应 SubPeriod 的 status
+	timePeriodStatusSet bool
+
+	processStartTime    string // 审批流程发起时间
+	processStartTimeSet bool
+
+	processPassTime    string // 当前流程对应审批单的通过时间
+	processPassTimeSet bool
+
+	status    int // TimeBlock 状态
+	statusSet bool
+
+	createTime    string // 创建时间
+	createTimeSet bool
+
+	updateTime    string // 更新时间
+	updateTimeSet bool
+
+	timeCodeGroupId    string // 工时类型组 ID，取 TimeBlock 原始字段
+	timeCodeGroupIdSet bool
+
+	sourceSystem    int // 外部来源系统；仅在请求 with_source_system_and_report_source=true 时返回
+	sourceSystemSet bool
+
+	reportSource    int // 提报来源；仅在请求 with_source_system_and_report_source=true 时返回
+	reportSourceSet bool
+
+	detailId    string // 变更明细逻辑唯一标识；0 小时虚拟明细也使用该字段识别
+	detailIdSet bool
+
+	changeDetailStatus    int // 明细状态，与变更明细记录一致；2 审批中，3 已通过，7 已失效
+	changeDetailStatusSet bool
+
+	changedDuration    string // 变更时长，与 unit 使用相同单位，可能为负数
+	changedDurationSet bool
+}
+
+func NewTimeBlockBusinessChangeDetailBuilder() *TimeBlockBusinessChangeDetailBuilder {
+	builder := &TimeBlockBusinessChangeDetailBuilder{}
+	return builder
+}
+
+// TimeBlock wk_id；0 小时虚拟明细允许为空
+//
+// 示例值：123
+func (builder *TimeBlockBusinessChangeDetailBuilder) Id(id string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 员工 ID
+//
+// 示例值：7566473790837016108
+func (builder *TimeBlockBusinessChangeDetailBuilder) EmpId(empId string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.empId = empId
+	builder.empIdSet = true
+	return builder
+}
+
+// 出勤或加班
+//
+// 示例值：
+func (builder *TimeBlockBusinessChangeDetailBuilder) TimeType(timeType int) *TimeBlockBusinessChangeDetailBuilder {
+	builder.timeType = timeType
+	builder.timeTypeSet = true
+	return builder
+}
+
+// 开始日期
+//
+// 示例值：2026-01-01
+func (builder *TimeBlockBusinessChangeDetailBuilder) InDate(inDate string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.inDate = inDate
+	builder.inDateSet = true
+	return builder
+}
+
+// 结束日期
+//
+// 示例值：2026-01-03
+func (builder *TimeBlockBusinessChangeDetailBuilder) OutDate(outDate string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.outDate = outDate
+	builder.outDateSet = true
+	return builder
+}
+
+// 开始时间
+//
+// 示例值：2026-01-01 00:00:01
+func (builder *TimeBlockBusinessChangeDetailBuilder) InTime(inTime string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.inTime = inTime
+	builder.inTimeSet = true
+	return builder
+}
+
+// 结束时间
+//
+// 示例值：2026-01-01 01:00:01
+func (builder *TimeBlockBusinessChangeDetailBuilder) OutTime(outTime string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.outTime = outTime
+	builder.outTimeSet = true
+	return builder
+}
+
+// 归属日期
+//
+// 示例值：2026-01-01
+func (builder *TimeBlockBusinessChangeDetailBuilder) BelongDate(belongDate string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.belongDate = belongDate
+	builder.belongDateSet = true
+	return builder
+}
+
+// 时长
+//
+// 示例值：1
+func (builder *TimeBlockBusinessChangeDetailBuilder) Duration(duration string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.duration = duration
+	builder.durationSet = true
+	return builder
+}
+
+// 单位
+//
+// 示例值：
+func (builder *TimeBlockBusinessChangeDetailBuilder) Unit(unit int) *TimeBlockBusinessChangeDetailBuilder {
+	builder.unit = unit
+	builder.unitSet = true
+	return builder
+}
+
+// 计算标签tag
+//
+// 示例值：
+func (builder *TimeBlockBusinessChangeDetailBuilder) CalculationTagIds(calculationTagIds []string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.calculationTagIds = calculationTagIds
+	builder.calculationTagIdsSet = true
+	return builder
+}
+
+// 工时类型 ID
+//
+// 示例值：7667831548185101868
+func (builder *TimeBlockBusinessChangeDetailBuilder) TimeCodeId(timeCodeId string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.timeCodeId = timeCodeId
+	builder.timeCodeIdSet = true
+	return builder
+}
+
+// 提报时段 ID
+//
+// 示例值：7667831548185101868
+func (builder *TimeBlockBusinessChangeDetailBuilder) TimePeriodId(timePeriodId string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.timePeriodId = timePeriodId
+	builder.timePeriodIdSet = true
+	return builder
+}
+
+// TimeBlock 对应 SubPeriod 的 status
+//
+// 示例值：
+func (builder *TimeBlockBusinessChangeDetailBuilder) TimePeriodStatus(timePeriodStatus int) *TimeBlockBusinessChangeDetailBuilder {
+	builder.timePeriodStatus = timePeriodStatus
+	builder.timePeriodStatusSet = true
+	return builder
+}
+
+// 审批流程发起时间
+//
+// 示例值：2026-01-01 00:00:01
+func (builder *TimeBlockBusinessChangeDetailBuilder) ProcessStartTime(processStartTime string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.processStartTime = processStartTime
+	builder.processStartTimeSet = true
+	return builder
+}
+
+// 当前流程对应审批单的通过时间
+//
+// 示例值：2026-01-01 03:00:01
+func (builder *TimeBlockBusinessChangeDetailBuilder) ProcessPassTime(processPassTime string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.processPassTime = processPassTime
+	builder.processPassTimeSet = true
+	return builder
+}
+
+// TimeBlock 状态
+//
+// 示例值：
+func (builder *TimeBlockBusinessChangeDetailBuilder) Status(status int) *TimeBlockBusinessChangeDetailBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 创建时间
+//
+// 示例值：2026-01-01 00:00:01
+func (builder *TimeBlockBusinessChangeDetailBuilder) CreateTime(createTime string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 更新时间
+//
+// 示例值：2026-01-01 00:00:01
+func (builder *TimeBlockBusinessChangeDetailBuilder) UpdateTime(updateTime string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 工时类型组 ID，取 TimeBlock 原始字段
+//
+// 示例值：7667831498166617644
+func (builder *TimeBlockBusinessChangeDetailBuilder) TimeCodeGroupId(timeCodeGroupId string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.timeCodeGroupId = timeCodeGroupId
+	builder.timeCodeGroupIdSet = true
+	return builder
+}
+
+// 外部来源系统；仅在请求 with_source_system_and_report_source=true 时返回
+//
+// 示例值：1
+func (builder *TimeBlockBusinessChangeDetailBuilder) SourceSystem(sourceSystem int) *TimeBlockBusinessChangeDetailBuilder {
+	builder.sourceSystem = sourceSystem
+	builder.sourceSystemSet = true
+	return builder
+}
+
+// 提报来源；仅在请求 with_source_system_and_report_source=true 时返回
+//
+// 示例值：1
+func (builder *TimeBlockBusinessChangeDetailBuilder) ReportSource(reportSource int) *TimeBlockBusinessChangeDetailBuilder {
+	builder.reportSource = reportSource
+	builder.reportSourceSet = true
+	return builder
+}
+
+// 变更明细逻辑唯一标识；0 小时虚拟明细也使用该字段识别
+//
+// 示例值：detail_123
+func (builder *TimeBlockBusinessChangeDetailBuilder) DetailId(detailId string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.detailId = detailId
+	builder.detailIdSet = true
+	return builder
+}
+
+// 明细状态，与变更明细记录一致；2 审批中，3 已通过，7 已失效
+//
+// 示例值：
+func (builder *TimeBlockBusinessChangeDetailBuilder) ChangeDetailStatus(changeDetailStatus int) *TimeBlockBusinessChangeDetailBuilder {
+	builder.changeDetailStatus = changeDetailStatus
+	builder.changeDetailStatusSet = true
+	return builder
+}
+
+// 变更时长，与 unit 使用相同单位，可能为负数
+//
+// 示例值：-1
+func (builder *TimeBlockBusinessChangeDetailBuilder) ChangedDuration(changedDuration string) *TimeBlockBusinessChangeDetailBuilder {
+	builder.changedDuration = changedDuration
+	builder.changedDurationSet = true
+	return builder
+}
+
+func (builder *TimeBlockBusinessChangeDetailBuilder) Build() *TimeBlockBusinessChangeDetail {
+	req := &TimeBlockBusinessChangeDetail{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.empIdSet {
+		req.EmpId = &builder.empId
+
+	}
+	if builder.timeTypeSet {
+		req.TimeType = &builder.timeType
+
+	}
+	if builder.inDateSet {
+		req.InDate = &builder.inDate
+
+	}
+	if builder.outDateSet {
+		req.OutDate = &builder.outDate
+
+	}
+	if builder.inTimeSet {
+		req.InTime = &builder.inTime
+
+	}
+	if builder.outTimeSet {
+		req.OutTime = &builder.outTime
+
+	}
+	if builder.belongDateSet {
+		req.BelongDate = &builder.belongDate
+
+	}
+	if builder.durationSet {
+		req.Duration = &builder.duration
+
+	}
+	if builder.unitSet {
+		req.Unit = &builder.unit
+
+	}
+	if builder.calculationTagIdsSet {
+		req.CalculationTagIds = builder.calculationTagIds
+	}
+	if builder.timeCodeIdSet {
+		req.TimeCodeId = &builder.timeCodeId
+
+	}
+	if builder.timePeriodIdSet {
+		req.TimePeriodId = &builder.timePeriodId
+
+	}
+	if builder.timePeriodStatusSet {
+		req.TimePeriodStatus = &builder.timePeriodStatus
+
+	}
+	if builder.processStartTimeSet {
+		req.ProcessStartTime = &builder.processStartTime
+
+	}
+	if builder.processPassTimeSet {
+		req.ProcessPassTime = &builder.processPassTime
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.timeCodeGroupIdSet {
+		req.TimeCodeGroupId = &builder.timeCodeGroupId
+
+	}
+	if builder.sourceSystemSet {
+		req.SourceSystem = &builder.sourceSystem
+
+	}
+	if builder.reportSourceSet {
+		req.ReportSource = &builder.reportSource
+
+	}
+	if builder.detailIdSet {
+		req.DetailId = &builder.detailId
+
+	}
+	if builder.changeDetailStatusSet {
+		req.ChangeDetailStatus = &builder.changeDetailStatus
+
+	}
+	if builder.changedDurationSet {
+		req.ChangedDuration = &builder.changedDuration
 
 	}
 	return req
@@ -11549,6 +12030,146 @@ func (builder *UserDailyShiftBuilder) Build() *UserDailyShift {
 	}
 	if builder.isClearScheduleSet {
 		req.IsClearSchedule = &builder.isClearSchedule
+
+	}
+	return req
+}
+
+type UserDailyShiftChange struct {
+	GroupId *string `json:"group_id,omitempty"` // 考勤组 ID
+
+	ShiftId *string `json:"shift_id,omitempty"` // 班次 ID；0 表示休息日，-1 表示清空排班
+
+	Month *int `json:"month,omitempty"` // 月份，格式yyyyMM
+
+	UserId *string `json:"user_id,omitempty"` // 员工 ID 或工号，由 employee_type 决定
+
+	DayNo *int `json:"day_no,omitempty"` // 日期，格式dd
+
+	Deleted *bool `json:"deleted,omitempty"` // 为 true 时调用方应删除本地排班关系
+
+	UpdateTime *int64 `json:"update_time,omitempty"` // 最后更新时间，Unix 秒
+}
+
+type UserDailyShiftChangeBuilder struct {
+	groupId    string // 考勤组 ID
+	groupIdSet bool
+
+	shiftId    string // 班次 ID；0 表示休息日，-1 表示清空排班
+	shiftIdSet bool
+
+	month    int // 月份，格式yyyyMM
+	monthSet bool
+
+	userId    string // 员工 ID 或工号，由 employee_type 决定
+	userIdSet bool
+
+	dayNo    int // 日期，格式dd
+	dayNoSet bool
+
+	deleted    bool // 为 true 时调用方应删除本地排班关系
+	deletedSet bool
+
+	updateTime    int64 // 最后更新时间，Unix 秒
+	updateTimeSet bool
+}
+
+func NewUserDailyShiftChangeBuilder() *UserDailyShiftChangeBuilder {
+	builder := &UserDailyShiftChangeBuilder{}
+	return builder
+}
+
+// 考勤组 ID
+//
+// 示例值：6753520403404030215
+func (builder *UserDailyShiftChangeBuilder) GroupId(groupId string) *UserDailyShiftChangeBuilder {
+	builder.groupId = groupId
+	builder.groupIdSet = true
+	return builder
+}
+
+// 班次 ID；0 表示休息日，-1 表示清空排班
+//
+// 示例值：6753520403404030216
+func (builder *UserDailyShiftChangeBuilder) ShiftId(shiftId string) *UserDailyShiftChangeBuilder {
+	builder.shiftId = shiftId
+	builder.shiftIdSet = true
+	return builder
+}
+
+// 月份，格式yyyyMM
+//
+// 示例值：202610
+func (builder *UserDailyShiftChangeBuilder) Month(month int) *UserDailyShiftChangeBuilder {
+	builder.month = month
+	builder.monthSet = true
+	return builder
+}
+
+// 员工 ID 或工号，由 employee_type 决定
+//
+// 示例值：abd754f7
+func (builder *UserDailyShiftChangeBuilder) UserId(userId string) *UserDailyShiftChangeBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 日期，格式dd
+//
+// 示例值：22
+func (builder *UserDailyShiftChangeBuilder) DayNo(dayNo int) *UserDailyShiftChangeBuilder {
+	builder.dayNo = dayNo
+	builder.dayNoSet = true
+	return builder
+}
+
+// 为 true 时调用方应删除本地排班关系
+//
+// 示例值：false
+func (builder *UserDailyShiftChangeBuilder) Deleted(deleted bool) *UserDailyShiftChangeBuilder {
+	builder.deleted = deleted
+	builder.deletedSet = true
+	return builder
+}
+
+// 最后更新时间，Unix 秒
+//
+// 示例值：1792512000
+func (builder *UserDailyShiftChangeBuilder) UpdateTime(updateTime int64) *UserDailyShiftChangeBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+func (builder *UserDailyShiftChangeBuilder) Build() *UserDailyShiftChange {
+	req := &UserDailyShiftChange{}
+	if builder.groupIdSet {
+		req.GroupId = &builder.groupId
+
+	}
+	if builder.shiftIdSet {
+		req.ShiftId = &builder.shiftId
+
+	}
+	if builder.monthSet {
+		req.Month = &builder.month
+
+	}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.dayNoSet {
+		req.DayNo = &builder.dayNo
+
+	}
+	if builder.deletedSet {
+		req.Deleted = &builder.deleted
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
 
 	}
 	return req

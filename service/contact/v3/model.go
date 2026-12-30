@@ -4511,6 +4511,8 @@ type User struct {
 	DepartmentPath []*DepartmentDetail `json:"department_path,omitempty"` // 部门路径。
 
 	DottedLineLeaderUserIds []string `json:"dotted_line_leader_user_ids,omitempty"` // 虚线上级ID
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 是否智能体员工
 }
 
 type UserBuilder struct {
@@ -4633,6 +4635,9 @@ type UserBuilder struct {
 
 	dottedLineLeaderUserIds    []string // 虚线上级ID
 	dottedLineLeaderUserIdsSet bool
+
+	isAgent    bool // 是否智能体员工
+	isAgentSet bool
 }
 
 func NewUserBuilder() *UserBuilder {
@@ -4998,6 +5003,15 @@ func (builder *UserBuilder) DottedLineLeaderUserIds(dottedLineLeaderUserIds []st
 	return builder
 }
 
+// 是否智能体员工
+//
+// 示例值：false
+func (builder *UserBuilder) IsAgent(isAgent bool) *UserBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
 func (builder *UserBuilder) Build() *User {
 	req := &User{}
 	if builder.unionIdSet {
@@ -5148,6 +5162,10 @@ func (builder *UserBuilder) Build() *User {
 	}
 	if builder.dottedLineLeaderUserIdsSet {
 		req.DottedLineLeaderUserIds = builder.dottedLineLeaderUserIds
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
+
 	}
 	return req
 }
@@ -6649,6 +6667,10 @@ type UserSearchFilter struct {
 	HasEnterpriseEmail *bool `json:"has_enterprise_email,omitempty"` // 是否存在企业邮箱
 
 	UserIds []string `json:"user_ids,omitempty"` // 指定用户ID列表
+
+	IsNeedAgent *bool `json:"is_need_agent,omitempty"` // 是否包含Agent Employee员工（默认只搜真人，设置为true时同时搜真人和Agent Employee）
+
+	OnlyAgent *bool `json:"only_agent,omitempty"` // 是否仅搜索Agent Employee员工，设置为true时只搜Agent Employee员工
 }
 
 type UserSearchFilterBuilder struct {
@@ -6666,6 +6688,12 @@ type UserSearchFilterBuilder struct {
 
 	userIds    []string // 指定用户ID列表
 	userIdsSet bool
+
+	isNeedAgent    bool // 是否包含Agent Employee员工（默认只搜真人，设置为true时同时搜真人和Agent Employee）
+	isNeedAgentSet bool
+
+	onlyAgent    bool // 是否仅搜索Agent Employee员工，设置为true时只搜Agent Employee员工
+	onlyAgentSet bool
 }
 
 func NewUserSearchFilterBuilder() *UserSearchFilterBuilder {
@@ -6718,6 +6746,24 @@ func (builder *UserSearchFilterBuilder) UserIds(userIds []string) *UserSearchFil
 	return builder
 }
 
+// 是否包含Agent Employee员工（默认只搜真人，设置为true时同时搜真人和Agent Employee）
+//
+// 示例值：
+func (builder *UserSearchFilterBuilder) IsNeedAgent(isNeedAgent bool) *UserSearchFilterBuilder {
+	builder.isNeedAgent = isNeedAgent
+	builder.isNeedAgentSet = true
+	return builder
+}
+
+// 是否仅搜索Agent Employee员工，设置为true时只搜Agent Employee员工
+//
+// 示例值：
+func (builder *UserSearchFilterBuilder) OnlyAgent(onlyAgent bool) *UserSearchFilterBuilder {
+	builder.onlyAgent = onlyAgent
+	builder.onlyAgentSet = true
+	return builder
+}
+
 func (builder *UserSearchFilterBuilder) Build() *UserSearchFilter {
 	req := &UserSearchFilter{}
 	if builder.isResignedSet {
@@ -6738,6 +6784,14 @@ func (builder *UserSearchFilterBuilder) Build() *UserSearchFilter {
 	}
 	if builder.userIdsSet {
 		req.UserIds = builder.userIds
+	}
+	if builder.isNeedAgentSet {
+		req.IsNeedAgent = &builder.isNeedAgent
+
+	}
+	if builder.onlyAgentSet {
+		req.OnlyAgent = &builder.onlyAgent
+
 	}
 	return req
 }
@@ -7336,6 +7390,14 @@ func (builder *ChildrenDepartmentReqBuilder) DepartmentIdType(departmentIdType s
 // 示例值：false
 func (builder *ChildrenDepartmentReqBuilder) FetchChild(fetchChild bool) *ChildrenDepartmentReqBuilder {
 	builder.apiReq.QueryParams.Set("fetch_child", fmt.Sprint(fetchChild))
+	return builder
+}
+
+// 查询结果是否包含智能体员工部门
+//
+// 示例值：
+func (builder *ChildrenDepartmentReqBuilder) WithAgentDepartment(withAgentDepartment bool) *ChildrenDepartmentReqBuilder {
+	builder.apiReq.QueryParams.Set("with_agent_department", fmt.Sprint(withAgentDepartment))
 	return builder
 }
 
@@ -12337,6 +12399,9 @@ type DeleteUserReqBodyBuilder struct {
 
 	anycrossAcceptorUserId    string // 用户集成平台资源的接收者的用户 ID。;;**注意：**;;- ID 类型需要与查询参数中的 user_id_type 类型保持一致。用户 ID 获取方式可参见[如何获取不同的用户 ID](https://open.feishu.cn/document/home/user-identity-introduction/open-id)。;- 不指定接收者则默认转让给被删除用户的直属上级。如果被删除用户无直属上级，则保留应用在该用户名下，但该用户无法登录飞书集成平台。企业管理员可以在管理后台手动转移应用给其他人。
 	anycrossAcceptorUserIdSet bool
+
+	agentEmployeeAcceptorUserId    string // 智能体资源接收者
+	agentEmployeeAcceptorUserIdSet bool
 }
 
 func NewDeleteUserReqBodyBuilder() *DeleteUserReqBodyBuilder {
@@ -12425,6 +12490,15 @@ func (builder *DeleteUserReqBodyBuilder) AnycrossAcceptorUserId(anycrossAcceptor
 	return builder
 }
 
+// 智能体资源接收者
+//
+// 示例值：
+func (builder *DeleteUserReqBodyBuilder) AgentEmployeeAcceptorUserId(agentEmployeeAcceptorUserId string) *DeleteUserReqBodyBuilder {
+	builder.agentEmployeeAcceptorUserId = agentEmployeeAcceptorUserId
+	builder.agentEmployeeAcceptorUserIdSet = true
+	return builder
+}
+
 func (builder *DeleteUserReqBodyBuilder) Build() *DeleteUserReqBody {
 	req := &DeleteUserReqBody{}
 	if builder.departmentChatAcceptorUserIdSet {
@@ -12454,6 +12528,9 @@ func (builder *DeleteUserReqBodyBuilder) Build() *DeleteUserReqBody {
 	if builder.anycrossAcceptorUserIdSet {
 		req.AnycrossAcceptorUserId = &builder.anycrossAcceptorUserId
 	}
+	if builder.agentEmployeeAcceptorUserIdSet {
+		req.AgentEmployeeAcceptorUserId = &builder.agentEmployeeAcceptorUserId
+	}
 	return req
 }
 
@@ -12476,6 +12553,8 @@ type DeleteUserPathReqBodyBuilder struct {
 	emailAcceptorSet                bool
 	anycrossAcceptorUserId          string
 	anycrossAcceptorUserIdSet       bool
+	agentEmployeeAcceptorUserId     string
+	agentEmployeeAcceptorUserIdSet  bool
 }
 
 func NewDeleteUserPathReqBodyBuilder() *DeleteUserPathReqBodyBuilder {
@@ -12564,6 +12643,15 @@ func (builder *DeleteUserPathReqBodyBuilder) AnycrossAcceptorUserId(anycrossAcce
 	return builder
 }
 
+// 智能体资源接收者
+//
+// 示例值：
+func (builder *DeleteUserPathReqBodyBuilder) AgentEmployeeAcceptorUserId(agentEmployeeAcceptorUserId string) *DeleteUserPathReqBodyBuilder {
+	builder.agentEmployeeAcceptorUserId = agentEmployeeAcceptorUserId
+	builder.agentEmployeeAcceptorUserIdSet = true
+	return builder
+}
+
 func (builder *DeleteUserPathReqBodyBuilder) Build() (*DeleteUserReqBody, error) {
 	req := &DeleteUserReqBody{}
 	if builder.departmentChatAcceptorUserIdSet {
@@ -12592,6 +12680,9 @@ func (builder *DeleteUserPathReqBodyBuilder) Build() (*DeleteUserReqBody, error)
 	}
 	if builder.anycrossAcceptorUserIdSet {
 		req.AnycrossAcceptorUserId = &builder.anycrossAcceptorUserId
+	}
+	if builder.agentEmployeeAcceptorUserIdSet {
+		req.AgentEmployeeAcceptorUserId = &builder.agentEmployeeAcceptorUserId
 	}
 	return req, nil
 }
@@ -12659,6 +12750,8 @@ type DeleteUserReqBody struct {
 	EmailAcceptor *ResourceAcceptor `json:"email_acceptor,omitempty"` // 用户邮件资源的处理方式。;;该参数为可选参数，如果未传值，则默认将邮件资源转让给被删除用户的直属上级。如果被删除用户无直属上级，则保留邮件资源在该用户名下。
 
 	AnycrossAcceptorUserId *string `json:"anycross_acceptor_user_id,omitempty"` // 用户集成平台资源的接收者的用户 ID。;;**注意：**;;- ID 类型需要与查询参数中的 user_id_type 类型保持一致。用户 ID 获取方式可参见[如何获取不同的用户 ID](https://open.feishu.cn/document/home/user-identity-introduction/open-id)。;- 不指定接收者则默认转让给被删除用户的直属上级。如果被删除用户无直属上级，则保留应用在该用户名下，但该用户无法登录飞书集成平台。企业管理员可以在管理后台手动转移应用给其他人。
+
+	AgentEmployeeAcceptorUserId *string `json:"agent_employee_acceptor_user_id,omitempty"` // 智能体资源接收者
 }
 
 type DeleteUserReq struct {
@@ -12716,6 +12809,14 @@ func (builder *FindByDepartmentUserReqBuilder) DepartmentIdType(departmentIdType
 // 示例值：od-xxxxxxxxxxxxx
 func (builder *FindByDepartmentUserReqBuilder) DepartmentId(departmentId string) *FindByDepartmentUserReqBuilder {
 	builder.apiReq.QueryParams.Set("department_id", fmt.Sprint(departmentId))
+	return builder
+}
+
+// 查询结果是否包含agent员工
+//
+// 示例值：
+func (builder *FindByDepartmentUserReqBuilder) WithAgent(withAgent bool) *FindByDepartmentUserReqBuilder {
+	builder.apiReq.QueryParams.Set("with_agent", fmt.Sprint(withAgent))
 	return builder
 }
 

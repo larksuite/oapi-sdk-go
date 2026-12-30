@@ -1765,6 +1765,110 @@ func (builder *AccountBuilder) Build() *Account {
 	return req
 }
 
+type AccountBinding struct {
+	BindingId *string `json:"binding_id,omitempty"` // Committed binding record ID.
+
+	SourceUserId *string `json:"source_user_id,omitempty"` // Source portal account ID.
+
+	TargetUserId *string `json:"target_user_id,omitempty"` // Existing target portal account ID.
+
+	BoundAt *string `json:"bound_at,omitempty"` // First binding time in Unix seconds, encoded as a decimal string.
+
+	TargetType *string `json:"target_type,omitempty"` // Stored binding type, converted to mobile or email.
+}
+
+type AccountBindingBuilder struct {
+	bindingId    string // Committed binding record ID.
+	bindingIdSet bool
+
+	sourceUserId    string // Source portal account ID.
+	sourceUserIdSet bool
+
+	targetUserId    string // Existing target portal account ID.
+	targetUserIdSet bool
+
+	boundAt    string // First binding time in Unix seconds, encoded as a decimal string.
+	boundAtSet bool
+
+	targetType    string // Stored binding type, converted to mobile or email.
+	targetTypeSet bool
+}
+
+func NewAccountBindingBuilder() *AccountBindingBuilder {
+	builder := &AccountBindingBuilder{}
+	return builder
+}
+
+// Committed binding record ID.
+//
+// 示例值：9001
+func (builder *AccountBindingBuilder) BindingId(bindingId string) *AccountBindingBuilder {
+	builder.bindingId = bindingId
+	builder.bindingIdSet = true
+	return builder
+}
+
+// Source portal account ID.
+//
+// 示例值：1001
+func (builder *AccountBindingBuilder) SourceUserId(sourceUserId string) *AccountBindingBuilder {
+	builder.sourceUserId = sourceUserId
+	builder.sourceUserIdSet = true
+	return builder
+}
+
+// Existing target portal account ID.
+//
+// 示例值：2001
+func (builder *AccountBindingBuilder) TargetUserId(targetUserId string) *AccountBindingBuilder {
+	builder.targetUserId = targetUserId
+	builder.targetUserIdSet = true
+	return builder
+}
+
+// First binding time in Unix seconds, encoded as a decimal string.
+//
+// 示例值：1790000000
+func (builder *AccountBindingBuilder) BoundAt(boundAt string) *AccountBindingBuilder {
+	builder.boundAt = boundAt
+	builder.boundAtSet = true
+	return builder
+}
+
+// Stored binding type, converted to mobile or email.
+//
+// 示例值：email
+func (builder *AccountBindingBuilder) TargetType(targetType string) *AccountBindingBuilder {
+	builder.targetType = targetType
+	builder.targetTypeSet = true
+	return builder
+}
+
+func (builder *AccountBindingBuilder) Build() *AccountBinding {
+	req := &AccountBinding{}
+	if builder.bindingIdSet {
+		req.BindingId = &builder.bindingId
+
+	}
+	if builder.sourceUserIdSet {
+		req.SourceUserId = &builder.sourceUserId
+
+	}
+	if builder.targetUserIdSet {
+		req.TargetUserId = &builder.targetUserId
+
+	}
+	if builder.boundAtSet {
+		req.BoundAt = &builder.boundAt
+
+	}
+	if builder.targetTypeSet {
+		req.TargetType = &builder.targetType
+
+	}
+	return req
+}
+
 type AccountReferrer struct {
 	Id *string `json:"id,omitempty"` // 内推人 ID，与入参`user_id_type`类型一致
 
@@ -2866,6 +2970,12878 @@ func (builder *AgencySupplierTalentProtectTimeBuilder) Build() *AgencySupplierTa
 	}
 	if builder.foreverSet {
 		req.Forever = &builder.forever
+
+	}
+	return req
+}
+
+type AiApplicationRecruitActionFilter struct {
+	StageId *string `json:"stage_id,omitempty"` // 招聘流程阶段 ID。
+
+	States []string `json:"states,omitempty"` // 该动作的状态候选值列表。
+}
+
+type AiApplicationRecruitActionFilterBuilder struct {
+	stageId    string // 招聘流程阶段 ID。
+	stageIdSet bool
+
+	states    []string // 该动作的状态候选值列表。
+	statesSet bool
+}
+
+func NewAiApplicationRecruitActionFilterBuilder() *AiApplicationRecruitActionFilterBuilder {
+	builder := &AiApplicationRecruitActionFilterBuilder{}
+	return builder
+}
+
+// 招聘流程阶段 ID。
+//
+// 示例值：7700000000000000001
+func (builder *AiApplicationRecruitActionFilterBuilder) StageId(stageId string) *AiApplicationRecruitActionFilterBuilder {
+	builder.stageId = stageId
+	builder.stageIdSet = true
+	return builder
+}
+
+// 该动作的状态候选值列表。
+//
+// 示例值：
+func (builder *AiApplicationRecruitActionFilterBuilder) States(states []string) *AiApplicationRecruitActionFilterBuilder {
+	builder.states = states
+	builder.statesSet = true
+	return builder
+}
+
+func (builder *AiApplicationRecruitActionFilterBuilder) Build() *AiApplicationRecruitActionFilter {
+	req := &AiApplicationRecruitActionFilter{}
+	if builder.stageIdSet {
+		req.StageId = &builder.stageId
+
+	}
+	if builder.statesSet {
+		req.States = builder.states
+	}
+	return req
+}
+
+type AiApplicationStageResultFilter struct {
+	StageId *string `json:"stage_id,omitempty"` // 招聘流程阶段 ID。
+
+	Results []int `json:"results,omitempty"` // 该阶段的结论候选值列表。
+}
+
+type AiApplicationStageResultFilterBuilder struct {
+	stageId    string // 招聘流程阶段 ID。
+	stageIdSet bool
+
+	results    []int // 该阶段的结论候选值列表。
+	resultsSet bool
+}
+
+func NewAiApplicationStageResultFilterBuilder() *AiApplicationStageResultFilterBuilder {
+	builder := &AiApplicationStageResultFilterBuilder{}
+	return builder
+}
+
+// 招聘流程阶段 ID。
+//
+// 示例值：7700000000000000001
+func (builder *AiApplicationStageResultFilterBuilder) StageId(stageId string) *AiApplicationStageResultFilterBuilder {
+	builder.stageId = stageId
+	builder.stageIdSet = true
+	return builder
+}
+
+// 该阶段的结论候选值列表。
+//
+// 示例值：
+func (builder *AiApplicationStageResultFilterBuilder) Results(results []int) *AiApplicationStageResultFilterBuilder {
+	builder.results = results
+	builder.resultsSet = true
+	return builder
+}
+
+func (builder *AiApplicationStageResultFilterBuilder) Build() *AiApplicationStageResultFilter {
+	req := &AiApplicationStageResultFilter{}
+	if builder.stageIdSet {
+		req.StageId = &builder.stageId
+
+	}
+	if builder.resultsSet {
+		req.Results = builder.results
+	}
+	return req
+}
+
+type AiApprovalInfo struct {
+	Required *bool `json:"required,omitempty"` // 当前配置是否要求审批。
+
+	Status *string `json:"status,omitempty"` // 审批实例当前状态。
+
+	ApprovalInstanceId *string `json:"approval_instance_id,omitempty"` // 审批实例标识，与审批流程定义、业务对象及草稿标识不同。
+
+	ApprovalUrl *string `json:"approval_url,omitempty"` // 审批访问链接
+
+	StatusName *I18n `json:"status_name,omitempty"` // 当前审批状态的名称。
+
+	CurrentNodes []*AiUatApprovalNode `json:"current_nodes,omitempty"` // 当前用户有权查看的审批节点，按 include_fields 返回。
+}
+
+type AiApprovalInfoBuilder struct {
+	required    bool // 当前配置是否要求审批。
+	requiredSet bool
+
+	status    string // 审批实例当前状态。
+	statusSet bool
+
+	approvalInstanceId    string // 审批实例标识，与审批流程定义、业务对象及草稿标识不同。
+	approvalInstanceIdSet bool
+
+	approvalUrl    string // 审批访问链接
+	approvalUrlSet bool
+
+	statusName    *I18n // 当前审批状态的名称。
+	statusNameSet bool
+
+	currentNodes    []*AiUatApprovalNode // 当前用户有权查看的审批节点，按 include_fields 返回。
+	currentNodesSet bool
+}
+
+func NewAiApprovalInfoBuilder() *AiApprovalInfoBuilder {
+	builder := &AiApprovalInfoBuilder{}
+	return builder
+}
+
+// 当前配置是否要求审批。
+//
+// 示例值：false
+func (builder *AiApprovalInfoBuilder) Required(required bool) *AiApprovalInfoBuilder {
+	builder.required = required
+	builder.requiredSet = true
+	return builder
+}
+
+// 审批实例当前状态。
+//
+// 示例值：not_required
+func (builder *AiApprovalInfoBuilder) Status(status string) *AiApprovalInfoBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 审批实例标识，与审批流程定义、业务对象及草稿标识不同。
+//
+// 示例值：sample_approval_instance_id
+func (builder *AiApprovalInfoBuilder) ApprovalInstanceId(approvalInstanceId string) *AiApprovalInfoBuilder {
+	builder.approvalInstanceId = approvalInstanceId
+	builder.approvalInstanceIdSet = true
+	return builder
+}
+
+// 审批访问链接
+//
+// 示例值：https://example.com/sample
+func (builder *AiApprovalInfoBuilder) ApprovalUrl(approvalUrl string) *AiApprovalInfoBuilder {
+	builder.approvalUrl = approvalUrl
+	builder.approvalUrlSet = true
+	return builder
+}
+
+// 当前审批状态的名称。
+//
+// 示例值：
+func (builder *AiApprovalInfoBuilder) StatusName(statusName *I18n) *AiApprovalInfoBuilder {
+	builder.statusName = statusName
+	builder.statusNameSet = true
+	return builder
+}
+
+// 当前用户有权查看的审批节点，按 include_fields 返回。
+//
+// 示例值：
+func (builder *AiApprovalInfoBuilder) CurrentNodes(currentNodes []*AiUatApprovalNode) *AiApprovalInfoBuilder {
+	builder.currentNodes = currentNodes
+	builder.currentNodesSet = true
+	return builder
+}
+
+func (builder *AiApprovalInfoBuilder) Build() *AiApprovalInfo {
+	req := &AiApprovalInfo{}
+	if builder.requiredSet {
+		req.Required = &builder.required
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.approvalInstanceIdSet {
+		req.ApprovalInstanceId = &builder.approvalInstanceId
+
+	}
+	if builder.approvalUrlSet {
+		req.ApprovalUrl = &builder.approvalUrl
+
+	}
+	if builder.statusNameSet {
+		req.StatusName = builder.statusName
+	}
+	if builder.currentNodesSet {
+		req.CurrentNodes = builder.currentNodes
+	}
+	return req
+}
+
+type AiBatchQueryRecruitmentOptionRequestQueriesItem struct {
+	RequestId *string `json:"request_id,omitempty"` // 调用方提供的查询项关联标识，必填且在同一次请求中唯一。
+
+	OptionCode *string `json:"option_code,omitempty"` // 候选值类别代码（必填）。当前阶段支持 10 个只读搜索字典：common.address（招聘需求办公地址 address_id）、common.location（默认返回地点树 location_code；传 context={resource_type:"job_requirement",scenario:"address"} 返回招聘需求办公地址 address_id）、common.time_zone（IANA 时区）、job.search.tag（职位标签，仅支持 purpose=search）、job.type / job_requirement.job_type（职位类别）、job.employee_type / job_requirement.employee_type（雇佣/人员类型，映射为 employee_type_enum_id）、job.process（招聘流程，可选按 context.process_type=1 社招 / 2 校招过滤）、job.process_type（招聘类型：1 社招、2 校招）。人员与部门 ID 请通过飞书通讯录接口 / lark-cli 查询。
+
+	SchemaId *string `json:"schema_id,omitempty"` // 当前业务表单 ID。
+
+	FieldId *string `json:"field_id,omitempty"` // 表单字段 ID。
+
+	Context *AiFormContext `json:"context,omitempty"` // 业务上下文
+
+	Query *string `json:"query,omitempty"` // 搜索关键词，用于按名称或标识模糊过滤候选值。
+
+	PageSize *int `json:"page_size,omitempty"` // 每页数量，默认 20，范围 1 至 100。
+
+	PageToken *string `json:"page_token,omitempty"` // 分页标记。首次请求不传，后续请求使用上次响应值，并保持查询条件不变。
+
+	Purpose *string `json:"purpose,omitempty"` // 查询方式：search 为搜索选项（默认），resolve 为按 values 列表反查已选项。注意 job.search.tag 仅支持 search。
+
+	Values []string `json:"values,omitempty"` // 已填字段值
+}
+
+type AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder struct {
+	requestId    string // 调用方提供的查询项关联标识，必填且在同一次请求中唯一。
+	requestIdSet bool
+
+	optionCode    string // 候选值类别代码（必填）。当前阶段支持 10 个只读搜索字典：common.address（招聘需求办公地址 address_id）、common.location（默认返回地点树 location_code；传 context={resource_type:"job_requirement",scenario:"address"} 返回招聘需求办公地址 address_id）、common.time_zone（IANA 时区）、job.search.tag（职位标签，仅支持 purpose=search）、job.type / job_requirement.job_type（职位类别）、job.employee_type / job_requirement.employee_type（雇佣/人员类型，映射为 employee_type_enum_id）、job.process（招聘流程，可选按 context.process_type=1 社招 / 2 校招过滤）、job.process_type（招聘类型：1 社招、2 校招）。人员与部门 ID 请通过飞书通讯录接口 / lark-cli 查询。
+	optionCodeSet bool
+
+	schemaId    string // 当前业务表单 ID。
+	schemaIdSet bool
+
+	fieldId    string // 表单字段 ID。
+	fieldIdSet bool
+
+	context    *AiFormContext // 业务上下文
+	contextSet bool
+
+	query    string // 搜索关键词，用于按名称或标识模糊过滤候选值。
+	querySet bool
+
+	pageSize    int // 每页数量，默认 20，范围 1 至 100。
+	pageSizeSet bool
+
+	pageToken    string // 分页标记。首次请求不传，后续请求使用上次响应值，并保持查询条件不变。
+	pageTokenSet bool
+
+	purpose    string // 查询方式：search 为搜索选项（默认），resolve 为按 values 列表反查已选项。注意 job.search.tag 仅支持 search。
+	purposeSet bool
+
+	values    []string // 已填字段值
+	valuesSet bool
+}
+
+func NewAiBatchQueryRecruitmentOptionRequestQueriesItemBuilder() *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder := &AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder{}
+	return builder
+}
+
+// 调用方提供的查询项关联标识，必填且在同一次请求中唯一。
+//
+// 示例值：sample_request_id
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) RequestId(requestId string) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.requestId = requestId
+	builder.requestIdSet = true
+	return builder
+}
+
+// 候选值类别代码（必填）。当前阶段支持 10 个只读搜索字典：common.address（招聘需求办公地址 address_id）、common.location（默认返回地点树 location_code；传 context={resource_type:"job_requirement",scenario:"address"} 返回招聘需求办公地址 address_id）、common.time_zone（IANA 时区）、job.search.tag（职位标签，仅支持 purpose=search）、job.type / job_requirement.job_type（职位类别）、job.employee_type / job_requirement.employee_type（雇佣/人员类型，映射为 employee_type_enum_id）、job.process（招聘流程，可选按 context.process_type=1 社招 / 2 校招过滤）、job.process_type（招聘类型：1 社招、2 校招）。人员与部门 ID 请通过飞书通讯录接口 / lark-cli 查询。
+//
+// 示例值：job.process_type
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) OptionCode(optionCode string) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.optionCode = optionCode
+	builder.optionCodeSet = true
+	return builder
+}
+
+// 当前业务表单 ID。
+//
+// 示例值：sample_schema_id
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) SchemaId(schemaId string) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.schemaId = schemaId
+	builder.schemaIdSet = true
+	return builder
+}
+
+// 表单字段 ID。
+//
+// 示例值：sample_field_id
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) FieldId(fieldId string) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.fieldId = fieldId
+	builder.fieldIdSet = true
+	return builder
+}
+
+// 业务上下文
+//
+// 示例值：
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) Context(context *AiFormContext) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.context = context
+	builder.contextSet = true
+	return builder
+}
+
+// 搜索关键词，用于按名称或标识模糊过滤候选值。
+//
+// 示例值：示例查询条件
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) Query(query string) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.query = query
+	builder.querySet = true
+	return builder
+}
+
+// 每页数量，默认 20，范围 1 至 100。
+//
+// 示例值：1
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) PageSize(pageSize int) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.pageSize = pageSize
+	builder.pageSizeSet = true
+	return builder
+}
+
+// 分页标记。首次请求不传，后续请求使用上次响应值，并保持查询条件不变。
+//
+// 示例值：示例分页游标
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) PageToken(pageToken string) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.pageToken = pageToken
+	builder.pageTokenSet = true
+	return builder
+}
+
+// 查询方式：search 为搜索选项（默认），resolve 为按 values 列表反查已选项。注意 job.search.tag 仅支持 search。
+//
+// 示例值：search
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) Purpose(purpose string) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.purpose = purpose
+	builder.purposeSet = true
+	return builder
+}
+
+// 已填字段值
+//
+// 示例值：
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) Values(values []string) *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder {
+	builder.values = values
+	builder.valuesSet = true
+	return builder
+}
+
+func (builder *AiBatchQueryRecruitmentOptionRequestQueriesItemBuilder) Build() *AiBatchQueryRecruitmentOptionRequestQueriesItem {
+	req := &AiBatchQueryRecruitmentOptionRequestQueriesItem{}
+	if builder.requestIdSet {
+		req.RequestId = &builder.requestId
+
+	}
+	if builder.optionCodeSet {
+		req.OptionCode = &builder.optionCode
+
+	}
+	if builder.schemaIdSet {
+		req.SchemaId = &builder.schemaId
+
+	}
+	if builder.fieldIdSet {
+		req.FieldId = &builder.fieldId
+
+	}
+	if builder.contextSet {
+		req.Context = builder.context
+	}
+	if builder.querySet {
+		req.Query = &builder.query
+
+	}
+	if builder.pageSizeSet {
+		req.PageSize = &builder.pageSize
+
+	}
+	if builder.pageTokenSet {
+		req.PageToken = &builder.pageToken
+
+	}
+	if builder.purposeSet {
+		req.Purpose = &builder.purpose
+
+	}
+	if builder.valuesSet {
+		req.Values = builder.values
+	}
+	return req
+}
+
+type AiBatchQueryRecruitmentOptionResponseItemsItem struct {
+	RequestId *string `json:"request_id,omitempty"` // 查询项关联标识
+
+	Options []*RecruitmentOption `json:"options,omitempty"` // 候选值列表
+
+	HasMore *bool `json:"has_more,omitempty"` // 是否还有下一页。为 true 时，使用 page_token 继续查询。
+
+	PageToken *string `json:"page_token,omitempty"` // 分页标记。首次请求不传；后续请求使用上次响应返回的值，并保持其他查询条件不变。
+
+	RequiredContextFields []string `json:"required_context_fields,omitempty"` // 缺少的上下文字段
+
+	UnresolvedValues []*AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItem `json:"unresolved_values,omitempty"` // 无法解析的选项值
+
+	Code *int `json:"code,omitempty"` // 本查询项的错误码，0表示成功。
+
+	Msg *string `json:"msg,omitempty"` // 本查询项的结果说明。
+
+	MinSelected *int `json:"min_selected,omitempty"` // 当前场景至少需要选择的候选值数量。
+
+	MaxSelected *int `json:"max_selected,omitempty"` // 当前场景最多允许选择的候选值数量。
+}
+
+type AiBatchQueryRecruitmentOptionResponseItemsItemBuilder struct {
+	requestId    string // 查询项关联标识
+	requestIdSet bool
+
+	options    []*RecruitmentOption // 候选值列表
+	optionsSet bool
+
+	hasMore    bool // 是否还有下一页。为 true 时，使用 page_token 继续查询。
+	hasMoreSet bool
+
+	pageToken    string // 分页标记。首次请求不传；后续请求使用上次响应返回的值，并保持其他查询条件不变。
+	pageTokenSet bool
+
+	requiredContextFields    []string // 缺少的上下文字段
+	requiredContextFieldsSet bool
+
+	unresolvedValues    []*AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItem // 无法解析的选项值
+	unresolvedValuesSet bool
+
+	code    int // 本查询项的错误码，0表示成功。
+	codeSet bool
+
+	msg    string // 本查询项的结果说明。
+	msgSet bool
+
+	minSelected    int // 当前场景至少需要选择的候选值数量。
+	minSelectedSet bool
+
+	maxSelected    int // 当前场景最多允许选择的候选值数量。
+	maxSelectedSet bool
+}
+
+func NewAiBatchQueryRecruitmentOptionResponseItemsItemBuilder() *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder := &AiBatchQueryRecruitmentOptionResponseItemsItemBuilder{}
+	return builder
+}
+
+// 查询项关联标识
+//
+// 示例值：sample_request_id
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) RequestId(requestId string) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.requestId = requestId
+	builder.requestIdSet = true
+	return builder
+}
+
+// 候选值列表
+//
+// 示例值：
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) Options(options []*RecruitmentOption) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.options = options
+	builder.optionsSet = true
+	return builder
+}
+
+// 是否还有下一页。为 true 时，使用 page_token 继续查询。
+//
+// 示例值：false
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) HasMore(hasMore bool) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.hasMore = hasMore
+	builder.hasMoreSet = true
+	return builder
+}
+
+// 分页标记。首次请求不传；后续请求使用上次响应返回的值，并保持其他查询条件不变。
+//
+// 示例值：示例分页游标
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) PageToken(pageToken string) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.pageToken = pageToken
+	builder.pageTokenSet = true
+	return builder
+}
+
+// 缺少的上下文字段
+//
+// 示例值：
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) RequiredContextFields(requiredContextFields []string) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.requiredContextFields = requiredContextFields
+	builder.requiredContextFieldsSet = true
+	return builder
+}
+
+// 无法解析的选项值
+//
+// 示例值：
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) UnresolvedValues(unresolvedValues []*AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItem) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.unresolvedValues = unresolvedValues
+	builder.unresolvedValuesSet = true
+	return builder
+}
+
+// 本查询项的错误码，0表示成功。
+//
+// 示例值：0
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) Code(code int) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// 本查询项的结果说明。
+//
+// 示例值：示例msg
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) Msg(msg string) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.msg = msg
+	builder.msgSet = true
+	return builder
+}
+
+// 当前场景至少需要选择的候选值数量。
+//
+// 示例值：1
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) MinSelected(minSelected int) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.minSelected = minSelected
+	builder.minSelectedSet = true
+	return builder
+}
+
+// 当前场景最多允许选择的候选值数量。
+//
+// 示例值：1
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) MaxSelected(maxSelected int) *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder {
+	builder.maxSelected = maxSelected
+	builder.maxSelectedSet = true
+	return builder
+}
+
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemBuilder) Build() *AiBatchQueryRecruitmentOptionResponseItemsItem {
+	req := &AiBatchQueryRecruitmentOptionResponseItemsItem{}
+	if builder.requestIdSet {
+		req.RequestId = &builder.requestId
+
+	}
+	if builder.optionsSet {
+		req.Options = builder.options
+	}
+	if builder.hasMoreSet {
+		req.HasMore = &builder.hasMore
+
+	}
+	if builder.pageTokenSet {
+		req.PageToken = &builder.pageToken
+
+	}
+	if builder.requiredContextFieldsSet {
+		req.RequiredContextFields = builder.requiredContextFields
+	}
+	if builder.unresolvedValuesSet {
+		req.UnresolvedValues = builder.unresolvedValues
+	}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.msgSet {
+		req.Msg = &builder.msg
+
+	}
+	if builder.minSelectedSet {
+		req.MinSelected = &builder.minSelected
+
+	}
+	if builder.maxSelectedSet {
+		req.MaxSelected = &builder.maxSelected
+
+	}
+	return req
+}
+
+type AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItem struct {
+	Value *string `json:"value,omitempty"` // 本次请求中有权解析但未能返回选项的值。
+
+	Reason *string `json:"reason,omitempty"` // 选项未解析原因：not_found 为未找到，unavailable 为当前不可用，unknown_code 为代码无法识别。
+}
+
+type AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItemBuilder struct {
+	value    string // 本次请求中有权解析但未能返回选项的值。
+	valueSet bool
+
+	reason    string // 选项未解析原因：not_found 为未找到，unavailable 为当前不可用，unknown_code 为代码无法识别。
+	reasonSet bool
+}
+
+func NewAiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItemBuilder() *AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItemBuilder {
+	builder := &AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItemBuilder{}
+	return builder
+}
+
+// 本次请求中有权解析但未能返回选项的值。
+//
+// 示例值：示例字段值
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItemBuilder) Value(value string) *AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItemBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+// 选项未解析原因：not_found 为未找到，unavailable 为当前不可用，unknown_code 为代码无法识别。
+//
+// 示例值：not_found
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItemBuilder) Reason(reason string) *AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItemBuilder {
+	builder.reason = reason
+	builder.reasonSet = true
+	return builder
+}
+
+func (builder *AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItemBuilder) Build() *AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItem {
+	req := &AiBatchQueryRecruitmentOptionResponseItemsItemUnresolvedValuesItem{}
+	if builder.valueSet {
+		req.Value = &builder.value
+
+	}
+	if builder.reasonSet {
+		req.Reason = &builder.reason
+
+	}
+	return req
+}
+
+type AiDateRange struct {
+	StartDate *string `json:"start_date,omitempty"` // 开始日期，格式为 YYYY-MM-DD。
+
+	EndDate *string `json:"end_date,omitempty"` // 结束日期，格式为 YYYY-MM-DD。
+}
+
+type AiDateRangeBuilder struct {
+	startDate    string // 开始日期，格式为 YYYY-MM-DD。
+	startDateSet bool
+
+	endDate    string // 结束日期，格式为 YYYY-MM-DD。
+	endDateSet bool
+}
+
+func NewAiDateRangeBuilder() *AiDateRangeBuilder {
+	builder := &AiDateRangeBuilder{}
+	return builder
+}
+
+// 开始日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2026-10-22
+func (builder *AiDateRangeBuilder) StartDate(startDate string) *AiDateRangeBuilder {
+	builder.startDate = startDate
+	builder.startDateSet = true
+	return builder
+}
+
+// 结束日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2026-10-22
+func (builder *AiDateRangeBuilder) EndDate(endDate string) *AiDateRangeBuilder {
+	builder.endDate = endDate
+	builder.endDateSet = true
+	return builder
+}
+
+func (builder *AiDateRangeBuilder) Build() *AiDateRange {
+	req := &AiDateRange{}
+	if builder.startDateSet {
+		req.StartDate = &builder.startDate
+
+	}
+	if builder.endDateSet {
+		req.EndDate = &builder.endDate
+
+	}
+	return req
+}
+
+type AiEvaluationDegreeFilter struct {
+	Values []string `json:"values,omitempty"` // 按招聘站内的学历候选值筛选。只需排除专升本时可省略。
+
+	HideUpgradedAssociate *bool `json:"hide_upgraded_associate,omitempty"` // 是否排除专升本学历。学历候选值和本字段至少填写一项。
+}
+
+type AiEvaluationDegreeFilterBuilder struct {
+	values    []string // 按招聘站内的学历候选值筛选。只需排除专升本时可省略。
+	valuesSet bool
+
+	hideUpgradedAssociate    bool // 是否排除专升本学历。学历候选值和本字段至少填写一项。
+	hideUpgradedAssociateSet bool
+}
+
+func NewAiEvaluationDegreeFilterBuilder() *AiEvaluationDegreeFilterBuilder {
+	builder := &AiEvaluationDegreeFilterBuilder{}
+	return builder
+}
+
+// 按招聘站内的学历候选值筛选。只需排除专升本时可省略。
+//
+// 示例值：
+func (builder *AiEvaluationDegreeFilterBuilder) Values(values []string) *AiEvaluationDegreeFilterBuilder {
+	builder.values = values
+	builder.valuesSet = true
+	return builder
+}
+
+// 是否排除专升本学历。学历候选值和本字段至少填写一项。
+//
+// 示例值：true
+func (builder *AiEvaluationDegreeFilterBuilder) HideUpgradedAssociate(hideUpgradedAssociate bool) *AiEvaluationDegreeFilterBuilder {
+	builder.hideUpgradedAssociate = hideUpgradedAssociate
+	builder.hideUpgradedAssociateSet = true
+	return builder
+}
+
+func (builder *AiEvaluationDegreeFilterBuilder) Build() *AiEvaluationDegreeFilter {
+	req := &AiEvaluationDegreeFilter{}
+	if builder.valuesSet {
+		req.Values = builder.values
+	}
+	if builder.hideUpgradedAssociateSet {
+		req.HideUpgradedAssociate = &builder.hideUpgradedAssociate
+
+	}
+	return req
+}
+
+type AiEvaluationNumberFilter struct {
+	Values []string `json:"values,omitempty"` // 站内候选值列表。
+
+	Range *AiUatEvaluationSearchRange `json:"range,omitempty"` // 站内评估列表范围筛选。至少提供一个边界。
+
+	WithinDays []string `json:"within_days,omitempty"` // 自定义相对天数列表（1 至 3649 之间的正整数字符串），仅适用于简历更新时间、解锁时间、最近终止天数等相对天数筛选项。
+}
+
+type AiEvaluationNumberFilterBuilder struct {
+	values    []string // 站内候选值列表。
+	valuesSet bool
+
+	range_    *AiUatEvaluationSearchRange // 站内评估列表范围筛选。至少提供一个边界。
+	range_Set bool
+
+	withinDays    []string // 自定义相对天数列表（1 至 3649 之间的正整数字符串），仅适用于简历更新时间、解锁时间、最近终止天数等相对天数筛选项。
+	withinDaysSet bool
+}
+
+func NewAiEvaluationNumberFilterBuilder() *AiEvaluationNumberFilterBuilder {
+	builder := &AiEvaluationNumberFilterBuilder{}
+	return builder
+}
+
+// 站内候选值列表。
+//
+// 示例值：
+func (builder *AiEvaluationNumberFilterBuilder) Values(values []string) *AiEvaluationNumberFilterBuilder {
+	builder.values = values
+	builder.valuesSet = true
+	return builder
+}
+
+// 站内评估列表范围筛选。至少提供一个边界。
+//
+// 示例值：
+func (builder *AiEvaluationNumberFilterBuilder) Range(range_ *AiUatEvaluationSearchRange) *AiEvaluationNumberFilterBuilder {
+	builder.range_ = range_
+	builder.range_Set = true
+	return builder
+}
+
+// 自定义相对天数列表（1 至 3649 之间的正整数字符串），仅适用于简历更新时间、解锁时间、最近终止天数等相对天数筛选项。
+//
+// 示例值：
+func (builder *AiEvaluationNumberFilterBuilder) WithinDays(withinDays []string) *AiEvaluationNumberFilterBuilder {
+	builder.withinDays = withinDays
+	builder.withinDaysSet = true
+	return builder
+}
+
+func (builder *AiEvaluationNumberFilterBuilder) Build() *AiEvaluationNumberFilter {
+	req := &AiEvaluationNumberFilter{}
+	if builder.valuesSet {
+		req.Values = builder.values
+	}
+	if builder.range_Set {
+		req.Range = builder.range_
+	}
+	if builder.withinDaysSet {
+		req.WithinDays = builder.withinDays
+	}
+	return req
+}
+
+type AiEvaluationTaskApplicationContext struct {
+	ApplicationId *string `json:"application_id,omitempty"` // 招聘站内提供的application id。
+
+	Talent *AiEvaluationTaskTalent `json:"talent,omitempty"` // 人才信息。
+
+	Job *AiEvaluationTaskJob `json:"job,omitempty"` // 职位信息。
+
+	Stage *ApplicationStageInfo `json:"stage,omitempty"` // 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+
+	ApplicationSource *TalentResumeSource `json:"application_source,omitempty"` // 投递来源。
+
+	ApplicationCreateTime *string `json:"application_create_time,omitempty"` // 投递创建时间，毫秒时间戳字符串。
+}
+
+type AiEvaluationTaskApplicationContextBuilder struct {
+	applicationId    string // 招聘站内提供的application id。
+	applicationIdSet bool
+
+	talent    *AiEvaluationTaskTalent // 人才信息。
+	talentSet bool
+
+	job    *AiEvaluationTaskJob // 职位信息。
+	jobSet bool
+
+	stage    *ApplicationStageInfo // 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+	stageSet bool
+
+	applicationSource    *TalentResumeSource // 投递来源。
+	applicationSourceSet bool
+
+	applicationCreateTime    string // 投递创建时间，毫秒时间戳字符串。
+	applicationCreateTimeSet bool
+}
+
+func NewAiEvaluationTaskApplicationContextBuilder() *AiEvaluationTaskApplicationContextBuilder {
+	builder := &AiEvaluationTaskApplicationContextBuilder{}
+	return builder
+}
+
+// 招聘站内提供的application id。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskApplicationContextBuilder) ApplicationId(applicationId string) *AiEvaluationTaskApplicationContextBuilder {
+	builder.applicationId = applicationId
+	builder.applicationIdSet = true
+	return builder
+}
+
+// 人才信息。
+//
+// 示例值：
+func (builder *AiEvaluationTaskApplicationContextBuilder) Talent(talent *AiEvaluationTaskTalent) *AiEvaluationTaskApplicationContextBuilder {
+	builder.talent = talent
+	builder.talentSet = true
+	return builder
+}
+
+// 职位信息。
+//
+// 示例值：
+func (builder *AiEvaluationTaskApplicationContextBuilder) Job(job *AiEvaluationTaskJob) *AiEvaluationTaskApplicationContextBuilder {
+	builder.job = job
+	builder.jobSet = true
+	return builder
+}
+
+// 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+//
+// 示例值：
+func (builder *AiEvaluationTaskApplicationContextBuilder) Stage(stage *ApplicationStageInfo) *AiEvaluationTaskApplicationContextBuilder {
+	builder.stage = stage
+	builder.stageSet = true
+	return builder
+}
+
+// 投递来源。
+//
+// 示例值：
+func (builder *AiEvaluationTaskApplicationContextBuilder) ApplicationSource(applicationSource *TalentResumeSource) *AiEvaluationTaskApplicationContextBuilder {
+	builder.applicationSource = applicationSource
+	builder.applicationSourceSet = true
+	return builder
+}
+
+// 投递创建时间，毫秒时间戳字符串。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskApplicationContextBuilder) ApplicationCreateTime(applicationCreateTime string) *AiEvaluationTaskApplicationContextBuilder {
+	builder.applicationCreateTime = applicationCreateTime
+	builder.applicationCreateTimeSet = true
+	return builder
+}
+
+func (builder *AiEvaluationTaskApplicationContextBuilder) Build() *AiEvaluationTaskApplicationContext {
+	req := &AiEvaluationTaskApplicationContext{}
+	if builder.applicationIdSet {
+		req.ApplicationId = &builder.applicationId
+
+	}
+	if builder.talentSet {
+		req.Talent = builder.talent
+	}
+	if builder.jobSet {
+		req.Job = builder.job
+	}
+	if builder.stageSet {
+		req.Stage = builder.stage
+	}
+	if builder.applicationSourceSet {
+		req.ApplicationSource = builder.applicationSource
+	}
+	if builder.applicationCreateTimeSet {
+		req.ApplicationCreateTime = &builder.applicationCreateTime
+
+	}
+	return req
+}
+
+type AiEvaluationTaskFilter struct {
+	JobIds []string `json:"job_ids,omitempty"` // 职位 ID。可按当前评估列表页签选择多个职位。
+
+	RecruiterUserIds []string `json:"recruiter_user_ids,omitempty"` // 招聘负责人用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+
+	HiringManagerUserIds []string `json:"hiring_manager_user_ids,omitempty"` // 用人经理用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+
+	JobDepartmentIds []string `json:"job_department_ids,omitempty"` // 职位部门 ID 列表，ID 类型由 department_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+
+	Companies *AiSearchIdNameFilter `json:"companies,omitempty"` // 公司筛选条件，可传站内候选值 ID 或公司名称。
+
+	Schools *AiSearchIdNameFilter `json:"schools,omitempty"` // 学校筛选条件，可传站内候选值 ID 或学校名称。
+
+	UndergraduateSchools *AiSearchIdNameFilter `json:"undergraduate_schools,omitempty"` // 本科院校筛选条件，可传站内候选值 ID 或学校名称。
+
+	Titles []string `json:"titles,omitempty"` // 工作职务文本列表。
+
+	Majors []string `json:"majors,omitempty"` // 专业名称列表。
+
+	Genders []string `json:"genders,omitempty"` // 站内性别选项代码列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 genders 选项获取。
+
+	CurrentLocationCodes []string `json:"current_location_codes,omitempty"` // 候选人当前地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+
+	PreferredLocationCodes []string `json:"preferred_location_codes,omitempty"` // 候选人意向地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+
+	ResumeSourceIds []string `json:"resume_source_ids,omitempty"` // 简历来源 ID 列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 resume_source_ids 选项获取。
+
+	RecruitmentTypeIds []string `json:"recruitment_type_ids,omitempty"` // 招聘类型 ID 列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 recruitment_type_ids 选项获取。
+
+	JobLocationCodes []string `json:"job_location_codes,omitempty"` // 职位工作地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+
+	ApplicationStageAndStatuses []string `json:"application_stage_and_statuses,omitempty"` // 投递阶段及状态列表。可传阶段 ID 或字符串 "0"（已终止且未入职）；完整候选值可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 application_stage_and_statuses 选项获取。
+
+	EvaluationConclusions []string `json:"evaluation_conclusions,omitempty"` // 评估结论代码列表，使用字符串。1 为通过，2 为不通过，3 为未评估，4 为放弃。
+
+	Degree *AiEvaluationDegreeFilter `json:"degree,omitempty"` // 学历筛选，values 候选值可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 degree 选项获取。
+
+	ApplicationSources []string `json:"application_sources,omitempty"` // 投递来源值列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 application_source_ids 选项获取。
+
+	EvaluationTotalResults []int `json:"evaluation_total_results,omitempty"` // 综合评估结果。1 无结论，2 至少一人通过，3 至少一人不通过，4 全部通过，5 全部不通过，6 全部放弃，7 全部不通过或放弃，100 未安排。
+
+	Age *AiEvaluationNumberFilter `json:"age,omitempty"` // 年龄筛选，可传站内候选值或年龄区间。
+
+	YearsOfExperience *AiEvaluationNumberFilter `json:"years_of_experience,omitempty"` // 工作年限。可传站内候选值或年限区间。
+
+	DeliveryTime *AiUatEvaluationSearchRange `json:"delivery_time,omitempty"` // 站内评估列表范围筛选。至少提供一个边界。
+
+	GraduationYear *AiUatEvaluationSearchRange `json:"graduation_year,omitempty"` // 站内评估列表范围筛选。至少提供一个边界。
+}
+
+type AiEvaluationTaskFilterBuilder struct {
+	jobIds    []string // 职位 ID。可按当前评估列表页签选择多个职位。
+	jobIdsSet bool
+
+	recruiterUserIds    []string // 招聘负责人用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+	recruiterUserIdsSet bool
+
+	hiringManagerUserIds    []string // 用人经理用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+	hiringManagerUserIdsSet bool
+
+	jobDepartmentIds    []string // 职位部门 ID 列表，ID 类型由 department_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+	jobDepartmentIdsSet bool
+
+	companies    *AiSearchIdNameFilter // 公司筛选条件，可传站内候选值 ID 或公司名称。
+	companiesSet bool
+
+	schools    *AiSearchIdNameFilter // 学校筛选条件，可传站内候选值 ID 或学校名称。
+	schoolsSet bool
+
+	undergraduateSchools    *AiSearchIdNameFilter // 本科院校筛选条件，可传站内候选值 ID 或学校名称。
+	undergraduateSchoolsSet bool
+
+	titles    []string // 工作职务文本列表。
+	titlesSet bool
+
+	majors    []string // 专业名称列表。
+	majorsSet bool
+
+	genders    []string // 站内性别选项代码列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 genders 选项获取。
+	gendersSet bool
+
+	currentLocationCodes    []string // 候选人当前地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+	currentLocationCodesSet bool
+
+	preferredLocationCodes    []string // 候选人意向地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+	preferredLocationCodesSet bool
+
+	resumeSourceIds    []string // 简历来源 ID 列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 resume_source_ids 选项获取。
+	resumeSourceIdsSet bool
+
+	recruitmentTypeIds    []string // 招聘类型 ID 列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 recruitment_type_ids 选项获取。
+	recruitmentTypeIdsSet bool
+
+	jobLocationCodes    []string // 职位工作地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+	jobLocationCodesSet bool
+
+	applicationStageAndStatuses    []string // 投递阶段及状态列表。可传阶段 ID 或字符串 "0"（已终止且未入职）；完整候选值可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 application_stage_and_statuses 选项获取。
+	applicationStageAndStatusesSet bool
+
+	evaluationConclusions    []string // 评估结论代码列表，使用字符串。1 为通过，2 为不通过，3 为未评估，4 为放弃。
+	evaluationConclusionsSet bool
+
+	degree    *AiEvaluationDegreeFilter // 学历筛选，values 候选值可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 degree 选项获取。
+	degreeSet bool
+
+	applicationSources    []string // 投递来源值列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 application_source_ids 选项获取。
+	applicationSourcesSet bool
+
+	evaluationTotalResults    []int // 综合评估结果。1 无结论，2 至少一人通过，3 至少一人不通过，4 全部通过，5 全部不通过，6 全部放弃，7 全部不通过或放弃，100 未安排。
+	evaluationTotalResultsSet bool
+
+	age    *AiEvaluationNumberFilter // 年龄筛选，可传站内候选值或年龄区间。
+	ageSet bool
+
+	yearsOfExperience    *AiEvaluationNumberFilter // 工作年限。可传站内候选值或年限区间。
+	yearsOfExperienceSet bool
+
+	deliveryTime    *AiUatEvaluationSearchRange // 站内评估列表范围筛选。至少提供一个边界。
+	deliveryTimeSet bool
+
+	graduationYear    *AiUatEvaluationSearchRange // 站内评估列表范围筛选。至少提供一个边界。
+	graduationYearSet bool
+}
+
+func NewAiEvaluationTaskFilterBuilder() *AiEvaluationTaskFilterBuilder {
+	builder := &AiEvaluationTaskFilterBuilder{}
+	return builder
+}
+
+// 职位 ID。可按当前评估列表页签选择多个职位。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) JobIds(jobIds []string) *AiEvaluationTaskFilterBuilder {
+	builder.jobIds = jobIds
+	builder.jobIdsSet = true
+	return builder
+}
+
+// 招聘负责人用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) RecruiterUserIds(recruiterUserIds []string) *AiEvaluationTaskFilterBuilder {
+	builder.recruiterUserIds = recruiterUserIds
+	builder.recruiterUserIdsSet = true
+	return builder
+}
+
+// 用人经理用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) HiringManagerUserIds(hiringManagerUserIds []string) *AiEvaluationTaskFilterBuilder {
+	builder.hiringManagerUserIds = hiringManagerUserIds
+	builder.hiringManagerUserIdsSet = true
+	return builder
+}
+
+// 职位部门 ID 列表，ID 类型由 department_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) JobDepartmentIds(jobDepartmentIds []string) *AiEvaluationTaskFilterBuilder {
+	builder.jobDepartmentIds = jobDepartmentIds
+	builder.jobDepartmentIdsSet = true
+	return builder
+}
+
+// 公司筛选条件，可传站内候选值 ID 或公司名称。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) Companies(companies *AiSearchIdNameFilter) *AiEvaluationTaskFilterBuilder {
+	builder.companies = companies
+	builder.companiesSet = true
+	return builder
+}
+
+// 学校筛选条件，可传站内候选值 ID 或学校名称。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) Schools(schools *AiSearchIdNameFilter) *AiEvaluationTaskFilterBuilder {
+	builder.schools = schools
+	builder.schoolsSet = true
+	return builder
+}
+
+// 本科院校筛选条件，可传站内候选值 ID 或学校名称。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) UndergraduateSchools(undergraduateSchools *AiSearchIdNameFilter) *AiEvaluationTaskFilterBuilder {
+	builder.undergraduateSchools = undergraduateSchools
+	builder.undergraduateSchoolsSet = true
+	return builder
+}
+
+// 工作职务文本列表。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) Titles(titles []string) *AiEvaluationTaskFilterBuilder {
+	builder.titles = titles
+	builder.titlesSet = true
+	return builder
+}
+
+// 专业名称列表。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) Majors(majors []string) *AiEvaluationTaskFilterBuilder {
+	builder.majors = majors
+	builder.majorsSet = true
+	return builder
+}
+
+// 站内性别选项代码列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 genders 选项获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) Genders(genders []string) *AiEvaluationTaskFilterBuilder {
+	builder.genders = genders
+	builder.gendersSet = true
+	return builder
+}
+
+// 候选人当前地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) CurrentLocationCodes(currentLocationCodes []string) *AiEvaluationTaskFilterBuilder {
+	builder.currentLocationCodes = currentLocationCodes
+	builder.currentLocationCodesSet = true
+	return builder
+}
+
+// 候选人意向地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) PreferredLocationCodes(preferredLocationCodes []string) *AiEvaluationTaskFilterBuilder {
+	builder.preferredLocationCodes = preferredLocationCodes
+	builder.preferredLocationCodesSet = true
+	return builder
+}
+
+// 简历来源 ID 列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 resume_source_ids 选项获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) ResumeSourceIds(resumeSourceIds []string) *AiEvaluationTaskFilterBuilder {
+	builder.resumeSourceIds = resumeSourceIds
+	builder.resumeSourceIdsSet = true
+	return builder
+}
+
+// 招聘类型 ID 列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 recruitment_type_ids 选项获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) RecruitmentTypeIds(recruitmentTypeIds []string) *AiEvaluationTaskFilterBuilder {
+	builder.recruitmentTypeIds = recruitmentTypeIds
+	builder.recruitmentTypeIdsSet = true
+	return builder
+}
+
+// 职位工作地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) JobLocationCodes(jobLocationCodes []string) *AiEvaluationTaskFilterBuilder {
+	builder.jobLocationCodes = jobLocationCodes
+	builder.jobLocationCodesSet = true
+	return builder
+}
+
+// 投递阶段及状态列表。可传阶段 ID 或字符串 "0"（已终止且未入职）；完整候选值可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 application_stage_and_statuses 选项获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) ApplicationStageAndStatuses(applicationStageAndStatuses []string) *AiEvaluationTaskFilterBuilder {
+	builder.applicationStageAndStatuses = applicationStageAndStatuses
+	builder.applicationStageAndStatusesSet = true
+	return builder
+}
+
+// 评估结论代码列表，使用字符串。1 为通过，2 为不通过，3 为未评估，4 为放弃。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) EvaluationConclusions(evaluationConclusions []string) *AiEvaluationTaskFilterBuilder {
+	builder.evaluationConclusions = evaluationConclusions
+	builder.evaluationConclusionsSet = true
+	return builder
+}
+
+// 学历筛选，values 候选值可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 degree 选项获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) Degree(degree *AiEvaluationDegreeFilter) *AiEvaluationTaskFilterBuilder {
+	builder.degree = degree
+	builder.degreeSet = true
+	return builder
+}
+
+// 投递来源值列表，可复用 GET /v1/ai/interviews/search_schema?scene=my_interview_tasks 的 application_source_ids 选项获取。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) ApplicationSources(applicationSources []string) *AiEvaluationTaskFilterBuilder {
+	builder.applicationSources = applicationSources
+	builder.applicationSourcesSet = true
+	return builder
+}
+
+// 综合评估结果。1 无结论，2 至少一人通过，3 至少一人不通过，4 全部通过，5 全部不通过，6 全部放弃，7 全部不通过或放弃，100 未安排。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) EvaluationTotalResults(evaluationTotalResults []int) *AiEvaluationTaskFilterBuilder {
+	builder.evaluationTotalResults = evaluationTotalResults
+	builder.evaluationTotalResultsSet = true
+	return builder
+}
+
+// 年龄筛选，可传站内候选值或年龄区间。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) Age(age *AiEvaluationNumberFilter) *AiEvaluationTaskFilterBuilder {
+	builder.age = age
+	builder.ageSet = true
+	return builder
+}
+
+// 工作年限。可传站内候选值或年限区间。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) YearsOfExperience(yearsOfExperience *AiEvaluationNumberFilter) *AiEvaluationTaskFilterBuilder {
+	builder.yearsOfExperience = yearsOfExperience
+	builder.yearsOfExperienceSet = true
+	return builder
+}
+
+// 站内评估列表范围筛选。至少提供一个边界。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) DeliveryTime(deliveryTime *AiUatEvaluationSearchRange) *AiEvaluationTaskFilterBuilder {
+	builder.deliveryTime = deliveryTime
+	builder.deliveryTimeSet = true
+	return builder
+}
+
+// 站内评估列表范围筛选。至少提供一个边界。
+//
+// 示例值：
+func (builder *AiEvaluationTaskFilterBuilder) GraduationYear(graduationYear *AiUatEvaluationSearchRange) *AiEvaluationTaskFilterBuilder {
+	builder.graduationYear = graduationYear
+	builder.graduationYearSet = true
+	return builder
+}
+
+func (builder *AiEvaluationTaskFilterBuilder) Build() *AiEvaluationTaskFilter {
+	req := &AiEvaluationTaskFilter{}
+	if builder.jobIdsSet {
+		req.JobIds = builder.jobIds
+	}
+	if builder.recruiterUserIdsSet {
+		req.RecruiterUserIds = builder.recruiterUserIds
+	}
+	if builder.hiringManagerUserIdsSet {
+		req.HiringManagerUserIds = builder.hiringManagerUserIds
+	}
+	if builder.jobDepartmentIdsSet {
+		req.JobDepartmentIds = builder.jobDepartmentIds
+	}
+	if builder.companiesSet {
+		req.Companies = builder.companies
+	}
+	if builder.schoolsSet {
+		req.Schools = builder.schools
+	}
+	if builder.undergraduateSchoolsSet {
+		req.UndergraduateSchools = builder.undergraduateSchools
+	}
+	if builder.titlesSet {
+		req.Titles = builder.titles
+	}
+	if builder.majorsSet {
+		req.Majors = builder.majors
+	}
+	if builder.gendersSet {
+		req.Genders = builder.genders
+	}
+	if builder.currentLocationCodesSet {
+		req.CurrentLocationCodes = builder.currentLocationCodes
+	}
+	if builder.preferredLocationCodesSet {
+		req.PreferredLocationCodes = builder.preferredLocationCodes
+	}
+	if builder.resumeSourceIdsSet {
+		req.ResumeSourceIds = builder.resumeSourceIds
+	}
+	if builder.recruitmentTypeIdsSet {
+		req.RecruitmentTypeIds = builder.recruitmentTypeIds
+	}
+	if builder.jobLocationCodesSet {
+		req.JobLocationCodes = builder.jobLocationCodes
+	}
+	if builder.applicationStageAndStatusesSet {
+		req.ApplicationStageAndStatuses = builder.applicationStageAndStatuses
+	}
+	if builder.evaluationConclusionsSet {
+		req.EvaluationConclusions = builder.evaluationConclusions
+	}
+	if builder.degreeSet {
+		req.Degree = builder.degree
+	}
+	if builder.applicationSourcesSet {
+		req.ApplicationSources = builder.applicationSources
+	}
+	if builder.evaluationTotalResultsSet {
+		req.EvaluationTotalResults = builder.evaluationTotalResults
+	}
+	if builder.ageSet {
+		req.Age = builder.age
+	}
+	if builder.yearsOfExperienceSet {
+		req.YearsOfExperience = builder.yearsOfExperience
+	}
+	if builder.deliveryTimeSet {
+		req.DeliveryTime = builder.deliveryTime
+	}
+	if builder.graduationYearSet {
+		req.GraduationYear = builder.graduationYear
+	}
+	return req
+}
+
+type AiEvaluationTaskJob struct {
+	Id *string `json:"id,omitempty"` // 记录 ID。
+
+	Name *string `json:"name,omitempty"` // 名称。
+
+	Department *JobDetailDepartment `json:"department,omitempty"` // 招聘站内提供的department。
+
+	RecruitmentType *JobDetailRecruitmentType `json:"recruitment_type,omitempty"` // 招聘站内评估列表展示的顶层招聘类型。
+
+	Locations []*TalentCityInfo `json:"locations,omitempty"` // 工作地点列表。
+
+	Recruiter *JobUserInfo `json:"recruiter,omitempty"` // 招聘负责人。
+
+	HiringManagers []*JobUserInfo `json:"hiring_managers,omitempty"` // 用人经理列表。
+}
+
+type AiEvaluationTaskJobBuilder struct {
+	id    string // 记录 ID。
+	idSet bool
+
+	name    string // 名称。
+	nameSet bool
+
+	department    *JobDetailDepartment // 招聘站内提供的department。
+	departmentSet bool
+
+	recruitmentType    *JobDetailRecruitmentType // 招聘站内评估列表展示的顶层招聘类型。
+	recruitmentTypeSet bool
+
+	locations    []*TalentCityInfo // 工作地点列表。
+	locationsSet bool
+
+	recruiter    *JobUserInfo // 招聘负责人。
+	recruiterSet bool
+
+	hiringManagers    []*JobUserInfo // 用人经理列表。
+	hiringManagersSet bool
+}
+
+func NewAiEvaluationTaskJobBuilder() *AiEvaluationTaskJobBuilder {
+	builder := &AiEvaluationTaskJobBuilder{}
+	return builder
+}
+
+// 记录 ID。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskJobBuilder) Id(id string) *AiEvaluationTaskJobBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 名称。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskJobBuilder) Name(name string) *AiEvaluationTaskJobBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 招聘站内提供的department。
+//
+// 示例值：
+func (builder *AiEvaluationTaskJobBuilder) Department(department *JobDetailDepartment) *AiEvaluationTaskJobBuilder {
+	builder.department = department
+	builder.departmentSet = true
+	return builder
+}
+
+// 招聘站内评估列表展示的顶层招聘类型。
+//
+// 示例值：
+func (builder *AiEvaluationTaskJobBuilder) RecruitmentType(recruitmentType *JobDetailRecruitmentType) *AiEvaluationTaskJobBuilder {
+	builder.recruitmentType = recruitmentType
+	builder.recruitmentTypeSet = true
+	return builder
+}
+
+// 工作地点列表。
+//
+// 示例值：
+func (builder *AiEvaluationTaskJobBuilder) Locations(locations []*TalentCityInfo) *AiEvaluationTaskJobBuilder {
+	builder.locations = locations
+	builder.locationsSet = true
+	return builder
+}
+
+// 招聘负责人。
+//
+// 示例值：
+func (builder *AiEvaluationTaskJobBuilder) Recruiter(recruiter *JobUserInfo) *AiEvaluationTaskJobBuilder {
+	builder.recruiter = recruiter
+	builder.recruiterSet = true
+	return builder
+}
+
+// 用人经理列表。
+//
+// 示例值：
+func (builder *AiEvaluationTaskJobBuilder) HiringManagers(hiringManagers []*JobUserInfo) *AiEvaluationTaskJobBuilder {
+	builder.hiringManagers = hiringManagers
+	builder.hiringManagersSet = true
+	return builder
+}
+
+func (builder *AiEvaluationTaskJobBuilder) Build() *AiEvaluationTaskJob {
+	req := &AiEvaluationTaskJob{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.departmentSet {
+		req.Department = builder.department
+	}
+	if builder.recruitmentTypeSet {
+		req.RecruitmentType = builder.recruitmentType
+	}
+	if builder.locationsSet {
+		req.Locations = builder.locations
+	}
+	if builder.recruiterSet {
+		req.Recruiter = builder.recruiter
+	}
+	if builder.hiringManagersSet {
+		req.HiringManagers = builder.hiringManagers
+	}
+	return req
+}
+
+type AiEvaluationTaskTalent struct {
+	Id *string `json:"id,omitempty"` // 记录 ID。
+
+	Name *string `json:"name,omitempty"` // 名称。
+
+	CurrentLocation *TalentCityInfo `json:"current_location,omitempty"` // 所在地点
+
+	PreferredLocations []*TalentCityInfo `json:"preferred_locations,omitempty"` // 意向地点列表。
+
+	ExperienceYears *int `json:"experience_years,omitempty"` // 工作年限。
+
+	Educations []*AiSearchTalentEducation `json:"educations,omitempty"` // 招聘站内结果可见的教育经历。
+
+	Careers []*AiSearchTalentCareer `json:"careers,omitempty"` // 招聘站内结果可见的工作经历。
+
+	LatestCompany *string `json:"latest_company,omitempty"` // 最近工作单位。
+
+	LatestCompanyTitle *string `json:"latest_company_title,omitempty"` // 最近工作职位。
+
+	HighestDegreeSchool *string `json:"highest_degree_school,omitempty"` // 最高学历对应的学校。
+
+	HighestDegreeMajor *string `json:"highest_degree_major,omitempty"` // 最高学历对应的专业。
+
+	TopDegree *string `json:"top_degree,omitempty"` // 招聘站内列表返回的最高学历名称，按请求语言返回。
+
+	TagCodes []int `json:"tag_codes,omitempty"` // 招聘站内评估列表可见的人才标签代码。
+
+	GraduationYear *string `json:"graduation_year,omitempty"` // 毕业年份，沿用招聘站内评估列表的展示值。
+
+	BachelorSchool *string `json:"bachelor_school,omitempty"` // 本科院校名称。
+
+	BachelorMajor *string `json:"bachelor_major,omitempty"` // 本科专业名称。
+
+	Gender *int `json:"gender,omitempty"` // 人才性别代码。
+
+	Age *int `json:"age,omitempty"` // 人才年龄。
+}
+
+type AiEvaluationTaskTalentBuilder struct {
+	id    string // 记录 ID。
+	idSet bool
+
+	name    string // 名称。
+	nameSet bool
+
+	currentLocation    *TalentCityInfo // 所在地点
+	currentLocationSet bool
+
+	preferredLocations    []*TalentCityInfo // 意向地点列表。
+	preferredLocationsSet bool
+
+	experienceYears    int // 工作年限。
+	experienceYearsSet bool
+
+	educations    []*AiSearchTalentEducation // 招聘站内结果可见的教育经历。
+	educationsSet bool
+
+	careers    []*AiSearchTalentCareer // 招聘站内结果可见的工作经历。
+	careersSet bool
+
+	latestCompany    string // 最近工作单位。
+	latestCompanySet bool
+
+	latestCompanyTitle    string // 最近工作职位。
+	latestCompanyTitleSet bool
+
+	highestDegreeSchool    string // 最高学历对应的学校。
+	highestDegreeSchoolSet bool
+
+	highestDegreeMajor    string // 最高学历对应的专业。
+	highestDegreeMajorSet bool
+
+	topDegree    string // 招聘站内列表返回的最高学历名称，按请求语言返回。
+	topDegreeSet bool
+
+	tagCodes    []int // 招聘站内评估列表可见的人才标签代码。
+	tagCodesSet bool
+
+	graduationYear    string // 毕业年份，沿用招聘站内评估列表的展示值。
+	graduationYearSet bool
+
+	bachelorSchool    string // 本科院校名称。
+	bachelorSchoolSet bool
+
+	bachelorMajor    string // 本科专业名称。
+	bachelorMajorSet bool
+
+	gender    int // 人才性别代码。
+	genderSet bool
+
+	age    int // 人才年龄。
+	ageSet bool
+}
+
+func NewAiEvaluationTaskTalentBuilder() *AiEvaluationTaskTalentBuilder {
+	builder := &AiEvaluationTaskTalentBuilder{}
+	return builder
+}
+
+// 记录 ID。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskTalentBuilder) Id(id string) *AiEvaluationTaskTalentBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 名称。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskTalentBuilder) Name(name string) *AiEvaluationTaskTalentBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 所在地点
+//
+// 示例值：
+func (builder *AiEvaluationTaskTalentBuilder) CurrentLocation(currentLocation *TalentCityInfo) *AiEvaluationTaskTalentBuilder {
+	builder.currentLocation = currentLocation
+	builder.currentLocationSet = true
+	return builder
+}
+
+// 意向地点列表。
+//
+// 示例值：
+func (builder *AiEvaluationTaskTalentBuilder) PreferredLocations(preferredLocations []*TalentCityInfo) *AiEvaluationTaskTalentBuilder {
+	builder.preferredLocations = preferredLocations
+	builder.preferredLocationsSet = true
+	return builder
+}
+
+// 工作年限。
+//
+// 示例值：1
+func (builder *AiEvaluationTaskTalentBuilder) ExperienceYears(experienceYears int) *AiEvaluationTaskTalentBuilder {
+	builder.experienceYears = experienceYears
+	builder.experienceYearsSet = true
+	return builder
+}
+
+// 招聘站内结果可见的教育经历。
+//
+// 示例值：
+func (builder *AiEvaluationTaskTalentBuilder) Educations(educations []*AiSearchTalentEducation) *AiEvaluationTaskTalentBuilder {
+	builder.educations = educations
+	builder.educationsSet = true
+	return builder
+}
+
+// 招聘站内结果可见的工作经历。
+//
+// 示例值：
+func (builder *AiEvaluationTaskTalentBuilder) Careers(careers []*AiSearchTalentCareer) *AiEvaluationTaskTalentBuilder {
+	builder.careers = careers
+	builder.careersSet = true
+	return builder
+}
+
+// 最近工作单位。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskTalentBuilder) LatestCompany(latestCompany string) *AiEvaluationTaskTalentBuilder {
+	builder.latestCompany = latestCompany
+	builder.latestCompanySet = true
+	return builder
+}
+
+// 最近工作职位。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskTalentBuilder) LatestCompanyTitle(latestCompanyTitle string) *AiEvaluationTaskTalentBuilder {
+	builder.latestCompanyTitle = latestCompanyTitle
+	builder.latestCompanyTitleSet = true
+	return builder
+}
+
+// 最高学历对应的学校。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskTalentBuilder) HighestDegreeSchool(highestDegreeSchool string) *AiEvaluationTaskTalentBuilder {
+	builder.highestDegreeSchool = highestDegreeSchool
+	builder.highestDegreeSchoolSet = true
+	return builder
+}
+
+// 最高学历对应的专业。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskTalentBuilder) HighestDegreeMajor(highestDegreeMajor string) *AiEvaluationTaskTalentBuilder {
+	builder.highestDegreeMajor = highestDegreeMajor
+	builder.highestDegreeMajorSet = true
+	return builder
+}
+
+// 招聘站内列表返回的最高学历名称，按请求语言返回。
+//
+// 示例值：示例
+func (builder *AiEvaluationTaskTalentBuilder) TopDegree(topDegree string) *AiEvaluationTaskTalentBuilder {
+	builder.topDegree = topDegree
+	builder.topDegreeSet = true
+	return builder
+}
+
+// 招聘站内评估列表可见的人才标签代码。
+//
+// 示例值：
+func (builder *AiEvaluationTaskTalentBuilder) TagCodes(tagCodes []int) *AiEvaluationTaskTalentBuilder {
+	builder.tagCodes = tagCodes
+	builder.tagCodesSet = true
+	return builder
+}
+
+// 毕业年份，沿用招聘站内评估列表的展示值。
+//
+// 示例值：2026
+func (builder *AiEvaluationTaskTalentBuilder) GraduationYear(graduationYear string) *AiEvaluationTaskTalentBuilder {
+	builder.graduationYear = graduationYear
+	builder.graduationYearSet = true
+	return builder
+}
+
+// 本科院校名称。
+//
+// 示例值：示例大学
+func (builder *AiEvaluationTaskTalentBuilder) BachelorSchool(bachelorSchool string) *AiEvaluationTaskTalentBuilder {
+	builder.bachelorSchool = bachelorSchool
+	builder.bachelorSchoolSet = true
+	return builder
+}
+
+// 本科专业名称。
+//
+// 示例值：计算机科学与技术
+func (builder *AiEvaluationTaskTalentBuilder) BachelorMajor(bachelorMajor string) *AiEvaluationTaskTalentBuilder {
+	builder.bachelorMajor = bachelorMajor
+	builder.bachelorMajorSet = true
+	return builder
+}
+
+// 人才性别代码。
+//
+// 示例值：1
+func (builder *AiEvaluationTaskTalentBuilder) Gender(gender int) *AiEvaluationTaskTalentBuilder {
+	builder.gender = gender
+	builder.genderSet = true
+	return builder
+}
+
+// 人才年龄。
+//
+// 示例值：28
+func (builder *AiEvaluationTaskTalentBuilder) Age(age int) *AiEvaluationTaskTalentBuilder {
+	builder.age = age
+	builder.ageSet = true
+	return builder
+}
+
+func (builder *AiEvaluationTaskTalentBuilder) Build() *AiEvaluationTaskTalent {
+	req := &AiEvaluationTaskTalent{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.currentLocationSet {
+		req.CurrentLocation = builder.currentLocation
+	}
+	if builder.preferredLocationsSet {
+		req.PreferredLocations = builder.preferredLocations
+	}
+	if builder.experienceYearsSet {
+		req.ExperienceYears = &builder.experienceYears
+
+	}
+	if builder.educationsSet {
+		req.Educations = builder.educations
+	}
+	if builder.careersSet {
+		req.Careers = builder.careers
+	}
+	if builder.latestCompanySet {
+		req.LatestCompany = &builder.latestCompany
+
+	}
+	if builder.latestCompanyTitleSet {
+		req.LatestCompanyTitle = &builder.latestCompanyTitle
+
+	}
+	if builder.highestDegreeSchoolSet {
+		req.HighestDegreeSchool = &builder.highestDegreeSchool
+
+	}
+	if builder.highestDegreeMajorSet {
+		req.HighestDegreeMajor = &builder.highestDegreeMajor
+
+	}
+	if builder.topDegreeSet {
+		req.TopDegree = &builder.topDegree
+
+	}
+	if builder.tagCodesSet {
+		req.TagCodes = builder.tagCodes
+	}
+	if builder.graduationYearSet {
+		req.GraduationYear = &builder.graduationYear
+
+	}
+	if builder.bachelorSchoolSet {
+		req.BachelorSchool = &builder.bachelorSchool
+
+	}
+	if builder.bachelorMajorSet {
+		req.BachelorMajor = &builder.bachelorMajor
+
+	}
+	if builder.genderSet {
+		req.Gender = &builder.gender
+
+	}
+	if builder.ageSet {
+		req.Age = &builder.age
+
+	}
+	return req
+}
+
+type AiFieldValue struct {
+	FieldId *string `json:"field_id,omitempty"` // 表单字段 ID。
+
+	Value *AiFormValue `json:"value,omitempty"` // 带类型的表单值，仅填写 type 对应的值字段。对象和对象数组使用 FormValueNode 节点列表表示完整层级。
+}
+
+type AiFieldValueBuilder struct {
+	fieldId    string // 表单字段 ID。
+	fieldIdSet bool
+
+	value    *AiFormValue // 带类型的表单值，仅填写 type 对应的值字段。对象和对象数组使用 FormValueNode 节点列表表示完整层级。
+	valueSet bool
+}
+
+func NewAiFieldValueBuilder() *AiFieldValueBuilder {
+	builder := &AiFieldValueBuilder{}
+	return builder
+}
+
+// 表单字段 ID。
+//
+// 示例值：sample_field_id
+func (builder *AiFieldValueBuilder) FieldId(fieldId string) *AiFieldValueBuilder {
+	builder.fieldId = fieldId
+	builder.fieldIdSet = true
+	return builder
+}
+
+// 带类型的表单值，仅填写 type 对应的值字段。对象和对象数组使用 FormValueNode 节点列表表示完整层级。
+//
+// 示例值：
+func (builder *AiFieldValueBuilder) Value(value *AiFormValue) *AiFieldValueBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+func (builder *AiFieldValueBuilder) Build() *AiFieldValue {
+	req := &AiFieldValue{}
+	if builder.fieldIdSet {
+		req.FieldId = &builder.fieldId
+
+	}
+	if builder.valueSet {
+		req.Value = builder.value
+	}
+	return req
+}
+
+type AiFormContext struct {
+	Scenario *string `json:"scenario,omitempty"` // 当前表单的业务操作场景。
+
+	ProcessType *int `json:"process_type,omitempty"` // 招聘类型：1 为社会招聘，2 为校园招聘。
+
+	JobId *string `json:"job_id,omitempty"` // 招聘职位 ID。
+
+	DepartmentId *string `json:"department_id,omitempty"` // 招聘职位或招聘需求所属的部门 ID。
+
+	EmployeeTypeId *string `json:"employee_type_id,omitempty"` // 招聘人员类型 ID。
+
+	LocationCode *string `json:"location_code,omitempty"` // 地点代码
+
+	Values []*AiFieldValue `json:"values,omitempty"` // 已填字段值
+
+	AdvertisementId *string `json:"advertisement_id,omitempty"` // 职位广告 ID。
+
+	ChannelId *string `json:"channel_id,omitempty"` // 职位广告的发布渠道 ID。
+
+	ApplicationId *string `json:"application_id,omitempty"` // 人才在某个招聘职位下的投递 ID。
+
+	InterviewId *string `json:"interview_id,omitempty"` // 具体面试轮次的 ID，属于一个面试安排。
+
+	JobRequirementId *string `json:"job_requirement_id,omitempty"` // 招聘需求 ID。
+
+	DraftId *string `json:"draft_id,omitempty"` // 当前招聘需求或职位广告的草稿 ID。
+
+	ResourceType *string `json:"resource_type,omitempty"` // 当前表单或候选值所属的招聘业务类型。
+
+	Role *string `json:"role,omitempty"` // 需要查询的招聘参与人角色。
+
+	AccountId *string `json:"account_id,omitempty"` // 当前笔试、背调或发布渠道使用的账号 ID。
+
+	PackageId *string `json:"package_id,omitempty"` // 背调套餐 ID。
+
+	VideoType *int `json:"video_type,omitempty"` // 视频面试类型
+}
+
+type AiFormContextBuilder struct {
+	scenario    string // 当前表单的业务操作场景。
+	scenarioSet bool
+
+	processType    int // 招聘类型：1 为社会招聘，2 为校园招聘。
+	processTypeSet bool
+
+	jobId    string // 招聘职位 ID。
+	jobIdSet bool
+
+	departmentId    string // 招聘职位或招聘需求所属的部门 ID。
+	departmentIdSet bool
+
+	employeeTypeId    string // 招聘人员类型 ID。
+	employeeTypeIdSet bool
+
+	locationCode    string // 地点代码
+	locationCodeSet bool
+
+	values    []*AiFieldValue // 已填字段值
+	valuesSet bool
+
+	advertisementId    string // 职位广告 ID。
+	advertisementIdSet bool
+
+	channelId    string // 职位广告的发布渠道 ID。
+	channelIdSet bool
+
+	applicationId    string // 人才在某个招聘职位下的投递 ID。
+	applicationIdSet bool
+
+	interviewId    string // 具体面试轮次的 ID，属于一个面试安排。
+	interviewIdSet bool
+
+	jobRequirementId    string // 招聘需求 ID。
+	jobRequirementIdSet bool
+
+	draftId    string // 当前招聘需求或职位广告的草稿 ID。
+	draftIdSet bool
+
+	resourceType    string // 当前表单或候选值所属的招聘业务类型。
+	resourceTypeSet bool
+
+	role    string // 需要查询的招聘参与人角色。
+	roleSet bool
+
+	accountId    string // 当前笔试、背调或发布渠道使用的账号 ID。
+	accountIdSet bool
+
+	packageId    string // 背调套餐 ID。
+	packageIdSet bool
+
+	videoType    int // 视频面试类型
+	videoTypeSet bool
+}
+
+func NewAiFormContextBuilder() *AiFormContextBuilder {
+	builder := &AiFormContextBuilder{}
+	return builder
+}
+
+// 当前表单的业务操作场景。
+//
+// 示例值：create
+func (builder *AiFormContextBuilder) Scenario(scenario string) *AiFormContextBuilder {
+	builder.scenario = scenario
+	builder.scenarioSet = true
+	return builder
+}
+
+// 招聘类型：1 为社会招聘，2 为校园招聘。
+//
+// 示例值：1
+func (builder *AiFormContextBuilder) ProcessType(processType int) *AiFormContextBuilder {
+	builder.processType = processType
+	builder.processTypeSet = true
+	return builder
+}
+
+// 招聘职位 ID。
+//
+// 示例值：sample_job_id
+func (builder *AiFormContextBuilder) JobId(jobId string) *AiFormContextBuilder {
+	builder.jobId = jobId
+	builder.jobIdSet = true
+	return builder
+}
+
+// 招聘职位或招聘需求所属的部门 ID。
+//
+// 示例值：sample_department_id
+func (builder *AiFormContextBuilder) DepartmentId(departmentId string) *AiFormContextBuilder {
+	builder.departmentId = departmentId
+	builder.departmentIdSet = true
+	return builder
+}
+
+// 招聘人员类型 ID。
+//
+// 示例值：sample_employee_type_id
+func (builder *AiFormContextBuilder) EmployeeTypeId(employeeTypeId string) *AiFormContextBuilder {
+	builder.employeeTypeId = employeeTypeId
+	builder.employeeTypeIdSet = true
+	return builder
+}
+
+// 地点代码
+//
+// 示例值：示例location_code
+func (builder *AiFormContextBuilder) LocationCode(locationCode string) *AiFormContextBuilder {
+	builder.locationCode = locationCode
+	builder.locationCodeSet = true
+	return builder
+}
+
+// 已填字段值
+//
+// 示例值：
+func (builder *AiFormContextBuilder) Values(values []*AiFieldValue) *AiFormContextBuilder {
+	builder.values = values
+	builder.valuesSet = true
+	return builder
+}
+
+// 职位广告 ID。
+//
+// 示例值：sample_advertisement_id
+func (builder *AiFormContextBuilder) AdvertisementId(advertisementId string) *AiFormContextBuilder {
+	builder.advertisementId = advertisementId
+	builder.advertisementIdSet = true
+	return builder
+}
+
+// 职位广告的发布渠道 ID。
+//
+// 示例值：sample_channel_id
+func (builder *AiFormContextBuilder) ChannelId(channelId string) *AiFormContextBuilder {
+	builder.channelId = channelId
+	builder.channelIdSet = true
+	return builder
+}
+
+// 人才在某个招聘职位下的投递 ID。
+//
+// 示例值：sample_application_id
+func (builder *AiFormContextBuilder) ApplicationId(applicationId string) *AiFormContextBuilder {
+	builder.applicationId = applicationId
+	builder.applicationIdSet = true
+	return builder
+}
+
+// 具体面试轮次的 ID，属于一个面试安排。
+//
+// 示例值：sample_interview_id
+func (builder *AiFormContextBuilder) InterviewId(interviewId string) *AiFormContextBuilder {
+	builder.interviewId = interviewId
+	builder.interviewIdSet = true
+	return builder
+}
+
+// 招聘需求 ID。
+//
+// 示例值：sample_job_requirement_id
+func (builder *AiFormContextBuilder) JobRequirementId(jobRequirementId string) *AiFormContextBuilder {
+	builder.jobRequirementId = jobRequirementId
+	builder.jobRequirementIdSet = true
+	return builder
+}
+
+// 当前招聘需求或职位广告的草稿 ID。
+//
+// 示例值：sample_draft_id
+func (builder *AiFormContextBuilder) DraftId(draftId string) *AiFormContextBuilder {
+	builder.draftId = draftId
+	builder.draftIdSet = true
+	return builder
+}
+
+// 当前表单或候选值所属的招聘业务类型。
+//
+// 示例值：job
+func (builder *AiFormContextBuilder) ResourceType(resourceType string) *AiFormContextBuilder {
+	builder.resourceType = resourceType
+	builder.resourceTypeSet = true
+	return builder
+}
+
+// 需要查询的招聘参与人角色。
+//
+// 示例值：recruiter
+func (builder *AiFormContextBuilder) Role(role string) *AiFormContextBuilder {
+	builder.role = role
+	builder.roleSet = true
+	return builder
+}
+
+// 当前笔试、背调或发布渠道使用的账号 ID。
+//
+// 示例值：sample_account_id
+func (builder *AiFormContextBuilder) AccountId(accountId string) *AiFormContextBuilder {
+	builder.accountId = accountId
+	builder.accountIdSet = true
+	return builder
+}
+
+// 背调套餐 ID。
+//
+// 示例值：sample_package_id
+func (builder *AiFormContextBuilder) PackageId(packageId string) *AiFormContextBuilder {
+	builder.packageId = packageId
+	builder.packageIdSet = true
+	return builder
+}
+
+// 视频面试类型
+//
+// 示例值：1
+func (builder *AiFormContextBuilder) VideoType(videoType int) *AiFormContextBuilder {
+	builder.videoType = videoType
+	builder.videoTypeSet = true
+	return builder
+}
+
+func (builder *AiFormContextBuilder) Build() *AiFormContext {
+	req := &AiFormContext{}
+	if builder.scenarioSet {
+		req.Scenario = &builder.scenario
+
+	}
+	if builder.processTypeSet {
+		req.ProcessType = &builder.processType
+
+	}
+	if builder.jobIdSet {
+		req.JobId = &builder.jobId
+
+	}
+	if builder.departmentIdSet {
+		req.DepartmentId = &builder.departmentId
+
+	}
+	if builder.employeeTypeIdSet {
+		req.EmployeeTypeId = &builder.employeeTypeId
+
+	}
+	if builder.locationCodeSet {
+		req.LocationCode = &builder.locationCode
+
+	}
+	if builder.valuesSet {
+		req.Values = builder.values
+	}
+	if builder.advertisementIdSet {
+		req.AdvertisementId = &builder.advertisementId
+
+	}
+	if builder.channelIdSet {
+		req.ChannelId = &builder.channelId
+
+	}
+	if builder.applicationIdSet {
+		req.ApplicationId = &builder.applicationId
+
+	}
+	if builder.interviewIdSet {
+		req.InterviewId = &builder.interviewId
+
+	}
+	if builder.jobRequirementIdSet {
+		req.JobRequirementId = &builder.jobRequirementId
+
+	}
+	if builder.draftIdSet {
+		req.DraftId = &builder.draftId
+
+	}
+	if builder.resourceTypeSet {
+		req.ResourceType = &builder.resourceType
+
+	}
+	if builder.roleSet {
+		req.Role = &builder.role
+
+	}
+	if builder.accountIdSet {
+		req.AccountId = &builder.accountId
+
+	}
+	if builder.packageIdSet {
+		req.PackageId = &builder.packageId
+
+	}
+	if builder.videoTypeSet {
+		req.VideoType = &builder.videoType
+
+	}
+	return req
+}
+
+type AiFormScalarValue struct {
+	Type *string `json:"type,omitempty"` // 当前叶子字段的值类型，用于选择对应的值字段。
+
+	Text *string `json:"text,omitempty"` // 当前字段填写的文本。
+
+	Number *float64 `json:"number,omitempty"` // 当前字段填写的数值。
+
+	Boolean *bool `json:"boolean,omitempty"` // 当前字段填写的是或否。
+
+	Id *string `json:"id,omitempty"` // 单个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+
+	Ids []string `json:"ids,omitempty"` // 多个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+
+	Date *string `json:"date,omitempty"` // 日期，格式为 YYYY-MM-DD。
+
+	DateRange *AiDateRange `json:"date_range,omitempty"` // 日期范围
+}
+
+type AiFormScalarValueBuilder struct {
+	type_    string // 当前叶子字段的值类型，用于选择对应的值字段。
+	type_Set bool
+
+	text    string // 当前字段填写的文本。
+	textSet bool
+
+	number    float64 // 当前字段填写的数值。
+	numberSet bool
+
+	boolean    bool // 当前字段填写的是或否。
+	booleanSet bool
+
+	id    string // 单个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+	idSet bool
+
+	ids    []string // 多个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+	idsSet bool
+
+	date    string // 日期，格式为 YYYY-MM-DD。
+	dateSet bool
+
+	dateRange    *AiDateRange // 日期范围
+	dateRangeSet bool
+}
+
+func NewAiFormScalarValueBuilder() *AiFormScalarValueBuilder {
+	builder := &AiFormScalarValueBuilder{}
+	return builder
+}
+
+// 当前叶子字段的值类型，用于选择对应的值字段。
+//
+// 示例值：text
+func (builder *AiFormScalarValueBuilder) Type(type_ string) *AiFormScalarValueBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 当前字段填写的文本。
+//
+// 示例值：示例文本
+func (builder *AiFormScalarValueBuilder) Text(text string) *AiFormScalarValueBuilder {
+	builder.text = text
+	builder.textSet = true
+	return builder
+}
+
+// 当前字段填写的数值。
+//
+// 示例值：1
+func (builder *AiFormScalarValueBuilder) Number(number float64) *AiFormScalarValueBuilder {
+	builder.number = number
+	builder.numberSet = true
+	return builder
+}
+
+// 当前字段填写的是或否。
+//
+// 示例值：false
+func (builder *AiFormScalarValueBuilder) Boolean(boolean bool) *AiFormScalarValueBuilder {
+	builder.boolean = boolean
+	builder.booleanSet = true
+	return builder
+}
+
+// 单个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+//
+// 示例值：sample_id
+func (builder *AiFormScalarValueBuilder) Id(id string) *AiFormScalarValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 多个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+//
+// 示例值：
+func (builder *AiFormScalarValueBuilder) Ids(ids []string) *AiFormScalarValueBuilder {
+	builder.ids = ids
+	builder.idsSet = true
+	return builder
+}
+
+// 日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2026-10-22
+func (builder *AiFormScalarValueBuilder) Date(date string) *AiFormScalarValueBuilder {
+	builder.date = date
+	builder.dateSet = true
+	return builder
+}
+
+// 日期范围
+//
+// 示例值：
+func (builder *AiFormScalarValueBuilder) DateRange(dateRange *AiDateRange) *AiFormScalarValueBuilder {
+	builder.dateRange = dateRange
+	builder.dateRangeSet = true
+	return builder
+}
+
+func (builder *AiFormScalarValueBuilder) Build() *AiFormScalarValue {
+	req := &AiFormScalarValue{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.textSet {
+		req.Text = &builder.text
+
+	}
+	if builder.numberSet {
+		req.Number = &builder.number
+
+	}
+	if builder.booleanSet {
+		req.Boolean = &builder.boolean
+
+	}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.idsSet {
+		req.Ids = builder.ids
+	}
+	if builder.dateSet {
+		req.Date = &builder.date
+
+	}
+	if builder.dateRangeSet {
+		req.DateRange = builder.dateRange
+	}
+	return req
+}
+
+type AiFormValue struct {
+	Type *string `json:"type,omitempty"` // 表单字段的值类型，用于确定填写 text、id、ids 等哪种值。
+
+	Text *string `json:"text,omitempty"` // 当前字段填写的文本。
+
+	Number *float64 `json:"number,omitempty"` // 当前字段填写的数值。
+
+	Boolean *bool `json:"boolean,omitempty"` // 当前字段填写的是或否。
+
+	Id *string `json:"id,omitempty"` // 单个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+
+	Ids []string `json:"ids,omitempty"` // 多个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+
+	Date *string `json:"date,omitempty"` // 表单字段的日期值，格式为 YYYY-MM-DD。
+
+	DateRange *AiDateRange `json:"date_range,omitempty"` // 表单字段的起止日期。
+
+	Fields []*AiFormValueNode `json:"fields,omitempty"` // 当前对象或数组行的完整节点列表，通过 parent_node_id 表示层级。根节点的 node_kind 必须为 field。
+
+	Objects []*AiObjectFieldValue `json:"objects,omitempty"` // 对象数组字段中各行的字段值。
+}
+
+type AiFormValueBuilder struct {
+	type_    string // 表单字段的值类型，用于确定填写 text、id、ids 等哪种值。
+	type_Set bool
+
+	text    string // 当前字段填写的文本。
+	textSet bool
+
+	number    float64 // 当前字段填写的数值。
+	numberSet bool
+
+	boolean    bool // 当前字段填写的是或否。
+	booleanSet bool
+
+	id    string // 单个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+	idSet bool
+
+	ids    []string // 多个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+	idsSet bool
+
+	date    string // 表单字段的日期值，格式为 YYYY-MM-DD。
+	dateSet bool
+
+	dateRange    *AiDateRange // 表单字段的起止日期。
+	dateRangeSet bool
+
+	fields    []*AiFormValueNode // 当前对象或数组行的完整节点列表，通过 parent_node_id 表示层级。根节点的 node_kind 必须为 field。
+	fieldsSet bool
+
+	objects    []*AiObjectFieldValue // 对象数组字段中各行的字段值。
+	objectsSet bool
+}
+
+func NewAiFormValueBuilder() *AiFormValueBuilder {
+	builder := &AiFormValueBuilder{}
+	return builder
+}
+
+// 表单字段的值类型，用于确定填写 text、id、ids 等哪种值。
+//
+// 示例值：text
+func (builder *AiFormValueBuilder) Type(type_ string) *AiFormValueBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 当前字段填写的文本。
+//
+// 示例值：示例文本
+func (builder *AiFormValueBuilder) Text(text string) *AiFormValueBuilder {
+	builder.text = text
+	builder.textSet = true
+	return builder
+}
+
+// 当前字段填写的数值。
+//
+// 示例值：1
+func (builder *AiFormValueBuilder) Number(number float64) *AiFormValueBuilder {
+	builder.number = number
+	builder.numberSet = true
+	return builder
+}
+
+// 当前字段填写的是或否。
+//
+// 示例值：false
+func (builder *AiFormValueBuilder) Boolean(boolean bool) *AiFormValueBuilder {
+	builder.boolean = boolean
+	builder.booleanSet = true
+	return builder
+}
+
+// 单个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+//
+// 示例值：sample_id
+func (builder *AiFormValueBuilder) Id(id string) *AiFormValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 多个已选人员、部门、选项或附件等的 ID，具体含义由 type 确定。
+//
+// 示例值：
+func (builder *AiFormValueBuilder) Ids(ids []string) *AiFormValueBuilder {
+	builder.ids = ids
+	builder.idsSet = true
+	return builder
+}
+
+// 表单字段的日期值，格式为 YYYY-MM-DD。
+//
+// 示例值：2026-10-22
+func (builder *AiFormValueBuilder) Date(date string) *AiFormValueBuilder {
+	builder.date = date
+	builder.dateSet = true
+	return builder
+}
+
+// 表单字段的起止日期。
+//
+// 示例值：
+func (builder *AiFormValueBuilder) DateRange(dateRange *AiDateRange) *AiFormValueBuilder {
+	builder.dateRange = dateRange
+	builder.dateRangeSet = true
+	return builder
+}
+
+// 当前对象或数组行的完整节点列表，通过 parent_node_id 表示层级。根节点的 node_kind 必须为 field。
+//
+// 示例值：
+func (builder *AiFormValueBuilder) Fields(fields []*AiFormValueNode) *AiFormValueBuilder {
+	builder.fields = fields
+	builder.fieldsSet = true
+	return builder
+}
+
+// 对象数组字段中各行的字段值。
+//
+// 示例值：
+func (builder *AiFormValueBuilder) Objects(objects []*AiObjectFieldValue) *AiFormValueBuilder {
+	builder.objects = objects
+	builder.objectsSet = true
+	return builder
+}
+
+func (builder *AiFormValueBuilder) Build() *AiFormValue {
+	req := &AiFormValue{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.textSet {
+		req.Text = &builder.text
+
+	}
+	if builder.numberSet {
+		req.Number = &builder.number
+
+	}
+	if builder.booleanSet {
+		req.Boolean = &builder.boolean
+
+	}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.idsSet {
+		req.Ids = builder.ids
+	}
+	if builder.dateSet {
+		req.Date = &builder.date
+
+	}
+	if builder.dateRangeSet {
+		req.DateRange = builder.dateRange
+	}
+	if builder.fieldsSet {
+		req.Fields = builder.fields
+	}
+	if builder.objectsSet {
+		req.Objects = builder.objects
+	}
+	return req
+}
+
+type AiFormValueNode struct {
+	NodeId *string `json:"node_id,omitempty"` // 当前对象值中的局部节点标识，由调用方生成，在当前对象值内唯一，与业务资源标识无关。
+
+	ParentNodeId *string `json:"parent_node_id,omitempty"` // 当前对象值中的局部节点标识，由调用方生成，在当前对象值内唯一，与业务资源标识无关。
+
+	NodeKind *string `json:"node_kind,omitempty"` // 节点类型：field 为字段节点，object_item 为对象数组行。
+
+	FieldId *string `json:"field_id,omitempty"` // 表单字段 ID。
+
+	ValueType *string `json:"value_type,omitempty"` // 字段值类型
+
+	Index *int `json:"index,omitempty"` // 对象数组行在同一父数组内的序号，从 0 开始，必须唯一且连续。
+
+	ScalarValue *AiFormScalarValue `json:"scalar_value,omitempty"` // 动态表单的叶子值，可表示标量、多选标识、日期及附件，不包含子对象。
+}
+
+type AiFormValueNodeBuilder struct {
+	nodeId    string // 当前对象值中的局部节点标识，由调用方生成，在当前对象值内唯一，与业务资源标识无关。
+	nodeIdSet bool
+
+	parentNodeId    string // 当前对象值中的局部节点标识，由调用方生成，在当前对象值内唯一，与业务资源标识无关。
+	parentNodeIdSet bool
+
+	nodeKind    string // 节点类型：field 为字段节点，object_item 为对象数组行。
+	nodeKindSet bool
+
+	fieldId    string // 表单字段 ID。
+	fieldIdSet bool
+
+	valueType    string // 字段值类型
+	valueTypeSet bool
+
+	index    int // 对象数组行在同一父数组内的序号，从 0 开始，必须唯一且连续。
+	indexSet bool
+
+	scalarValue    *AiFormScalarValue // 动态表单的叶子值，可表示标量、多选标识、日期及附件，不包含子对象。
+	scalarValueSet bool
+}
+
+func NewAiFormValueNodeBuilder() *AiFormValueNodeBuilder {
+	builder := &AiFormValueNodeBuilder{}
+	return builder
+}
+
+// 当前对象值中的局部节点标识，由调用方生成，在当前对象值内唯一，与业务资源标识无关。
+//
+// 示例值：sample_node_id
+func (builder *AiFormValueNodeBuilder) NodeId(nodeId string) *AiFormValueNodeBuilder {
+	builder.nodeId = nodeId
+	builder.nodeIdSet = true
+	return builder
+}
+
+// 当前对象值中的局部节点标识，由调用方生成，在当前对象值内唯一，与业务资源标识无关。
+//
+// 示例值：sample_parent_node_id
+func (builder *AiFormValueNodeBuilder) ParentNodeId(parentNodeId string) *AiFormValueNodeBuilder {
+	builder.parentNodeId = parentNodeId
+	builder.parentNodeIdSet = true
+	return builder
+}
+
+// 节点类型：field 为字段节点，object_item 为对象数组行。
+//
+// 示例值：field
+func (builder *AiFormValueNodeBuilder) NodeKind(nodeKind string) *AiFormValueNodeBuilder {
+	builder.nodeKind = nodeKind
+	builder.nodeKindSet = true
+	return builder
+}
+
+// 表单字段 ID。
+//
+// 示例值：sample_field_id
+func (builder *AiFormValueNodeBuilder) FieldId(fieldId string) *AiFormValueNodeBuilder {
+	builder.fieldId = fieldId
+	builder.fieldIdSet = true
+	return builder
+}
+
+// 字段值类型
+//
+// 示例值：text
+func (builder *AiFormValueNodeBuilder) ValueType(valueType string) *AiFormValueNodeBuilder {
+	builder.valueType = valueType
+	builder.valueTypeSet = true
+	return builder
+}
+
+// 对象数组行在同一父数组内的序号，从 0 开始，必须唯一且连续。
+//
+// 示例值：1
+func (builder *AiFormValueNodeBuilder) Index(index int) *AiFormValueNodeBuilder {
+	builder.index = index
+	builder.indexSet = true
+	return builder
+}
+
+// 动态表单的叶子值，可表示标量、多选标识、日期及附件，不包含子对象。
+//
+// 示例值：
+func (builder *AiFormValueNodeBuilder) ScalarValue(scalarValue *AiFormScalarValue) *AiFormValueNodeBuilder {
+	builder.scalarValue = scalarValue
+	builder.scalarValueSet = true
+	return builder
+}
+
+func (builder *AiFormValueNodeBuilder) Build() *AiFormValueNode {
+	req := &AiFormValueNode{}
+	if builder.nodeIdSet {
+		req.NodeId = &builder.nodeId
+
+	}
+	if builder.parentNodeIdSet {
+		req.ParentNodeId = &builder.parentNodeId
+
+	}
+	if builder.nodeKindSet {
+		req.NodeKind = &builder.nodeKind
+
+	}
+	if builder.fieldIdSet {
+		req.FieldId = &builder.fieldId
+
+	}
+	if builder.valueTypeSet {
+		req.ValueType = &builder.valueType
+
+	}
+	if builder.indexSet {
+		req.Index = &builder.index
+
+	}
+	if builder.scalarValueSet {
+		req.ScalarValue = builder.scalarValue
+	}
+	return req
+}
+
+type AiInterviewVideoMeetingInfo struct {
+	RoundId *string `json:"round_id,omitempty"` // 面试安排中的轮次 ID。
+
+	InterviewId *string `json:"interview_id,omitempty"` // 具体面试轮次的 ID，属于一个面试安排。
+
+	VideoType *int `json:"video_type,omitempty"` // 视频面试工具类型：5 为 飞书视频；9 为 飞书视频（含代码考核）；100 为 不使用系统视频工具。
+
+	MeetingUrl *string `json:"meeting_url,omitempty"` // 当前用户可使用的参会链接。
+}
+
+type AiInterviewVideoMeetingInfoBuilder struct {
+	roundId    string // 面试安排中的轮次 ID。
+	roundIdSet bool
+
+	interviewId    string // 具体面试轮次的 ID，属于一个面试安排。
+	interviewIdSet bool
+
+	videoType    int // 视频面试工具类型：5 为 飞书视频；9 为 飞书视频（含代码考核）；100 为 不使用系统视频工具。
+	videoTypeSet bool
+
+	meetingUrl    string // 当前用户可使用的参会链接。
+	meetingUrlSet bool
+}
+
+func NewAiInterviewVideoMeetingInfoBuilder() *AiInterviewVideoMeetingInfoBuilder {
+	builder := &AiInterviewVideoMeetingInfoBuilder{}
+	return builder
+}
+
+// 面试安排中的轮次 ID。
+//
+// 示例值：sample_round_id
+func (builder *AiInterviewVideoMeetingInfoBuilder) RoundId(roundId string) *AiInterviewVideoMeetingInfoBuilder {
+	builder.roundId = roundId
+	builder.roundIdSet = true
+	return builder
+}
+
+// 具体面试轮次的 ID，属于一个面试安排。
+//
+// 示例值：sample_interview_id
+func (builder *AiInterviewVideoMeetingInfoBuilder) InterviewId(interviewId string) *AiInterviewVideoMeetingInfoBuilder {
+	builder.interviewId = interviewId
+	builder.interviewIdSet = true
+	return builder
+}
+
+// 视频面试工具类型：5 为 飞书视频；9 为 飞书视频（含代码考核）；100 为 不使用系统视频工具。
+//
+// 示例值：5
+func (builder *AiInterviewVideoMeetingInfoBuilder) VideoType(videoType int) *AiInterviewVideoMeetingInfoBuilder {
+	builder.videoType = videoType
+	builder.videoTypeSet = true
+	return builder
+}
+
+// 当前用户可使用的参会链接。
+//
+// 示例值：https://example.com/sample
+func (builder *AiInterviewVideoMeetingInfoBuilder) MeetingUrl(meetingUrl string) *AiInterviewVideoMeetingInfoBuilder {
+	builder.meetingUrl = meetingUrl
+	builder.meetingUrlSet = true
+	return builder
+}
+
+func (builder *AiInterviewVideoMeetingInfoBuilder) Build() *AiInterviewVideoMeetingInfo {
+	req := &AiInterviewVideoMeetingInfo{}
+	if builder.roundIdSet {
+		req.RoundId = &builder.roundId
+
+	}
+	if builder.interviewIdSet {
+		req.InterviewId = &builder.interviewId
+
+	}
+	if builder.videoTypeSet {
+		req.VideoType = &builder.videoType
+
+	}
+	if builder.meetingUrlSet {
+		req.MeetingUrl = &builder.meetingUrl
+
+	}
+	return req
+}
+
+type AiInterviewerAppointmentTaskSearchItem struct {
+	AppointmentTaskId *string `json:"appointment_task_id,omitempty"` // 面试官约面任务 ID。
+
+	ApplicationId *string `json:"application_id,omitempty"` // 关联投递 ID。
+
+	JobId *string `json:"job_id,omitempty"` // 关联招聘职位 ID。
+
+	TalentId *string `json:"talent_id,omitempty"` // 关联人才 ID。
+
+	AppointmentStatus *int `json:"appointment_status,omitempty"` // 约面状态，1 为待约面，2 为约面中。
+
+	ApplicationContext *AiUatApplicationContext `json:"application_context,omitempty"` // 当前用户有权查看的投递上下文。
+}
+
+type AiInterviewerAppointmentTaskSearchItemBuilder struct {
+	appointmentTaskId    string // 面试官约面任务 ID。
+	appointmentTaskIdSet bool
+
+	applicationId    string // 关联投递 ID。
+	applicationIdSet bool
+
+	jobId    string // 关联招聘职位 ID。
+	jobIdSet bool
+
+	talentId    string // 关联人才 ID。
+	talentIdSet bool
+
+	appointmentStatus    int // 约面状态，1 为待约面，2 为约面中。
+	appointmentStatusSet bool
+
+	applicationContext    *AiUatApplicationContext // 当前用户有权查看的投递上下文。
+	applicationContextSet bool
+}
+
+func NewAiInterviewerAppointmentTaskSearchItemBuilder() *AiInterviewerAppointmentTaskSearchItemBuilder {
+	builder := &AiInterviewerAppointmentTaskSearchItemBuilder{}
+	return builder
+}
+
+// 面试官约面任务 ID。
+//
+// 示例值：sample_appointment_task_id
+func (builder *AiInterviewerAppointmentTaskSearchItemBuilder) AppointmentTaskId(appointmentTaskId string) *AiInterviewerAppointmentTaskSearchItemBuilder {
+	builder.appointmentTaskId = appointmentTaskId
+	builder.appointmentTaskIdSet = true
+	return builder
+}
+
+// 关联投递 ID。
+//
+// 示例值：sample_application_id
+func (builder *AiInterviewerAppointmentTaskSearchItemBuilder) ApplicationId(applicationId string) *AiInterviewerAppointmentTaskSearchItemBuilder {
+	builder.applicationId = applicationId
+	builder.applicationIdSet = true
+	return builder
+}
+
+// 关联招聘职位 ID。
+//
+// 示例值：sample_job_id
+func (builder *AiInterviewerAppointmentTaskSearchItemBuilder) JobId(jobId string) *AiInterviewerAppointmentTaskSearchItemBuilder {
+	builder.jobId = jobId
+	builder.jobIdSet = true
+	return builder
+}
+
+// 关联人才 ID。
+//
+// 示例值：sample_talent_id
+func (builder *AiInterviewerAppointmentTaskSearchItemBuilder) TalentId(talentId string) *AiInterviewerAppointmentTaskSearchItemBuilder {
+	builder.talentId = talentId
+	builder.talentIdSet = true
+	return builder
+}
+
+// 约面状态，1 为待约面，2 为约面中。
+//
+// 示例值：1
+func (builder *AiInterviewerAppointmentTaskSearchItemBuilder) AppointmentStatus(appointmentStatus int) *AiInterviewerAppointmentTaskSearchItemBuilder {
+	builder.appointmentStatus = appointmentStatus
+	builder.appointmentStatusSet = true
+	return builder
+}
+
+// 当前用户有权查看的投递上下文。
+//
+// 示例值：
+func (builder *AiInterviewerAppointmentTaskSearchItemBuilder) ApplicationContext(applicationContext *AiUatApplicationContext) *AiInterviewerAppointmentTaskSearchItemBuilder {
+	builder.applicationContext = applicationContext
+	builder.applicationContextSet = true
+	return builder
+}
+
+func (builder *AiInterviewerAppointmentTaskSearchItemBuilder) Build() *AiInterviewerAppointmentTaskSearchItem {
+	req := &AiInterviewerAppointmentTaskSearchItem{}
+	if builder.appointmentTaskIdSet {
+		req.AppointmentTaskId = &builder.appointmentTaskId
+
+	}
+	if builder.applicationIdSet {
+		req.ApplicationId = &builder.applicationId
+
+	}
+	if builder.jobIdSet {
+		req.JobId = &builder.jobId
+
+	}
+	if builder.talentIdSet {
+		req.TalentId = &builder.talentId
+
+	}
+	if builder.appointmentStatusSet {
+		req.AppointmentStatus = &builder.appointmentStatus
+
+	}
+	if builder.applicationContextSet {
+		req.ApplicationContext = builder.applicationContext
+	}
+	return req
+}
+
+type AiJobChannelSearchFilter struct {
+	ChannelId *string `json:"channel_id,omitempty"` // 渠道 ID。取渠道状态选项的 parent_value。
+
+	ChannelStatuses []int `json:"channel_statuses,omitempty"` // 一个渠道的状态列表。状态取选项的 code；同一渠道状态按或匹配。
+}
+
+type AiJobChannelSearchFilterBuilder struct {
+	channelId    string // 渠道 ID。取渠道状态选项的 parent_value。
+	channelIdSet bool
+
+	channelStatuses    []int // 一个渠道的状态列表。状态取选项的 code；同一渠道状态按或匹配。
+	channelStatusesSet bool
+}
+
+func NewAiJobChannelSearchFilterBuilder() *AiJobChannelSearchFilterBuilder {
+	builder := &AiJobChannelSearchFilterBuilder{}
+	return builder
+}
+
+// 渠道 ID。取渠道状态选项的 parent_value。
+//
+// 示例值：1
+func (builder *AiJobChannelSearchFilterBuilder) ChannelId(channelId string) *AiJobChannelSearchFilterBuilder {
+	builder.channelId = channelId
+	builder.channelIdSet = true
+	return builder
+}
+
+// 一个渠道的状态列表。状态取选项的 code；同一渠道状态按或匹配。
+//
+// 示例值：
+func (builder *AiJobChannelSearchFilterBuilder) ChannelStatuses(channelStatuses []int) *AiJobChannelSearchFilterBuilder {
+	builder.channelStatuses = channelStatuses
+	builder.channelStatusesSet = true
+	return builder
+}
+
+func (builder *AiJobChannelSearchFilterBuilder) Build() *AiJobChannelSearchFilter {
+	req := &AiJobChannelSearchFilter{}
+	if builder.channelIdSet {
+		req.ChannelId = &builder.channelId
+
+	}
+	if builder.channelStatusesSet {
+		req.ChannelStatuses = builder.channelStatuses
+	}
+	return req
+}
+
+type AiJobRequirementSearchItem struct {
+	JobRequirementId *string `json:"job_requirement_id,omitempty"` // 招聘需求 ID。
+
+	DraftId *string `json:"draft_id,omitempty"` // 当前招聘需求草稿 ID。
+
+	Name *string `json:"name,omitempty"` // 招聘需求名称。
+
+	HeadCount *int `json:"head_count,omitempty"` // 招聘人数
+
+	ViewStatus *int `json:"view_status,omitempty"` // 招聘需求的进度状态，对应 view_status_name。
+
+	JobIds []string `json:"job_ids,omitempty"` // 招聘职位标识列表
+
+	UpdateTime *string `json:"update_time,omitempty"` // 招聘需求或当前草稿最近更新时间，Unix 毫秒时间戳。（仅详情接口返回，搜索接口不返回）
+
+	CompletionRate *float64 `json:"completion_rate,omitempty"` // 完成率，等于已入职数除以招聘人数。1 表示 100%，超额时可大于 1；招聘人数小于或等于 0 时不返回。
+
+	ProcessType *int `json:"process_type,omitempty"` // 招聘类型：1 为社会招聘，2 为校园招聘。
+
+	ShortCode *string `json:"short_code,omitempty"` // 需求编号
+
+	Department *JobDetailDepartment `json:"department,omitempty"` // 当前需求或草稿版本所属部门的标识和名称。
+
+	DepartmentPath *I18n `json:"department_path,omitempty"` // 部门层级路径
+
+	EmployeeType *IdNameObject `json:"employee_type,omitempty"` // 阶段信息
+
+	EmployeeSubtype *IdNameObject `json:"employee_subtype,omitempty"` // 阶段信息
+
+	RecruitmentType *IdNameObject `json:"recruitment_type,omitempty"` // 阶段信息
+
+	EmploymentJob *IdNameObject `json:"employment_job,omitempty"` // 阶段信息
+
+	Position *IdNameObject `json:"position,omitempty"` // 阶段信息
+
+	Recruiters []*JobUserInfo `json:"recruiters,omitempty"` // 招聘人员
+
+	HiringManagers []*JobUserInfo `json:"hiring_managers,omitempty"` // 招聘经理
+
+	DirectLeaders []*JobUserInfo `json:"direct_leaders,omitempty"` // 直属上级
+
+	Creator *JobUserInfo `json:"creator,omitempty"` // 创建人信息，包含标识及当前用户有权查看的名称。（仅详情接口返回，搜索接口不返回）
+
+	Jobs []*ObjectIdName `json:"jobs,omitempty"` // 关联招聘职位信息，包含标识及当前用户有权查看的名称。
+
+	Deadline *string `json:"deadline,omitempty"` // 招聘截止日期，格式为 YYYY-MM-DD。
+
+	ProcessTypeName *I18n `json:"process_type_name,omitempty"` // 招聘类型名称
+
+	ViewStatusName *I18n `json:"view_status_name,omitempty"` // 招聘需求进度状态的名称。
+
+	CountData *AiUatV4JrCountDataInfo `json:"count_data,omitempty"` // 招聘需求招聘进展统计数值
+
+	CountLabels *AiUatCountLabels `json:"count_labels,omitempty"` // 招聘进度指标名称，分别表示 Offer 沟通中、待入职中和已入职。
+
+	Approval *AiApprovalInfo `json:"approval,omitempty"` // 审批实例当前的生命周期状态。审批进行中返回当前实例标识；cancelled 表示该实例已撤回。
+
+	JobType *IdNameObject `json:"job_type,omitempty"` // 阶段信息
+
+	StartDate *string `json:"start_date,omitempty"` // 开始招聘日期，格式为 YYYY-MM-DD。
+
+	WorkLocations []*IdNameObject `json:"work_locations,omitempty"` // 工作地点的 ID 和名称。
+
+	RemainingDays *int `json:"remaining_days,omitempty"` // 剩余招聘天数。负数表示已超过招聘截止日期。
+}
+
+type AiJobRequirementSearchItemBuilder struct {
+	jobRequirementId    string // 招聘需求 ID。
+	jobRequirementIdSet bool
+
+	draftId    string // 当前招聘需求草稿 ID。
+	draftIdSet bool
+
+	name    string // 招聘需求名称。
+	nameSet bool
+
+	headCount    int // 招聘人数
+	headCountSet bool
+
+	viewStatus    int // 招聘需求的进度状态，对应 view_status_name。
+	viewStatusSet bool
+
+	jobIds    []string // 招聘职位标识列表
+	jobIdsSet bool
+
+	updateTime    string // 招聘需求或当前草稿最近更新时间，Unix 毫秒时间戳。（仅详情接口返回，搜索接口不返回）
+	updateTimeSet bool
+
+	completionRate    float64 // 完成率，等于已入职数除以招聘人数。1 表示 100%，超额时可大于 1；招聘人数小于或等于 0 时不返回。
+	completionRateSet bool
+
+	processType    int // 招聘类型：1 为社会招聘，2 为校园招聘。
+	processTypeSet bool
+
+	shortCode    string // 需求编号
+	shortCodeSet bool
+
+	department    *JobDetailDepartment // 当前需求或草稿版本所属部门的标识和名称。
+	departmentSet bool
+
+	departmentPath    *I18n // 部门层级路径
+	departmentPathSet bool
+
+	employeeType    *IdNameObject // 阶段信息
+	employeeTypeSet bool
+
+	employeeSubtype    *IdNameObject // 阶段信息
+	employeeSubtypeSet bool
+
+	recruitmentType    *IdNameObject // 阶段信息
+	recruitmentTypeSet bool
+
+	employmentJob    *IdNameObject // 阶段信息
+	employmentJobSet bool
+
+	position    *IdNameObject // 阶段信息
+	positionSet bool
+
+	recruiters    []*JobUserInfo // 招聘人员
+	recruitersSet bool
+
+	hiringManagers    []*JobUserInfo // 招聘经理
+	hiringManagersSet bool
+
+	directLeaders    []*JobUserInfo // 直属上级
+	directLeadersSet bool
+
+	creator    *JobUserInfo // 创建人信息，包含标识及当前用户有权查看的名称。（仅详情接口返回，搜索接口不返回）
+	creatorSet bool
+
+	jobs    []*ObjectIdName // 关联招聘职位信息，包含标识及当前用户有权查看的名称。
+	jobsSet bool
+
+	deadline    string // 招聘截止日期，格式为 YYYY-MM-DD。
+	deadlineSet bool
+
+	processTypeName    *I18n // 招聘类型名称
+	processTypeNameSet bool
+
+	viewStatusName    *I18n // 招聘需求进度状态的名称。
+	viewStatusNameSet bool
+
+	countData    *AiUatV4JrCountDataInfo // 招聘需求招聘进展统计数值
+	countDataSet bool
+
+	countLabels    *AiUatCountLabels // 招聘进度指标名称，分别表示 Offer 沟通中、待入职中和已入职。
+	countLabelsSet bool
+
+	approval    *AiApprovalInfo // 审批实例当前的生命周期状态。审批进行中返回当前实例标识；cancelled 表示该实例已撤回。
+	approvalSet bool
+
+	jobType    *IdNameObject // 阶段信息
+	jobTypeSet bool
+
+	startDate    string // 开始招聘日期，格式为 YYYY-MM-DD。
+	startDateSet bool
+
+	workLocations    []*IdNameObject // 工作地点的 ID 和名称。
+	workLocationsSet bool
+
+	remainingDays    int // 剩余招聘天数。负数表示已超过招聘截止日期。
+	remainingDaysSet bool
+}
+
+func NewAiJobRequirementSearchItemBuilder() *AiJobRequirementSearchItemBuilder {
+	builder := &AiJobRequirementSearchItemBuilder{}
+	return builder
+}
+
+// 招聘需求 ID。
+//
+// 示例值：sample_job_requirement_id
+func (builder *AiJobRequirementSearchItemBuilder) JobRequirementId(jobRequirementId string) *AiJobRequirementSearchItemBuilder {
+	builder.jobRequirementId = jobRequirementId
+	builder.jobRequirementIdSet = true
+	return builder
+}
+
+// 当前招聘需求草稿 ID。
+//
+// 示例值：sample_draft_id
+func (builder *AiJobRequirementSearchItemBuilder) DraftId(draftId string) *AiJobRequirementSearchItemBuilder {
+	builder.draftId = draftId
+	builder.draftIdSet = true
+	return builder
+}
+
+// 招聘需求名称。
+//
+// 示例值：示例名称
+func (builder *AiJobRequirementSearchItemBuilder) Name(name string) *AiJobRequirementSearchItemBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 招聘人数
+//
+// 示例值：1
+func (builder *AiJobRequirementSearchItemBuilder) HeadCount(headCount int) *AiJobRequirementSearchItemBuilder {
+	builder.headCount = headCount
+	builder.headCountSet = true
+	return builder
+}
+
+// 招聘需求的进度状态，对应 view_status_name。
+//
+// 示例值：1
+func (builder *AiJobRequirementSearchItemBuilder) ViewStatus(viewStatus int) *AiJobRequirementSearchItemBuilder {
+	builder.viewStatus = viewStatus
+	builder.viewStatusSet = true
+	return builder
+}
+
+// 招聘职位标识列表
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) JobIds(jobIds []string) *AiJobRequirementSearchItemBuilder {
+	builder.jobIds = jobIds
+	builder.jobIdsSet = true
+	return builder
+}
+
+// 招聘需求或当前草稿最近更新时间，Unix 毫秒时间戳。（仅详情接口返回，搜索接口不返回）
+//
+// 示例值：1792627200000
+func (builder *AiJobRequirementSearchItemBuilder) UpdateTime(updateTime string) *AiJobRequirementSearchItemBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 完成率，等于已入职数除以招聘人数。1 表示 100%，超额时可大于 1；招聘人数小于或等于 0 时不返回。
+//
+// 示例值：1
+func (builder *AiJobRequirementSearchItemBuilder) CompletionRate(completionRate float64) *AiJobRequirementSearchItemBuilder {
+	builder.completionRate = completionRate
+	builder.completionRateSet = true
+	return builder
+}
+
+// 招聘类型：1 为社会招聘，2 为校园招聘。
+//
+// 示例值：1
+func (builder *AiJobRequirementSearchItemBuilder) ProcessType(processType int) *AiJobRequirementSearchItemBuilder {
+	builder.processType = processType
+	builder.processTypeSet = true
+	return builder
+}
+
+// 需求编号
+//
+// 示例值：示例short_code
+func (builder *AiJobRequirementSearchItemBuilder) ShortCode(shortCode string) *AiJobRequirementSearchItemBuilder {
+	builder.shortCode = shortCode
+	builder.shortCodeSet = true
+	return builder
+}
+
+// 当前需求或草稿版本所属部门的标识和名称。
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) Department(department *JobDetailDepartment) *AiJobRequirementSearchItemBuilder {
+	builder.department = department
+	builder.departmentSet = true
+	return builder
+}
+
+// 部门层级路径
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) DepartmentPath(departmentPath *I18n) *AiJobRequirementSearchItemBuilder {
+	builder.departmentPath = departmentPath
+	builder.departmentPathSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) EmployeeType(employeeType *IdNameObject) *AiJobRequirementSearchItemBuilder {
+	builder.employeeType = employeeType
+	builder.employeeTypeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) EmployeeSubtype(employeeSubtype *IdNameObject) *AiJobRequirementSearchItemBuilder {
+	builder.employeeSubtype = employeeSubtype
+	builder.employeeSubtypeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) RecruitmentType(recruitmentType *IdNameObject) *AiJobRequirementSearchItemBuilder {
+	builder.recruitmentType = recruitmentType
+	builder.recruitmentTypeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) EmploymentJob(employmentJob *IdNameObject) *AiJobRequirementSearchItemBuilder {
+	builder.employmentJob = employmentJob
+	builder.employmentJobSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) Position(position *IdNameObject) *AiJobRequirementSearchItemBuilder {
+	builder.position = position
+	builder.positionSet = true
+	return builder
+}
+
+// 招聘人员
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) Recruiters(recruiters []*JobUserInfo) *AiJobRequirementSearchItemBuilder {
+	builder.recruiters = recruiters
+	builder.recruitersSet = true
+	return builder
+}
+
+// 招聘经理
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) HiringManagers(hiringManagers []*JobUserInfo) *AiJobRequirementSearchItemBuilder {
+	builder.hiringManagers = hiringManagers
+	builder.hiringManagersSet = true
+	return builder
+}
+
+// 直属上级
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) DirectLeaders(directLeaders []*JobUserInfo) *AiJobRequirementSearchItemBuilder {
+	builder.directLeaders = directLeaders
+	builder.directLeadersSet = true
+	return builder
+}
+
+// 创建人信息，包含标识及当前用户有权查看的名称。（仅详情接口返回，搜索接口不返回）
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) Creator(creator *JobUserInfo) *AiJobRequirementSearchItemBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
+// 关联招聘职位信息，包含标识及当前用户有权查看的名称。
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) Jobs(jobs []*ObjectIdName) *AiJobRequirementSearchItemBuilder {
+	builder.jobs = jobs
+	builder.jobsSet = true
+	return builder
+}
+
+// 招聘截止日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2026-12-07
+func (builder *AiJobRequirementSearchItemBuilder) Deadline(deadline string) *AiJobRequirementSearchItemBuilder {
+	builder.deadline = deadline
+	builder.deadlineSet = true
+	return builder
+}
+
+// 招聘类型名称
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) ProcessTypeName(processTypeName *I18n) *AiJobRequirementSearchItemBuilder {
+	builder.processTypeName = processTypeName
+	builder.processTypeNameSet = true
+	return builder
+}
+
+// 招聘需求进度状态的名称。
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) ViewStatusName(viewStatusName *I18n) *AiJobRequirementSearchItemBuilder {
+	builder.viewStatusName = viewStatusName
+	builder.viewStatusNameSet = true
+	return builder
+}
+
+// 招聘需求招聘进展统计数值
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) CountData(countData *AiUatV4JrCountDataInfo) *AiJobRequirementSearchItemBuilder {
+	builder.countData = countData
+	builder.countDataSet = true
+	return builder
+}
+
+// 招聘进度指标名称，分别表示 Offer 沟通中、待入职中和已入职。
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) CountLabels(countLabels *AiUatCountLabels) *AiJobRequirementSearchItemBuilder {
+	builder.countLabels = countLabels
+	builder.countLabelsSet = true
+	return builder
+}
+
+// 审批实例当前的生命周期状态。审批进行中返回当前实例标识；cancelled 表示该实例已撤回。
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) Approval(approval *AiApprovalInfo) *AiJobRequirementSearchItemBuilder {
+	builder.approval = approval
+	builder.approvalSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) JobType(jobType *IdNameObject) *AiJobRequirementSearchItemBuilder {
+	builder.jobType = jobType
+	builder.jobTypeSet = true
+	return builder
+}
+
+// 开始招聘日期，格式为 YYYY-MM-DD。
+//
+// 示例值：2026-12-07
+func (builder *AiJobRequirementSearchItemBuilder) StartDate(startDate string) *AiJobRequirementSearchItemBuilder {
+	builder.startDate = startDate
+	builder.startDateSet = true
+	return builder
+}
+
+// 工作地点的 ID 和名称。
+//
+// 示例值：
+func (builder *AiJobRequirementSearchItemBuilder) WorkLocations(workLocations []*IdNameObject) *AiJobRequirementSearchItemBuilder {
+	builder.workLocations = workLocations
+	builder.workLocationsSet = true
+	return builder
+}
+
+// 剩余招聘天数。负数表示已超过招聘截止日期。
+//
+// 示例值：12
+func (builder *AiJobRequirementSearchItemBuilder) RemainingDays(remainingDays int) *AiJobRequirementSearchItemBuilder {
+	builder.remainingDays = remainingDays
+	builder.remainingDaysSet = true
+	return builder
+}
+
+func (builder *AiJobRequirementSearchItemBuilder) Build() *AiJobRequirementSearchItem {
+	req := &AiJobRequirementSearchItem{}
+	if builder.jobRequirementIdSet {
+		req.JobRequirementId = &builder.jobRequirementId
+
+	}
+	if builder.draftIdSet {
+		req.DraftId = &builder.draftId
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.headCountSet {
+		req.HeadCount = &builder.headCount
+
+	}
+	if builder.viewStatusSet {
+		req.ViewStatus = &builder.viewStatus
+
+	}
+	if builder.jobIdsSet {
+		req.JobIds = builder.jobIds
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.completionRateSet {
+		req.CompletionRate = &builder.completionRate
+
+	}
+	if builder.processTypeSet {
+		req.ProcessType = &builder.processType
+
+	}
+	if builder.shortCodeSet {
+		req.ShortCode = &builder.shortCode
+
+	}
+	if builder.departmentSet {
+		req.Department = builder.department
+	}
+	if builder.departmentPathSet {
+		req.DepartmentPath = builder.departmentPath
+	}
+	if builder.employeeTypeSet {
+		req.EmployeeType = builder.employeeType
+	}
+	if builder.employeeSubtypeSet {
+		req.EmployeeSubtype = builder.employeeSubtype
+	}
+	if builder.recruitmentTypeSet {
+		req.RecruitmentType = builder.recruitmentType
+	}
+	if builder.employmentJobSet {
+		req.EmploymentJob = builder.employmentJob
+	}
+	if builder.positionSet {
+		req.Position = builder.position
+	}
+	if builder.recruitersSet {
+		req.Recruiters = builder.recruiters
+	}
+	if builder.hiringManagersSet {
+		req.HiringManagers = builder.hiringManagers
+	}
+	if builder.directLeadersSet {
+		req.DirectLeaders = builder.directLeaders
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
+	}
+	if builder.jobsSet {
+		req.Jobs = builder.jobs
+	}
+	if builder.deadlineSet {
+		req.Deadline = &builder.deadline
+
+	}
+	if builder.processTypeNameSet {
+		req.ProcessTypeName = builder.processTypeName
+	}
+	if builder.viewStatusNameSet {
+		req.ViewStatusName = builder.viewStatusName
+	}
+	if builder.countDataSet {
+		req.CountData = builder.countData
+	}
+	if builder.countLabelsSet {
+		req.CountLabels = builder.countLabels
+	}
+	if builder.approvalSet {
+		req.Approval = builder.approval
+	}
+	if builder.jobTypeSet {
+		req.JobType = builder.jobType
+	}
+	if builder.startDateSet {
+		req.StartDate = &builder.startDate
+
+	}
+	if builder.workLocationsSet {
+		req.WorkLocations = builder.workLocations
+	}
+	if builder.remainingDaysSet {
+		req.RemainingDays = &builder.remainingDays
+
+	}
+	return req
+}
+
+type AiListTalentTagResponseItemsItem struct {
+	Tag *AiUatV4TalentTag `json:"tag,omitempty"` // 人才标签
+
+	IsPreset *bool `json:"is_preset,omitempty"` // 是否预置标签
+}
+
+type AiListTalentTagResponseItemsItemBuilder struct {
+	tag    *AiUatV4TalentTag // 人才标签
+	tagSet bool
+
+	isPreset    bool // 是否预置标签
+	isPresetSet bool
+}
+
+func NewAiListTalentTagResponseItemsItemBuilder() *AiListTalentTagResponseItemsItemBuilder {
+	builder := &AiListTalentTagResponseItemsItemBuilder{}
+	return builder
+}
+
+// 人才标签
+//
+// 示例值：
+func (builder *AiListTalentTagResponseItemsItemBuilder) Tag(tag *AiUatV4TalentTag) *AiListTalentTagResponseItemsItemBuilder {
+	builder.tag = tag
+	builder.tagSet = true
+	return builder
+}
+
+// 是否预置标签
+//
+// 示例值：false
+func (builder *AiListTalentTagResponseItemsItemBuilder) IsPreset(isPreset bool) *AiListTalentTagResponseItemsItemBuilder {
+	builder.isPreset = isPreset
+	builder.isPresetSet = true
+	return builder
+}
+
+func (builder *AiListTalentTagResponseItemsItemBuilder) Build() *AiListTalentTagResponseItemsItem {
+	req := &AiListTalentTagResponseItemsItem{}
+	if builder.tagSet {
+		req.Tag = builder.tag
+	}
+	if builder.isPresetSet {
+		req.IsPreset = &builder.isPreset
+
+	}
+	return req
+}
+
+type AiObjectFieldValue struct {
+	Fields []*AiFormValueNode `json:"fields,omitempty"` // 当前对象或数组行的完整节点列表，通过 parent_node_id 表示层级。根节点的 node_kind 必须为 field。
+}
+
+type AiObjectFieldValueBuilder struct {
+	fields    []*AiFormValueNode // 当前对象或数组行的完整节点列表，通过 parent_node_id 表示层级。根节点的 node_kind 必须为 field。
+	fieldsSet bool
+}
+
+func NewAiObjectFieldValueBuilder() *AiObjectFieldValueBuilder {
+	builder := &AiObjectFieldValueBuilder{}
+	return builder
+}
+
+// 当前对象或数组行的完整节点列表，通过 parent_node_id 表示层级。根节点的 node_kind 必须为 field。
+//
+// 示例值：
+func (builder *AiObjectFieldValueBuilder) Fields(fields []*AiFormValueNode) *AiObjectFieldValueBuilder {
+	builder.fields = fields
+	builder.fieldsSet = true
+	return builder
+}
+
+func (builder *AiObjectFieldValueBuilder) Build() *AiObjectFieldValue {
+	req := &AiObjectFieldValue{}
+	if builder.fieldsSet {
+		req.Fields = builder.fields
+	}
+	return req
+}
+
+type AiOptionSource struct {
+	Kind *string `json:"kind,omitempty"` // 候选值获取方式：inline 为直接使用 options，query 为调用招聘候选值查询接口。
+
+	OptionCode *string `json:"option_code,omitempty"` // 候选值类别代码，与 schema_id、field_id 组合互斥。
+
+	SchemaId *string `json:"schema_id,omitempty"` // 需要查询候选值的表单 ID。
+
+	FieldId *string `json:"field_id,omitempty"` // 需要查询候选值的表单字段 ID。
+
+	DependencyFieldIds []string `json:"dependency_field_ids,omitempty"` // 依赖字段标识列表
+
+	IdSource *string `json:"id_source,omitempty"` // 选项 ID 所属系统，用于区分招聘、通讯录和人事数据。
+
+	IdType *string `json:"id_type,omitempty"` // 该选项在所属系统中的 ID 类型。
+}
+
+type AiOptionSourceBuilder struct {
+	kind    string // 候选值获取方式：inline 为直接使用 options，query 为调用招聘候选值查询接口。
+	kindSet bool
+
+	optionCode    string // 候选值类别代码，与 schema_id、field_id 组合互斥。
+	optionCodeSet bool
+
+	schemaId    string // 需要查询候选值的表单 ID。
+	schemaIdSet bool
+
+	fieldId    string // 需要查询候选值的表单字段 ID。
+	fieldIdSet bool
+
+	dependencyFieldIds    []string // 依赖字段标识列表
+	dependencyFieldIdsSet bool
+
+	idSource    string // 选项 ID 所属系统，用于区分招聘、通讯录和人事数据。
+	idSourceSet bool
+
+	idType    string // 该选项在所属系统中的 ID 类型。
+	idTypeSet bool
+}
+
+func NewAiOptionSourceBuilder() *AiOptionSourceBuilder {
+	builder := &AiOptionSourceBuilder{}
+	return builder
+}
+
+// 候选值获取方式：inline 为直接使用 options，query 为调用招聘候选值查询接口。
+//
+// 示例值：inline
+func (builder *AiOptionSourceBuilder) Kind(kind string) *AiOptionSourceBuilder {
+	builder.kind = kind
+	builder.kindSet = true
+	return builder
+}
+
+// 候选值类别代码，与 schema_id、field_id 组合互斥。
+//
+// 示例值：job.process_type
+func (builder *AiOptionSourceBuilder) OptionCode(optionCode string) *AiOptionSourceBuilder {
+	builder.optionCode = optionCode
+	builder.optionCodeSet = true
+	return builder
+}
+
+// 需要查询候选值的表单 ID。
+//
+// 示例值：sample_schema_id
+func (builder *AiOptionSourceBuilder) SchemaId(schemaId string) *AiOptionSourceBuilder {
+	builder.schemaId = schemaId
+	builder.schemaIdSet = true
+	return builder
+}
+
+// 需要查询候选值的表单字段 ID。
+//
+// 示例值：sample_field_id
+func (builder *AiOptionSourceBuilder) FieldId(fieldId string) *AiOptionSourceBuilder {
+	builder.fieldId = fieldId
+	builder.fieldIdSet = true
+	return builder
+}
+
+// 依赖字段标识列表
+//
+// 示例值：
+func (builder *AiOptionSourceBuilder) DependencyFieldIds(dependencyFieldIds []string) *AiOptionSourceBuilder {
+	builder.dependencyFieldIds = dependencyFieldIds
+	builder.dependencyFieldIdsSet = true
+	return builder
+}
+
+// 选项 ID 所属系统，用于区分招聘、通讯录和人事数据。
+//
+// 示例值：示例id_source
+func (builder *AiOptionSourceBuilder) IdSource(idSource string) *AiOptionSourceBuilder {
+	builder.idSource = idSource
+	builder.idSourceSet = true
+	return builder
+}
+
+// 该选项在所属系统中的 ID 类型。
+//
+// 示例值：示例id_type
+func (builder *AiOptionSourceBuilder) IdType(idType string) *AiOptionSourceBuilder {
+	builder.idType = idType
+	builder.idTypeSet = true
+	return builder
+}
+
+func (builder *AiOptionSourceBuilder) Build() *AiOptionSource {
+	req := &AiOptionSource{}
+	if builder.kindSet {
+		req.Kind = &builder.kind
+
+	}
+	if builder.optionCodeSet {
+		req.OptionCode = &builder.optionCode
+
+	}
+	if builder.schemaIdSet {
+		req.SchemaId = &builder.schemaId
+
+	}
+	if builder.fieldIdSet {
+		req.FieldId = &builder.fieldId
+
+	}
+	if builder.dependencyFieldIdsSet {
+		req.DependencyFieldIds = builder.dependencyFieldIds
+	}
+	if builder.idSourceSet {
+		req.IdSource = &builder.idSource
+
+	}
+	if builder.idTypeSet {
+		req.IdType = &builder.idType
+
+	}
+	return req
+}
+
+type AiSearchApplicationBackgroundCheckOrder struct {
+	OrderId *string `json:"order_id,omitempty"` // 背调订单 ID。
+
+	OrderName *string `json:"order_name,omitempty"` // 背调订单名称。
+
+	SourceType *int `json:"source_type,omitempty"` // 背调来源类型代码。
+
+	OrderStatus *int `json:"order_status,omitempty"` // 背调订单状态代码。
+
+	PackageName *string `json:"package_name,omitempty"` // 背调套餐名称。
+}
+
+type AiSearchApplicationBackgroundCheckOrderBuilder struct {
+	orderId    string // 背调订单 ID。
+	orderIdSet bool
+
+	orderName    string // 背调订单名称。
+	orderNameSet bool
+
+	sourceType    int // 背调来源类型代码。
+	sourceTypeSet bool
+
+	orderStatus    int // 背调订单状态代码。
+	orderStatusSet bool
+
+	packageName    string // 背调套餐名称。
+	packageNameSet bool
+}
+
+func NewAiSearchApplicationBackgroundCheckOrderBuilder() *AiSearchApplicationBackgroundCheckOrderBuilder {
+	builder := &AiSearchApplicationBackgroundCheckOrderBuilder{}
+	return builder
+}
+
+// 背调订单 ID。
+//
+// 示例值：sample_order_id
+func (builder *AiSearchApplicationBackgroundCheckOrderBuilder) OrderId(orderId string) *AiSearchApplicationBackgroundCheckOrderBuilder {
+	builder.orderId = orderId
+	builder.orderIdSet = true
+	return builder
+}
+
+// 背调订单名称。
+//
+// 示例值：示例
+func (builder *AiSearchApplicationBackgroundCheckOrderBuilder) OrderName(orderName string) *AiSearchApplicationBackgroundCheckOrderBuilder {
+	builder.orderName = orderName
+	builder.orderNameSet = true
+	return builder
+}
+
+// 背调来源类型代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationBackgroundCheckOrderBuilder) SourceType(sourceType int) *AiSearchApplicationBackgroundCheckOrderBuilder {
+	builder.sourceType = sourceType
+	builder.sourceTypeSet = true
+	return builder
+}
+
+// 背调订单状态代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationBackgroundCheckOrderBuilder) OrderStatus(orderStatus int) *AiSearchApplicationBackgroundCheckOrderBuilder {
+	builder.orderStatus = orderStatus
+	builder.orderStatusSet = true
+	return builder
+}
+
+// 背调套餐名称。
+//
+// 示例值：示例
+func (builder *AiSearchApplicationBackgroundCheckOrderBuilder) PackageName(packageName string) *AiSearchApplicationBackgroundCheckOrderBuilder {
+	builder.packageName = packageName
+	builder.packageNameSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationBackgroundCheckOrderBuilder) Build() *AiSearchApplicationBackgroundCheckOrder {
+	req := &AiSearchApplicationBackgroundCheckOrder{}
+	if builder.orderIdSet {
+		req.OrderId = &builder.orderId
+
+	}
+	if builder.orderNameSet {
+		req.OrderName = &builder.orderName
+
+	}
+	if builder.sourceTypeSet {
+		req.SourceType = &builder.sourceType
+
+	}
+	if builder.orderStatusSet {
+		req.OrderStatus = &builder.orderStatus
+
+	}
+	if builder.packageNameSet {
+		req.PackageName = &builder.packageName
+
+	}
+	return req
+}
+
+type AiSearchApplicationEvaluation struct {
+	EvaluationId *string `json:"evaluation_id,omitempty"` // 评估记录 ID。
+
+	Evaluator *JobUserInfo `json:"evaluator,omitempty"` // 评估人信息。
+
+	Conclusion *int `json:"conclusion,omitempty"` // 评估结论代码。
+
+	CommitStatus *int `json:"commit_status,omitempty"` // 评估提交状态。
+}
+
+type AiSearchApplicationEvaluationBuilder struct {
+	evaluationId    string // 评估记录 ID。
+	evaluationIdSet bool
+
+	evaluator    *JobUserInfo // 评估人信息。
+	evaluatorSet bool
+
+	conclusion    int // 评估结论代码。
+	conclusionSet bool
+
+	commitStatus    int // 评估提交状态。
+	commitStatusSet bool
+}
+
+func NewAiSearchApplicationEvaluationBuilder() *AiSearchApplicationEvaluationBuilder {
+	builder := &AiSearchApplicationEvaluationBuilder{}
+	return builder
+}
+
+// 评估记录 ID。
+//
+// 示例值：sample_evaluation_id
+func (builder *AiSearchApplicationEvaluationBuilder) EvaluationId(evaluationId string) *AiSearchApplicationEvaluationBuilder {
+	builder.evaluationId = evaluationId
+	builder.evaluationIdSet = true
+	return builder
+}
+
+// 评估人信息。
+//
+// 示例值：
+func (builder *AiSearchApplicationEvaluationBuilder) Evaluator(evaluator *JobUserInfo) *AiSearchApplicationEvaluationBuilder {
+	builder.evaluator = evaluator
+	builder.evaluatorSet = true
+	return builder
+}
+
+// 评估结论代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationEvaluationBuilder) Conclusion(conclusion int) *AiSearchApplicationEvaluationBuilder {
+	builder.conclusion = conclusion
+	builder.conclusionSet = true
+	return builder
+}
+
+// 评估提交状态。
+//
+// 示例值：1
+func (builder *AiSearchApplicationEvaluationBuilder) CommitStatus(commitStatus int) *AiSearchApplicationEvaluationBuilder {
+	builder.commitStatus = commitStatus
+	builder.commitStatusSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationEvaluationBuilder) Build() *AiSearchApplicationEvaluation {
+	req := &AiSearchApplicationEvaluation{}
+	if builder.evaluationIdSet {
+		req.EvaluationId = &builder.evaluationId
+
+	}
+	if builder.evaluatorSet {
+		req.Evaluator = builder.evaluator
+	}
+	if builder.conclusionSet {
+		req.Conclusion = &builder.conclusion
+
+	}
+	if builder.commitStatusSet {
+		req.CommitStatus = &builder.commitStatus
+
+	}
+	return req
+}
+
+type AiSearchApplicationExam struct {
+	Id *string `json:"id,omitempty"` // 笔试记录 ID。
+
+	Score *string `json:"score,omitempty"` // 笔试得分。
+
+	SessionName *string `json:"session_name,omitempty"` // 笔试场次名称。
+
+	ResourceName *string `json:"resource_name,omitempty"` // 笔试试卷名称。
+
+	ProcessStatus *int `json:"process_status,omitempty"` // 笔试进行状态代码。
+
+	CheatFlag *int `json:"cheat_flag,omitempty"` // 笔试作弊标记代码。
+
+	FeedbackStatus *int `json:"feedback_status,omitempty"` // 笔试评卷反馈状态代码。
+}
+
+type AiSearchApplicationExamBuilder struct {
+	id    string // 笔试记录 ID。
+	idSet bool
+
+	score    string // 笔试得分。
+	scoreSet bool
+
+	sessionName    string // 笔试场次名称。
+	sessionNameSet bool
+
+	resourceName    string // 笔试试卷名称。
+	resourceNameSet bool
+
+	processStatus    int // 笔试进行状态代码。
+	processStatusSet bool
+
+	cheatFlag    int // 笔试作弊标记代码。
+	cheatFlagSet bool
+
+	feedbackStatus    int // 笔试评卷反馈状态代码。
+	feedbackStatusSet bool
+}
+
+func NewAiSearchApplicationExamBuilder() *AiSearchApplicationExamBuilder {
+	builder := &AiSearchApplicationExamBuilder{}
+	return builder
+}
+
+// 笔试记录 ID。
+//
+// 示例值：sample_exam_id
+func (builder *AiSearchApplicationExamBuilder) Id(id string) *AiSearchApplicationExamBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 笔试得分。
+//
+// 示例值：90
+func (builder *AiSearchApplicationExamBuilder) Score(score string) *AiSearchApplicationExamBuilder {
+	builder.score = score
+	builder.scoreSet = true
+	return builder
+}
+
+// 笔试场次名称。
+//
+// 示例值：示例
+func (builder *AiSearchApplicationExamBuilder) SessionName(sessionName string) *AiSearchApplicationExamBuilder {
+	builder.sessionName = sessionName
+	builder.sessionNameSet = true
+	return builder
+}
+
+// 笔试试卷名称。
+//
+// 示例值：示例
+func (builder *AiSearchApplicationExamBuilder) ResourceName(resourceName string) *AiSearchApplicationExamBuilder {
+	builder.resourceName = resourceName
+	builder.resourceNameSet = true
+	return builder
+}
+
+// 笔试进行状态代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationExamBuilder) ProcessStatus(processStatus int) *AiSearchApplicationExamBuilder {
+	builder.processStatus = processStatus
+	builder.processStatusSet = true
+	return builder
+}
+
+// 笔试作弊标记代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationExamBuilder) CheatFlag(cheatFlag int) *AiSearchApplicationExamBuilder {
+	builder.cheatFlag = cheatFlag
+	builder.cheatFlagSet = true
+	return builder
+}
+
+// 笔试评卷反馈状态代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationExamBuilder) FeedbackStatus(feedbackStatus int) *AiSearchApplicationExamBuilder {
+	builder.feedbackStatus = feedbackStatus
+	builder.feedbackStatusSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationExamBuilder) Build() *AiSearchApplicationExam {
+	req := &AiSearchApplicationExam{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.scoreSet {
+		req.Score = &builder.score
+
+	}
+	if builder.sessionNameSet {
+		req.SessionName = &builder.sessionName
+
+	}
+	if builder.resourceNameSet {
+		req.ResourceName = &builder.resourceName
+
+	}
+	if builder.processStatusSet {
+		req.ProcessStatus = &builder.processStatus
+
+	}
+	if builder.cheatFlagSet {
+		req.CheatFlag = &builder.cheatFlag
+
+	}
+	if builder.feedbackStatusSet {
+		req.FeedbackStatus = &builder.feedbackStatus
+
+	}
+	return req
+}
+
+type AiSearchApplicationInterview struct {
+	InterviewId *string `json:"interview_id,omitempty"` // 面试 ID。
+
+	StartTime *string `json:"start_time,omitempty"` // 面试开始时间，Unix 毫秒时间戳。
+
+	Round *int `json:"round,omitempty"` // 面试轮次序号。
+
+	InterviewType *int `json:"interview_type,omitempty"` // 面试类型。1 现场，2 电话，3 视频，4 AI。
+
+	RoundSummary *int `json:"round_summary,omitempty"` // 本轮面试结论汇总代码。
+
+	Interviewers []*AiSearchApplicationInterviewer `json:"interviewers,omitempty"` // 本轮面试官与面评摘要列表。
+}
+
+type AiSearchApplicationInterviewBuilder struct {
+	interviewId    string // 面试 ID。
+	interviewIdSet bool
+
+	startTime    string // 面试开始时间，Unix 毫秒时间戳。
+	startTimeSet bool
+
+	round    int // 面试轮次序号。
+	roundSet bool
+
+	interviewType    int // 面试类型。1 现场，2 电话，3 视频，4 AI。
+	interviewTypeSet bool
+
+	roundSummary    int // 本轮面试结论汇总代码。
+	roundSummarySet bool
+
+	interviewers    []*AiSearchApplicationInterviewer // 本轮面试官与面评摘要列表。
+	interviewersSet bool
+}
+
+func NewAiSearchApplicationInterviewBuilder() *AiSearchApplicationInterviewBuilder {
+	builder := &AiSearchApplicationInterviewBuilder{}
+	return builder
+}
+
+// 面试 ID。
+//
+// 示例值：sample_interview_id
+func (builder *AiSearchApplicationInterviewBuilder) InterviewId(interviewId string) *AiSearchApplicationInterviewBuilder {
+	builder.interviewId = interviewId
+	builder.interviewIdSet = true
+	return builder
+}
+
+// 面试开始时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchApplicationInterviewBuilder) StartTime(startTime string) *AiSearchApplicationInterviewBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 面试轮次序号。
+//
+// 示例值：1
+func (builder *AiSearchApplicationInterviewBuilder) Round(round int) *AiSearchApplicationInterviewBuilder {
+	builder.round = round
+	builder.roundSet = true
+	return builder
+}
+
+// 面试类型。1 现场，2 电话，3 视频，4 AI。
+//
+// 示例值：1
+func (builder *AiSearchApplicationInterviewBuilder) InterviewType(interviewType int) *AiSearchApplicationInterviewBuilder {
+	builder.interviewType = interviewType
+	builder.interviewTypeSet = true
+	return builder
+}
+
+// 本轮面试结论汇总代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationInterviewBuilder) RoundSummary(roundSummary int) *AiSearchApplicationInterviewBuilder {
+	builder.roundSummary = roundSummary
+	builder.roundSummarySet = true
+	return builder
+}
+
+// 本轮面试官与面评摘要列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationInterviewBuilder) Interviewers(interviewers []*AiSearchApplicationInterviewer) *AiSearchApplicationInterviewBuilder {
+	builder.interviewers = interviewers
+	builder.interviewersSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationInterviewBuilder) Build() *AiSearchApplicationInterview {
+	req := &AiSearchApplicationInterview{}
+	if builder.interviewIdSet {
+		req.InterviewId = &builder.interviewId
+
+	}
+	if builder.startTimeSet {
+		req.StartTime = &builder.startTime
+
+	}
+	if builder.roundSet {
+		req.Round = &builder.round
+
+	}
+	if builder.interviewTypeSet {
+		req.InterviewType = &builder.interviewType
+
+	}
+	if builder.roundSummarySet {
+		req.RoundSummary = &builder.roundSummary
+
+	}
+	if builder.interviewersSet {
+		req.Interviewers = builder.interviewers
+	}
+	return req
+}
+
+type AiSearchApplicationInterviewer struct {
+	InterviewRecordId *string `json:"interview_record_id,omitempty"` // 面评记录 ID。
+
+	Interviewer *JobUserInfo `json:"interviewer,omitempty"` // 面试官信息。
+
+	CommitStatus *int `json:"commit_status,omitempty"` // 面评提交状态。
+
+	Conclusion *int `json:"conclusion,omitempty"` // 面评结论代码。
+
+	InterviewScore *InterviewScore `json:"interview_score,omitempty"` // 面试得分
+}
+
+type AiSearchApplicationInterviewerBuilder struct {
+	interviewRecordId    string // 面评记录 ID。
+	interviewRecordIdSet bool
+
+	interviewer    *JobUserInfo // 面试官信息。
+	interviewerSet bool
+
+	commitStatus    int // 面评提交状态。
+	commitStatusSet bool
+
+	conclusion    int // 面评结论代码。
+	conclusionSet bool
+
+	interviewScore    *InterviewScore // 面试得分
+	interviewScoreSet bool
+}
+
+func NewAiSearchApplicationInterviewerBuilder() *AiSearchApplicationInterviewerBuilder {
+	builder := &AiSearchApplicationInterviewerBuilder{}
+	return builder
+}
+
+// 面评记录 ID。
+//
+// 示例值：sample_record_id
+func (builder *AiSearchApplicationInterviewerBuilder) InterviewRecordId(interviewRecordId string) *AiSearchApplicationInterviewerBuilder {
+	builder.interviewRecordId = interviewRecordId
+	builder.interviewRecordIdSet = true
+	return builder
+}
+
+// 面试官信息。
+//
+// 示例值：
+func (builder *AiSearchApplicationInterviewerBuilder) Interviewer(interviewer *JobUserInfo) *AiSearchApplicationInterviewerBuilder {
+	builder.interviewer = interviewer
+	builder.interviewerSet = true
+	return builder
+}
+
+// 面评提交状态。
+//
+// 示例值：1
+func (builder *AiSearchApplicationInterviewerBuilder) CommitStatus(commitStatus int) *AiSearchApplicationInterviewerBuilder {
+	builder.commitStatus = commitStatus
+	builder.commitStatusSet = true
+	return builder
+}
+
+// 面评结论代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationInterviewerBuilder) Conclusion(conclusion int) *AiSearchApplicationInterviewerBuilder {
+	builder.conclusion = conclusion
+	builder.conclusionSet = true
+	return builder
+}
+
+// 面试得分
+//
+// 示例值：
+func (builder *AiSearchApplicationInterviewerBuilder) InterviewScore(interviewScore *InterviewScore) *AiSearchApplicationInterviewerBuilder {
+	builder.interviewScore = interviewScore
+	builder.interviewScoreSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationInterviewerBuilder) Build() *AiSearchApplicationInterviewer {
+	req := &AiSearchApplicationInterviewer{}
+	if builder.interviewRecordIdSet {
+		req.InterviewRecordId = &builder.interviewRecordId
+
+	}
+	if builder.interviewerSet {
+		req.Interviewer = builder.interviewer
+	}
+	if builder.commitStatusSet {
+		req.CommitStatus = &builder.commitStatus
+
+	}
+	if builder.conclusionSet {
+		req.Conclusion = &builder.conclusion
+
+	}
+	if builder.interviewScoreSet {
+		req.InterviewScore = builder.interviewScore
+	}
+	return req
+}
+
+type AiSearchApplicationRequestFilter struct {
+	JobIds []string `json:"job_ids,omitempty"` // 招聘职位标识列表
+
+	TalentIds []string `json:"talent_ids,omitempty"` // 人才标识列表
+
+	ApplicationIds []string `json:"application_ids,omitempty"` // 投递标识列表
+
+	JobProcessId *string `json:"job_process_id,omitempty"` // 招聘流程 ID，用于确定职位的流程阶段。
+
+	StageIds []string `json:"stage_ids,omitempty"` // 流程阶段标识列表
+
+	ActiveStatuses []int `json:"active_statuses,omitempty"` // 投递状态，最多传一个值。省略时沿用站内的全部投递范围。
+
+	UpdateTime *TestSchedule `json:"update_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	ApplicationSourceIds []string `json:"application_source_ids,omitempty"` // 投递来源值，使用招聘站内投递来源筛选项的值。
+
+	DeliveryDate *AiDateRange `json:"delivery_date,omitempty"` // 投递日期范围，包含起止日期的整天。以 time_zone 的当地日历日为准，未传时使用 UTC。
+
+	TerminationReasonIds []string `json:"termination_reason_ids,omitempty"` // 投递终止原因 ID 列表。
+
+	JobDepartmentIds []string `json:"job_department_ids,omitempty"` // 职位所属部门 ID 列表，ID 类型由 department_id_type 指定。
+
+	RecruiterUserIds []string `json:"recruiter_user_ids,omitempty"` // 招聘负责人用户 ID 列表，ID 类型由 user_id_type 指定。
+
+	EvaluationTotalResults []int `json:"evaluation_total_results,omitempty"` // 招聘站内投递列表的简历评估结论筛选值。
+
+	InterviewTypes []int `json:"interview_types,omitempty"` // 面试类型列表。
+
+	TestStatus *int `json:"test_status,omitempty"` // 招聘站内的笔试状态，传入一个状态值。
+
+	TestPaperIds []string `json:"test_paper_ids,omitempty"` // 招聘站内笔试试卷 ID 列表。
+
+	StageId *string `json:"stage_id,omitempty"` // 对应的招聘流程阶段 ID，用于查询该阶段列表。
+
+	OwnerUserIds []string `json:"owner_user_ids,omitempty"` // 投递负责人用户 ID 列表。
+
+	HiringManagerUserIds []string `json:"hiring_manager_user_ids,omitempty"` // 用人经理用户 ID 列表。
+
+	AssistantUserIds []string `json:"assistant_user_ids,omitempty"` // 招聘协助人用户 ID 列表。
+
+	JobTypeIds []string `json:"job_type_ids,omitempty"` // 职位类别 ID 列表。
+
+	JobLocationCodes []string `json:"job_location_codes,omitempty"` // 职位工作地点城市代码列表（自动兼容单地点与多地点职位）。
+
+	TalentTagIds []string `json:"talent_tag_ids,omitempty"` // 人才标签 ID 列表（按包含任一匹配；如需包含全部或不包含匹配，请使用 talent_tags）。
+
+	StageEnterTimes []*AiSearchStageTimeRange `json:"stage_enter_times,omitempty"` // 按进入各阶段的时间范围筛选。
+
+	StageEvaluationResult *AiApplicationStageResultFilter `json:"stage_evaluation_result,omitempty"` // 按指定阶段的简历评估结论筛选。
+
+	StageInterviewResult *AiApplicationStageResultFilter `json:"stage_interview_result,omitempty"` // 按指定阶段的面试结论筛选。
+
+	InterviewerUserIds []string `json:"interviewer_user_ids,omitempty"` // 面试官用户 ID 列表。
+
+	InterviewTime *TestSchedule `json:"interview_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	InterviewResults []int `json:"interview_results,omitempty"` // 跨阶段面试结论候选值列表。
+
+	BackgroundCheckStatuses []string `json:"background_check_statuses,omitempty"` // 背调状态候选值列表。
+
+	RecruitActionStates []*AiApplicationRecruitActionFilter `json:"recruit_action_states,omitempty"` // 按指定阶段的自定义招聘动作状态筛选。
+
+	TalentTags *CandidateTagFilter `json:"talent_tags,omitempty"` // 人才标签筛选条件，支持 match_type（1 包含任一、2 包含全部、3 不包含）与标签 ID 列表。与 talent_tag_ids 同时传入时优先使用 talent_tags。
+
+	RecruitmentTypeIds []string `json:"recruitment_type_ids,omitempty"` // 职位招聘类型（雇佣类型）ID 列表。
+
+	JobBrandIds []string `json:"job_brand_ids,omitempty"` // 职位品牌 ID 列表。
+
+	SubjectIds []string `json:"subject_ids,omitempty"` // 校招项目 ID 列表。
+
+	Age *AiEvaluationNumberFilter `json:"age,omitempty"` // 候选人年龄候选值或区间（支持 values 与 range，不支持 within_days）。
+
+	YearsOfExperience *AiEvaluationNumberFilter `json:"years_of_experience,omitempty"` // 候选人工作年限候选值或区间（支持 values 与 range，不支持 within_days）。
+
+	Genders []string `json:"genders,omitempty"` // 候选人性别候选值列表。
+
+	CurrentLocationCodes []string `json:"current_location_codes,omitempty"` // 候选人当前所在城市代码列表。
+
+	PreferredLocationCodes []string `json:"preferred_location_codes,omitempty"` // 候选人意向工作城市代码列表。
+
+	ResumeSourceIds []string `json:"resume_source_ids,omitempty"` // 候选人简历来源 ID 列表。
+
+	Companies *AiSearchIdNameFilter `json:"companies,omitempty"` // 候选人曾任公司 ID 或名称。
+
+	Schools *AiSearchIdNameFilter `json:"schools,omitempty"` // 候选人毕业院校 ID 或名称。
+
+	UndergraduateSchools *AiSearchIdNameFilter `json:"undergraduate_schools,omitempty"` // 候选人本科院校 ID 或名称。
+
+	Titles []string `json:"titles,omitempty"` // 候选人曾任职务名称列表。
+
+	Majors []string `json:"majors,omitempty"` // 候选人专业名称列表。
+
+	Degree *AiEvaluationDegreeFilter `json:"degree,omitempty"` // 候选人学历及专升本筛选条件。
+
+	GraduationYear *AiUatEvaluationSearchRange `json:"graduation_year,omitempty"` // 站内评估列表范围筛选。至少提供一个边界。
+
+	ResumeUpdateTime *AiEvaluationNumberFilter `json:"resume_update_time,omitempty"` // 简历更新时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（近1周）至 6（1年以上）；within_days 支持 1 至 3649 天。
+
+	ApplicationLockStatuses []int `json:"application_lock_statuses,omitempty"` // 候选人投递锁状态候选值列表。
+
+	LockTime *AiEvaluationNumberFilter `json:"lock_time,omitempty"` // 投递解锁时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（1天内）至 5（10天内）；within_days 支持 1 至 3649 天。
+
+	ExcludedApplicationIds []string `json:"excluded_application_ids,omitempty"` // 需要从搜索结果中排除的投递 ID 列表。
+
+	TerminationStageIds []string `json:"termination_stage_ids,omitempty"` // 终止前阶段 ID 列表。
+
+	RejectionNoticeStatuses []int `json:"rejection_notice_statuses,omitempty"` // 拒信发送状态候选值列表。
+
+	TerminationTime *TestSchedule `json:"termination_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	ActualOnboardTime *TestSchedule `json:"actual_onboard_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	PreferredApplicationLocationCodes []string `json:"preferred_application_location_codes,omitempty"` // 投递意向城市代码列表。
+
+	CampusVolunteerSeqs []string `json:"campus_volunteer_seqs,omitempty"` // 校招志愿序号候选值列表。
+
+	ProcessExceedStatuses []int `json:"process_exceed_statuses,omitempty"` // 流程超时未处理状态候选值列表。
+
+	InterviewedCounts []string `json:"interviewed_counts,omitempty"` // 已面试轮次候选值列表。
+
+	InterviewScoreIds []string `json:"interview_score_ids,omitempty"` // 最近面试得分候选值列表。
+
+	InterviewContactUserIds []string `json:"interview_contact_user_ids,omitempty"` // 面试联系人用户 ID 列表。
+
+	InterviewCreatorUserIds []string `json:"interview_creator_user_ids,omitempty"` // 面试安排人用户 ID 列表。
+
+	OfferStatuses []int `json:"offer_statuses,omitempty"` // Offer 状态候选值列表。
+
+	OfferDepartmentIds []string `json:"offer_department_ids,omitempty"` // Offer 入职部门 ID 列表。
+
+	OfferOwnerUserIds []string `json:"offer_owner_user_ids,omitempty"` // Offer 负责人用户 ID 列表。
+
+	HunterSupplierIds []string `json:"hunter_supplier_ids,omitempty"` // 猎头供应商 ID 列表。
+
+	HunterConsultantIds []string `json:"hunter_consultant_ids,omitempty"` // 猎头顾问 ID 列表。
+
+	EvaluatorUserIds []string `json:"evaluator_user_ids,omitempty"` // 简历评估人用户 ID 列表。
+
+	TalentFollowStatus *int `json:"talent_follow_status,omitempty"` // 人才关注状态：1 已关注，2 未关注。
+
+	CreatorUserIds []string `json:"creator_user_ids,omitempty"` // 投递创建人用户 ID 列表。
+
+	DeliveryType *int `json:"delivery_type,omitempty"` // 投递方式：1 被动投递，2 主动投递，4 用人经理推荐，5 内推人推荐，6 猎头推荐，7 RPO 推荐，8 外推人推荐。
+
+	AcademicRanking *int `json:"academic_ranking,omitempty"` // 在校成绩排名：5 前 5%，10 前 10%，20 前 20%，30 前 30%，50 前 50%，-1 其他。
+
+	Mobiles []string `json:"mobiles,omitempty"` // 候选人联系电话列表。
+
+	Emails []string `json:"emails,omitempty"` // 候选人电子邮箱列表。
+
+	EntryStages []string `json:"entry_stages,omitempty"` // 入职阶段候选值列表。
+
+	LastInterviewTime *TestSchedule `json:"last_interview_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	InterviewCreateTime *TestSchedule `json:"interview_create_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	InterviewLocationCodes []string `json:"interview_location_codes,omitempty"` // 面试地点城市代码列表。
+
+	LastInterviewRoundTypes []string `json:"last_interview_round_types,omitempty"` // 最近一次面试轮次类型 ID 列表。
+
+	OnlyMyArrangeTypes []string `json:"only_my_arrange_types,omitempty"` // 仅看我安排的活动类型候选值列表。
+
+	LatestInterviewAppointmentStatuses []string `json:"latest_interview_appointment_statuses,omitempty"` // 最近一次自主约面状态候选值列表。
+
+	OfferLeaderUserIds []string `json:"offer_leader_user_ids,omitempty"` // Offer 直属上级用户 ID 列表。
+
+	OfferSequenceIds []string `json:"offer_sequence_ids,omitempty"` // Offer 序列 ID 列表。
+
+	OfferLevelIds []string `json:"offer_level_ids,omitempty"` // Offer 职级 ID 列表。
+
+	OfferOnboardTime *TestSchedule `json:"offer_onboard_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	OfferRecruitmentTypeIds []string `json:"offer_recruitment_type_ids,omitempty"` // Offer 雇佣类型 ID 列表。
+
+	TestSessionIds []string `json:"test_session_ids,omitempty"` // 笔试场次 ID 列表。
+
+	TestScores []string `json:"test_scores,omitempty"` // 笔试分数筛选值列表（分数区间上下限或枚举分数字符串）。
+
+	TestCheatStatuses []int `json:"test_cheat_statuses,omitempty"` // 笔试作弊状态枚举列表（0 无作弊，1 至 10 各类作弊原因）。
+
+	TestLastFeedbackStatuses []int `json:"test_last_feedback_statuses,omitempty"` // 最近一次笔试反馈状态枚举列表。
+}
+
+type AiSearchApplicationRequestFilterBuilder struct {
+	jobIds    []string // 招聘职位标识列表
+	jobIdsSet bool
+
+	talentIds    []string // 人才标识列表
+	talentIdsSet bool
+
+	applicationIds    []string // 投递标识列表
+	applicationIdsSet bool
+
+	jobProcessId    string // 招聘流程 ID，用于确定职位的流程阶段。
+	jobProcessIdSet bool
+
+	stageIds    []string // 流程阶段标识列表
+	stageIdsSet bool
+
+	activeStatuses    []int // 投递状态，最多传一个值。省略时沿用站内的全部投递范围。
+	activeStatusesSet bool
+
+	updateTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	updateTimeSet bool
+
+	applicationSourceIds    []string // 投递来源值，使用招聘站内投递来源筛选项的值。
+	applicationSourceIdsSet bool
+
+	deliveryDate    *AiDateRange // 投递日期范围，包含起止日期的整天。以 time_zone 的当地日历日为准，未传时使用 UTC。
+	deliveryDateSet bool
+
+	terminationReasonIds    []string // 投递终止原因 ID 列表。
+	terminationReasonIdsSet bool
+
+	jobDepartmentIds    []string // 职位所属部门 ID 列表，ID 类型由 department_id_type 指定。
+	jobDepartmentIdsSet bool
+
+	recruiterUserIds    []string // 招聘负责人用户 ID 列表，ID 类型由 user_id_type 指定。
+	recruiterUserIdsSet bool
+
+	evaluationTotalResults    []int // 招聘站内投递列表的简历评估结论筛选值。
+	evaluationTotalResultsSet bool
+
+	interviewTypes    []int // 面试类型列表。
+	interviewTypesSet bool
+
+	testStatus    int // 招聘站内的笔试状态，传入一个状态值。
+	testStatusSet bool
+
+	testPaperIds    []string // 招聘站内笔试试卷 ID 列表。
+	testPaperIdsSet bool
+
+	stageId    string // 对应的招聘流程阶段 ID，用于查询该阶段列表。
+	stageIdSet bool
+
+	ownerUserIds    []string // 投递负责人用户 ID 列表。
+	ownerUserIdsSet bool
+
+	hiringManagerUserIds    []string // 用人经理用户 ID 列表。
+	hiringManagerUserIdsSet bool
+
+	assistantUserIds    []string // 招聘协助人用户 ID 列表。
+	assistantUserIdsSet bool
+
+	jobTypeIds    []string // 职位类别 ID 列表。
+	jobTypeIdsSet bool
+
+	jobLocationCodes    []string // 职位工作地点城市代码列表（自动兼容单地点与多地点职位）。
+	jobLocationCodesSet bool
+
+	talentTagIds    []string // 人才标签 ID 列表（按包含任一匹配；如需包含全部或不包含匹配，请使用 talent_tags）。
+	talentTagIdsSet bool
+
+	stageEnterTimes    []*AiSearchStageTimeRange // 按进入各阶段的时间范围筛选。
+	stageEnterTimesSet bool
+
+	stageEvaluationResult    *AiApplicationStageResultFilter // 按指定阶段的简历评估结论筛选。
+	stageEvaluationResultSet bool
+
+	stageInterviewResult    *AiApplicationStageResultFilter // 按指定阶段的面试结论筛选。
+	stageInterviewResultSet bool
+
+	interviewerUserIds    []string // 面试官用户 ID 列表。
+	interviewerUserIdsSet bool
+
+	interviewTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	interviewTimeSet bool
+
+	interviewResults    []int // 跨阶段面试结论候选值列表。
+	interviewResultsSet bool
+
+	backgroundCheckStatuses    []string // 背调状态候选值列表。
+	backgroundCheckStatusesSet bool
+
+	recruitActionStates    []*AiApplicationRecruitActionFilter // 按指定阶段的自定义招聘动作状态筛选。
+	recruitActionStatesSet bool
+
+	talentTags    *CandidateTagFilter // 人才标签筛选条件，支持 match_type（1 包含任一、2 包含全部、3 不包含）与标签 ID 列表。与 talent_tag_ids 同时传入时优先使用 talent_tags。
+	talentTagsSet bool
+
+	recruitmentTypeIds    []string // 职位招聘类型（雇佣类型）ID 列表。
+	recruitmentTypeIdsSet bool
+
+	jobBrandIds    []string // 职位品牌 ID 列表。
+	jobBrandIdsSet bool
+
+	subjectIds    []string // 校招项目 ID 列表。
+	subjectIdsSet bool
+
+	age    *AiEvaluationNumberFilter // 候选人年龄候选值或区间（支持 values 与 range，不支持 within_days）。
+	ageSet bool
+
+	yearsOfExperience    *AiEvaluationNumberFilter // 候选人工作年限候选值或区间（支持 values 与 range，不支持 within_days）。
+	yearsOfExperienceSet bool
+
+	genders    []string // 候选人性别候选值列表。
+	gendersSet bool
+
+	currentLocationCodes    []string // 候选人当前所在城市代码列表。
+	currentLocationCodesSet bool
+
+	preferredLocationCodes    []string // 候选人意向工作城市代码列表。
+	preferredLocationCodesSet bool
+
+	resumeSourceIds    []string // 候选人简历来源 ID 列表。
+	resumeSourceIdsSet bool
+
+	companies    *AiSearchIdNameFilter // 候选人曾任公司 ID 或名称。
+	companiesSet bool
+
+	schools    *AiSearchIdNameFilter // 候选人毕业院校 ID 或名称。
+	schoolsSet bool
+
+	undergraduateSchools    *AiSearchIdNameFilter // 候选人本科院校 ID 或名称。
+	undergraduateSchoolsSet bool
+
+	titles    []string // 候选人曾任职务名称列表。
+	titlesSet bool
+
+	majors    []string // 候选人专业名称列表。
+	majorsSet bool
+
+	degree    *AiEvaluationDegreeFilter // 候选人学历及专升本筛选条件。
+	degreeSet bool
+
+	graduationYear    *AiUatEvaluationSearchRange // 站内评估列表范围筛选。至少提供一个边界。
+	graduationYearSet bool
+
+	resumeUpdateTime    *AiEvaluationNumberFilter // 简历更新时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（近1周）至 6（1年以上）；within_days 支持 1 至 3649 天。
+	resumeUpdateTimeSet bool
+
+	applicationLockStatuses    []int // 候选人投递锁状态候选值列表。
+	applicationLockStatusesSet bool
+
+	lockTime    *AiEvaluationNumberFilter // 投递解锁时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（1天内）至 5（10天内）；within_days 支持 1 至 3649 天。
+	lockTimeSet bool
+
+	excludedApplicationIds    []string // 需要从搜索结果中排除的投递 ID 列表。
+	excludedApplicationIdsSet bool
+
+	terminationStageIds    []string // 终止前阶段 ID 列表。
+	terminationStageIdsSet bool
+
+	rejectionNoticeStatuses    []int // 拒信发送状态候选值列表。
+	rejectionNoticeStatusesSet bool
+
+	terminationTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	terminationTimeSet bool
+
+	actualOnboardTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	actualOnboardTimeSet bool
+
+	preferredApplicationLocationCodes    []string // 投递意向城市代码列表。
+	preferredApplicationLocationCodesSet bool
+
+	campusVolunteerSeqs    []string // 校招志愿序号候选值列表。
+	campusVolunteerSeqsSet bool
+
+	processExceedStatuses    []int // 流程超时未处理状态候选值列表。
+	processExceedStatusesSet bool
+
+	interviewedCounts    []string // 已面试轮次候选值列表。
+	interviewedCountsSet bool
+
+	interviewScoreIds    []string // 最近面试得分候选值列表。
+	interviewScoreIdsSet bool
+
+	interviewContactUserIds    []string // 面试联系人用户 ID 列表。
+	interviewContactUserIdsSet bool
+
+	interviewCreatorUserIds    []string // 面试安排人用户 ID 列表。
+	interviewCreatorUserIdsSet bool
+
+	offerStatuses    []int // Offer 状态候选值列表。
+	offerStatusesSet bool
+
+	offerDepartmentIds    []string // Offer 入职部门 ID 列表。
+	offerDepartmentIdsSet bool
+
+	offerOwnerUserIds    []string // Offer 负责人用户 ID 列表。
+	offerOwnerUserIdsSet bool
+
+	hunterSupplierIds    []string // 猎头供应商 ID 列表。
+	hunterSupplierIdsSet bool
+
+	hunterConsultantIds    []string // 猎头顾问 ID 列表。
+	hunterConsultantIdsSet bool
+
+	evaluatorUserIds    []string // 简历评估人用户 ID 列表。
+	evaluatorUserIdsSet bool
+
+	talentFollowStatus    int // 人才关注状态：1 已关注，2 未关注。
+	talentFollowStatusSet bool
+
+	creatorUserIds    []string // 投递创建人用户 ID 列表。
+	creatorUserIdsSet bool
+
+	deliveryType    int // 投递方式：1 被动投递，2 主动投递，4 用人经理推荐，5 内推人推荐，6 猎头推荐，7 RPO 推荐，8 外推人推荐。
+	deliveryTypeSet bool
+
+	academicRanking    int // 在校成绩排名：5 前 5%，10 前 10%，20 前 20%，30 前 30%，50 前 50%，-1 其他。
+	academicRankingSet bool
+
+	mobiles    []string // 候选人联系电话列表。
+	mobilesSet bool
+
+	emails    []string // 候选人电子邮箱列表。
+	emailsSet bool
+
+	entryStages    []string // 入职阶段候选值列表。
+	entryStagesSet bool
+
+	lastInterviewTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	lastInterviewTimeSet bool
+
+	interviewCreateTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	interviewCreateTimeSet bool
+
+	interviewLocationCodes    []string // 面试地点城市代码列表。
+	interviewLocationCodesSet bool
+
+	lastInterviewRoundTypes    []string // 最近一次面试轮次类型 ID 列表。
+	lastInterviewRoundTypesSet bool
+
+	onlyMyArrangeTypes    []string // 仅看我安排的活动类型候选值列表。
+	onlyMyArrangeTypesSet bool
+
+	latestInterviewAppointmentStatuses    []string // 最近一次自主约面状态候选值列表。
+	latestInterviewAppointmentStatusesSet bool
+
+	offerLeaderUserIds    []string // Offer 直属上级用户 ID 列表。
+	offerLeaderUserIdsSet bool
+
+	offerSequenceIds    []string // Offer 序列 ID 列表。
+	offerSequenceIdsSet bool
+
+	offerLevelIds    []string // Offer 职级 ID 列表。
+	offerLevelIdsSet bool
+
+	offerOnboardTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	offerOnboardTimeSet bool
+
+	offerRecruitmentTypeIds    []string // Offer 雇佣类型 ID 列表。
+	offerRecruitmentTypeIdsSet bool
+
+	testSessionIds    []string // 笔试场次 ID 列表。
+	testSessionIdsSet bool
+
+	testScores    []string // 笔试分数筛选值列表（分数区间上下限或枚举分数字符串）。
+	testScoresSet bool
+
+	testCheatStatuses    []int // 笔试作弊状态枚举列表（0 无作弊，1 至 10 各类作弊原因）。
+	testCheatStatusesSet bool
+
+	testLastFeedbackStatuses    []int // 最近一次笔试反馈状态枚举列表。
+	testLastFeedbackStatusesSet bool
+}
+
+func NewAiSearchApplicationRequestFilterBuilder() *AiSearchApplicationRequestFilterBuilder {
+	builder := &AiSearchApplicationRequestFilterBuilder{}
+	return builder
+}
+
+// 招聘职位标识列表
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) JobIds(jobIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.jobIds = jobIds
+	builder.jobIdsSet = true
+	return builder
+}
+
+// 人才标识列表
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TalentIds(talentIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.talentIds = talentIds
+	builder.talentIdsSet = true
+	return builder
+}
+
+// 投递标识列表
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) ApplicationIds(applicationIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.applicationIds = applicationIds
+	builder.applicationIdsSet = true
+	return builder
+}
+
+// 招聘流程 ID，用于确定职位的流程阶段。
+//
+// 示例值：sample_job_process_id
+func (builder *AiSearchApplicationRequestFilterBuilder) JobProcessId(jobProcessId string) *AiSearchApplicationRequestFilterBuilder {
+	builder.jobProcessId = jobProcessId
+	builder.jobProcessIdSet = true
+	return builder
+}
+
+// 流程阶段标识列表
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) StageIds(stageIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.stageIds = stageIds
+	builder.stageIdsSet = true
+	return builder
+}
+
+// 投递状态，最多传一个值。省略时沿用站内的全部投递范围。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) ActiveStatuses(activeStatuses []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.activeStatuses = activeStatuses
+	builder.activeStatusesSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) UpdateTime(updateTime *TestSchedule) *AiSearchApplicationRequestFilterBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 投递来源值，使用招聘站内投递来源筛选项的值。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) ApplicationSourceIds(applicationSourceIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.applicationSourceIds = applicationSourceIds
+	builder.applicationSourceIdsSet = true
+	return builder
+}
+
+// 投递日期范围，包含起止日期的整天。以 time_zone 的当地日历日为准，未传时使用 UTC。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) DeliveryDate(deliveryDate *AiDateRange) *AiSearchApplicationRequestFilterBuilder {
+	builder.deliveryDate = deliveryDate
+	builder.deliveryDateSet = true
+	return builder
+}
+
+// 投递终止原因 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TerminationReasonIds(terminationReasonIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.terminationReasonIds = terminationReasonIds
+	builder.terminationReasonIdsSet = true
+	return builder
+}
+
+// 职位所属部门 ID 列表，ID 类型由 department_id_type 指定。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) JobDepartmentIds(jobDepartmentIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.jobDepartmentIds = jobDepartmentIds
+	builder.jobDepartmentIdsSet = true
+	return builder
+}
+
+// 招聘负责人用户 ID 列表，ID 类型由 user_id_type 指定。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) RecruiterUserIds(recruiterUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.recruiterUserIds = recruiterUserIds
+	builder.recruiterUserIdsSet = true
+	return builder
+}
+
+// 招聘站内投递列表的简历评估结论筛选值。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) EvaluationTotalResults(evaluationTotalResults []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.evaluationTotalResults = evaluationTotalResults
+	builder.evaluationTotalResultsSet = true
+	return builder
+}
+
+// 面试类型列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewTypes(interviewTypes []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewTypes = interviewTypes
+	builder.interviewTypesSet = true
+	return builder
+}
+
+// 招聘站内的笔试状态，传入一个状态值。
+//
+// 示例值：1
+func (builder *AiSearchApplicationRequestFilterBuilder) TestStatus(testStatus int) *AiSearchApplicationRequestFilterBuilder {
+	builder.testStatus = testStatus
+	builder.testStatusSet = true
+	return builder
+}
+
+// 招聘站内笔试试卷 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TestPaperIds(testPaperIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.testPaperIds = testPaperIds
+	builder.testPaperIdsSet = true
+	return builder
+}
+
+// 对应的招聘流程阶段 ID，用于查询该阶段列表。
+//
+// 示例值：7700000000000000001
+func (builder *AiSearchApplicationRequestFilterBuilder) StageId(stageId string) *AiSearchApplicationRequestFilterBuilder {
+	builder.stageId = stageId
+	builder.stageIdSet = true
+	return builder
+}
+
+// 投递负责人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OwnerUserIds(ownerUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.ownerUserIds = ownerUserIds
+	builder.ownerUserIdsSet = true
+	return builder
+}
+
+// 用人经理用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) HiringManagerUserIds(hiringManagerUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.hiringManagerUserIds = hiringManagerUserIds
+	builder.hiringManagerUserIdsSet = true
+	return builder
+}
+
+// 招聘协助人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) AssistantUserIds(assistantUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.assistantUserIds = assistantUserIds
+	builder.assistantUserIdsSet = true
+	return builder
+}
+
+// 职位类别 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) JobTypeIds(jobTypeIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.jobTypeIds = jobTypeIds
+	builder.jobTypeIdsSet = true
+	return builder
+}
+
+// 职位工作地点城市代码列表（自动兼容单地点与多地点职位）。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) JobLocationCodes(jobLocationCodes []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.jobLocationCodes = jobLocationCodes
+	builder.jobLocationCodesSet = true
+	return builder
+}
+
+// 人才标签 ID 列表（按包含任一匹配；如需包含全部或不包含匹配，请使用 talent_tags）。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TalentTagIds(talentTagIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.talentTagIds = talentTagIds
+	builder.talentTagIdsSet = true
+	return builder
+}
+
+// 按进入各阶段的时间范围筛选。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) StageEnterTimes(stageEnterTimes []*AiSearchStageTimeRange) *AiSearchApplicationRequestFilterBuilder {
+	builder.stageEnterTimes = stageEnterTimes
+	builder.stageEnterTimesSet = true
+	return builder
+}
+
+// 按指定阶段的简历评估结论筛选。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) StageEvaluationResult(stageEvaluationResult *AiApplicationStageResultFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.stageEvaluationResult = stageEvaluationResult
+	builder.stageEvaluationResultSet = true
+	return builder
+}
+
+// 按指定阶段的面试结论筛选。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) StageInterviewResult(stageInterviewResult *AiApplicationStageResultFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.stageInterviewResult = stageInterviewResult
+	builder.stageInterviewResultSet = true
+	return builder
+}
+
+// 面试官用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewerUserIds(interviewerUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewerUserIds = interviewerUserIds
+	builder.interviewerUserIdsSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewTime(interviewTime *TestSchedule) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewTime = interviewTime
+	builder.interviewTimeSet = true
+	return builder
+}
+
+// 跨阶段面试结论候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewResults(interviewResults []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewResults = interviewResults
+	builder.interviewResultsSet = true
+	return builder
+}
+
+// 背调状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) BackgroundCheckStatuses(backgroundCheckStatuses []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.backgroundCheckStatuses = backgroundCheckStatuses
+	builder.backgroundCheckStatusesSet = true
+	return builder
+}
+
+// 按指定阶段的自定义招聘动作状态筛选。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) RecruitActionStates(recruitActionStates []*AiApplicationRecruitActionFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.recruitActionStates = recruitActionStates
+	builder.recruitActionStatesSet = true
+	return builder
+}
+
+// 人才标签筛选条件，支持 match_type（1 包含任一、2 包含全部、3 不包含）与标签 ID 列表。与 talent_tag_ids 同时传入时优先使用 talent_tags。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TalentTags(talentTags *CandidateTagFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.talentTags = talentTags
+	builder.talentTagsSet = true
+	return builder
+}
+
+// 职位招聘类型（雇佣类型）ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) RecruitmentTypeIds(recruitmentTypeIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.recruitmentTypeIds = recruitmentTypeIds
+	builder.recruitmentTypeIdsSet = true
+	return builder
+}
+
+// 职位品牌 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) JobBrandIds(jobBrandIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.jobBrandIds = jobBrandIds
+	builder.jobBrandIdsSet = true
+	return builder
+}
+
+// 校招项目 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) SubjectIds(subjectIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.subjectIds = subjectIds
+	builder.subjectIdsSet = true
+	return builder
+}
+
+// 候选人年龄候选值或区间（支持 values 与 range，不支持 within_days）。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) Age(age *AiEvaluationNumberFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.age = age
+	builder.ageSet = true
+	return builder
+}
+
+// 候选人工作年限候选值或区间（支持 values 与 range，不支持 within_days）。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) YearsOfExperience(yearsOfExperience *AiEvaluationNumberFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.yearsOfExperience = yearsOfExperience
+	builder.yearsOfExperienceSet = true
+	return builder
+}
+
+// 候选人性别候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) Genders(genders []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.genders = genders
+	builder.gendersSet = true
+	return builder
+}
+
+// 候选人当前所在城市代码列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) CurrentLocationCodes(currentLocationCodes []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.currentLocationCodes = currentLocationCodes
+	builder.currentLocationCodesSet = true
+	return builder
+}
+
+// 候选人意向工作城市代码列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) PreferredLocationCodes(preferredLocationCodes []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.preferredLocationCodes = preferredLocationCodes
+	builder.preferredLocationCodesSet = true
+	return builder
+}
+
+// 候选人简历来源 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) ResumeSourceIds(resumeSourceIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.resumeSourceIds = resumeSourceIds
+	builder.resumeSourceIdsSet = true
+	return builder
+}
+
+// 候选人曾任公司 ID 或名称。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) Companies(companies *AiSearchIdNameFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.companies = companies
+	builder.companiesSet = true
+	return builder
+}
+
+// 候选人毕业院校 ID 或名称。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) Schools(schools *AiSearchIdNameFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.schools = schools
+	builder.schoolsSet = true
+	return builder
+}
+
+// 候选人本科院校 ID 或名称。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) UndergraduateSchools(undergraduateSchools *AiSearchIdNameFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.undergraduateSchools = undergraduateSchools
+	builder.undergraduateSchoolsSet = true
+	return builder
+}
+
+// 候选人曾任职务名称列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) Titles(titles []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.titles = titles
+	builder.titlesSet = true
+	return builder
+}
+
+// 候选人专业名称列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) Majors(majors []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.majors = majors
+	builder.majorsSet = true
+	return builder
+}
+
+// 候选人学历及专升本筛选条件。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) Degree(degree *AiEvaluationDegreeFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.degree = degree
+	builder.degreeSet = true
+	return builder
+}
+
+// 站内评估列表范围筛选。至少提供一个边界。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) GraduationYear(graduationYear *AiUatEvaluationSearchRange) *AiSearchApplicationRequestFilterBuilder {
+	builder.graduationYear = graduationYear
+	builder.graduationYearSet = true
+	return builder
+}
+
+// 简历更新时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（近1周）至 6（1年以上）；within_days 支持 1 至 3649 天。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) ResumeUpdateTime(resumeUpdateTime *AiEvaluationNumberFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.resumeUpdateTime = resumeUpdateTime
+	builder.resumeUpdateTimeSet = true
+	return builder
+}
+
+// 候选人投递锁状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) ApplicationLockStatuses(applicationLockStatuses []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.applicationLockStatuses = applicationLockStatuses
+	builder.applicationLockStatusesSet = true
+	return builder
+}
+
+// 投递解锁时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（1天内）至 5（10天内）；within_days 支持 1 至 3649 天。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) LockTime(lockTime *AiEvaluationNumberFilter) *AiSearchApplicationRequestFilterBuilder {
+	builder.lockTime = lockTime
+	builder.lockTimeSet = true
+	return builder
+}
+
+// 需要从搜索结果中排除的投递 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) ExcludedApplicationIds(excludedApplicationIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.excludedApplicationIds = excludedApplicationIds
+	builder.excludedApplicationIdsSet = true
+	return builder
+}
+
+// 终止前阶段 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TerminationStageIds(terminationStageIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.terminationStageIds = terminationStageIds
+	builder.terminationStageIdsSet = true
+	return builder
+}
+
+// 拒信发送状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) RejectionNoticeStatuses(rejectionNoticeStatuses []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.rejectionNoticeStatuses = rejectionNoticeStatuses
+	builder.rejectionNoticeStatusesSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TerminationTime(terminationTime *TestSchedule) *AiSearchApplicationRequestFilterBuilder {
+	builder.terminationTime = terminationTime
+	builder.terminationTimeSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) ActualOnboardTime(actualOnboardTime *TestSchedule) *AiSearchApplicationRequestFilterBuilder {
+	builder.actualOnboardTime = actualOnboardTime
+	builder.actualOnboardTimeSet = true
+	return builder
+}
+
+// 投递意向城市代码列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) PreferredApplicationLocationCodes(preferredApplicationLocationCodes []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.preferredApplicationLocationCodes = preferredApplicationLocationCodes
+	builder.preferredApplicationLocationCodesSet = true
+	return builder
+}
+
+// 校招志愿序号候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) CampusVolunteerSeqs(campusVolunteerSeqs []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.campusVolunteerSeqs = campusVolunteerSeqs
+	builder.campusVolunteerSeqsSet = true
+	return builder
+}
+
+// 流程超时未处理状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) ProcessExceedStatuses(processExceedStatuses []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.processExceedStatuses = processExceedStatuses
+	builder.processExceedStatusesSet = true
+	return builder
+}
+
+// 已面试轮次候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewedCounts(interviewedCounts []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewedCounts = interviewedCounts
+	builder.interviewedCountsSet = true
+	return builder
+}
+
+// 最近面试得分候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewScoreIds(interviewScoreIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewScoreIds = interviewScoreIds
+	builder.interviewScoreIdsSet = true
+	return builder
+}
+
+// 面试联系人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewContactUserIds(interviewContactUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewContactUserIds = interviewContactUserIds
+	builder.interviewContactUserIdsSet = true
+	return builder
+}
+
+// 面试安排人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewCreatorUserIds(interviewCreatorUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewCreatorUserIds = interviewCreatorUserIds
+	builder.interviewCreatorUserIdsSet = true
+	return builder
+}
+
+// Offer 状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OfferStatuses(offerStatuses []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.offerStatuses = offerStatuses
+	builder.offerStatusesSet = true
+	return builder
+}
+
+// Offer 入职部门 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OfferDepartmentIds(offerDepartmentIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.offerDepartmentIds = offerDepartmentIds
+	builder.offerDepartmentIdsSet = true
+	return builder
+}
+
+// Offer 负责人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OfferOwnerUserIds(offerOwnerUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.offerOwnerUserIds = offerOwnerUserIds
+	builder.offerOwnerUserIdsSet = true
+	return builder
+}
+
+// 猎头供应商 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) HunterSupplierIds(hunterSupplierIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.hunterSupplierIds = hunterSupplierIds
+	builder.hunterSupplierIdsSet = true
+	return builder
+}
+
+// 猎头顾问 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) HunterConsultantIds(hunterConsultantIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.hunterConsultantIds = hunterConsultantIds
+	builder.hunterConsultantIdsSet = true
+	return builder
+}
+
+// 简历评估人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) EvaluatorUserIds(evaluatorUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.evaluatorUserIds = evaluatorUserIds
+	builder.evaluatorUserIdsSet = true
+	return builder
+}
+
+// 人才关注状态：1 已关注，2 未关注。
+//
+// 示例值：1
+func (builder *AiSearchApplicationRequestFilterBuilder) TalentFollowStatus(talentFollowStatus int) *AiSearchApplicationRequestFilterBuilder {
+	builder.talentFollowStatus = talentFollowStatus
+	builder.talentFollowStatusSet = true
+	return builder
+}
+
+// 投递创建人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) CreatorUserIds(creatorUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.creatorUserIds = creatorUserIds
+	builder.creatorUserIdsSet = true
+	return builder
+}
+
+// 投递方式：1 被动投递，2 主动投递，4 用人经理推荐，5 内推人推荐，6 猎头推荐，7 RPO 推荐，8 外推人推荐。
+//
+// 示例值：1
+func (builder *AiSearchApplicationRequestFilterBuilder) DeliveryType(deliveryType int) *AiSearchApplicationRequestFilterBuilder {
+	builder.deliveryType = deliveryType
+	builder.deliveryTypeSet = true
+	return builder
+}
+
+// 在校成绩排名：5 前 5%，10 前 10%，20 前 20%，30 前 30%，50 前 50%，-1 其他。
+//
+// 示例值：10
+func (builder *AiSearchApplicationRequestFilterBuilder) AcademicRanking(academicRanking int) *AiSearchApplicationRequestFilterBuilder {
+	builder.academicRanking = academicRanking
+	builder.academicRankingSet = true
+	return builder
+}
+
+// 候选人联系电话列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) Mobiles(mobiles []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.mobiles = mobiles
+	builder.mobilesSet = true
+	return builder
+}
+
+// 候选人电子邮箱列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) Emails(emails []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.emails = emails
+	builder.emailsSet = true
+	return builder
+}
+
+// 入职阶段候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) EntryStages(entryStages []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.entryStages = entryStages
+	builder.entryStagesSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) LastInterviewTime(lastInterviewTime *TestSchedule) *AiSearchApplicationRequestFilterBuilder {
+	builder.lastInterviewTime = lastInterviewTime
+	builder.lastInterviewTimeSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewCreateTime(interviewCreateTime *TestSchedule) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewCreateTime = interviewCreateTime
+	builder.interviewCreateTimeSet = true
+	return builder
+}
+
+// 面试地点城市代码列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) InterviewLocationCodes(interviewLocationCodes []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.interviewLocationCodes = interviewLocationCodes
+	builder.interviewLocationCodesSet = true
+	return builder
+}
+
+// 最近一次面试轮次类型 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) LastInterviewRoundTypes(lastInterviewRoundTypes []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.lastInterviewRoundTypes = lastInterviewRoundTypes
+	builder.lastInterviewRoundTypesSet = true
+	return builder
+}
+
+// 仅看我安排的活动类型候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OnlyMyArrangeTypes(onlyMyArrangeTypes []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.onlyMyArrangeTypes = onlyMyArrangeTypes
+	builder.onlyMyArrangeTypesSet = true
+	return builder
+}
+
+// 最近一次自主约面状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) LatestInterviewAppointmentStatuses(latestInterviewAppointmentStatuses []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.latestInterviewAppointmentStatuses = latestInterviewAppointmentStatuses
+	builder.latestInterviewAppointmentStatusesSet = true
+	return builder
+}
+
+// Offer 直属上级用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OfferLeaderUserIds(offerLeaderUserIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.offerLeaderUserIds = offerLeaderUserIds
+	builder.offerLeaderUserIdsSet = true
+	return builder
+}
+
+// Offer 序列 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OfferSequenceIds(offerSequenceIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.offerSequenceIds = offerSequenceIds
+	builder.offerSequenceIdsSet = true
+	return builder
+}
+
+// Offer 职级 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OfferLevelIds(offerLevelIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.offerLevelIds = offerLevelIds
+	builder.offerLevelIdsSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OfferOnboardTime(offerOnboardTime *TestSchedule) *AiSearchApplicationRequestFilterBuilder {
+	builder.offerOnboardTime = offerOnboardTime
+	builder.offerOnboardTimeSet = true
+	return builder
+}
+
+// Offer 雇佣类型 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) OfferRecruitmentTypeIds(offerRecruitmentTypeIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.offerRecruitmentTypeIds = offerRecruitmentTypeIds
+	builder.offerRecruitmentTypeIdsSet = true
+	return builder
+}
+
+// 笔试场次 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TestSessionIds(testSessionIds []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.testSessionIds = testSessionIds
+	builder.testSessionIdsSet = true
+	return builder
+}
+
+// 笔试分数筛选值列表（分数区间上下限或枚举分数字符串）。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TestScores(testScores []string) *AiSearchApplicationRequestFilterBuilder {
+	builder.testScores = testScores
+	builder.testScoresSet = true
+	return builder
+}
+
+// 笔试作弊状态枚举列表（0 无作弊，1 至 10 各类作弊原因）。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TestCheatStatuses(testCheatStatuses []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.testCheatStatuses = testCheatStatuses
+	builder.testCheatStatusesSet = true
+	return builder
+}
+
+// 最近一次笔试反馈状态枚举列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationRequestFilterBuilder) TestLastFeedbackStatuses(testLastFeedbackStatuses []int) *AiSearchApplicationRequestFilterBuilder {
+	builder.testLastFeedbackStatuses = testLastFeedbackStatuses
+	builder.testLastFeedbackStatusesSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationRequestFilterBuilder) Build() *AiSearchApplicationRequestFilter {
+	req := &AiSearchApplicationRequestFilter{}
+	if builder.jobIdsSet {
+		req.JobIds = builder.jobIds
+	}
+	if builder.talentIdsSet {
+		req.TalentIds = builder.talentIds
+	}
+	if builder.applicationIdsSet {
+		req.ApplicationIds = builder.applicationIds
+	}
+	if builder.jobProcessIdSet {
+		req.JobProcessId = &builder.jobProcessId
+
+	}
+	if builder.stageIdsSet {
+		req.StageIds = builder.stageIds
+	}
+	if builder.activeStatusesSet {
+		req.ActiveStatuses = builder.activeStatuses
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = builder.updateTime
+	}
+	if builder.applicationSourceIdsSet {
+		req.ApplicationSourceIds = builder.applicationSourceIds
+	}
+	if builder.deliveryDateSet {
+		req.DeliveryDate = builder.deliveryDate
+	}
+	if builder.terminationReasonIdsSet {
+		req.TerminationReasonIds = builder.terminationReasonIds
+	}
+	if builder.jobDepartmentIdsSet {
+		req.JobDepartmentIds = builder.jobDepartmentIds
+	}
+	if builder.recruiterUserIdsSet {
+		req.RecruiterUserIds = builder.recruiterUserIds
+	}
+	if builder.evaluationTotalResultsSet {
+		req.EvaluationTotalResults = builder.evaluationTotalResults
+	}
+	if builder.interviewTypesSet {
+		req.InterviewTypes = builder.interviewTypes
+	}
+	if builder.testStatusSet {
+		req.TestStatus = &builder.testStatus
+
+	}
+	if builder.testPaperIdsSet {
+		req.TestPaperIds = builder.testPaperIds
+	}
+	if builder.stageIdSet {
+		req.StageId = &builder.stageId
+
+	}
+	if builder.ownerUserIdsSet {
+		req.OwnerUserIds = builder.ownerUserIds
+	}
+	if builder.hiringManagerUserIdsSet {
+		req.HiringManagerUserIds = builder.hiringManagerUserIds
+	}
+	if builder.assistantUserIdsSet {
+		req.AssistantUserIds = builder.assistantUserIds
+	}
+	if builder.jobTypeIdsSet {
+		req.JobTypeIds = builder.jobTypeIds
+	}
+	if builder.jobLocationCodesSet {
+		req.JobLocationCodes = builder.jobLocationCodes
+	}
+	if builder.talentTagIdsSet {
+		req.TalentTagIds = builder.talentTagIds
+	}
+	if builder.stageEnterTimesSet {
+		req.StageEnterTimes = builder.stageEnterTimes
+	}
+	if builder.stageEvaluationResultSet {
+		req.StageEvaluationResult = builder.stageEvaluationResult
+	}
+	if builder.stageInterviewResultSet {
+		req.StageInterviewResult = builder.stageInterviewResult
+	}
+	if builder.interviewerUserIdsSet {
+		req.InterviewerUserIds = builder.interviewerUserIds
+	}
+	if builder.interviewTimeSet {
+		req.InterviewTime = builder.interviewTime
+	}
+	if builder.interviewResultsSet {
+		req.InterviewResults = builder.interviewResults
+	}
+	if builder.backgroundCheckStatusesSet {
+		req.BackgroundCheckStatuses = builder.backgroundCheckStatuses
+	}
+	if builder.recruitActionStatesSet {
+		req.RecruitActionStates = builder.recruitActionStates
+	}
+	if builder.talentTagsSet {
+		req.TalentTags = builder.talentTags
+	}
+	if builder.recruitmentTypeIdsSet {
+		req.RecruitmentTypeIds = builder.recruitmentTypeIds
+	}
+	if builder.jobBrandIdsSet {
+		req.JobBrandIds = builder.jobBrandIds
+	}
+	if builder.subjectIdsSet {
+		req.SubjectIds = builder.subjectIds
+	}
+	if builder.ageSet {
+		req.Age = builder.age
+	}
+	if builder.yearsOfExperienceSet {
+		req.YearsOfExperience = builder.yearsOfExperience
+	}
+	if builder.gendersSet {
+		req.Genders = builder.genders
+	}
+	if builder.currentLocationCodesSet {
+		req.CurrentLocationCodes = builder.currentLocationCodes
+	}
+	if builder.preferredLocationCodesSet {
+		req.PreferredLocationCodes = builder.preferredLocationCodes
+	}
+	if builder.resumeSourceIdsSet {
+		req.ResumeSourceIds = builder.resumeSourceIds
+	}
+	if builder.companiesSet {
+		req.Companies = builder.companies
+	}
+	if builder.schoolsSet {
+		req.Schools = builder.schools
+	}
+	if builder.undergraduateSchoolsSet {
+		req.UndergraduateSchools = builder.undergraduateSchools
+	}
+	if builder.titlesSet {
+		req.Titles = builder.titles
+	}
+	if builder.majorsSet {
+		req.Majors = builder.majors
+	}
+	if builder.degreeSet {
+		req.Degree = builder.degree
+	}
+	if builder.graduationYearSet {
+		req.GraduationYear = builder.graduationYear
+	}
+	if builder.resumeUpdateTimeSet {
+		req.ResumeUpdateTime = builder.resumeUpdateTime
+	}
+	if builder.applicationLockStatusesSet {
+		req.ApplicationLockStatuses = builder.applicationLockStatuses
+	}
+	if builder.lockTimeSet {
+		req.LockTime = builder.lockTime
+	}
+	if builder.excludedApplicationIdsSet {
+		req.ExcludedApplicationIds = builder.excludedApplicationIds
+	}
+	if builder.terminationStageIdsSet {
+		req.TerminationStageIds = builder.terminationStageIds
+	}
+	if builder.rejectionNoticeStatusesSet {
+		req.RejectionNoticeStatuses = builder.rejectionNoticeStatuses
+	}
+	if builder.terminationTimeSet {
+		req.TerminationTime = builder.terminationTime
+	}
+	if builder.actualOnboardTimeSet {
+		req.ActualOnboardTime = builder.actualOnboardTime
+	}
+	if builder.preferredApplicationLocationCodesSet {
+		req.PreferredApplicationLocationCodes = builder.preferredApplicationLocationCodes
+	}
+	if builder.campusVolunteerSeqsSet {
+		req.CampusVolunteerSeqs = builder.campusVolunteerSeqs
+	}
+	if builder.processExceedStatusesSet {
+		req.ProcessExceedStatuses = builder.processExceedStatuses
+	}
+	if builder.interviewedCountsSet {
+		req.InterviewedCounts = builder.interviewedCounts
+	}
+	if builder.interviewScoreIdsSet {
+		req.InterviewScoreIds = builder.interviewScoreIds
+	}
+	if builder.interviewContactUserIdsSet {
+		req.InterviewContactUserIds = builder.interviewContactUserIds
+	}
+	if builder.interviewCreatorUserIdsSet {
+		req.InterviewCreatorUserIds = builder.interviewCreatorUserIds
+	}
+	if builder.offerStatusesSet {
+		req.OfferStatuses = builder.offerStatuses
+	}
+	if builder.offerDepartmentIdsSet {
+		req.OfferDepartmentIds = builder.offerDepartmentIds
+	}
+	if builder.offerOwnerUserIdsSet {
+		req.OfferOwnerUserIds = builder.offerOwnerUserIds
+	}
+	if builder.hunterSupplierIdsSet {
+		req.HunterSupplierIds = builder.hunterSupplierIds
+	}
+	if builder.hunterConsultantIdsSet {
+		req.HunterConsultantIds = builder.hunterConsultantIds
+	}
+	if builder.evaluatorUserIdsSet {
+		req.EvaluatorUserIds = builder.evaluatorUserIds
+	}
+	if builder.talentFollowStatusSet {
+		req.TalentFollowStatus = &builder.talentFollowStatus
+
+	}
+	if builder.creatorUserIdsSet {
+		req.CreatorUserIds = builder.creatorUserIds
+	}
+	if builder.deliveryTypeSet {
+		req.DeliveryType = &builder.deliveryType
+
+	}
+	if builder.academicRankingSet {
+		req.AcademicRanking = &builder.academicRanking
+
+	}
+	if builder.mobilesSet {
+		req.Mobiles = builder.mobiles
+	}
+	if builder.emailsSet {
+		req.Emails = builder.emails
+	}
+	if builder.entryStagesSet {
+		req.EntryStages = builder.entryStages
+	}
+	if builder.lastInterviewTimeSet {
+		req.LastInterviewTime = builder.lastInterviewTime
+	}
+	if builder.interviewCreateTimeSet {
+		req.InterviewCreateTime = builder.interviewCreateTime
+	}
+	if builder.interviewLocationCodesSet {
+		req.InterviewLocationCodes = builder.interviewLocationCodes
+	}
+	if builder.lastInterviewRoundTypesSet {
+		req.LastInterviewRoundTypes = builder.lastInterviewRoundTypes
+	}
+	if builder.onlyMyArrangeTypesSet {
+		req.OnlyMyArrangeTypes = builder.onlyMyArrangeTypes
+	}
+	if builder.latestInterviewAppointmentStatusesSet {
+		req.LatestInterviewAppointmentStatuses = builder.latestInterviewAppointmentStatuses
+	}
+	if builder.offerLeaderUserIdsSet {
+		req.OfferLeaderUserIds = builder.offerLeaderUserIds
+	}
+	if builder.offerSequenceIdsSet {
+		req.OfferSequenceIds = builder.offerSequenceIds
+	}
+	if builder.offerLevelIdsSet {
+		req.OfferLevelIds = builder.offerLevelIds
+	}
+	if builder.offerOnboardTimeSet {
+		req.OfferOnboardTime = builder.offerOnboardTime
+	}
+	if builder.offerRecruitmentTypeIdsSet {
+		req.OfferRecruitmentTypeIds = builder.offerRecruitmentTypeIds
+	}
+	if builder.testSessionIdsSet {
+		req.TestSessionIds = builder.testSessionIds
+	}
+	if builder.testScoresSet {
+		req.TestScores = builder.testScores
+	}
+	if builder.testCheatStatusesSet {
+		req.TestCheatStatuses = builder.testCheatStatuses
+	}
+	if builder.testLastFeedbackStatusesSet {
+		req.TestLastFeedbackStatuses = builder.testLastFeedbackStatuses
+	}
+	return req
+}
+
+type AiSearchApplicationResponseItemsItem struct {
+	ApplicationId *string `json:"application_id,omitempty"` // 人才在某个招聘职位下的投递 ID。
+
+	TalentId *string `json:"talent_id,omitempty"` // 招聘人才 ID。
+
+	JobId *string `json:"job_id,omitempty"` // 招聘职位 ID。
+
+	TalentName *string `json:"talent_name,omitempty"` // 当前用户有权查看的人才姓名。
+
+	Stage *ApplicationStageInfo `json:"stage,omitempty"` // 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+
+	ActiveStatus *int `json:"active_status,omitempty"` // 投递当前进行或终止等业务状态，对应 active_status_name。
+
+	Offers []*AiSearchApplicationResponseItemsItemOffersItem `json:"offers,omitempty"` // 当前投递的关联 Offer 摘要。具备字段权限且该 Offer 在站内可见时返回。
+
+	Talent *AiSearchApplicationTalent `json:"talent,omitempty"` // 人才信息
+
+	Job *AiUatJobContext `json:"job,omitempty"` // 投递所属招聘职位信息，其部门与 Offer 入职部门分别表示。
+
+	Owner *JobUserInfo `json:"owner,omitempty"` // 负责人
+
+	TerminationReason *TerminationReasonInfo `json:"termination_reason,omitempty"` // 终止原因
+
+	CreateTime *string `json:"create_time,omitempty"` // 投递创建时间，Unix 毫秒时间戳。
+
+	ApplicationSource *TalentResumeSource `json:"application_source,omitempty"` // 投递来源的 ID 和多语言名称。
+
+	TerminationStatus *int `json:"termination_status,omitempty"` // 投递终止状态。1 为已终止，2 为未终止。
+
+	OnboardStatus *int `json:"onboard_status,omitempty"` // 入职状态。1 为未入职，2 为已入职，3 为已离职。
+
+	DeliveryType *int `json:"delivery_type,omitempty"` // 投递方式代码。
+
+	ProcessStatus *int `json:"process_status,omitempty"` // 投递流程状态代码。
+
+	Creator *JobUserInfo `json:"creator,omitempty"` // 投递创建人。
+
+	TerminationStage *ApplicationStageInfo `json:"termination_stage,omitempty"` // 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+
+	TerminationTime *string `json:"termination_time,omitempty"` // 投递终止时间，Unix 毫秒时间戳。
+
+	ActualOnboardTime *string `json:"actual_onboard_time,omitempty"` // 实际入职时间，Unix 毫秒时间戳。
+
+	StageEnterTimes []*AiSearchApplicationStageEnterTime `json:"stage_enter_times,omitempty"` // 进入各阶段时间列表。
+
+	LatestInterviewAppointmentStatus *int `json:"latest_interview_appointment_status,omitempty"` // 最近一次自助约面状态代码。
+
+	Labels []int `json:"labels,omitempty"` // 投递标签代码列表。
+
+	StageInterviews []*AiSearchApplicationStageInterview `json:"stage_interviews,omitempty"` // 各阶段面试摘要列表。
+
+	StageEvaluations []*AiSearchApplicationStageEvaluation `json:"stage_evaluations,omitempty"` // 各阶段简历评估摘要列表。
+
+	EvaluationConclusionCounts []*AiSearchEvaluationConclusionCount `json:"evaluation_conclusion_counts,omitempty"` // 简历评估结论统计列表。
+
+	Exams []*AiSearchApplicationExam `json:"exams,omitempty"` // 关联笔试摘要列表。
+
+	BackgroundCheckOrders []*AiSearchApplicationBackgroundCheckOrder `json:"background_check_orders,omitempty"` // 关联背调订单摘要列表。
+
+	LatestBackgroundCheckResult *string `json:"latest_background_check_result,omitempty"` // 最近一次背调结果摘要。
+}
+
+type AiSearchApplicationResponseItemsItemBuilder struct {
+	applicationId    string // 人才在某个招聘职位下的投递 ID。
+	applicationIdSet bool
+
+	talentId    string // 招聘人才 ID。
+	talentIdSet bool
+
+	jobId    string // 招聘职位 ID。
+	jobIdSet bool
+
+	talentName    string // 当前用户有权查看的人才姓名。
+	talentNameSet bool
+
+	stage    *ApplicationStageInfo // 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+	stageSet bool
+
+	activeStatus    int // 投递当前进行或终止等业务状态，对应 active_status_name。
+	activeStatusSet bool
+
+	offers    []*AiSearchApplicationResponseItemsItemOffersItem // 当前投递的关联 Offer 摘要。具备字段权限且该 Offer 在站内可见时返回。
+	offersSet bool
+
+	talent    *AiSearchApplicationTalent // 人才信息
+	talentSet bool
+
+	job    *AiUatJobContext // 投递所属招聘职位信息，其部门与 Offer 入职部门分别表示。
+	jobSet bool
+
+	owner    *JobUserInfo // 负责人
+	ownerSet bool
+
+	terminationReason    *TerminationReasonInfo // 终止原因
+	terminationReasonSet bool
+
+	createTime    string // 投递创建时间，Unix 毫秒时间戳。
+	createTimeSet bool
+
+	applicationSource    *TalentResumeSource // 投递来源的 ID 和多语言名称。
+	applicationSourceSet bool
+
+	terminationStatus    int // 投递终止状态。1 为已终止，2 为未终止。
+	terminationStatusSet bool
+
+	onboardStatus    int // 入职状态。1 为未入职，2 为已入职，3 为已离职。
+	onboardStatusSet bool
+
+	deliveryType    int // 投递方式代码。
+	deliveryTypeSet bool
+
+	processStatus    int // 投递流程状态代码。
+	processStatusSet bool
+
+	creator    *JobUserInfo // 投递创建人。
+	creatorSet bool
+
+	terminationStage    *ApplicationStageInfo // 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+	terminationStageSet bool
+
+	terminationTime    string // 投递终止时间，Unix 毫秒时间戳。
+	terminationTimeSet bool
+
+	actualOnboardTime    string // 实际入职时间，Unix 毫秒时间戳。
+	actualOnboardTimeSet bool
+
+	stageEnterTimes    []*AiSearchApplicationStageEnterTime // 进入各阶段时间列表。
+	stageEnterTimesSet bool
+
+	latestInterviewAppointmentStatus    int // 最近一次自助约面状态代码。
+	latestInterviewAppointmentStatusSet bool
+
+	labels    []int // 投递标签代码列表。
+	labelsSet bool
+
+	stageInterviews    []*AiSearchApplicationStageInterview // 各阶段面试摘要列表。
+	stageInterviewsSet bool
+
+	stageEvaluations    []*AiSearchApplicationStageEvaluation // 各阶段简历评估摘要列表。
+	stageEvaluationsSet bool
+
+	evaluationConclusionCounts    []*AiSearchEvaluationConclusionCount // 简历评估结论统计列表。
+	evaluationConclusionCountsSet bool
+
+	exams    []*AiSearchApplicationExam // 关联笔试摘要列表。
+	examsSet bool
+
+	backgroundCheckOrders    []*AiSearchApplicationBackgroundCheckOrder // 关联背调订单摘要列表。
+	backgroundCheckOrdersSet bool
+
+	latestBackgroundCheckResult    string // 最近一次背调结果摘要。
+	latestBackgroundCheckResultSet bool
+}
+
+func NewAiSearchApplicationResponseItemsItemBuilder() *AiSearchApplicationResponseItemsItemBuilder {
+	builder := &AiSearchApplicationResponseItemsItemBuilder{}
+	return builder
+}
+
+// 人才在某个招聘职位下的投递 ID。
+//
+// 示例值：sample_application_id
+func (builder *AiSearchApplicationResponseItemsItemBuilder) ApplicationId(applicationId string) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.applicationId = applicationId
+	builder.applicationIdSet = true
+	return builder
+}
+
+// 招聘人才 ID。
+//
+// 示例值：sample_talent_id
+func (builder *AiSearchApplicationResponseItemsItemBuilder) TalentId(talentId string) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.talentId = talentId
+	builder.talentIdSet = true
+	return builder
+}
+
+// 招聘职位 ID。
+//
+// 示例值：sample_job_id
+func (builder *AiSearchApplicationResponseItemsItemBuilder) JobId(jobId string) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.jobId = jobId
+	builder.jobIdSet = true
+	return builder
+}
+
+// 当前用户有权查看的人才姓名。
+//
+// 示例值：示例talent_name
+func (builder *AiSearchApplicationResponseItemsItemBuilder) TalentName(talentName string) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.talentName = talentName
+	builder.talentNameSet = true
+	return builder
+}
+
+// 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) Stage(stage *ApplicationStageInfo) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.stage = stage
+	builder.stageSet = true
+	return builder
+}
+
+// 投递当前进行或终止等业务状态，对应 active_status_name。
+//
+// 示例值：1
+func (builder *AiSearchApplicationResponseItemsItemBuilder) ActiveStatus(activeStatus int) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.activeStatus = activeStatus
+	builder.activeStatusSet = true
+	return builder
+}
+
+// 当前投递的关联 Offer 摘要。具备字段权限且该 Offer 在站内可见时返回。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) Offers(offers []*AiSearchApplicationResponseItemsItemOffersItem) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.offers = offers
+	builder.offersSet = true
+	return builder
+}
+
+// 人才信息
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) Talent(talent *AiSearchApplicationTalent) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.talent = talent
+	builder.talentSet = true
+	return builder
+}
+
+// 投递所属招聘职位信息，其部门与 Offer 入职部门分别表示。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) Job(job *AiUatJobContext) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.job = job
+	builder.jobSet = true
+	return builder
+}
+
+// 负责人
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) Owner(owner *JobUserInfo) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.owner = owner
+	builder.ownerSet = true
+	return builder
+}
+
+// 终止原因
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) TerminationReason(terminationReason *TerminationReasonInfo) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.terminationReason = terminationReason
+	builder.terminationReasonSet = true
+	return builder
+}
+
+// 投递创建时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchApplicationResponseItemsItemBuilder) CreateTime(createTime string) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 投递来源的 ID 和多语言名称。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) ApplicationSource(applicationSource *TalentResumeSource) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.applicationSource = applicationSource
+	builder.applicationSourceSet = true
+	return builder
+}
+
+// 投递终止状态。1 为已终止，2 为未终止。
+//
+// 示例值：1
+func (builder *AiSearchApplicationResponseItemsItemBuilder) TerminationStatus(terminationStatus int) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.terminationStatus = terminationStatus
+	builder.terminationStatusSet = true
+	return builder
+}
+
+// 入职状态。1 为未入职，2 为已入职，3 为已离职。
+//
+// 示例值：1
+func (builder *AiSearchApplicationResponseItemsItemBuilder) OnboardStatus(onboardStatus int) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.onboardStatus = onboardStatus
+	builder.onboardStatusSet = true
+	return builder
+}
+
+// 投递方式代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationResponseItemsItemBuilder) DeliveryType(deliveryType int) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.deliveryType = deliveryType
+	builder.deliveryTypeSet = true
+	return builder
+}
+
+// 投递流程状态代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationResponseItemsItemBuilder) ProcessStatus(processStatus int) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.processStatus = processStatus
+	builder.processStatusSet = true
+	return builder
+}
+
+// 投递创建人。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) Creator(creator *JobUserInfo) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
+// 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) TerminationStage(terminationStage *ApplicationStageInfo) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.terminationStage = terminationStage
+	builder.terminationStageSet = true
+	return builder
+}
+
+// 投递终止时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchApplicationResponseItemsItemBuilder) TerminationTime(terminationTime string) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.terminationTime = terminationTime
+	builder.terminationTimeSet = true
+	return builder
+}
+
+// 实际入职时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchApplicationResponseItemsItemBuilder) ActualOnboardTime(actualOnboardTime string) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.actualOnboardTime = actualOnboardTime
+	builder.actualOnboardTimeSet = true
+	return builder
+}
+
+// 进入各阶段时间列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) StageEnterTimes(stageEnterTimes []*AiSearchApplicationStageEnterTime) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.stageEnterTimes = stageEnterTimes
+	builder.stageEnterTimesSet = true
+	return builder
+}
+
+// 最近一次自助约面状态代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationResponseItemsItemBuilder) LatestInterviewAppointmentStatus(latestInterviewAppointmentStatus int) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.latestInterviewAppointmentStatus = latestInterviewAppointmentStatus
+	builder.latestInterviewAppointmentStatusSet = true
+	return builder
+}
+
+// 投递标签代码列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) Labels(labels []int) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.labels = labels
+	builder.labelsSet = true
+	return builder
+}
+
+// 各阶段面试摘要列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) StageInterviews(stageInterviews []*AiSearchApplicationStageInterview) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.stageInterviews = stageInterviews
+	builder.stageInterviewsSet = true
+	return builder
+}
+
+// 各阶段简历评估摘要列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) StageEvaluations(stageEvaluations []*AiSearchApplicationStageEvaluation) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.stageEvaluations = stageEvaluations
+	builder.stageEvaluationsSet = true
+	return builder
+}
+
+// 简历评估结论统计列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) EvaluationConclusionCounts(evaluationConclusionCounts []*AiSearchEvaluationConclusionCount) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.evaluationConclusionCounts = evaluationConclusionCounts
+	builder.evaluationConclusionCountsSet = true
+	return builder
+}
+
+// 关联笔试摘要列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) Exams(exams []*AiSearchApplicationExam) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.exams = exams
+	builder.examsSet = true
+	return builder
+}
+
+// 关联背调订单摘要列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemBuilder) BackgroundCheckOrders(backgroundCheckOrders []*AiSearchApplicationBackgroundCheckOrder) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.backgroundCheckOrders = backgroundCheckOrders
+	builder.backgroundCheckOrdersSet = true
+	return builder
+}
+
+// 最近一次背调结果摘要。
+//
+// 示例值：通过
+func (builder *AiSearchApplicationResponseItemsItemBuilder) LatestBackgroundCheckResult(latestBackgroundCheckResult string) *AiSearchApplicationResponseItemsItemBuilder {
+	builder.latestBackgroundCheckResult = latestBackgroundCheckResult
+	builder.latestBackgroundCheckResultSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationResponseItemsItemBuilder) Build() *AiSearchApplicationResponseItemsItem {
+	req := &AiSearchApplicationResponseItemsItem{}
+	if builder.applicationIdSet {
+		req.ApplicationId = &builder.applicationId
+
+	}
+	if builder.talentIdSet {
+		req.TalentId = &builder.talentId
+
+	}
+	if builder.jobIdSet {
+		req.JobId = &builder.jobId
+
+	}
+	if builder.talentNameSet {
+		req.TalentName = &builder.talentName
+
+	}
+	if builder.stageSet {
+		req.Stage = builder.stage
+	}
+	if builder.activeStatusSet {
+		req.ActiveStatus = &builder.activeStatus
+
+	}
+	if builder.offersSet {
+		req.Offers = builder.offers
+	}
+	if builder.talentSet {
+		req.Talent = builder.talent
+	}
+	if builder.jobSet {
+		req.Job = builder.job
+	}
+	if builder.ownerSet {
+		req.Owner = builder.owner
+	}
+	if builder.terminationReasonSet {
+		req.TerminationReason = builder.terminationReason
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.applicationSourceSet {
+		req.ApplicationSource = builder.applicationSource
+	}
+	if builder.terminationStatusSet {
+		req.TerminationStatus = &builder.terminationStatus
+
+	}
+	if builder.onboardStatusSet {
+		req.OnboardStatus = &builder.onboardStatus
+
+	}
+	if builder.deliveryTypeSet {
+		req.DeliveryType = &builder.deliveryType
+
+	}
+	if builder.processStatusSet {
+		req.ProcessStatus = &builder.processStatus
+
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
+	}
+	if builder.terminationStageSet {
+		req.TerminationStage = builder.terminationStage
+	}
+	if builder.terminationTimeSet {
+		req.TerminationTime = &builder.terminationTime
+
+	}
+	if builder.actualOnboardTimeSet {
+		req.ActualOnboardTime = &builder.actualOnboardTime
+
+	}
+	if builder.stageEnterTimesSet {
+		req.StageEnterTimes = builder.stageEnterTimes
+	}
+	if builder.latestInterviewAppointmentStatusSet {
+		req.LatestInterviewAppointmentStatus = &builder.latestInterviewAppointmentStatus
+
+	}
+	if builder.labelsSet {
+		req.Labels = builder.labels
+	}
+	if builder.stageInterviewsSet {
+		req.StageInterviews = builder.stageInterviews
+	}
+	if builder.stageEvaluationsSet {
+		req.StageEvaluations = builder.stageEvaluations
+	}
+	if builder.evaluationConclusionCountsSet {
+		req.EvaluationConclusionCounts = builder.evaluationConclusionCounts
+	}
+	if builder.examsSet {
+		req.Exams = builder.exams
+	}
+	if builder.backgroundCheckOrdersSet {
+		req.BackgroundCheckOrders = builder.backgroundCheckOrders
+	}
+	if builder.latestBackgroundCheckResultSet {
+		req.LatestBackgroundCheckResult = &builder.latestBackgroundCheckResult
+
+	}
+	return req
+}
+
+type AiSearchApplicationResponseItemsItemOffersItem struct {
+	OfferId *string `json:"offer_id,omitempty"` // Offer 记录 ID。
+
+	ApplicationId *string `json:"application_id,omitempty"` // 人才在某个招聘职位下的投递 ID。
+
+	OfferStatus *int `json:"offer_status,omitempty"` // Offer状态
+
+	OfferStatusName *I18n `json:"offer_status_name,omitempty"` // Offer状态名称
+}
+
+type AiSearchApplicationResponseItemsItemOffersItemBuilder struct {
+	offerId    string // Offer 记录 ID。
+	offerIdSet bool
+
+	applicationId    string // 人才在某个招聘职位下的投递 ID。
+	applicationIdSet bool
+
+	offerStatus    int // Offer状态
+	offerStatusSet bool
+
+	offerStatusName    *I18n // Offer状态名称
+	offerStatusNameSet bool
+}
+
+func NewAiSearchApplicationResponseItemsItemOffersItemBuilder() *AiSearchApplicationResponseItemsItemOffersItemBuilder {
+	builder := &AiSearchApplicationResponseItemsItemOffersItemBuilder{}
+	return builder
+}
+
+// Offer 记录 ID。
+//
+// 示例值：sample_offer_id
+func (builder *AiSearchApplicationResponseItemsItemOffersItemBuilder) OfferId(offerId string) *AiSearchApplicationResponseItemsItemOffersItemBuilder {
+	builder.offerId = offerId
+	builder.offerIdSet = true
+	return builder
+}
+
+// 人才在某个招聘职位下的投递 ID。
+//
+// 示例值：sample_application_id
+func (builder *AiSearchApplicationResponseItemsItemOffersItemBuilder) ApplicationId(applicationId string) *AiSearchApplicationResponseItemsItemOffersItemBuilder {
+	builder.applicationId = applicationId
+	builder.applicationIdSet = true
+	return builder
+}
+
+// Offer状态
+//
+// 示例值：1
+func (builder *AiSearchApplicationResponseItemsItemOffersItemBuilder) OfferStatus(offerStatus int) *AiSearchApplicationResponseItemsItemOffersItemBuilder {
+	builder.offerStatus = offerStatus
+	builder.offerStatusSet = true
+	return builder
+}
+
+// Offer状态名称
+//
+// 示例值：
+func (builder *AiSearchApplicationResponseItemsItemOffersItemBuilder) OfferStatusName(offerStatusName *I18n) *AiSearchApplicationResponseItemsItemOffersItemBuilder {
+	builder.offerStatusName = offerStatusName
+	builder.offerStatusNameSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationResponseItemsItemOffersItemBuilder) Build() *AiSearchApplicationResponseItemsItemOffersItem {
+	req := &AiSearchApplicationResponseItemsItemOffersItem{}
+	if builder.offerIdSet {
+		req.OfferId = &builder.offerId
+
+	}
+	if builder.applicationIdSet {
+		req.ApplicationId = &builder.applicationId
+
+	}
+	if builder.offerStatusSet {
+		req.OfferStatus = &builder.offerStatus
+
+	}
+	if builder.offerStatusNameSet {
+		req.OfferStatusName = builder.offerStatusName
+	}
+	return req
+}
+
+type AiSearchApplicationStageEnterTime struct {
+	StageId *string `json:"stage_id,omitempty"` // 招聘流程阶段 ID。
+
+	EnterTime *string `json:"enter_time,omitempty"` // 进入该阶段时间，Unix 毫秒时间戳。
+}
+
+type AiSearchApplicationStageEnterTimeBuilder struct {
+	stageId    string // 招聘流程阶段 ID。
+	stageIdSet bool
+
+	enterTime    string // 进入该阶段时间，Unix 毫秒时间戳。
+	enterTimeSet bool
+}
+
+func NewAiSearchApplicationStageEnterTimeBuilder() *AiSearchApplicationStageEnterTimeBuilder {
+	builder := &AiSearchApplicationStageEnterTimeBuilder{}
+	return builder
+}
+
+// 招聘流程阶段 ID。
+//
+// 示例值：sample_stage_id
+func (builder *AiSearchApplicationStageEnterTimeBuilder) StageId(stageId string) *AiSearchApplicationStageEnterTimeBuilder {
+	builder.stageId = stageId
+	builder.stageIdSet = true
+	return builder
+}
+
+// 进入该阶段时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchApplicationStageEnterTimeBuilder) EnterTime(enterTime string) *AiSearchApplicationStageEnterTimeBuilder {
+	builder.enterTime = enterTime
+	builder.enterTimeSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationStageEnterTimeBuilder) Build() *AiSearchApplicationStageEnterTime {
+	req := &AiSearchApplicationStageEnterTime{}
+	if builder.stageIdSet {
+		req.StageId = &builder.stageId
+
+	}
+	if builder.enterTimeSet {
+		req.EnterTime = &builder.enterTime
+
+	}
+	return req
+}
+
+type AiSearchApplicationStageEvaluation struct {
+	StageId *string `json:"stage_id,omitempty"` // 招聘流程阶段 ID。
+
+	Evaluations []*AiSearchApplicationEvaluation `json:"evaluations,omitempty"` // 该阶段的简历评估列表。
+}
+
+type AiSearchApplicationStageEvaluationBuilder struct {
+	stageId    string // 招聘流程阶段 ID。
+	stageIdSet bool
+
+	evaluations    []*AiSearchApplicationEvaluation // 该阶段的简历评估列表。
+	evaluationsSet bool
+}
+
+func NewAiSearchApplicationStageEvaluationBuilder() *AiSearchApplicationStageEvaluationBuilder {
+	builder := &AiSearchApplicationStageEvaluationBuilder{}
+	return builder
+}
+
+// 招聘流程阶段 ID。
+//
+// 示例值：sample_stage_id
+func (builder *AiSearchApplicationStageEvaluationBuilder) StageId(stageId string) *AiSearchApplicationStageEvaluationBuilder {
+	builder.stageId = stageId
+	builder.stageIdSet = true
+	return builder
+}
+
+// 该阶段的简历评估列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationStageEvaluationBuilder) Evaluations(evaluations []*AiSearchApplicationEvaluation) *AiSearchApplicationStageEvaluationBuilder {
+	builder.evaluations = evaluations
+	builder.evaluationsSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationStageEvaluationBuilder) Build() *AiSearchApplicationStageEvaluation {
+	req := &AiSearchApplicationStageEvaluation{}
+	if builder.stageIdSet {
+		req.StageId = &builder.stageId
+
+	}
+	if builder.evaluationsSet {
+		req.Evaluations = builder.evaluations
+	}
+	return req
+}
+
+type AiSearchApplicationStageInterview struct {
+	StageId *string `json:"stage_id,omitempty"` // 招聘流程阶段 ID。
+
+	Interviews []*AiSearchApplicationInterview `json:"interviews,omitempty"` // 该阶段的面试列表。
+}
+
+type AiSearchApplicationStageInterviewBuilder struct {
+	stageId    string // 招聘流程阶段 ID。
+	stageIdSet bool
+
+	interviews    []*AiSearchApplicationInterview // 该阶段的面试列表。
+	interviewsSet bool
+}
+
+func NewAiSearchApplicationStageInterviewBuilder() *AiSearchApplicationStageInterviewBuilder {
+	builder := &AiSearchApplicationStageInterviewBuilder{}
+	return builder
+}
+
+// 招聘流程阶段 ID。
+//
+// 示例值：sample_stage_id
+func (builder *AiSearchApplicationStageInterviewBuilder) StageId(stageId string) *AiSearchApplicationStageInterviewBuilder {
+	builder.stageId = stageId
+	builder.stageIdSet = true
+	return builder
+}
+
+// 该阶段的面试列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationStageInterviewBuilder) Interviews(interviews []*AiSearchApplicationInterview) *AiSearchApplicationStageInterviewBuilder {
+	builder.interviews = interviews
+	builder.interviewsSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationStageInterviewBuilder) Build() *AiSearchApplicationStageInterview {
+	req := &AiSearchApplicationStageInterview{}
+	if builder.stageIdSet {
+		req.StageId = &builder.stageId
+
+	}
+	if builder.interviewsSet {
+		req.Interviews = builder.interviews
+	}
+	return req
+}
+
+type AiSearchApplicationTalent struct {
+	Id *string `json:"id,omitempty"` // 人才 ID。
+
+	Name *string `json:"name,omitempty"` // 人才姓名。
+
+	Gender *int `json:"gender,omitempty"` // 人才性别代码。
+
+	Age *int `json:"age,omitempty"` // 人才年龄。
+
+	Mobile *string `json:"mobile,omitempty"` // 人才手机号，按当前用户联系方式权限返回或隐藏。
+
+	MobileCountryCode *string `json:"mobile_country_code,omitempty"` // 手机号国际区号。
+
+	Email *string `json:"email,omitempty"` // 人才邮箱，按当前用户联系方式权限返回或隐藏。
+
+	CurrentLocation *TalentCityInfo `json:"current_location,omitempty"` // 所在地点
+
+	PreferredLocations []*TalentCityInfo `json:"preferred_locations,omitempty"` // 意向城市列表。
+
+	ExperienceYears *int `json:"experience_years,omitempty"` // 工作年限。
+
+	TopDegree *string `json:"top_degree,omitempty"` // 最高学历名称。
+
+	HighestDegreeSchool *string `json:"highest_degree_school,omitempty"` // 最高学历毕业学校。
+
+	HighestDegreeMajor *string `json:"highest_degree_major,omitempty"` // 最高学历专业。
+
+	GraduationYear *string `json:"graduation_year,omitempty"` // 毕业年份。
+
+	BachelorSchool *string `json:"bachelor_school,omitempty"` // 本科院校名称。
+
+	BachelorMajor *string `json:"bachelor_major,omitempty"` // 本科专业名称。
+
+	LatestCompany *string `json:"latest_company,omitempty"` // 最近工作公司名称。
+
+	LatestCompanyTitle *string `json:"latest_company_title,omitempty"` // 最近工作职位名称。
+
+	LatestCompanyStartTime *string `json:"latest_company_start_time,omitempty"` // 最近一段工作经历开始时间，Unix 毫秒时间戳。
+
+	LatestCompanyEndTime *string `json:"latest_company_end_time,omitempty"` // 最近一段工作经历结束时间，Unix 毫秒时间戳。
+
+	Educations []*AiSearchTalentEducation `json:"educations,omitempty"` // 教育经历列表。
+
+	Careers []*AiSearchTalentCareer `json:"careers,omitempty"` // 工作经历列表。
+
+	Tags []*AiUatV4TalentTag `json:"tags,omitempty"` // 人才标签列表。
+
+	TagCodes []int `json:"tag_codes,omitempty"` // 人才标签代码列表。
+
+	NoteCount *int `json:"note_count,omitempty"` // 备注总数。
+
+	Notes []*AiSearchTalentNote `json:"notes,omitempty"` // 当前用户可见的人才备注列表。
+}
+
+type AiSearchApplicationTalentBuilder struct {
+	id    string // 人才 ID。
+	idSet bool
+
+	name    string // 人才姓名。
+	nameSet bool
+
+	gender    int // 人才性别代码。
+	genderSet bool
+
+	age    int // 人才年龄。
+	ageSet bool
+
+	mobile    string // 人才手机号，按当前用户联系方式权限返回或隐藏。
+	mobileSet bool
+
+	mobileCountryCode    string // 手机号国际区号。
+	mobileCountryCodeSet bool
+
+	email    string // 人才邮箱，按当前用户联系方式权限返回或隐藏。
+	emailSet bool
+
+	currentLocation    *TalentCityInfo // 所在地点
+	currentLocationSet bool
+
+	preferredLocations    []*TalentCityInfo // 意向城市列表。
+	preferredLocationsSet bool
+
+	experienceYears    int // 工作年限。
+	experienceYearsSet bool
+
+	topDegree    string // 最高学历名称。
+	topDegreeSet bool
+
+	highestDegreeSchool    string // 最高学历毕业学校。
+	highestDegreeSchoolSet bool
+
+	highestDegreeMajor    string // 最高学历专业。
+	highestDegreeMajorSet bool
+
+	graduationYear    string // 毕业年份。
+	graduationYearSet bool
+
+	bachelorSchool    string // 本科院校名称。
+	bachelorSchoolSet bool
+
+	bachelorMajor    string // 本科专业名称。
+	bachelorMajorSet bool
+
+	latestCompany    string // 最近工作公司名称。
+	latestCompanySet bool
+
+	latestCompanyTitle    string // 最近工作职位名称。
+	latestCompanyTitleSet bool
+
+	latestCompanyStartTime    string // 最近一段工作经历开始时间，Unix 毫秒时间戳。
+	latestCompanyStartTimeSet bool
+
+	latestCompanyEndTime    string // 最近一段工作经历结束时间，Unix 毫秒时间戳。
+	latestCompanyEndTimeSet bool
+
+	educations    []*AiSearchTalentEducation // 教育经历列表。
+	educationsSet bool
+
+	careers    []*AiSearchTalentCareer // 工作经历列表。
+	careersSet bool
+
+	tags    []*AiUatV4TalentTag // 人才标签列表。
+	tagsSet bool
+
+	tagCodes    []int // 人才标签代码列表。
+	tagCodesSet bool
+
+	noteCount    int // 备注总数。
+	noteCountSet bool
+
+	notes    []*AiSearchTalentNote // 当前用户可见的人才备注列表。
+	notesSet bool
+}
+
+func NewAiSearchApplicationTalentBuilder() *AiSearchApplicationTalentBuilder {
+	builder := &AiSearchApplicationTalentBuilder{}
+	return builder
+}
+
+// 人才 ID。
+//
+// 示例值：sample_talent_id
+func (builder *AiSearchApplicationTalentBuilder) Id(id string) *AiSearchApplicationTalentBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 人才姓名。
+//
+// 示例值：示例
+func (builder *AiSearchApplicationTalentBuilder) Name(name string) *AiSearchApplicationTalentBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 人才性别代码。
+//
+// 示例值：1
+func (builder *AiSearchApplicationTalentBuilder) Gender(gender int) *AiSearchApplicationTalentBuilder {
+	builder.gender = gender
+	builder.genderSet = true
+	return builder
+}
+
+// 人才年龄。
+//
+// 示例值：28
+func (builder *AiSearchApplicationTalentBuilder) Age(age int) *AiSearchApplicationTalentBuilder {
+	builder.age = age
+	builder.ageSet = true
+	return builder
+}
+
+// 人才手机号，按当前用户联系方式权限返回或隐藏。
+//
+// 示例值：138****0000
+func (builder *AiSearchApplicationTalentBuilder) Mobile(mobile string) *AiSearchApplicationTalentBuilder {
+	builder.mobile = mobile
+	builder.mobileSet = true
+	return builder
+}
+
+// 手机号国际区号。
+//
+// 示例值：86
+func (builder *AiSearchApplicationTalentBuilder) MobileCountryCode(mobileCountryCode string) *AiSearchApplicationTalentBuilder {
+	builder.mobileCountryCode = mobileCountryCode
+	builder.mobileCountryCodeSet = true
+	return builder
+}
+
+// 人才邮箱，按当前用户联系方式权限返回或隐藏。
+//
+// 示例值：candidate@example.com
+func (builder *AiSearchApplicationTalentBuilder) Email(email string) *AiSearchApplicationTalentBuilder {
+	builder.email = email
+	builder.emailSet = true
+	return builder
+}
+
+// 所在地点
+//
+// 示例值：
+func (builder *AiSearchApplicationTalentBuilder) CurrentLocation(currentLocation *TalentCityInfo) *AiSearchApplicationTalentBuilder {
+	builder.currentLocation = currentLocation
+	builder.currentLocationSet = true
+	return builder
+}
+
+// 意向城市列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationTalentBuilder) PreferredLocations(preferredLocations []*TalentCityInfo) *AiSearchApplicationTalentBuilder {
+	builder.preferredLocations = preferredLocations
+	builder.preferredLocationsSet = true
+	return builder
+}
+
+// 工作年限。
+//
+// 示例值：3
+func (builder *AiSearchApplicationTalentBuilder) ExperienceYears(experienceYears int) *AiSearchApplicationTalentBuilder {
+	builder.experienceYears = experienceYears
+	builder.experienceYearsSet = true
+	return builder
+}
+
+// 最高学历名称。
+//
+// 示例值：本科
+func (builder *AiSearchApplicationTalentBuilder) TopDegree(topDegree string) *AiSearchApplicationTalentBuilder {
+	builder.topDegree = topDegree
+	builder.topDegreeSet = true
+	return builder
+}
+
+// 最高学历毕业学校。
+//
+// 示例值：示例大学
+func (builder *AiSearchApplicationTalentBuilder) HighestDegreeSchool(highestDegreeSchool string) *AiSearchApplicationTalentBuilder {
+	builder.highestDegreeSchool = highestDegreeSchool
+	builder.highestDegreeSchoolSet = true
+	return builder
+}
+
+// 最高学历专业。
+//
+// 示例值：计算机科学与技术
+func (builder *AiSearchApplicationTalentBuilder) HighestDegreeMajor(highestDegreeMajor string) *AiSearchApplicationTalentBuilder {
+	builder.highestDegreeMajor = highestDegreeMajor
+	builder.highestDegreeMajorSet = true
+	return builder
+}
+
+// 毕业年份。
+//
+// 示例值：2024
+func (builder *AiSearchApplicationTalentBuilder) GraduationYear(graduationYear string) *AiSearchApplicationTalentBuilder {
+	builder.graduationYear = graduationYear
+	builder.graduationYearSet = true
+	return builder
+}
+
+// 本科院校名称。
+//
+// 示例值：示例大学
+func (builder *AiSearchApplicationTalentBuilder) BachelorSchool(bachelorSchool string) *AiSearchApplicationTalentBuilder {
+	builder.bachelorSchool = bachelorSchool
+	builder.bachelorSchoolSet = true
+	return builder
+}
+
+// 本科专业名称。
+//
+// 示例值：计算机科学与技术
+func (builder *AiSearchApplicationTalentBuilder) BachelorMajor(bachelorMajor string) *AiSearchApplicationTalentBuilder {
+	builder.bachelorMajor = bachelorMajor
+	builder.bachelorMajorSet = true
+	return builder
+}
+
+// 最近工作公司名称。
+//
+// 示例值：示例
+func (builder *AiSearchApplicationTalentBuilder) LatestCompany(latestCompany string) *AiSearchApplicationTalentBuilder {
+	builder.latestCompany = latestCompany
+	builder.latestCompanySet = true
+	return builder
+}
+
+// 最近工作职位名称。
+//
+// 示例值：示例
+func (builder *AiSearchApplicationTalentBuilder) LatestCompanyTitle(latestCompanyTitle string) *AiSearchApplicationTalentBuilder {
+	builder.latestCompanyTitle = latestCompanyTitle
+	builder.latestCompanyTitleSet = true
+	return builder
+}
+
+// 最近一段工作经历开始时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchApplicationTalentBuilder) LatestCompanyStartTime(latestCompanyStartTime string) *AiSearchApplicationTalentBuilder {
+	builder.latestCompanyStartTime = latestCompanyStartTime
+	builder.latestCompanyStartTimeSet = true
+	return builder
+}
+
+// 最近一段工作经历结束时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchApplicationTalentBuilder) LatestCompanyEndTime(latestCompanyEndTime string) *AiSearchApplicationTalentBuilder {
+	builder.latestCompanyEndTime = latestCompanyEndTime
+	builder.latestCompanyEndTimeSet = true
+	return builder
+}
+
+// 教育经历列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationTalentBuilder) Educations(educations []*AiSearchTalentEducation) *AiSearchApplicationTalentBuilder {
+	builder.educations = educations
+	builder.educationsSet = true
+	return builder
+}
+
+// 工作经历列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationTalentBuilder) Careers(careers []*AiSearchTalentCareer) *AiSearchApplicationTalentBuilder {
+	builder.careers = careers
+	builder.careersSet = true
+	return builder
+}
+
+// 人才标签列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationTalentBuilder) Tags(tags []*AiUatV4TalentTag) *AiSearchApplicationTalentBuilder {
+	builder.tags = tags
+	builder.tagsSet = true
+	return builder
+}
+
+// 人才标签代码列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationTalentBuilder) TagCodes(tagCodes []int) *AiSearchApplicationTalentBuilder {
+	builder.tagCodes = tagCodes
+	builder.tagCodesSet = true
+	return builder
+}
+
+// 备注总数。
+//
+// 示例值：1
+func (builder *AiSearchApplicationTalentBuilder) NoteCount(noteCount int) *AiSearchApplicationTalentBuilder {
+	builder.noteCount = noteCount
+	builder.noteCountSet = true
+	return builder
+}
+
+// 当前用户可见的人才备注列表。
+//
+// 示例值：
+func (builder *AiSearchApplicationTalentBuilder) Notes(notes []*AiSearchTalentNote) *AiSearchApplicationTalentBuilder {
+	builder.notes = notes
+	builder.notesSet = true
+	return builder
+}
+
+func (builder *AiSearchApplicationTalentBuilder) Build() *AiSearchApplicationTalent {
+	req := &AiSearchApplicationTalent{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.genderSet {
+		req.Gender = &builder.gender
+
+	}
+	if builder.ageSet {
+		req.Age = &builder.age
+
+	}
+	if builder.mobileSet {
+		req.Mobile = &builder.mobile
+
+	}
+	if builder.mobileCountryCodeSet {
+		req.MobileCountryCode = &builder.mobileCountryCode
+
+	}
+	if builder.emailSet {
+		req.Email = &builder.email
+
+	}
+	if builder.currentLocationSet {
+		req.CurrentLocation = builder.currentLocation
+	}
+	if builder.preferredLocationsSet {
+		req.PreferredLocations = builder.preferredLocations
+	}
+	if builder.experienceYearsSet {
+		req.ExperienceYears = &builder.experienceYears
+
+	}
+	if builder.topDegreeSet {
+		req.TopDegree = &builder.topDegree
+
+	}
+	if builder.highestDegreeSchoolSet {
+		req.HighestDegreeSchool = &builder.highestDegreeSchool
+
+	}
+	if builder.highestDegreeMajorSet {
+		req.HighestDegreeMajor = &builder.highestDegreeMajor
+
+	}
+	if builder.graduationYearSet {
+		req.GraduationYear = &builder.graduationYear
+
+	}
+	if builder.bachelorSchoolSet {
+		req.BachelorSchool = &builder.bachelorSchool
+
+	}
+	if builder.bachelorMajorSet {
+		req.BachelorMajor = &builder.bachelorMajor
+
+	}
+	if builder.latestCompanySet {
+		req.LatestCompany = &builder.latestCompany
+
+	}
+	if builder.latestCompanyTitleSet {
+		req.LatestCompanyTitle = &builder.latestCompanyTitle
+
+	}
+	if builder.latestCompanyStartTimeSet {
+		req.LatestCompanyStartTime = &builder.latestCompanyStartTime
+
+	}
+	if builder.latestCompanyEndTimeSet {
+		req.LatestCompanyEndTime = &builder.latestCompanyEndTime
+
+	}
+	if builder.educationsSet {
+		req.Educations = builder.educations
+	}
+	if builder.careersSet {
+		req.Careers = builder.careers
+	}
+	if builder.tagsSet {
+		req.Tags = builder.tags
+	}
+	if builder.tagCodesSet {
+		req.TagCodes = builder.tagCodes
+	}
+	if builder.noteCountSet {
+		req.NoteCount = &builder.noteCount
+
+	}
+	if builder.notesSet {
+		req.Notes = builder.notes
+	}
+	return req
+}
+
+type AiSearchEvaluationConclusionCount struct {
+	Conclusion *int `json:"conclusion,omitempty"` // 评估结论代码。
+
+	Count *int `json:"count,omitempty"` // 对应结论的数量。
+}
+
+type AiSearchEvaluationConclusionCountBuilder struct {
+	conclusion    int // 评估结论代码。
+	conclusionSet bool
+
+	count    int // 对应结论的数量。
+	countSet bool
+}
+
+func NewAiSearchEvaluationConclusionCountBuilder() *AiSearchEvaluationConclusionCountBuilder {
+	builder := &AiSearchEvaluationConclusionCountBuilder{}
+	return builder
+}
+
+// 评估结论代码。
+//
+// 示例值：1
+func (builder *AiSearchEvaluationConclusionCountBuilder) Conclusion(conclusion int) *AiSearchEvaluationConclusionCountBuilder {
+	builder.conclusion = conclusion
+	builder.conclusionSet = true
+	return builder
+}
+
+// 对应结论的数量。
+//
+// 示例值：1
+func (builder *AiSearchEvaluationConclusionCountBuilder) Count(count int) *AiSearchEvaluationConclusionCountBuilder {
+	builder.count = count
+	builder.countSet = true
+	return builder
+}
+
+func (builder *AiSearchEvaluationConclusionCountBuilder) Build() *AiSearchEvaluationConclusionCount {
+	req := &AiSearchEvaluationConclusionCount{}
+	if builder.conclusionSet {
+		req.Conclusion = &builder.conclusion
+
+	}
+	if builder.countSet {
+		req.Count = &builder.count
+
+	}
+	return req
+}
+
+type AiSearchEvaluationTaskResponseItemsItem struct {
+	Id *string `json:"id,omitempty"` // 简历评估任务 ID。
+
+	JobId *string `json:"job_id,omitempty"` // 招聘职位 ID。
+
+	TalentId *string `json:"talent_id,omitempty"` // 人才 ID。
+
+	ApplicationId *string `json:"application_id,omitempty"` // 投递 ID。
+
+	ActivityStatus *int `json:"activity_status,omitempty"` // 任务状态，1 为待评估，2 为已评估，3 为无需评估。
+
+	ApplicationContext *AiEvaluationTaskApplicationContext `json:"application_context,omitempty"` // 站内同一条评估任务返回的投递、人才和职位信息。
+
+	Conclusion *int `json:"conclusion,omitempty"` // 站内简历评估结论。
+
+	EvaluationTime *string `json:"evaluation_time,omitempty"` // 评估完成时间，Unix 毫秒时间戳。
+
+	CreateTime *string `json:"create_time,omitempty"` // 评估任务创建时间，Unix 毫秒时间戳。
+
+	CommitStatus *int `json:"commit_status,omitempty"` // 评估提交状态。1 为已提交，2 为未提交。
+
+	ConclusionName *I18n `json:"conclusion_name,omitempty"` // 简历评估结论的多语言名称。
+
+	StageId *string `json:"stage_id,omitempty"` // 评估所属招聘流程阶段 ID。
+
+	UpdateTime *string `json:"update_time,omitempty"` // 评估任务最近更新时间，Unix 毫秒时间戳。
+
+	EvaluatorUserId *string `json:"evaluator_user_id,omitempty"` // 评估人用户 ID。
+
+	SameApplicationEvaluations []*AiSearchSameApplicationEvaluation `json:"same_application_evaluations,omitempty"` // 同一投递下的其他评估记录列表。
+}
+
+type AiSearchEvaluationTaskResponseItemsItemBuilder struct {
+	id    string // 简历评估任务 ID。
+	idSet bool
+
+	jobId    string // 招聘职位 ID。
+	jobIdSet bool
+
+	talentId    string // 人才 ID。
+	talentIdSet bool
+
+	applicationId    string // 投递 ID。
+	applicationIdSet bool
+
+	activityStatus    int // 任务状态，1 为待评估，2 为已评估，3 为无需评估。
+	activityStatusSet bool
+
+	applicationContext    *AiEvaluationTaskApplicationContext // 站内同一条评估任务返回的投递、人才和职位信息。
+	applicationContextSet bool
+
+	conclusion    int // 站内简历评估结论。
+	conclusionSet bool
+
+	evaluationTime    string // 评估完成时间，Unix 毫秒时间戳。
+	evaluationTimeSet bool
+
+	createTime    string // 评估任务创建时间，Unix 毫秒时间戳。
+	createTimeSet bool
+
+	commitStatus    int // 评估提交状态。1 为已提交，2 为未提交。
+	commitStatusSet bool
+
+	conclusionName    *I18n // 简历评估结论的多语言名称。
+	conclusionNameSet bool
+
+	stageId    string // 评估所属招聘流程阶段 ID。
+	stageIdSet bool
+
+	updateTime    string // 评估任务最近更新时间，Unix 毫秒时间戳。
+	updateTimeSet bool
+
+	evaluatorUserId    string // 评估人用户 ID。
+	evaluatorUserIdSet bool
+
+	sameApplicationEvaluations    []*AiSearchSameApplicationEvaluation // 同一投递下的其他评估记录列表。
+	sameApplicationEvaluationsSet bool
+}
+
+func NewAiSearchEvaluationTaskResponseItemsItemBuilder() *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder := &AiSearchEvaluationTaskResponseItemsItemBuilder{}
+	return builder
+}
+
+// 简历评估任务 ID。
+//
+// 示例值：sample_id
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) Id(id string) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 招聘职位 ID。
+//
+// 示例值：sample_job_id
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) JobId(jobId string) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.jobId = jobId
+	builder.jobIdSet = true
+	return builder
+}
+
+// 人才 ID。
+//
+// 示例值：sample_talent_id
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) TalentId(talentId string) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.talentId = talentId
+	builder.talentIdSet = true
+	return builder
+}
+
+// 投递 ID。
+//
+// 示例值：sample_application_id
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) ApplicationId(applicationId string) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.applicationId = applicationId
+	builder.applicationIdSet = true
+	return builder
+}
+
+// 任务状态，1 为待评估，2 为已评估，3 为无需评估。
+//
+// 示例值：1
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) ActivityStatus(activityStatus int) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.activityStatus = activityStatus
+	builder.activityStatusSet = true
+	return builder
+}
+
+// 站内同一条评估任务返回的投递、人才和职位信息。
+//
+// 示例值：
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) ApplicationContext(applicationContext *AiEvaluationTaskApplicationContext) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.applicationContext = applicationContext
+	builder.applicationContextSet = true
+	return builder
+}
+
+// 站内简历评估结论。
+//
+// 示例值：1
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) Conclusion(conclusion int) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.conclusion = conclusion
+	builder.conclusionSet = true
+	return builder
+}
+
+// 评估完成时间，Unix 毫秒时间戳。
+//
+// 示例值：1792627200000
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) EvaluationTime(evaluationTime string) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.evaluationTime = evaluationTime
+	builder.evaluationTimeSet = true
+	return builder
+}
+
+// 评估任务创建时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) CreateTime(createTime string) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 评估提交状态。1 为已提交，2 为未提交。
+//
+// 示例值：1
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) CommitStatus(commitStatus int) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.commitStatus = commitStatus
+	builder.commitStatusSet = true
+	return builder
+}
+
+// 简历评估结论的多语言名称。
+//
+// 示例值：
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) ConclusionName(conclusionName *I18n) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.conclusionName = conclusionName
+	builder.conclusionNameSet = true
+	return builder
+}
+
+// 评估所属招聘流程阶段 ID。
+//
+// 示例值：sample_stage_id
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) StageId(stageId string) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.stageId = stageId
+	builder.stageIdSet = true
+	return builder
+}
+
+// 评估任务最近更新时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) UpdateTime(updateTime string) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 评估人用户 ID。
+//
+// 示例值：ou_efk39117c300506837def50545420c6a
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) EvaluatorUserId(evaluatorUserId string) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.evaluatorUserId = evaluatorUserId
+	builder.evaluatorUserIdSet = true
+	return builder
+}
+
+// 同一投递下的其他评估记录列表。
+//
+// 示例值：
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) SameApplicationEvaluations(sameApplicationEvaluations []*AiSearchSameApplicationEvaluation) *AiSearchEvaluationTaskResponseItemsItemBuilder {
+	builder.sameApplicationEvaluations = sameApplicationEvaluations
+	builder.sameApplicationEvaluationsSet = true
+	return builder
+}
+
+func (builder *AiSearchEvaluationTaskResponseItemsItemBuilder) Build() *AiSearchEvaluationTaskResponseItemsItem {
+	req := &AiSearchEvaluationTaskResponseItemsItem{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.jobIdSet {
+		req.JobId = &builder.jobId
+
+	}
+	if builder.talentIdSet {
+		req.TalentId = &builder.talentId
+
+	}
+	if builder.applicationIdSet {
+		req.ApplicationId = &builder.applicationId
+
+	}
+	if builder.activityStatusSet {
+		req.ActivityStatus = &builder.activityStatus
+
+	}
+	if builder.applicationContextSet {
+		req.ApplicationContext = builder.applicationContext
+	}
+	if builder.conclusionSet {
+		req.Conclusion = &builder.conclusion
+
+	}
+	if builder.evaluationTimeSet {
+		req.EvaluationTime = &builder.evaluationTime
+
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.commitStatusSet {
+		req.CommitStatus = &builder.commitStatus
+
+	}
+	if builder.conclusionNameSet {
+		req.ConclusionName = builder.conclusionName
+	}
+	if builder.stageIdSet {
+		req.StageId = &builder.stageId
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.evaluatorUserIdSet {
+		req.EvaluatorUserId = &builder.evaluatorUserId
+
+	}
+	if builder.sameApplicationEvaluationsSet {
+		req.SameApplicationEvaluations = builder.sameApplicationEvaluations
+	}
+	return req
+}
+
+type AiSearchField struct {
+	Code *string `json:"code,omitempty"` // 筛选字段代码，对应搜索请求 filter 对象中的字段。
+
+	Label *I18n `json:"label,omitempty"` // 搜索字段的显示名称。
+
+	ValueType *string `json:"value_type,omitempty"` // 字段值类型
+
+	Operators []string `json:"operators,omitempty"` // 支持的运算符
+
+	OptionSource *AiOptionSource `json:"option_source,omitempty"` // 候选值来源。inline 使用当前字段的 options；query 使用 option_code 或 schema_id 与 field_id 查询候选值。
+
+	Options []*RecruitmentOption `json:"options,omitempty"` // 候选值列表
+
+	DefaultValue *AiFormValue `json:"default_value,omitempty"` // 带类型的表单值，仅填写 type 对应的值字段。对象和对象数组使用 FormValueNode 节点列表表示完整层级。
+
+	StageId *string `json:"stage_id,omitempty"` // 该筛选条件适用的招聘流程阶段 ID。
+}
+
+type AiSearchFieldBuilder struct {
+	code    string // 筛选字段代码，对应搜索请求 filter 对象中的字段。
+	codeSet bool
+
+	label    *I18n // 搜索字段的显示名称。
+	labelSet bool
+
+	valueType    string // 字段值类型
+	valueTypeSet bool
+
+	operators    []string // 支持的运算符
+	operatorsSet bool
+
+	optionSource    *AiOptionSource // 候选值来源。inline 使用当前字段的 options；query 使用 option_code 或 schema_id 与 field_id 查询候选值。
+	optionSourceSet bool
+
+	options    []*RecruitmentOption // 候选值列表
+	optionsSet bool
+
+	defaultValue    *AiFormValue // 带类型的表单值，仅填写 type 对应的值字段。对象和对象数组使用 FormValueNode 节点列表表示完整层级。
+	defaultValueSet bool
+
+	stageId    string // 该筛选条件适用的招聘流程阶段 ID。
+	stageIdSet bool
+}
+
+func NewAiSearchFieldBuilder() *AiSearchFieldBuilder {
+	builder := &AiSearchFieldBuilder{}
+	return builder
+}
+
+// 筛选字段代码，对应搜索请求 filter 对象中的字段。
+//
+// 示例值：示例编码
+func (builder *AiSearchFieldBuilder) Code(code string) *AiSearchFieldBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// 搜索字段的显示名称。
+//
+// 示例值：
+func (builder *AiSearchFieldBuilder) Label(label *I18n) *AiSearchFieldBuilder {
+	builder.label = label
+	builder.labelSet = true
+	return builder
+}
+
+// 字段值类型
+//
+// 示例值：示例value_type
+func (builder *AiSearchFieldBuilder) ValueType(valueType string) *AiSearchFieldBuilder {
+	builder.valueType = valueType
+	builder.valueTypeSet = true
+	return builder
+}
+
+// 支持的运算符
+//
+// 示例值：
+func (builder *AiSearchFieldBuilder) Operators(operators []string) *AiSearchFieldBuilder {
+	builder.operators = operators
+	builder.operatorsSet = true
+	return builder
+}
+
+// 候选值来源。inline 使用当前字段的 options；query 使用 option_code 或 schema_id 与 field_id 查询候选值。
+//
+// 示例值：
+func (builder *AiSearchFieldBuilder) OptionSource(optionSource *AiOptionSource) *AiSearchFieldBuilder {
+	builder.optionSource = optionSource
+	builder.optionSourceSet = true
+	return builder
+}
+
+// 候选值列表
+//
+// 示例值：
+func (builder *AiSearchFieldBuilder) Options(options []*RecruitmentOption) *AiSearchFieldBuilder {
+	builder.options = options
+	builder.optionsSet = true
+	return builder
+}
+
+// 带类型的表单值，仅填写 type 对应的值字段。对象和对象数组使用 FormValueNode 节点列表表示完整层级。
+//
+// 示例值：
+func (builder *AiSearchFieldBuilder) DefaultValue(defaultValue *AiFormValue) *AiSearchFieldBuilder {
+	builder.defaultValue = defaultValue
+	builder.defaultValueSet = true
+	return builder
+}
+
+// 该筛选条件适用的招聘流程阶段 ID。
+//
+// 示例值：7700000000000000001
+func (builder *AiSearchFieldBuilder) StageId(stageId string) *AiSearchFieldBuilder {
+	builder.stageId = stageId
+	builder.stageIdSet = true
+	return builder
+}
+
+func (builder *AiSearchFieldBuilder) Build() *AiSearchField {
+	req := &AiSearchField{}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.labelSet {
+		req.Label = builder.label
+	}
+	if builder.valueTypeSet {
+		req.ValueType = &builder.valueType
+
+	}
+	if builder.operatorsSet {
+		req.Operators = builder.operators
+	}
+	if builder.optionSourceSet {
+		req.OptionSource = builder.optionSource
+	}
+	if builder.optionsSet {
+		req.Options = builder.options
+	}
+	if builder.defaultValueSet {
+		req.DefaultValue = builder.defaultValue
+	}
+	if builder.stageIdSet {
+		req.StageId = &builder.stageId
+
+	}
+	return req
+}
+
+type AiSearchIdNameFilter struct {
+	Ids []string `json:"ids,omitempty"` // 候选项 ID 列表。
+
+	Names []string `json:"names,omitempty"` // 名称列表。
+}
+
+type AiSearchIdNameFilterBuilder struct {
+	ids    []string // 候选项 ID 列表。
+	idsSet bool
+
+	names    []string // 名称列表。
+	namesSet bool
+}
+
+func NewAiSearchIdNameFilterBuilder() *AiSearchIdNameFilterBuilder {
+	builder := &AiSearchIdNameFilterBuilder{}
+	return builder
+}
+
+// 候选项 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchIdNameFilterBuilder) Ids(ids []string) *AiSearchIdNameFilterBuilder {
+	builder.ids = ids
+	builder.idsSet = true
+	return builder
+}
+
+// 名称列表。
+//
+// 示例值：
+func (builder *AiSearchIdNameFilterBuilder) Names(names []string) *AiSearchIdNameFilterBuilder {
+	builder.names = names
+	builder.namesSet = true
+	return builder
+}
+
+func (builder *AiSearchIdNameFilterBuilder) Build() *AiSearchIdNameFilter {
+	req := &AiSearchIdNameFilter{}
+	if builder.idsSet {
+		req.Ids = builder.ids
+	}
+	if builder.namesSet {
+		req.Names = builder.names
+	}
+	return req
+}
+
+type AiSearchInterviewMeetingRoom struct {
+	RoomId *string `json:"room_id,omitempty"` // 会议室 ID。
+
+	Capacity *int `json:"capacity,omitempty"` // 会议室容纳人数。
+
+	RoomName *string `json:"room_name,omitempty"` // 会议室名称。
+
+	BuildingName *string `json:"building_name,omitempty"` // 会议室所在楼栋名称。
+
+	ReservedStatus *int `json:"reserved_status,omitempty"` // 会议室预定状态代码。
+
+	FloorName *string `json:"floor_name,omitempty"` // 会议室所在楼层名称。
+}
+
+type AiSearchInterviewMeetingRoomBuilder struct {
+	roomId    string // 会议室 ID。
+	roomIdSet bool
+
+	capacity    int // 会议室容纳人数。
+	capacitySet bool
+
+	roomName    string // 会议室名称。
+	roomNameSet bool
+
+	buildingName    string // 会议室所在楼栋名称。
+	buildingNameSet bool
+
+	reservedStatus    int // 会议室预定状态代码。
+	reservedStatusSet bool
+
+	floorName    string // 会议室所在楼层名称。
+	floorNameSet bool
+}
+
+func NewAiSearchInterviewMeetingRoomBuilder() *AiSearchInterviewMeetingRoomBuilder {
+	builder := &AiSearchInterviewMeetingRoomBuilder{}
+	return builder
+}
+
+// 会议室 ID。
+//
+// 示例值：sample_room_id
+func (builder *AiSearchInterviewMeetingRoomBuilder) RoomId(roomId string) *AiSearchInterviewMeetingRoomBuilder {
+	builder.roomId = roomId
+	builder.roomIdSet = true
+	return builder
+}
+
+// 会议室容纳人数。
+//
+// 示例值：8
+func (builder *AiSearchInterviewMeetingRoomBuilder) Capacity(capacity int) *AiSearchInterviewMeetingRoomBuilder {
+	builder.capacity = capacity
+	builder.capacitySet = true
+	return builder
+}
+
+// 会议室名称。
+//
+// 示例值：示例
+func (builder *AiSearchInterviewMeetingRoomBuilder) RoomName(roomName string) *AiSearchInterviewMeetingRoomBuilder {
+	builder.roomName = roomName
+	builder.roomNameSet = true
+	return builder
+}
+
+// 会议室所在楼栋名称。
+//
+// 示例值：示例
+func (builder *AiSearchInterviewMeetingRoomBuilder) BuildingName(buildingName string) *AiSearchInterviewMeetingRoomBuilder {
+	builder.buildingName = buildingName
+	builder.buildingNameSet = true
+	return builder
+}
+
+// 会议室预定状态代码。
+//
+// 示例值：1
+func (builder *AiSearchInterviewMeetingRoomBuilder) ReservedStatus(reservedStatus int) *AiSearchInterviewMeetingRoomBuilder {
+	builder.reservedStatus = reservedStatus
+	builder.reservedStatusSet = true
+	return builder
+}
+
+// 会议室所在楼层名称。
+//
+// 示例值：示例
+func (builder *AiSearchInterviewMeetingRoomBuilder) FloorName(floorName string) *AiSearchInterviewMeetingRoomBuilder {
+	builder.floorName = floorName
+	builder.floorNameSet = true
+	return builder
+}
+
+func (builder *AiSearchInterviewMeetingRoomBuilder) Build() *AiSearchInterviewMeetingRoom {
+	req := &AiSearchInterviewMeetingRoom{}
+	if builder.roomIdSet {
+		req.RoomId = &builder.roomId
+
+	}
+	if builder.capacitySet {
+		req.Capacity = &builder.capacity
+
+	}
+	if builder.roomNameSet {
+		req.RoomName = &builder.roomName
+
+	}
+	if builder.buildingNameSet {
+		req.BuildingName = &builder.buildingName
+
+	}
+	if builder.reservedStatusSet {
+		req.ReservedStatus = &builder.reservedStatus
+
+	}
+	if builder.floorNameSet {
+		req.FloorName = &builder.floorName
+
+	}
+	return req
+}
+
+type AiSearchInterviewRecord struct {
+	InterviewRecordId *string `json:"interview_record_id,omitempty"` // 面评记录 ID。
+
+	Interviewer *JobUserInfo `json:"interviewer,omitempty"` // 面试官信息。
+
+	CommitStatus *int `json:"commit_status,omitempty"` // 面评提交状态。
+
+	Conclusion *int `json:"conclusion,omitempty"` // 面评结论代码。
+
+	InterviewScore *InterviewScore `json:"interview_score,omitempty"` // 面试得分
+
+	Content *string `json:"content,omitempty"` // 面评文本内容。
+
+	TemplateId *string `json:"template_id,omitempty"` // 面评模板 ID。
+
+	MinJobLevel *IdNameObject `json:"min_job_level,omitempty"` // 阶段信息
+
+	MaxJobLevel *IdNameObject `json:"max_job_level,omitempty"` // 阶段信息
+
+	IsTopTalent *string `json:"is_top_talent,omitempty"` // 是否顶尖人才标记。
+
+	IsLeaderJob *string `json:"is_leader_job,omitempty"` // 是否管理岗标记。
+
+	CreateTime *string `json:"create_time,omitempty"` // 面评创建时间，Unix 毫秒时间戳。
+
+	UpdateTime *string `json:"update_time,omitempty"` // 面评最近更新时间，Unix 毫秒时间戳。
+}
+
+type AiSearchInterviewRecordBuilder struct {
+	interviewRecordId    string // 面评记录 ID。
+	interviewRecordIdSet bool
+
+	interviewer    *JobUserInfo // 面试官信息。
+	interviewerSet bool
+
+	commitStatus    int // 面评提交状态。
+	commitStatusSet bool
+
+	conclusion    int // 面评结论代码。
+	conclusionSet bool
+
+	interviewScore    *InterviewScore // 面试得分
+	interviewScoreSet bool
+
+	content    string // 面评文本内容。
+	contentSet bool
+
+	templateId    string // 面评模板 ID。
+	templateIdSet bool
+
+	minJobLevel    *IdNameObject // 阶段信息
+	minJobLevelSet bool
+
+	maxJobLevel    *IdNameObject // 阶段信息
+	maxJobLevelSet bool
+
+	isTopTalent    string // 是否顶尖人才标记。
+	isTopTalentSet bool
+
+	isLeaderJob    string // 是否管理岗标记。
+	isLeaderJobSet bool
+
+	createTime    string // 面评创建时间，Unix 毫秒时间戳。
+	createTimeSet bool
+
+	updateTime    string // 面评最近更新时间，Unix 毫秒时间戳。
+	updateTimeSet bool
+}
+
+func NewAiSearchInterviewRecordBuilder() *AiSearchInterviewRecordBuilder {
+	builder := &AiSearchInterviewRecordBuilder{}
+	return builder
+}
+
+// 面评记录 ID。
+//
+// 示例值：sample_record_id
+func (builder *AiSearchInterviewRecordBuilder) InterviewRecordId(interviewRecordId string) *AiSearchInterviewRecordBuilder {
+	builder.interviewRecordId = interviewRecordId
+	builder.interviewRecordIdSet = true
+	return builder
+}
+
+// 面试官信息。
+//
+// 示例值：
+func (builder *AiSearchInterviewRecordBuilder) Interviewer(interviewer *JobUserInfo) *AiSearchInterviewRecordBuilder {
+	builder.interviewer = interviewer
+	builder.interviewerSet = true
+	return builder
+}
+
+// 面评提交状态。
+//
+// 示例值：1
+func (builder *AiSearchInterviewRecordBuilder) CommitStatus(commitStatus int) *AiSearchInterviewRecordBuilder {
+	builder.commitStatus = commitStatus
+	builder.commitStatusSet = true
+	return builder
+}
+
+// 面评结论代码。
+//
+// 示例值：1
+func (builder *AiSearchInterviewRecordBuilder) Conclusion(conclusion int) *AiSearchInterviewRecordBuilder {
+	builder.conclusion = conclusion
+	builder.conclusionSet = true
+	return builder
+}
+
+// 面试得分
+//
+// 示例值：
+func (builder *AiSearchInterviewRecordBuilder) InterviewScore(interviewScore *InterviewScore) *AiSearchInterviewRecordBuilder {
+	builder.interviewScore = interviewScore
+	builder.interviewScoreSet = true
+	return builder
+}
+
+// 面评文本内容。
+//
+// 示例值：示例
+func (builder *AiSearchInterviewRecordBuilder) Content(content string) *AiSearchInterviewRecordBuilder {
+	builder.content = content
+	builder.contentSet = true
+	return builder
+}
+
+// 面评模板 ID。
+//
+// 示例值：sample_template_id
+func (builder *AiSearchInterviewRecordBuilder) TemplateId(templateId string) *AiSearchInterviewRecordBuilder {
+	builder.templateId = templateId
+	builder.templateIdSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiSearchInterviewRecordBuilder) MinJobLevel(minJobLevel *IdNameObject) *AiSearchInterviewRecordBuilder {
+	builder.minJobLevel = minJobLevel
+	builder.minJobLevelSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiSearchInterviewRecordBuilder) MaxJobLevel(maxJobLevel *IdNameObject) *AiSearchInterviewRecordBuilder {
+	builder.maxJobLevel = maxJobLevel
+	builder.maxJobLevelSet = true
+	return builder
+}
+
+// 是否顶尖人才标记。
+//
+// 示例值：示例
+func (builder *AiSearchInterviewRecordBuilder) IsTopTalent(isTopTalent string) *AiSearchInterviewRecordBuilder {
+	builder.isTopTalent = isTopTalent
+	builder.isTopTalentSet = true
+	return builder
+}
+
+// 是否管理岗标记。
+//
+// 示例值：示例
+func (builder *AiSearchInterviewRecordBuilder) IsLeaderJob(isLeaderJob string) *AiSearchInterviewRecordBuilder {
+	builder.isLeaderJob = isLeaderJob
+	builder.isLeaderJobSet = true
+	return builder
+}
+
+// 面评创建时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchInterviewRecordBuilder) CreateTime(createTime string) *AiSearchInterviewRecordBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 面评最近更新时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchInterviewRecordBuilder) UpdateTime(updateTime string) *AiSearchInterviewRecordBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+func (builder *AiSearchInterviewRecordBuilder) Build() *AiSearchInterviewRecord {
+	req := &AiSearchInterviewRecord{}
+	if builder.interviewRecordIdSet {
+		req.InterviewRecordId = &builder.interviewRecordId
+
+	}
+	if builder.interviewerSet {
+		req.Interviewer = builder.interviewer
+	}
+	if builder.commitStatusSet {
+		req.CommitStatus = &builder.commitStatus
+
+	}
+	if builder.conclusionSet {
+		req.Conclusion = &builder.conclusion
+
+	}
+	if builder.interviewScoreSet {
+		req.InterviewScore = builder.interviewScore
+	}
+	if builder.contentSet {
+		req.Content = &builder.content
+
+	}
+	if builder.templateIdSet {
+		req.TemplateId = &builder.templateId
+
+	}
+	if builder.minJobLevelSet {
+		req.MinJobLevel = builder.minJobLevel
+	}
+	if builder.maxJobLevelSet {
+		req.MaxJobLevel = builder.maxJobLevel
+	}
+	if builder.isTopTalentSet {
+		req.IsTopTalent = &builder.isTopTalent
+
+	}
+	if builder.isLeaderJobSet {
+		req.IsLeaderJob = &builder.isLeaderJob
+
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	return req
+}
+
+type AiSearchInterviewRequestFilter struct {
+	JobIds []string `json:"job_ids,omitempty"` // 招聘职位标识列表
+
+	InterviewArrangementIds []string `json:"interview_arrangement_ids,omitempty"` // 面试安排标识列表
+
+	InterviewerUserIds []string `json:"interviewer_user_ids,omitempty"` // 面试官标识列表
+
+	ArrangerUserIds []string `json:"arranger_user_ids,omitempty"` // 安排人标识列表
+
+	InterviewTimeRange *TestSchedule `json:"interview_time_range,omitempty"` // 笔试时间（毫秒时间戳）
+
+	InterviewIds []string `json:"interview_ids,omitempty"` // 面试标识列表
+
+	ContactUserIds []string `json:"contact_user_ids,omitempty"` // 面试联系人用户 ID 列表。
+
+	CcUserIds []string `json:"cc_user_ids,omitempty"` // 面试抄送人用户 ID 列表。
+
+	JobDepartmentIds []string `json:"job_department_ids,omitempty"` // 职位部门 ID 列表。
+
+	JobLocationCodes []string `json:"job_location_codes,omitempty"` // 职位工作地点代码列表。
+
+	JobTypeIds []string `json:"job_type_ids,omitempty"` // 职位类别 ID 列表。
+
+	JobScopes []string `json:"job_scopes,omitempty"` // 站内职位范围筛选代码的字符串列表。传当前场景启用的候选值。
+
+	InterviewTypes []int `json:"interview_types,omitempty"` // 面试方式。站内筛选代码为 1 现场、2 电话、3 视频、4 AI。
+
+	InterviewCreateTimeRange *TestSchedule `json:"interview_create_time_range,omitempty"` // 笔试时间（毫秒时间戳）
+
+	ArrangeStatus *int `json:"arrange_status,omitempty"` // 管理面试页签。0 全部、1 今天、2 今天已开始、3 今天未开始、4 昨天及以前、5 昨天及以前已评价、6 昨天及以前未评价、7 明天及以后。缺省为 0。
+
+	RecruiterUserIds []string `json:"recruiter_user_ids,omitempty"` // 招聘负责人用户 ID 列表。
+
+	HiringManagerUserIds []string `json:"hiring_manager_user_ids,omitempty"` // 用人经理用户 ID 列表。
+
+	AssistantUserIds []string `json:"assistant_user_ids,omitempty"` // 招聘协助人用户 ID 列表。
+
+	RecruitmentTypeIds []string `json:"recruitment_type_ids,omitempty"` // 招聘类型 ID 列表。
+
+	Age *AiEvaluationNumberFilter `json:"age,omitempty"` // 年龄候选值或区间。
+
+	YearsOfExperience *AiEvaluationNumberFilter `json:"years_of_experience,omitempty"` // 工作年限候选值或区间。
+
+	Genders []string `json:"genders,omitempty"` // 性别候选值列表。
+
+	CurrentLocationCodes []string `json:"current_location_codes,omitempty"` // 当前地点代码列表。
+
+	PreferredLocationCodes []string `json:"preferred_location_codes,omitempty"` // 意向地点代码列表。
+
+	ResumeSourceIds []string `json:"resume_source_ids,omitempty"` // 简历来源候选值列表。
+
+	Companies *AiSearchIdNameFilter `json:"companies,omitempty"` // 公司 ID 或名称。
+
+	Schools *AiSearchIdNameFilter `json:"schools,omitempty"` // 学校 ID 或名称。
+
+	UndergraduateSchools *AiSearchIdNameFilter `json:"undergraduate_schools,omitempty"` // 本科院校 ID 或名称。
+
+	Titles []string `json:"titles,omitempty"` // 曾任职务名称列表。
+
+	Majors []string `json:"majors,omitempty"` // 专业名称列表。
+
+	Degree *AiEvaluationDegreeFilter `json:"degree,omitempty"` // 学历及专升本筛选条件。
+
+	GraduationYear *AiUatEvaluationSearchRange `json:"graduation_year,omitempty"` // 站内评估列表范围筛选。至少提供一个边界。
+
+	ResumeUpdateTime *AiEvaluationNumberFilter `json:"resume_update_time,omitempty"` // 简历更新时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（近1周）、2（近2周）、3（近1月）、4（近6月）、5（近1年）、6（1年以上）；within_days 支持 1 至 3649 天。
+
+	ApplicationSourceIds []string `json:"application_source_ids,omitempty"` // 投递来源候选值列表。
+
+	DeliveryTime *TestSchedule `json:"delivery_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	ApplicationStatuses []string `json:"application_statuses,omitempty"` // 投递状态候选值列表。
+
+	StageIds []string `json:"stage_ids,omitempty"` // 投递当前阶段 ID 列表。
+
+	TerminationStageIds []string `json:"termination_stage_ids,omitempty"` // 终止前阶段 ID 列表。
+
+	TerminationReasonIds []string `json:"termination_reason_ids,omitempty"` // 终止原因 ID 列表。
+
+	RejectionNoticeStatuses []int `json:"rejection_notice_statuses,omitempty"` // 拒信发送状态候选值列表。
+
+	InterviewConclusions []int `json:"interview_conclusions,omitempty"` // 本轮面试结论候选值列表。
+
+	InterviewTotalResults []int `json:"interview_total_results,omitempty"` // 全部面试结论候选值列表。
+
+	InterviewRoundTypeIds []string `json:"interview_round_type_ids,omitempty"` // 面试轮次类型候选值列表。
+
+	InterviewRoundCounts []string `json:"interview_round_counts,omitempty"` // 已面试轮次候选值列表。
+
+	InterviewScoreIds []string `json:"interview_score_ids,omitempty"` // 面试得分候选值列表。
+
+	InterviewLocationId *string `json:"interview_location_id,omitempty"` // 面试地点候选值。
+
+	ApplicationLockStatuses []int `json:"application_lock_statuses,omitempty"` // 投递锁状态候选值列表。
+
+	LockTime *AiEvaluationNumberFilter `json:"lock_time,omitempty"` // 投递解锁时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（1天内）、2（2天内）、3（3天内）、4（5天内）、5（10天内）；within_days 支持 1 至 3649 天。
+
+	CandidateReplyStatuses []string `json:"candidate_reply_statuses,omitempty"` // 候选人面试答复状态候选值列表。
+
+	StageEnterTimes []*AiSearchStageTimeRange `json:"stage_enter_times,omitempty"` // 按进入各阶段的时间范围筛选。
+
+	CheckInStatuses []string `json:"check_in_statuses,omitempty"` // 面试签到状态候选值列表。
+
+	InterviewerReply *AiSearchInterviewerReplyFilter `json:"interviewer_reply,omitempty"` // 按站内筛选类型及面试官答复状态筛选。
+
+	ApplicationOwnerUserIds []string `json:"application_owner_user_ids,omitempty"` // 投递负责人用户 ID 列表。
+
+	InterviewLastRoundTags []string `json:"interview_last_round_tags,omitempty"` // 是否最后一轮面试候选值列表。
+
+	InterviewerDepartmentIds []string `json:"interviewer_department_ids,omitempty"` // 面试官所在部门 ID 列表。
+
+	InterviewFinalRoundTypes []string `json:"interview_final_round_types,omitempty"` // 业务终面类型候选值列表（仅租户开启对应筛选项时生效）。
+
+	JobProcessIds []string `json:"job_process_ids,omitempty"` // 招聘流程 ID 列表（仅托管面试筛选配置启用时生效）。
+}
+
+type AiSearchInterviewRequestFilterBuilder struct {
+	jobIds    []string // 招聘职位标识列表
+	jobIdsSet bool
+
+	interviewArrangementIds    []string // 面试安排标识列表
+	interviewArrangementIdsSet bool
+
+	interviewerUserIds    []string // 面试官标识列表
+	interviewerUserIdsSet bool
+
+	arrangerUserIds    []string // 安排人标识列表
+	arrangerUserIdsSet bool
+
+	interviewTimeRange    *TestSchedule // 笔试时间（毫秒时间戳）
+	interviewTimeRangeSet bool
+
+	interviewIds    []string // 面试标识列表
+	interviewIdsSet bool
+
+	contactUserIds    []string // 面试联系人用户 ID 列表。
+	contactUserIdsSet bool
+
+	ccUserIds    []string // 面试抄送人用户 ID 列表。
+	ccUserIdsSet bool
+
+	jobDepartmentIds    []string // 职位部门 ID 列表。
+	jobDepartmentIdsSet bool
+
+	jobLocationCodes    []string // 职位工作地点代码列表。
+	jobLocationCodesSet bool
+
+	jobTypeIds    []string // 职位类别 ID 列表。
+	jobTypeIdsSet bool
+
+	jobScopes    []string // 站内职位范围筛选代码的字符串列表。传当前场景启用的候选值。
+	jobScopesSet bool
+
+	interviewTypes    []int // 面试方式。站内筛选代码为 1 现场、2 电话、3 视频、4 AI。
+	interviewTypesSet bool
+
+	interviewCreateTimeRange    *TestSchedule // 笔试时间（毫秒时间戳）
+	interviewCreateTimeRangeSet bool
+
+	arrangeStatus    int // 管理面试页签。0 全部、1 今天、2 今天已开始、3 今天未开始、4 昨天及以前、5 昨天及以前已评价、6 昨天及以前未评价、7 明天及以后。缺省为 0。
+	arrangeStatusSet bool
+
+	recruiterUserIds    []string // 招聘负责人用户 ID 列表。
+	recruiterUserIdsSet bool
+
+	hiringManagerUserIds    []string // 用人经理用户 ID 列表。
+	hiringManagerUserIdsSet bool
+
+	assistantUserIds    []string // 招聘协助人用户 ID 列表。
+	assistantUserIdsSet bool
+
+	recruitmentTypeIds    []string // 招聘类型 ID 列表。
+	recruitmentTypeIdsSet bool
+
+	age    *AiEvaluationNumberFilter // 年龄候选值或区间。
+	ageSet bool
+
+	yearsOfExperience    *AiEvaluationNumberFilter // 工作年限候选值或区间。
+	yearsOfExperienceSet bool
+
+	genders    []string // 性别候选值列表。
+	gendersSet bool
+
+	currentLocationCodes    []string // 当前地点代码列表。
+	currentLocationCodesSet bool
+
+	preferredLocationCodes    []string // 意向地点代码列表。
+	preferredLocationCodesSet bool
+
+	resumeSourceIds    []string // 简历来源候选值列表。
+	resumeSourceIdsSet bool
+
+	companies    *AiSearchIdNameFilter // 公司 ID 或名称。
+	companiesSet bool
+
+	schools    *AiSearchIdNameFilter // 学校 ID 或名称。
+	schoolsSet bool
+
+	undergraduateSchools    *AiSearchIdNameFilter // 本科院校 ID 或名称。
+	undergraduateSchoolsSet bool
+
+	titles    []string // 曾任职务名称列表。
+	titlesSet bool
+
+	majors    []string // 专业名称列表。
+	majorsSet bool
+
+	degree    *AiEvaluationDegreeFilter // 学历及专升本筛选条件。
+	degreeSet bool
+
+	graduationYear    *AiUatEvaluationSearchRange // 站内评估列表范围筛选。至少提供一个边界。
+	graduationYearSet bool
+
+	resumeUpdateTime    *AiEvaluationNumberFilter // 简历更新时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（近1周）、2（近2周）、3（近1月）、4（近6月）、5（近1年）、6（1年以上）；within_days 支持 1 至 3649 天。
+	resumeUpdateTimeSet bool
+
+	applicationSourceIds    []string // 投递来源候选值列表。
+	applicationSourceIdsSet bool
+
+	deliveryTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	deliveryTimeSet bool
+
+	applicationStatuses    []string // 投递状态候选值列表。
+	applicationStatusesSet bool
+
+	stageIds    []string // 投递当前阶段 ID 列表。
+	stageIdsSet bool
+
+	terminationStageIds    []string // 终止前阶段 ID 列表。
+	terminationStageIdsSet bool
+
+	terminationReasonIds    []string // 终止原因 ID 列表。
+	terminationReasonIdsSet bool
+
+	rejectionNoticeStatuses    []int // 拒信发送状态候选值列表。
+	rejectionNoticeStatusesSet bool
+
+	interviewConclusions    []int // 本轮面试结论候选值列表。
+	interviewConclusionsSet bool
+
+	interviewTotalResults    []int // 全部面试结论候选值列表。
+	interviewTotalResultsSet bool
+
+	interviewRoundTypeIds    []string // 面试轮次类型候选值列表。
+	interviewRoundTypeIdsSet bool
+
+	interviewRoundCounts    []string // 已面试轮次候选值列表。
+	interviewRoundCountsSet bool
+
+	interviewScoreIds    []string // 面试得分候选值列表。
+	interviewScoreIdsSet bool
+
+	interviewLocationId    string // 面试地点候选值。
+	interviewLocationIdSet bool
+
+	applicationLockStatuses    []int // 投递锁状态候选值列表。
+	applicationLockStatusesSet bool
+
+	lockTime    *AiEvaluationNumberFilter // 投递解锁时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（1天内）、2（2天内）、3（3天内）、4（5天内）、5（10天内）；within_days 支持 1 至 3649 天。
+	lockTimeSet bool
+
+	candidateReplyStatuses    []string // 候选人面试答复状态候选值列表。
+	candidateReplyStatusesSet bool
+
+	stageEnterTimes    []*AiSearchStageTimeRange // 按进入各阶段的时间范围筛选。
+	stageEnterTimesSet bool
+
+	checkInStatuses    []string // 面试签到状态候选值列表。
+	checkInStatusesSet bool
+
+	interviewerReply    *AiSearchInterviewerReplyFilter // 按站内筛选类型及面试官答复状态筛选。
+	interviewerReplySet bool
+
+	applicationOwnerUserIds    []string // 投递负责人用户 ID 列表。
+	applicationOwnerUserIdsSet bool
+
+	interviewLastRoundTags    []string // 是否最后一轮面试候选值列表。
+	interviewLastRoundTagsSet bool
+
+	interviewerDepartmentIds    []string // 面试官所在部门 ID 列表。
+	interviewerDepartmentIdsSet bool
+
+	interviewFinalRoundTypes    []string // 业务终面类型候选值列表（仅租户开启对应筛选项时生效）。
+	interviewFinalRoundTypesSet bool
+
+	jobProcessIds    []string // 招聘流程 ID 列表（仅托管面试筛选配置启用时生效）。
+	jobProcessIdsSet bool
+}
+
+func NewAiSearchInterviewRequestFilterBuilder() *AiSearchInterviewRequestFilterBuilder {
+	builder := &AiSearchInterviewRequestFilterBuilder{}
+	return builder
+}
+
+// 招聘职位标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) JobIds(jobIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.jobIds = jobIds
+	builder.jobIdsSet = true
+	return builder
+}
+
+// 面试安排标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewArrangementIds(interviewArrangementIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewArrangementIds = interviewArrangementIds
+	builder.interviewArrangementIdsSet = true
+	return builder
+}
+
+// 面试官标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewerUserIds(interviewerUserIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewerUserIds = interviewerUserIds
+	builder.interviewerUserIdsSet = true
+	return builder
+}
+
+// 安排人标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) ArrangerUserIds(arrangerUserIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.arrangerUserIds = arrangerUserIds
+	builder.arrangerUserIdsSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewTimeRange(interviewTimeRange *TestSchedule) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewTimeRange = interviewTimeRange
+	builder.interviewTimeRangeSet = true
+	return builder
+}
+
+// 面试标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewIds(interviewIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewIds = interviewIds
+	builder.interviewIdsSet = true
+	return builder
+}
+
+// 面试联系人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) ContactUserIds(contactUserIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.contactUserIds = contactUserIds
+	builder.contactUserIdsSet = true
+	return builder
+}
+
+// 面试抄送人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) CcUserIds(ccUserIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.ccUserIds = ccUserIds
+	builder.ccUserIdsSet = true
+	return builder
+}
+
+// 职位部门 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) JobDepartmentIds(jobDepartmentIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.jobDepartmentIds = jobDepartmentIds
+	builder.jobDepartmentIdsSet = true
+	return builder
+}
+
+// 职位工作地点代码列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) JobLocationCodes(jobLocationCodes []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.jobLocationCodes = jobLocationCodes
+	builder.jobLocationCodesSet = true
+	return builder
+}
+
+// 职位类别 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) JobTypeIds(jobTypeIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.jobTypeIds = jobTypeIds
+	builder.jobTypeIdsSet = true
+	return builder
+}
+
+// 站内职位范围筛选代码的字符串列表。传当前场景启用的候选值。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) JobScopes(jobScopes []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.jobScopes = jobScopes
+	builder.jobScopesSet = true
+	return builder
+}
+
+// 面试方式。站内筛选代码为 1 现场、2 电话、3 视频、4 AI。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewTypes(interviewTypes []int) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewTypes = interviewTypes
+	builder.interviewTypesSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewCreateTimeRange(interviewCreateTimeRange *TestSchedule) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewCreateTimeRange = interviewCreateTimeRange
+	builder.interviewCreateTimeRangeSet = true
+	return builder
+}
+
+// 管理面试页签。0 全部、1 今天、2 今天已开始、3 今天未开始、4 昨天及以前、5 昨天及以前已评价、6 昨天及以前未评价、7 明天及以后。缺省为 0。
+//
+// 示例值：1
+func (builder *AiSearchInterviewRequestFilterBuilder) ArrangeStatus(arrangeStatus int) *AiSearchInterviewRequestFilterBuilder {
+	builder.arrangeStatus = arrangeStatus
+	builder.arrangeStatusSet = true
+	return builder
+}
+
+// 招聘负责人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) RecruiterUserIds(recruiterUserIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.recruiterUserIds = recruiterUserIds
+	builder.recruiterUserIdsSet = true
+	return builder
+}
+
+// 用人经理用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) HiringManagerUserIds(hiringManagerUserIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.hiringManagerUserIds = hiringManagerUserIds
+	builder.hiringManagerUserIdsSet = true
+	return builder
+}
+
+// 招聘协助人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) AssistantUserIds(assistantUserIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.assistantUserIds = assistantUserIds
+	builder.assistantUserIdsSet = true
+	return builder
+}
+
+// 招聘类型 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) RecruitmentTypeIds(recruitmentTypeIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.recruitmentTypeIds = recruitmentTypeIds
+	builder.recruitmentTypeIdsSet = true
+	return builder
+}
+
+// 年龄候选值或区间。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) Age(age *AiEvaluationNumberFilter) *AiSearchInterviewRequestFilterBuilder {
+	builder.age = age
+	builder.ageSet = true
+	return builder
+}
+
+// 工作年限候选值或区间。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) YearsOfExperience(yearsOfExperience *AiEvaluationNumberFilter) *AiSearchInterviewRequestFilterBuilder {
+	builder.yearsOfExperience = yearsOfExperience
+	builder.yearsOfExperienceSet = true
+	return builder
+}
+
+// 性别候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) Genders(genders []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.genders = genders
+	builder.gendersSet = true
+	return builder
+}
+
+// 当前地点代码列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) CurrentLocationCodes(currentLocationCodes []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.currentLocationCodes = currentLocationCodes
+	builder.currentLocationCodesSet = true
+	return builder
+}
+
+// 意向地点代码列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) PreferredLocationCodes(preferredLocationCodes []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.preferredLocationCodes = preferredLocationCodes
+	builder.preferredLocationCodesSet = true
+	return builder
+}
+
+// 简历来源候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) ResumeSourceIds(resumeSourceIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.resumeSourceIds = resumeSourceIds
+	builder.resumeSourceIdsSet = true
+	return builder
+}
+
+// 公司 ID 或名称。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) Companies(companies *AiSearchIdNameFilter) *AiSearchInterviewRequestFilterBuilder {
+	builder.companies = companies
+	builder.companiesSet = true
+	return builder
+}
+
+// 学校 ID 或名称。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) Schools(schools *AiSearchIdNameFilter) *AiSearchInterviewRequestFilterBuilder {
+	builder.schools = schools
+	builder.schoolsSet = true
+	return builder
+}
+
+// 本科院校 ID 或名称。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) UndergraduateSchools(undergraduateSchools *AiSearchIdNameFilter) *AiSearchInterviewRequestFilterBuilder {
+	builder.undergraduateSchools = undergraduateSchools
+	builder.undergraduateSchoolsSet = true
+	return builder
+}
+
+// 曾任职务名称列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) Titles(titles []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.titles = titles
+	builder.titlesSet = true
+	return builder
+}
+
+// 专业名称列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) Majors(majors []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.majors = majors
+	builder.majorsSet = true
+	return builder
+}
+
+// 学历及专升本筛选条件。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) Degree(degree *AiEvaluationDegreeFilter) *AiSearchInterviewRequestFilterBuilder {
+	builder.degree = degree
+	builder.degreeSet = true
+	return builder
+}
+
+// 站内评估列表范围筛选。至少提供一个边界。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) GraduationYear(graduationYear *AiUatEvaluationSearchRange) *AiSearchInterviewRequestFilterBuilder {
+	builder.graduationYear = graduationYear
+	builder.graduationYearSet = true
+	return builder
+}
+
+// 简历更新时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（近1周）、2（近2周）、3（近1月）、4（近6月）、5（近1年）、6（1年以上）；within_days 支持 1 至 3649 天。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) ResumeUpdateTime(resumeUpdateTime *AiEvaluationNumberFilter) *AiSearchInterviewRequestFilterBuilder {
+	builder.resumeUpdateTime = resumeUpdateTime
+	builder.resumeUpdateTimeSet = true
+	return builder
+}
+
+// 投递来源候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) ApplicationSourceIds(applicationSourceIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.applicationSourceIds = applicationSourceIds
+	builder.applicationSourceIdsSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) DeliveryTime(deliveryTime *TestSchedule) *AiSearchInterviewRequestFilterBuilder {
+	builder.deliveryTime = deliveryTime
+	builder.deliveryTimeSet = true
+	return builder
+}
+
+// 投递状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) ApplicationStatuses(applicationStatuses []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.applicationStatuses = applicationStatuses
+	builder.applicationStatusesSet = true
+	return builder
+}
+
+// 投递当前阶段 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) StageIds(stageIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.stageIds = stageIds
+	builder.stageIdsSet = true
+	return builder
+}
+
+// 终止前阶段 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) TerminationStageIds(terminationStageIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.terminationStageIds = terminationStageIds
+	builder.terminationStageIdsSet = true
+	return builder
+}
+
+// 终止原因 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) TerminationReasonIds(terminationReasonIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.terminationReasonIds = terminationReasonIds
+	builder.terminationReasonIdsSet = true
+	return builder
+}
+
+// 拒信发送状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) RejectionNoticeStatuses(rejectionNoticeStatuses []int) *AiSearchInterviewRequestFilterBuilder {
+	builder.rejectionNoticeStatuses = rejectionNoticeStatuses
+	builder.rejectionNoticeStatusesSet = true
+	return builder
+}
+
+// 本轮面试结论候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewConclusions(interviewConclusions []int) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewConclusions = interviewConclusions
+	builder.interviewConclusionsSet = true
+	return builder
+}
+
+// 全部面试结论候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewTotalResults(interviewTotalResults []int) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewTotalResults = interviewTotalResults
+	builder.interviewTotalResultsSet = true
+	return builder
+}
+
+// 面试轮次类型候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewRoundTypeIds(interviewRoundTypeIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewRoundTypeIds = interviewRoundTypeIds
+	builder.interviewRoundTypeIdsSet = true
+	return builder
+}
+
+// 已面试轮次候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewRoundCounts(interviewRoundCounts []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewRoundCounts = interviewRoundCounts
+	builder.interviewRoundCountsSet = true
+	return builder
+}
+
+// 面试得分候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewScoreIds(interviewScoreIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewScoreIds = interviewScoreIds
+	builder.interviewScoreIdsSet = true
+	return builder
+}
+
+// 面试地点候选值。
+//
+// 示例值：7700000000000000001
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewLocationId(interviewLocationId string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewLocationId = interviewLocationId
+	builder.interviewLocationIdSet = true
+	return builder
+}
+
+// 投递锁状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) ApplicationLockStatuses(applicationLockStatuses []int) *AiSearchInterviewRequestFilterBuilder {
+	builder.applicationLockStatuses = applicationLockStatuses
+	builder.applicationLockStatusesSet = true
+	return builder
+}
+
+// 投递解锁时间筛选（站内相对天数/预设；仅支持 values 与 within_days，不支持 range）。values 支持 1（1天内）、2（2天内）、3（3天内）、4（5天内）、5（10天内）；within_days 支持 1 至 3649 天。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) LockTime(lockTime *AiEvaluationNumberFilter) *AiSearchInterviewRequestFilterBuilder {
+	builder.lockTime = lockTime
+	builder.lockTimeSet = true
+	return builder
+}
+
+// 候选人面试答复状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) CandidateReplyStatuses(candidateReplyStatuses []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.candidateReplyStatuses = candidateReplyStatuses
+	builder.candidateReplyStatusesSet = true
+	return builder
+}
+
+// 按进入各阶段的时间范围筛选。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) StageEnterTimes(stageEnterTimes []*AiSearchStageTimeRange) *AiSearchInterviewRequestFilterBuilder {
+	builder.stageEnterTimes = stageEnterTimes
+	builder.stageEnterTimesSet = true
+	return builder
+}
+
+// 面试签到状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) CheckInStatuses(checkInStatuses []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.checkInStatuses = checkInStatuses
+	builder.checkInStatusesSet = true
+	return builder
+}
+
+// 按站内筛选类型及面试官答复状态筛选。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewerReply(interviewerReply *AiSearchInterviewerReplyFilter) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewerReply = interviewerReply
+	builder.interviewerReplySet = true
+	return builder
+}
+
+// 投递负责人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) ApplicationOwnerUserIds(applicationOwnerUserIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.applicationOwnerUserIds = applicationOwnerUserIds
+	builder.applicationOwnerUserIdsSet = true
+	return builder
+}
+
+// 是否最后一轮面试候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewLastRoundTags(interviewLastRoundTags []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewLastRoundTags = interviewLastRoundTags
+	builder.interviewLastRoundTagsSet = true
+	return builder
+}
+
+// 面试官所在部门 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewerDepartmentIds(interviewerDepartmentIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewerDepartmentIds = interviewerDepartmentIds
+	builder.interviewerDepartmentIdsSet = true
+	return builder
+}
+
+// 业务终面类型候选值列表（仅租户开启对应筛选项时生效）。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) InterviewFinalRoundTypes(interviewFinalRoundTypes []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.interviewFinalRoundTypes = interviewFinalRoundTypes
+	builder.interviewFinalRoundTypesSet = true
+	return builder
+}
+
+// 招聘流程 ID 列表（仅托管面试筛选配置启用时生效）。
+//
+// 示例值：
+func (builder *AiSearchInterviewRequestFilterBuilder) JobProcessIds(jobProcessIds []string) *AiSearchInterviewRequestFilterBuilder {
+	builder.jobProcessIds = jobProcessIds
+	builder.jobProcessIdsSet = true
+	return builder
+}
+
+func (builder *AiSearchInterviewRequestFilterBuilder) Build() *AiSearchInterviewRequestFilter {
+	req := &AiSearchInterviewRequestFilter{}
+	if builder.jobIdsSet {
+		req.JobIds = builder.jobIds
+	}
+	if builder.interviewArrangementIdsSet {
+		req.InterviewArrangementIds = builder.interviewArrangementIds
+	}
+	if builder.interviewerUserIdsSet {
+		req.InterviewerUserIds = builder.interviewerUserIds
+	}
+	if builder.arrangerUserIdsSet {
+		req.ArrangerUserIds = builder.arrangerUserIds
+	}
+	if builder.interviewTimeRangeSet {
+		req.InterviewTimeRange = builder.interviewTimeRange
+	}
+	if builder.interviewIdsSet {
+		req.InterviewIds = builder.interviewIds
+	}
+	if builder.contactUserIdsSet {
+		req.ContactUserIds = builder.contactUserIds
+	}
+	if builder.ccUserIdsSet {
+		req.CcUserIds = builder.ccUserIds
+	}
+	if builder.jobDepartmentIdsSet {
+		req.JobDepartmentIds = builder.jobDepartmentIds
+	}
+	if builder.jobLocationCodesSet {
+		req.JobLocationCodes = builder.jobLocationCodes
+	}
+	if builder.jobTypeIdsSet {
+		req.JobTypeIds = builder.jobTypeIds
+	}
+	if builder.jobScopesSet {
+		req.JobScopes = builder.jobScopes
+	}
+	if builder.interviewTypesSet {
+		req.InterviewTypes = builder.interviewTypes
+	}
+	if builder.interviewCreateTimeRangeSet {
+		req.InterviewCreateTimeRange = builder.interviewCreateTimeRange
+	}
+	if builder.arrangeStatusSet {
+		req.ArrangeStatus = &builder.arrangeStatus
+
+	}
+	if builder.recruiterUserIdsSet {
+		req.RecruiterUserIds = builder.recruiterUserIds
+	}
+	if builder.hiringManagerUserIdsSet {
+		req.HiringManagerUserIds = builder.hiringManagerUserIds
+	}
+	if builder.assistantUserIdsSet {
+		req.AssistantUserIds = builder.assistantUserIds
+	}
+	if builder.recruitmentTypeIdsSet {
+		req.RecruitmentTypeIds = builder.recruitmentTypeIds
+	}
+	if builder.ageSet {
+		req.Age = builder.age
+	}
+	if builder.yearsOfExperienceSet {
+		req.YearsOfExperience = builder.yearsOfExperience
+	}
+	if builder.gendersSet {
+		req.Genders = builder.genders
+	}
+	if builder.currentLocationCodesSet {
+		req.CurrentLocationCodes = builder.currentLocationCodes
+	}
+	if builder.preferredLocationCodesSet {
+		req.PreferredLocationCodes = builder.preferredLocationCodes
+	}
+	if builder.resumeSourceIdsSet {
+		req.ResumeSourceIds = builder.resumeSourceIds
+	}
+	if builder.companiesSet {
+		req.Companies = builder.companies
+	}
+	if builder.schoolsSet {
+		req.Schools = builder.schools
+	}
+	if builder.undergraduateSchoolsSet {
+		req.UndergraduateSchools = builder.undergraduateSchools
+	}
+	if builder.titlesSet {
+		req.Titles = builder.titles
+	}
+	if builder.majorsSet {
+		req.Majors = builder.majors
+	}
+	if builder.degreeSet {
+		req.Degree = builder.degree
+	}
+	if builder.graduationYearSet {
+		req.GraduationYear = builder.graduationYear
+	}
+	if builder.resumeUpdateTimeSet {
+		req.ResumeUpdateTime = builder.resumeUpdateTime
+	}
+	if builder.applicationSourceIdsSet {
+		req.ApplicationSourceIds = builder.applicationSourceIds
+	}
+	if builder.deliveryTimeSet {
+		req.DeliveryTime = builder.deliveryTime
+	}
+	if builder.applicationStatusesSet {
+		req.ApplicationStatuses = builder.applicationStatuses
+	}
+	if builder.stageIdsSet {
+		req.StageIds = builder.stageIds
+	}
+	if builder.terminationStageIdsSet {
+		req.TerminationStageIds = builder.terminationStageIds
+	}
+	if builder.terminationReasonIdsSet {
+		req.TerminationReasonIds = builder.terminationReasonIds
+	}
+	if builder.rejectionNoticeStatusesSet {
+		req.RejectionNoticeStatuses = builder.rejectionNoticeStatuses
+	}
+	if builder.interviewConclusionsSet {
+		req.InterviewConclusions = builder.interviewConclusions
+	}
+	if builder.interviewTotalResultsSet {
+		req.InterviewTotalResults = builder.interviewTotalResults
+	}
+	if builder.interviewRoundTypeIdsSet {
+		req.InterviewRoundTypeIds = builder.interviewRoundTypeIds
+	}
+	if builder.interviewRoundCountsSet {
+		req.InterviewRoundCounts = builder.interviewRoundCounts
+	}
+	if builder.interviewScoreIdsSet {
+		req.InterviewScoreIds = builder.interviewScoreIds
+	}
+	if builder.interviewLocationIdSet {
+		req.InterviewLocationId = &builder.interviewLocationId
+
+	}
+	if builder.applicationLockStatusesSet {
+		req.ApplicationLockStatuses = builder.applicationLockStatuses
+	}
+	if builder.lockTimeSet {
+		req.LockTime = builder.lockTime
+	}
+	if builder.candidateReplyStatusesSet {
+		req.CandidateReplyStatuses = builder.candidateReplyStatuses
+	}
+	if builder.stageEnterTimesSet {
+		req.StageEnterTimes = builder.stageEnterTimes
+	}
+	if builder.checkInStatusesSet {
+		req.CheckInStatuses = builder.checkInStatuses
+	}
+	if builder.interviewerReplySet {
+		req.InterviewerReply = builder.interviewerReply
+	}
+	if builder.applicationOwnerUserIdsSet {
+		req.ApplicationOwnerUserIds = builder.applicationOwnerUserIds
+	}
+	if builder.interviewLastRoundTagsSet {
+		req.InterviewLastRoundTags = builder.interviewLastRoundTags
+	}
+	if builder.interviewerDepartmentIdsSet {
+		req.InterviewerDepartmentIds = builder.interviewerDepartmentIds
+	}
+	if builder.interviewFinalRoundTypesSet {
+		req.InterviewFinalRoundTypes = builder.interviewFinalRoundTypes
+	}
+	if builder.jobProcessIdsSet {
+		req.JobProcessIds = builder.jobProcessIds
+	}
+	return req
+}
+
+type AiSearchInterviewResponseItemsItem struct {
+	InterviewId *string `json:"interview_id,omitempty"` // 具体面试轮次的 ID，属于一个面试安排。
+
+	InterviewArrangementId *string `json:"interview_arrangement_id,omitempty"` // 面试安排 ID；一个安排可包含多个面试轮次。
+
+	ApplicationId *string `json:"application_id,omitempty"` // 人才在某个招聘职位下的投递 ID。
+
+	JobId *string `json:"job_id,omitempty"` // 招聘职位 ID。
+
+	StartTime *string `json:"start_time,omitempty"` // 该面试轮次的开始时间，Unix 毫秒时间戳。
+
+	EndTime *string `json:"end_time,omitempty"` // 该面试轮次的结束时间，Unix 毫秒时间戳。
+
+	Status *int `json:"status,omitempty"` // 该面试轮次的当前状态。
+
+	InterviewRecordIds []string `json:"interview_record_ids,omitempty"` // 面评标识列表
+
+	VideoMeetings []*AiInterviewVideoMeetingInfo `json:"video_meetings,omitempty"` // 视频会议信息
+
+	ApplicationContext *AiUatApplicationContext `json:"application_context,omitempty"` // 当前用户有权查看的投递上下文。
+
+	Interviewers []*JobUserInfo `json:"interviewers,omitempty"` // 面试官列表
+
+	TimeZone *string `json:"time_zone,omitempty"` // 面试时间使用的 IANA 时区，例如 Asia/Shanghai。
+
+	Address *InterviewAddress `json:"address,omitempty"` // 面试地址
+
+	ContactUser *JobUserInfo `json:"contact_user,omitempty"` // 面试联系人
+
+	RoundNumber *int `json:"round_number,omitempty"` // 面试轮次序号。
+
+	InterviewType *int `json:"interview_type,omitempty"` // 面试类型。1 为现场面试，2 为电话面试，3 为视频面试，4 为 AI 面试。
+
+	ArrangementStatus *int `json:"arrangement_status,omitempty"` // 集中面试的安排状态。1 为未开始，2 为进行中，3 为已结束，4 为已取消。
+
+	Talent *AiSearchInterviewTalent `json:"talent,omitempty"` // 候选人摘要信息。
+
+	InterviewRoundSummary *int `json:"interview_round_summary,omitempty"` // 本轮面试结论汇总代码。
+
+	InterviewRoundSummaryName *I18n `json:"interview_round_summary_name,omitempty"` // 本轮面试结论汇总多语言名称。
+
+	InterviewRecords []*AiSearchInterviewRecord `json:"interview_records,omitempty"` // 本轮面试各面试官的面评记录列表。
+
+	CandidateReplyStatus *int `json:"candidate_reply_status,omitempty"` // 候选人回复状态代码。
+
+	ParticipateStatus *int `json:"participate_status,omitempty"` // 候选人到面/参与状态代码。
+
+	CheckInStatus *int `json:"check_in_status,omitempty"` // 候选人签到状态代码。
+
+	Creator *JobUserInfo `json:"creator,omitempty"` // 面试安排创建人。
+
+	CcUsers []*JobUserInfo `json:"cc_users,omitempty"` // 面试抄送人列表。
+
+	CreateTime *string `json:"create_time,omitempty"` // 面试创建时间，Unix 毫秒时间戳。
+
+	UpdateTime *string `json:"update_time,omitempty"` // 面试最近更新时间，Unix 毫秒时间戳。
+
+	RoundType *IdNameObject `json:"round_type,omitempty"` // 阶段信息
+
+	MeetingRooms []*AiSearchInterviewMeetingRoom `json:"meeting_rooms,omitempty"` // 关联会议室信息列表。
+}
+
+type AiSearchInterviewResponseItemsItemBuilder struct {
+	interviewId    string // 具体面试轮次的 ID，属于一个面试安排。
+	interviewIdSet bool
+
+	interviewArrangementId    string // 面试安排 ID；一个安排可包含多个面试轮次。
+	interviewArrangementIdSet bool
+
+	applicationId    string // 人才在某个招聘职位下的投递 ID。
+	applicationIdSet bool
+
+	jobId    string // 招聘职位 ID。
+	jobIdSet bool
+
+	startTime    string // 该面试轮次的开始时间，Unix 毫秒时间戳。
+	startTimeSet bool
+
+	endTime    string // 该面试轮次的结束时间，Unix 毫秒时间戳。
+	endTimeSet bool
+
+	status    int // 该面试轮次的当前状态。
+	statusSet bool
+
+	interviewRecordIds    []string // 面评标识列表
+	interviewRecordIdsSet bool
+
+	videoMeetings    []*AiInterviewVideoMeetingInfo // 视频会议信息
+	videoMeetingsSet bool
+
+	applicationContext    *AiUatApplicationContext // 当前用户有权查看的投递上下文。
+	applicationContextSet bool
+
+	interviewers    []*JobUserInfo // 面试官列表
+	interviewersSet bool
+
+	timeZone    string // 面试时间使用的 IANA 时区，例如 Asia/Shanghai。
+	timeZoneSet bool
+
+	address    *InterviewAddress // 面试地址
+	addressSet bool
+
+	contactUser    *JobUserInfo // 面试联系人
+	contactUserSet bool
+
+	roundNumber    int // 面试轮次序号。
+	roundNumberSet bool
+
+	interviewType    int // 面试类型。1 为现场面试，2 为电话面试，3 为视频面试，4 为 AI 面试。
+	interviewTypeSet bool
+
+	arrangementStatus    int // 集中面试的安排状态。1 为未开始，2 为进行中，3 为已结束，4 为已取消。
+	arrangementStatusSet bool
+
+	talent    *AiSearchInterviewTalent // 候选人摘要信息。
+	talentSet bool
+
+	interviewRoundSummary    int // 本轮面试结论汇总代码。
+	interviewRoundSummarySet bool
+
+	interviewRoundSummaryName    *I18n // 本轮面试结论汇总多语言名称。
+	interviewRoundSummaryNameSet bool
+
+	interviewRecords    []*AiSearchInterviewRecord // 本轮面试各面试官的面评记录列表。
+	interviewRecordsSet bool
+
+	candidateReplyStatus    int // 候选人回复状态代码。
+	candidateReplyStatusSet bool
+
+	participateStatus    int // 候选人到面/参与状态代码。
+	participateStatusSet bool
+
+	checkInStatus    int // 候选人签到状态代码。
+	checkInStatusSet bool
+
+	creator    *JobUserInfo // 面试安排创建人。
+	creatorSet bool
+
+	ccUsers    []*JobUserInfo // 面试抄送人列表。
+	ccUsersSet bool
+
+	createTime    string // 面试创建时间，Unix 毫秒时间戳。
+	createTimeSet bool
+
+	updateTime    string // 面试最近更新时间，Unix 毫秒时间戳。
+	updateTimeSet bool
+
+	roundType    *IdNameObject // 阶段信息
+	roundTypeSet bool
+
+	meetingRooms    []*AiSearchInterviewMeetingRoom // 关联会议室信息列表。
+	meetingRoomsSet bool
+}
+
+func NewAiSearchInterviewResponseItemsItemBuilder() *AiSearchInterviewResponseItemsItemBuilder {
+	builder := &AiSearchInterviewResponseItemsItemBuilder{}
+	return builder
+}
+
+// 具体面试轮次的 ID，属于一个面试安排。
+//
+// 示例值：sample_interview_id
+func (builder *AiSearchInterviewResponseItemsItemBuilder) InterviewId(interviewId string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.interviewId = interviewId
+	builder.interviewIdSet = true
+	return builder
+}
+
+// 面试安排 ID；一个安排可包含多个面试轮次。
+//
+// 示例值：sample_interview_arrangement_id
+func (builder *AiSearchInterviewResponseItemsItemBuilder) InterviewArrangementId(interviewArrangementId string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.interviewArrangementId = interviewArrangementId
+	builder.interviewArrangementIdSet = true
+	return builder
+}
+
+// 人才在某个招聘职位下的投递 ID。
+//
+// 示例值：sample_application_id
+func (builder *AiSearchInterviewResponseItemsItemBuilder) ApplicationId(applicationId string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.applicationId = applicationId
+	builder.applicationIdSet = true
+	return builder
+}
+
+// 招聘职位 ID。
+//
+// 示例值：sample_job_id
+func (builder *AiSearchInterviewResponseItemsItemBuilder) JobId(jobId string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.jobId = jobId
+	builder.jobIdSet = true
+	return builder
+}
+
+// 该面试轮次的开始时间，Unix 毫秒时间戳。
+//
+// 示例值：1792627200000
+func (builder *AiSearchInterviewResponseItemsItemBuilder) StartTime(startTime string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 该面试轮次的结束时间，Unix 毫秒时间戳。
+//
+// 示例值：1792627200000
+func (builder *AiSearchInterviewResponseItemsItemBuilder) EndTime(endTime string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+// 该面试轮次的当前状态。
+//
+// 示例值：1
+func (builder *AiSearchInterviewResponseItemsItemBuilder) Status(status int) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 面评标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) InterviewRecordIds(interviewRecordIds []string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.interviewRecordIds = interviewRecordIds
+	builder.interviewRecordIdsSet = true
+	return builder
+}
+
+// 视频会议信息
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) VideoMeetings(videoMeetings []*AiInterviewVideoMeetingInfo) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.videoMeetings = videoMeetings
+	builder.videoMeetingsSet = true
+	return builder
+}
+
+// 当前用户有权查看的投递上下文。
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) ApplicationContext(applicationContext *AiUatApplicationContext) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.applicationContext = applicationContext
+	builder.applicationContextSet = true
+	return builder
+}
+
+// 面试官列表
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) Interviewers(interviewers []*JobUserInfo) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.interviewers = interviewers
+	builder.interviewersSet = true
+	return builder
+}
+
+// 面试时间使用的 IANA 时区，例如 Asia/Shanghai。
+//
+// 示例值：Asia/Shanghai
+func (builder *AiSearchInterviewResponseItemsItemBuilder) TimeZone(timeZone string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.timeZone = timeZone
+	builder.timeZoneSet = true
+	return builder
+}
+
+// 面试地址
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) Address(address *InterviewAddress) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.address = address
+	builder.addressSet = true
+	return builder
+}
+
+// 面试联系人
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) ContactUser(contactUser *JobUserInfo) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.contactUser = contactUser
+	builder.contactUserSet = true
+	return builder
+}
+
+// 面试轮次序号。
+//
+// 示例值：1
+func (builder *AiSearchInterviewResponseItemsItemBuilder) RoundNumber(roundNumber int) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.roundNumber = roundNumber
+	builder.roundNumberSet = true
+	return builder
+}
+
+// 面试类型。1 为现场面试，2 为电话面试，3 为视频面试，4 为 AI 面试。
+//
+// 示例值：1
+func (builder *AiSearchInterviewResponseItemsItemBuilder) InterviewType(interviewType int) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.interviewType = interviewType
+	builder.interviewTypeSet = true
+	return builder
+}
+
+// 集中面试的安排状态。1 为未开始，2 为进行中，3 为已结束，4 为已取消。
+//
+// 示例值：1
+func (builder *AiSearchInterviewResponseItemsItemBuilder) ArrangementStatus(arrangementStatus int) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.arrangementStatus = arrangementStatus
+	builder.arrangementStatusSet = true
+	return builder
+}
+
+// 候选人摘要信息。
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) Talent(talent *AiSearchInterviewTalent) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.talent = talent
+	builder.talentSet = true
+	return builder
+}
+
+// 本轮面试结论汇总代码。
+//
+// 示例值：1
+func (builder *AiSearchInterviewResponseItemsItemBuilder) InterviewRoundSummary(interviewRoundSummary int) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.interviewRoundSummary = interviewRoundSummary
+	builder.interviewRoundSummarySet = true
+	return builder
+}
+
+// 本轮面试结论汇总多语言名称。
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) InterviewRoundSummaryName(interviewRoundSummaryName *I18n) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.interviewRoundSummaryName = interviewRoundSummaryName
+	builder.interviewRoundSummaryNameSet = true
+	return builder
+}
+
+// 本轮面试各面试官的面评记录列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) InterviewRecords(interviewRecords []*AiSearchInterviewRecord) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.interviewRecords = interviewRecords
+	builder.interviewRecordsSet = true
+	return builder
+}
+
+// 候选人回复状态代码。
+//
+// 示例值：1
+func (builder *AiSearchInterviewResponseItemsItemBuilder) CandidateReplyStatus(candidateReplyStatus int) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.candidateReplyStatus = candidateReplyStatus
+	builder.candidateReplyStatusSet = true
+	return builder
+}
+
+// 候选人到面/参与状态代码。
+//
+// 示例值：1
+func (builder *AiSearchInterviewResponseItemsItemBuilder) ParticipateStatus(participateStatus int) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.participateStatus = participateStatus
+	builder.participateStatusSet = true
+	return builder
+}
+
+// 候选人签到状态代码。
+//
+// 示例值：1
+func (builder *AiSearchInterviewResponseItemsItemBuilder) CheckInStatus(checkInStatus int) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.checkInStatus = checkInStatus
+	builder.checkInStatusSet = true
+	return builder
+}
+
+// 面试安排创建人。
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) Creator(creator *JobUserInfo) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
+// 面试抄送人列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) CcUsers(ccUsers []*JobUserInfo) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.ccUsers = ccUsers
+	builder.ccUsersSet = true
+	return builder
+}
+
+// 面试创建时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchInterviewResponseItemsItemBuilder) CreateTime(createTime string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 面试最近更新时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchInterviewResponseItemsItemBuilder) UpdateTime(updateTime string) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) RoundType(roundType *IdNameObject) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.roundType = roundType
+	builder.roundTypeSet = true
+	return builder
+}
+
+// 关联会议室信息列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewResponseItemsItemBuilder) MeetingRooms(meetingRooms []*AiSearchInterviewMeetingRoom) *AiSearchInterviewResponseItemsItemBuilder {
+	builder.meetingRooms = meetingRooms
+	builder.meetingRoomsSet = true
+	return builder
+}
+
+func (builder *AiSearchInterviewResponseItemsItemBuilder) Build() *AiSearchInterviewResponseItemsItem {
+	req := &AiSearchInterviewResponseItemsItem{}
+	if builder.interviewIdSet {
+		req.InterviewId = &builder.interviewId
+
+	}
+	if builder.interviewArrangementIdSet {
+		req.InterviewArrangementId = &builder.interviewArrangementId
+
+	}
+	if builder.applicationIdSet {
+		req.ApplicationId = &builder.applicationId
+
+	}
+	if builder.jobIdSet {
+		req.JobId = &builder.jobId
+
+	}
+	if builder.startTimeSet {
+		req.StartTime = &builder.startTime
+
+	}
+	if builder.endTimeSet {
+		req.EndTime = &builder.endTime
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.interviewRecordIdsSet {
+		req.InterviewRecordIds = builder.interviewRecordIds
+	}
+	if builder.videoMeetingsSet {
+		req.VideoMeetings = builder.videoMeetings
+	}
+	if builder.applicationContextSet {
+		req.ApplicationContext = builder.applicationContext
+	}
+	if builder.interviewersSet {
+		req.Interviewers = builder.interviewers
+	}
+	if builder.timeZoneSet {
+		req.TimeZone = &builder.timeZone
+
+	}
+	if builder.addressSet {
+		req.Address = builder.address
+	}
+	if builder.contactUserSet {
+		req.ContactUser = builder.contactUser
+	}
+	if builder.roundNumberSet {
+		req.RoundNumber = &builder.roundNumber
+
+	}
+	if builder.interviewTypeSet {
+		req.InterviewType = &builder.interviewType
+
+	}
+	if builder.arrangementStatusSet {
+		req.ArrangementStatus = &builder.arrangementStatus
+
+	}
+	if builder.talentSet {
+		req.Talent = builder.talent
+	}
+	if builder.interviewRoundSummarySet {
+		req.InterviewRoundSummary = &builder.interviewRoundSummary
+
+	}
+	if builder.interviewRoundSummaryNameSet {
+		req.InterviewRoundSummaryName = builder.interviewRoundSummaryName
+	}
+	if builder.interviewRecordsSet {
+		req.InterviewRecords = builder.interviewRecords
+	}
+	if builder.candidateReplyStatusSet {
+		req.CandidateReplyStatus = &builder.candidateReplyStatus
+
+	}
+	if builder.participateStatusSet {
+		req.ParticipateStatus = &builder.participateStatus
+
+	}
+	if builder.checkInStatusSet {
+		req.CheckInStatus = &builder.checkInStatus
+
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
+	}
+	if builder.ccUsersSet {
+		req.CcUsers = builder.ccUsers
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.roundTypeSet {
+		req.RoundType = builder.roundType
+	}
+	if builder.meetingRoomsSet {
+		req.MeetingRooms = builder.meetingRooms
+	}
+	return req
+}
+
+type AiSearchInterviewTalent struct {
+	Id *string `json:"id,omitempty"` // 人才 ID。
+
+	Name *string `json:"name,omitempty"` // 人才姓名。
+
+	Gender *int `json:"gender,omitempty"` // 人才性别代码。
+
+	Age *int `json:"age,omitempty"` // 人才年龄。
+
+	CurrentLocation *TalentCityInfo `json:"current_location,omitempty"` // 所在地点
+
+	PreferredLocations []*TalentCityInfo `json:"preferred_locations,omitempty"` // 意向城市列表。
+
+	ExperienceYears *int `json:"experience_years,omitempty"` // 工作年限。
+
+	TopDegree *string `json:"top_degree,omitempty"` // 最高学历名称。
+
+	HighestDegreeSchool *string `json:"highest_degree_school,omitempty"` // 最高学历毕业学校。
+
+	HighestDegreeMajor *string `json:"highest_degree_major,omitempty"` // 最高学历专业。
+
+	GraduationYear *string `json:"graduation_year,omitempty"` // 毕业年份。
+
+	BachelorSchool *string `json:"bachelor_school,omitempty"` // 本科院校名称。
+
+	BachelorMajor *string `json:"bachelor_major,omitempty"` // 本科专业名称。
+
+	LatestCompany *string `json:"latest_company,omitempty"` // 最近工作公司名称。
+
+	LatestCompanyTitle *string `json:"latest_company_title,omitempty"` // 最近工作职位名称。
+
+	Educations []*AiSearchTalentEducation `json:"educations,omitempty"` // 教育经历列表。
+
+	Careers []*AiSearchTalentCareer `json:"careers,omitempty"` // 工作经历列表。
+
+	TagCodes []int `json:"tag_codes,omitempty"` // 人才标签代码列表。
+}
+
+type AiSearchInterviewTalentBuilder struct {
+	id    string // 人才 ID。
+	idSet bool
+
+	name    string // 人才姓名。
+	nameSet bool
+
+	gender    int // 人才性别代码。
+	genderSet bool
+
+	age    int // 人才年龄。
+	ageSet bool
+
+	currentLocation    *TalentCityInfo // 所在地点
+	currentLocationSet bool
+
+	preferredLocations    []*TalentCityInfo // 意向城市列表。
+	preferredLocationsSet bool
+
+	experienceYears    int // 工作年限。
+	experienceYearsSet bool
+
+	topDegree    string // 最高学历名称。
+	topDegreeSet bool
+
+	highestDegreeSchool    string // 最高学历毕业学校。
+	highestDegreeSchoolSet bool
+
+	highestDegreeMajor    string // 最高学历专业。
+	highestDegreeMajorSet bool
+
+	graduationYear    string // 毕业年份。
+	graduationYearSet bool
+
+	bachelorSchool    string // 本科院校名称。
+	bachelorSchoolSet bool
+
+	bachelorMajor    string // 本科专业名称。
+	bachelorMajorSet bool
+
+	latestCompany    string // 最近工作公司名称。
+	latestCompanySet bool
+
+	latestCompanyTitle    string // 最近工作职位名称。
+	latestCompanyTitleSet bool
+
+	educations    []*AiSearchTalentEducation // 教育经历列表。
+	educationsSet bool
+
+	careers    []*AiSearchTalentCareer // 工作经历列表。
+	careersSet bool
+
+	tagCodes    []int // 人才标签代码列表。
+	tagCodesSet bool
+}
+
+func NewAiSearchInterviewTalentBuilder() *AiSearchInterviewTalentBuilder {
+	builder := &AiSearchInterviewTalentBuilder{}
+	return builder
+}
+
+// 人才 ID。
+//
+// 示例值：sample_talent_id
+func (builder *AiSearchInterviewTalentBuilder) Id(id string) *AiSearchInterviewTalentBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 人才姓名。
+//
+// 示例值：示例
+func (builder *AiSearchInterviewTalentBuilder) Name(name string) *AiSearchInterviewTalentBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 人才性别代码。
+//
+// 示例值：1
+func (builder *AiSearchInterviewTalentBuilder) Gender(gender int) *AiSearchInterviewTalentBuilder {
+	builder.gender = gender
+	builder.genderSet = true
+	return builder
+}
+
+// 人才年龄。
+//
+// 示例值：28
+func (builder *AiSearchInterviewTalentBuilder) Age(age int) *AiSearchInterviewTalentBuilder {
+	builder.age = age
+	builder.ageSet = true
+	return builder
+}
+
+// 所在地点
+//
+// 示例值：
+func (builder *AiSearchInterviewTalentBuilder) CurrentLocation(currentLocation *TalentCityInfo) *AiSearchInterviewTalentBuilder {
+	builder.currentLocation = currentLocation
+	builder.currentLocationSet = true
+	return builder
+}
+
+// 意向城市列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTalentBuilder) PreferredLocations(preferredLocations []*TalentCityInfo) *AiSearchInterviewTalentBuilder {
+	builder.preferredLocations = preferredLocations
+	builder.preferredLocationsSet = true
+	return builder
+}
+
+// 工作年限。
+//
+// 示例值：3
+func (builder *AiSearchInterviewTalentBuilder) ExperienceYears(experienceYears int) *AiSearchInterviewTalentBuilder {
+	builder.experienceYears = experienceYears
+	builder.experienceYearsSet = true
+	return builder
+}
+
+// 最高学历名称。
+//
+// 示例值：本科
+func (builder *AiSearchInterviewTalentBuilder) TopDegree(topDegree string) *AiSearchInterviewTalentBuilder {
+	builder.topDegree = topDegree
+	builder.topDegreeSet = true
+	return builder
+}
+
+// 最高学历毕业学校。
+//
+// 示例值：示例大学
+func (builder *AiSearchInterviewTalentBuilder) HighestDegreeSchool(highestDegreeSchool string) *AiSearchInterviewTalentBuilder {
+	builder.highestDegreeSchool = highestDegreeSchool
+	builder.highestDegreeSchoolSet = true
+	return builder
+}
+
+// 最高学历专业。
+//
+// 示例值：计算机科学与技术
+func (builder *AiSearchInterviewTalentBuilder) HighestDegreeMajor(highestDegreeMajor string) *AiSearchInterviewTalentBuilder {
+	builder.highestDegreeMajor = highestDegreeMajor
+	builder.highestDegreeMajorSet = true
+	return builder
+}
+
+// 毕业年份。
+//
+// 示例值：2024
+func (builder *AiSearchInterviewTalentBuilder) GraduationYear(graduationYear string) *AiSearchInterviewTalentBuilder {
+	builder.graduationYear = graduationYear
+	builder.graduationYearSet = true
+	return builder
+}
+
+// 本科院校名称。
+//
+// 示例值：示例大学
+func (builder *AiSearchInterviewTalentBuilder) BachelorSchool(bachelorSchool string) *AiSearchInterviewTalentBuilder {
+	builder.bachelorSchool = bachelorSchool
+	builder.bachelorSchoolSet = true
+	return builder
+}
+
+// 本科专业名称。
+//
+// 示例值：计算机科学与技术
+func (builder *AiSearchInterviewTalentBuilder) BachelorMajor(bachelorMajor string) *AiSearchInterviewTalentBuilder {
+	builder.bachelorMajor = bachelorMajor
+	builder.bachelorMajorSet = true
+	return builder
+}
+
+// 最近工作公司名称。
+//
+// 示例值：示例
+func (builder *AiSearchInterviewTalentBuilder) LatestCompany(latestCompany string) *AiSearchInterviewTalentBuilder {
+	builder.latestCompany = latestCompany
+	builder.latestCompanySet = true
+	return builder
+}
+
+// 最近工作职位名称。
+//
+// 示例值：示例
+func (builder *AiSearchInterviewTalentBuilder) LatestCompanyTitle(latestCompanyTitle string) *AiSearchInterviewTalentBuilder {
+	builder.latestCompanyTitle = latestCompanyTitle
+	builder.latestCompanyTitleSet = true
+	return builder
+}
+
+// 教育经历列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTalentBuilder) Educations(educations []*AiSearchTalentEducation) *AiSearchInterviewTalentBuilder {
+	builder.educations = educations
+	builder.educationsSet = true
+	return builder
+}
+
+// 工作经历列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTalentBuilder) Careers(careers []*AiSearchTalentCareer) *AiSearchInterviewTalentBuilder {
+	builder.careers = careers
+	builder.careersSet = true
+	return builder
+}
+
+// 人才标签代码列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTalentBuilder) TagCodes(tagCodes []int) *AiSearchInterviewTalentBuilder {
+	builder.tagCodes = tagCodes
+	builder.tagCodesSet = true
+	return builder
+}
+
+func (builder *AiSearchInterviewTalentBuilder) Build() *AiSearchInterviewTalent {
+	req := &AiSearchInterviewTalent{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.genderSet {
+		req.Gender = &builder.gender
+
+	}
+	if builder.ageSet {
+		req.Age = &builder.age
+
+	}
+	if builder.currentLocationSet {
+		req.CurrentLocation = builder.currentLocation
+	}
+	if builder.preferredLocationsSet {
+		req.PreferredLocations = builder.preferredLocations
+	}
+	if builder.experienceYearsSet {
+		req.ExperienceYears = &builder.experienceYears
+
+	}
+	if builder.topDegreeSet {
+		req.TopDegree = &builder.topDegree
+
+	}
+	if builder.highestDegreeSchoolSet {
+		req.HighestDegreeSchool = &builder.highestDegreeSchool
+
+	}
+	if builder.highestDegreeMajorSet {
+		req.HighestDegreeMajor = &builder.highestDegreeMajor
+
+	}
+	if builder.graduationYearSet {
+		req.GraduationYear = &builder.graduationYear
+
+	}
+	if builder.bachelorSchoolSet {
+		req.BachelorSchool = &builder.bachelorSchool
+
+	}
+	if builder.bachelorMajorSet {
+		req.BachelorMajor = &builder.bachelorMajor
+
+	}
+	if builder.latestCompanySet {
+		req.LatestCompany = &builder.latestCompany
+
+	}
+	if builder.latestCompanyTitleSet {
+		req.LatestCompanyTitle = &builder.latestCompanyTitle
+
+	}
+	if builder.educationsSet {
+		req.Educations = builder.educations
+	}
+	if builder.careersSet {
+		req.Careers = builder.careers
+	}
+	if builder.tagCodesSet {
+		req.TagCodes = builder.tagCodes
+	}
+	return req
+}
+
+type AiSearchInterviewTaskRequestFilter struct {
+	JobIds []string `json:"job_ids,omitempty"` // 招聘职位标识列表
+
+	InterviewArrangementIds []string `json:"interview_arrangement_ids,omitempty"` // 面试安排标识列表
+
+	InterviewerUserIds []string `json:"interviewer_user_ids,omitempty"` // 面试官标识列表
+
+	InterviewTimeRange *TestSchedule `json:"interview_time_range,omitempty"` // 笔试时间（毫秒时间戳）
+
+	InterviewIds []string `json:"interview_ids,omitempty"` // 面试标识列表
+
+	ContactUserIds []string `json:"contact_user_ids,omitempty"` // 面试联系人用户 ID 列表。
+
+	CcUserIds []string `json:"cc_user_ids,omitempty"` // 面试抄送人用户 ID 列表。
+
+	JobDepartmentIds []string `json:"job_department_ids,omitempty"` // 职位部门 ID 列表。
+
+	JobLocationCodes []string `json:"job_location_codes,omitempty"` // 职位工作地点代码列表。
+
+	JobTypeIds []string `json:"job_type_ids,omitempty"` // 职位类别 ID 列表。
+
+	JobScopes []string `json:"job_scopes,omitempty"` // 站内职位范围筛选代码的字符串列表。传当前场景启用的候选值。
+
+	InterviewTypes []int `json:"interview_types,omitempty"` // 面试方式。站内筛选代码为 1 现场、2 电话、3 视频、4 AI。
+
+	InterviewCreateTimeRange *TestSchedule `json:"interview_create_time_range,omitempty"` // 笔试时间（毫秒时间戳）
+
+	ActivityStatus *int `json:"activity_status,omitempty"` // 我的面试任务页签。基础状态支持 0 全部、1 未开始、2 未评价、3 已评价、5 已终止；站内时间页签组支持 10/11/12/13/15（今天）、20/21/22/23/25（昨天及以前）、30/31/32/33/35（明天及以后）。不支持的状态（如 4）将返回参数错误。
+
+	RecruiterUserIds []string `json:"recruiter_user_ids,omitempty"` // 招聘负责人用户 ID 列表。
+
+	HiringManagerUserIds []string `json:"hiring_manager_user_ids,omitempty"` // 用人经理用户 ID 列表。
+
+	RecruitmentTypeIds []string `json:"recruitment_type_ids,omitempty"` // 招聘类型 ID 列表。
+
+	Age *AiEvaluationNumberFilter `json:"age,omitempty"` // 年龄候选值或区间。
+
+	YearsOfExperience *AiEvaluationNumberFilter `json:"years_of_experience,omitempty"` // 工作年限候选值或区间。
+
+	Genders []string `json:"genders,omitempty"` // 性别候选值列表。
+
+	CurrentLocationCodes []string `json:"current_location_codes,omitempty"` // 当前地点代码列表。
+
+	PreferredLocationCodes []string `json:"preferred_location_codes,omitempty"` // 意向地点代码列表。
+
+	ResumeSourceIds []string `json:"resume_source_ids,omitempty"` // 简历来源候选值列表。
+
+	Companies *AiSearchIdNameFilter `json:"companies,omitempty"` // 公司 ID 或名称。
+
+	Schools *AiSearchIdNameFilter `json:"schools,omitempty"` // 学校 ID 或名称。
+
+	UndergraduateSchools *AiSearchIdNameFilter `json:"undergraduate_schools,omitempty"` // 本科院校 ID 或名称。
+
+	Titles []string `json:"titles,omitempty"` // 曾任职务名称列表。
+
+	Majors []string `json:"majors,omitempty"` // 专业名称列表。
+
+	Degree *AiEvaluationDegreeFilter `json:"degree,omitempty"` // 学历及专升本筛选条件。
+
+	GraduationYear *AiUatEvaluationSearchRange `json:"graduation_year,omitempty"` // 站内评估列表范围筛选。至少提供一个边界。
+
+	ApplicationSourceIds []string `json:"application_source_ids,omitempty"` // 投递来源候选值列表。
+
+	DeliveryTime *TestSchedule `json:"delivery_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	ApplicationStageAndStatuses []string `json:"application_stage_and_statuses,omitempty"` // 投递阶段与状态候选值列表。
+
+	InterviewConclusions []int `json:"interview_conclusions,omitempty"` // 本轮面试结论候选值列表。
+
+	InterviewTotalResults []int `json:"interview_total_results,omitempty"` // 全部面试结论候选值列表。
+
+	CandidateReplyStatuses []string `json:"candidate_reply_statuses,omitempty"` // 候选人面试答复状态候选值列表。
+}
+
+type AiSearchInterviewTaskRequestFilterBuilder struct {
+	jobIds    []string // 招聘职位标识列表
+	jobIdsSet bool
+
+	interviewArrangementIds    []string // 面试安排标识列表
+	interviewArrangementIdsSet bool
+
+	interviewerUserIds    []string // 面试官标识列表
+	interviewerUserIdsSet bool
+
+	interviewTimeRange    *TestSchedule // 笔试时间（毫秒时间戳）
+	interviewTimeRangeSet bool
+
+	interviewIds    []string // 面试标识列表
+	interviewIdsSet bool
+
+	contactUserIds    []string // 面试联系人用户 ID 列表。
+	contactUserIdsSet bool
+
+	ccUserIds    []string // 面试抄送人用户 ID 列表。
+	ccUserIdsSet bool
+
+	jobDepartmentIds    []string // 职位部门 ID 列表。
+	jobDepartmentIdsSet bool
+
+	jobLocationCodes    []string // 职位工作地点代码列表。
+	jobLocationCodesSet bool
+
+	jobTypeIds    []string // 职位类别 ID 列表。
+	jobTypeIdsSet bool
+
+	jobScopes    []string // 站内职位范围筛选代码的字符串列表。传当前场景启用的候选值。
+	jobScopesSet bool
+
+	interviewTypes    []int // 面试方式。站内筛选代码为 1 现场、2 电话、3 视频、4 AI。
+	interviewTypesSet bool
+
+	interviewCreateTimeRange    *TestSchedule // 笔试时间（毫秒时间戳）
+	interviewCreateTimeRangeSet bool
+
+	activityStatus    int // 我的面试任务页签。基础状态支持 0 全部、1 未开始、2 未评价、3 已评价、5 已终止；站内时间页签组支持 10/11/12/13/15（今天）、20/21/22/23/25（昨天及以前）、30/31/32/33/35（明天及以后）。不支持的状态（如 4）将返回参数错误。
+	activityStatusSet bool
+
+	recruiterUserIds    []string // 招聘负责人用户 ID 列表。
+	recruiterUserIdsSet bool
+
+	hiringManagerUserIds    []string // 用人经理用户 ID 列表。
+	hiringManagerUserIdsSet bool
+
+	recruitmentTypeIds    []string // 招聘类型 ID 列表。
+	recruitmentTypeIdsSet bool
+
+	age    *AiEvaluationNumberFilter // 年龄候选值或区间。
+	ageSet bool
+
+	yearsOfExperience    *AiEvaluationNumberFilter // 工作年限候选值或区间。
+	yearsOfExperienceSet bool
+
+	genders    []string // 性别候选值列表。
+	gendersSet bool
+
+	currentLocationCodes    []string // 当前地点代码列表。
+	currentLocationCodesSet bool
+
+	preferredLocationCodes    []string // 意向地点代码列表。
+	preferredLocationCodesSet bool
+
+	resumeSourceIds    []string // 简历来源候选值列表。
+	resumeSourceIdsSet bool
+
+	companies    *AiSearchIdNameFilter // 公司 ID 或名称。
+	companiesSet bool
+
+	schools    *AiSearchIdNameFilter // 学校 ID 或名称。
+	schoolsSet bool
+
+	undergraduateSchools    *AiSearchIdNameFilter // 本科院校 ID 或名称。
+	undergraduateSchoolsSet bool
+
+	titles    []string // 曾任职务名称列表。
+	titlesSet bool
+
+	majors    []string // 专业名称列表。
+	majorsSet bool
+
+	degree    *AiEvaluationDegreeFilter // 学历及专升本筛选条件。
+	degreeSet bool
+
+	graduationYear    *AiUatEvaluationSearchRange // 站内评估列表范围筛选。至少提供一个边界。
+	graduationYearSet bool
+
+	applicationSourceIds    []string // 投递来源候选值列表。
+	applicationSourceIdsSet bool
+
+	deliveryTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	deliveryTimeSet bool
+
+	applicationStageAndStatuses    []string // 投递阶段与状态候选值列表。
+	applicationStageAndStatusesSet bool
+
+	interviewConclusions    []int // 本轮面试结论候选值列表。
+	interviewConclusionsSet bool
+
+	interviewTotalResults    []int // 全部面试结论候选值列表。
+	interviewTotalResultsSet bool
+
+	candidateReplyStatuses    []string // 候选人面试答复状态候选值列表。
+	candidateReplyStatusesSet bool
+}
+
+func NewAiSearchInterviewTaskRequestFilterBuilder() *AiSearchInterviewTaskRequestFilterBuilder {
+	builder := &AiSearchInterviewTaskRequestFilterBuilder{}
+	return builder
+}
+
+// 招聘职位标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) JobIds(jobIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.jobIds = jobIds
+	builder.jobIdsSet = true
+	return builder
+}
+
+// 面试安排标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) InterviewArrangementIds(interviewArrangementIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.interviewArrangementIds = interviewArrangementIds
+	builder.interviewArrangementIdsSet = true
+	return builder
+}
+
+// 面试官标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) InterviewerUserIds(interviewerUserIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.interviewerUserIds = interviewerUserIds
+	builder.interviewerUserIdsSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) InterviewTimeRange(interviewTimeRange *TestSchedule) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.interviewTimeRange = interviewTimeRange
+	builder.interviewTimeRangeSet = true
+	return builder
+}
+
+// 面试标识列表
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) InterviewIds(interviewIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.interviewIds = interviewIds
+	builder.interviewIdsSet = true
+	return builder
+}
+
+// 面试联系人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) ContactUserIds(contactUserIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.contactUserIds = contactUserIds
+	builder.contactUserIdsSet = true
+	return builder
+}
+
+// 面试抄送人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) CcUserIds(ccUserIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.ccUserIds = ccUserIds
+	builder.ccUserIdsSet = true
+	return builder
+}
+
+// 职位部门 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) JobDepartmentIds(jobDepartmentIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.jobDepartmentIds = jobDepartmentIds
+	builder.jobDepartmentIdsSet = true
+	return builder
+}
+
+// 职位工作地点代码列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) JobLocationCodes(jobLocationCodes []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.jobLocationCodes = jobLocationCodes
+	builder.jobLocationCodesSet = true
+	return builder
+}
+
+// 职位类别 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) JobTypeIds(jobTypeIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.jobTypeIds = jobTypeIds
+	builder.jobTypeIdsSet = true
+	return builder
+}
+
+// 站内职位范围筛选代码的字符串列表。传当前场景启用的候选值。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) JobScopes(jobScopes []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.jobScopes = jobScopes
+	builder.jobScopesSet = true
+	return builder
+}
+
+// 面试方式。站内筛选代码为 1 现场、2 电话、3 视频、4 AI。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) InterviewTypes(interviewTypes []int) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.interviewTypes = interviewTypes
+	builder.interviewTypesSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) InterviewCreateTimeRange(interviewCreateTimeRange *TestSchedule) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.interviewCreateTimeRange = interviewCreateTimeRange
+	builder.interviewCreateTimeRangeSet = true
+	return builder
+}
+
+// 我的面试任务页签。基础状态支持 0 全部、1 未开始、2 未评价、3 已评价、5 已终止；站内时间页签组支持 10/11/12/13/15（今天）、20/21/22/23/25（昨天及以前）、30/31/32/33/35（明天及以后）。不支持的状态（如 4）将返回参数错误。
+//
+// 示例值：1
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) ActivityStatus(activityStatus int) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.activityStatus = activityStatus
+	builder.activityStatusSet = true
+	return builder
+}
+
+// 招聘负责人用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) RecruiterUserIds(recruiterUserIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.recruiterUserIds = recruiterUserIds
+	builder.recruiterUserIdsSet = true
+	return builder
+}
+
+// 用人经理用户 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) HiringManagerUserIds(hiringManagerUserIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.hiringManagerUserIds = hiringManagerUserIds
+	builder.hiringManagerUserIdsSet = true
+	return builder
+}
+
+// 招聘类型 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) RecruitmentTypeIds(recruitmentTypeIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.recruitmentTypeIds = recruitmentTypeIds
+	builder.recruitmentTypeIdsSet = true
+	return builder
+}
+
+// 年龄候选值或区间。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) Age(age *AiEvaluationNumberFilter) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.age = age
+	builder.ageSet = true
+	return builder
+}
+
+// 工作年限候选值或区间。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) YearsOfExperience(yearsOfExperience *AiEvaluationNumberFilter) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.yearsOfExperience = yearsOfExperience
+	builder.yearsOfExperienceSet = true
+	return builder
+}
+
+// 性别候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) Genders(genders []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.genders = genders
+	builder.gendersSet = true
+	return builder
+}
+
+// 当前地点代码列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) CurrentLocationCodes(currentLocationCodes []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.currentLocationCodes = currentLocationCodes
+	builder.currentLocationCodesSet = true
+	return builder
+}
+
+// 意向地点代码列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) PreferredLocationCodes(preferredLocationCodes []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.preferredLocationCodes = preferredLocationCodes
+	builder.preferredLocationCodesSet = true
+	return builder
+}
+
+// 简历来源候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) ResumeSourceIds(resumeSourceIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.resumeSourceIds = resumeSourceIds
+	builder.resumeSourceIdsSet = true
+	return builder
+}
+
+// 公司 ID 或名称。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) Companies(companies *AiSearchIdNameFilter) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.companies = companies
+	builder.companiesSet = true
+	return builder
+}
+
+// 学校 ID 或名称。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) Schools(schools *AiSearchIdNameFilter) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.schools = schools
+	builder.schoolsSet = true
+	return builder
+}
+
+// 本科院校 ID 或名称。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) UndergraduateSchools(undergraduateSchools *AiSearchIdNameFilter) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.undergraduateSchools = undergraduateSchools
+	builder.undergraduateSchoolsSet = true
+	return builder
+}
+
+// 曾任职务名称列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) Titles(titles []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.titles = titles
+	builder.titlesSet = true
+	return builder
+}
+
+// 专业名称列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) Majors(majors []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.majors = majors
+	builder.majorsSet = true
+	return builder
+}
+
+// 学历及专升本筛选条件。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) Degree(degree *AiEvaluationDegreeFilter) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.degree = degree
+	builder.degreeSet = true
+	return builder
+}
+
+// 站内评估列表范围筛选。至少提供一个边界。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) GraduationYear(graduationYear *AiUatEvaluationSearchRange) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.graduationYear = graduationYear
+	builder.graduationYearSet = true
+	return builder
+}
+
+// 投递来源候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) ApplicationSourceIds(applicationSourceIds []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.applicationSourceIds = applicationSourceIds
+	builder.applicationSourceIdsSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) DeliveryTime(deliveryTime *TestSchedule) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.deliveryTime = deliveryTime
+	builder.deliveryTimeSet = true
+	return builder
+}
+
+// 投递阶段与状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) ApplicationStageAndStatuses(applicationStageAndStatuses []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.applicationStageAndStatuses = applicationStageAndStatuses
+	builder.applicationStageAndStatusesSet = true
+	return builder
+}
+
+// 本轮面试结论候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) InterviewConclusions(interviewConclusions []int) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.interviewConclusions = interviewConclusions
+	builder.interviewConclusionsSet = true
+	return builder
+}
+
+// 全部面试结论候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) InterviewTotalResults(interviewTotalResults []int) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.interviewTotalResults = interviewTotalResults
+	builder.interviewTotalResultsSet = true
+	return builder
+}
+
+// 候选人面试答复状态候选值列表。
+//
+// 示例值：
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) CandidateReplyStatuses(candidateReplyStatuses []string) *AiSearchInterviewTaskRequestFilterBuilder {
+	builder.candidateReplyStatuses = candidateReplyStatuses
+	builder.candidateReplyStatusesSet = true
+	return builder
+}
+
+func (builder *AiSearchInterviewTaskRequestFilterBuilder) Build() *AiSearchInterviewTaskRequestFilter {
+	req := &AiSearchInterviewTaskRequestFilter{}
+	if builder.jobIdsSet {
+		req.JobIds = builder.jobIds
+	}
+	if builder.interviewArrangementIdsSet {
+		req.InterviewArrangementIds = builder.interviewArrangementIds
+	}
+	if builder.interviewerUserIdsSet {
+		req.InterviewerUserIds = builder.interviewerUserIds
+	}
+	if builder.interviewTimeRangeSet {
+		req.InterviewTimeRange = builder.interviewTimeRange
+	}
+	if builder.interviewIdsSet {
+		req.InterviewIds = builder.interviewIds
+	}
+	if builder.contactUserIdsSet {
+		req.ContactUserIds = builder.contactUserIds
+	}
+	if builder.ccUserIdsSet {
+		req.CcUserIds = builder.ccUserIds
+	}
+	if builder.jobDepartmentIdsSet {
+		req.JobDepartmentIds = builder.jobDepartmentIds
+	}
+	if builder.jobLocationCodesSet {
+		req.JobLocationCodes = builder.jobLocationCodes
+	}
+	if builder.jobTypeIdsSet {
+		req.JobTypeIds = builder.jobTypeIds
+	}
+	if builder.jobScopesSet {
+		req.JobScopes = builder.jobScopes
+	}
+	if builder.interviewTypesSet {
+		req.InterviewTypes = builder.interviewTypes
+	}
+	if builder.interviewCreateTimeRangeSet {
+		req.InterviewCreateTimeRange = builder.interviewCreateTimeRange
+	}
+	if builder.activityStatusSet {
+		req.ActivityStatus = &builder.activityStatus
+
+	}
+	if builder.recruiterUserIdsSet {
+		req.RecruiterUserIds = builder.recruiterUserIds
+	}
+	if builder.hiringManagerUserIdsSet {
+		req.HiringManagerUserIds = builder.hiringManagerUserIds
+	}
+	if builder.recruitmentTypeIdsSet {
+		req.RecruitmentTypeIds = builder.recruitmentTypeIds
+	}
+	if builder.ageSet {
+		req.Age = builder.age
+	}
+	if builder.yearsOfExperienceSet {
+		req.YearsOfExperience = builder.yearsOfExperience
+	}
+	if builder.gendersSet {
+		req.Genders = builder.genders
+	}
+	if builder.currentLocationCodesSet {
+		req.CurrentLocationCodes = builder.currentLocationCodes
+	}
+	if builder.preferredLocationCodesSet {
+		req.PreferredLocationCodes = builder.preferredLocationCodes
+	}
+	if builder.resumeSourceIdsSet {
+		req.ResumeSourceIds = builder.resumeSourceIds
+	}
+	if builder.companiesSet {
+		req.Companies = builder.companies
+	}
+	if builder.schoolsSet {
+		req.Schools = builder.schools
+	}
+	if builder.undergraduateSchoolsSet {
+		req.UndergraduateSchools = builder.undergraduateSchools
+	}
+	if builder.titlesSet {
+		req.Titles = builder.titles
+	}
+	if builder.majorsSet {
+		req.Majors = builder.majors
+	}
+	if builder.degreeSet {
+		req.Degree = builder.degree
+	}
+	if builder.graduationYearSet {
+		req.GraduationYear = builder.graduationYear
+	}
+	if builder.applicationSourceIdsSet {
+		req.ApplicationSourceIds = builder.applicationSourceIds
+	}
+	if builder.deliveryTimeSet {
+		req.DeliveryTime = builder.deliveryTime
+	}
+	if builder.applicationStageAndStatusesSet {
+		req.ApplicationStageAndStatuses = builder.applicationStageAndStatuses
+	}
+	if builder.interviewConclusionsSet {
+		req.InterviewConclusions = builder.interviewConclusions
+	}
+	if builder.interviewTotalResultsSet {
+		req.InterviewTotalResults = builder.interviewTotalResults
+	}
+	if builder.candidateReplyStatusesSet {
+		req.CandidateReplyStatuses = builder.candidateReplyStatuses
+	}
+	return req
+}
+
+type AiSearchInterviewerReplyFilter struct {
+	FilterType *string `json:"filter_type,omitempty"` // 匹配方式。1 表示任一面试官匹配，2 表示所有面试官均匹配。
+
+	ReplyStatuses []string `json:"reply_statuses,omitempty"` // 面试官答复状态列表。0 为未回复，1 为接受，2 为拒绝，3 为待定。
+}
+
+type AiSearchInterviewerReplyFilterBuilder struct {
+	filterType    string // 匹配方式。1 表示任一面试官匹配，2 表示所有面试官均匹配。
+	filterTypeSet bool
+
+	replyStatuses    []string // 面试官答复状态列表。0 为未回复，1 为接受，2 为拒绝，3 为待定。
+	replyStatusesSet bool
+}
+
+func NewAiSearchInterviewerReplyFilterBuilder() *AiSearchInterviewerReplyFilterBuilder {
+	builder := &AiSearchInterviewerReplyFilterBuilder{}
+	return builder
+}
+
+// 匹配方式。1 表示任一面试官匹配，2 表示所有面试官均匹配。
+//
+// 示例值：1
+func (builder *AiSearchInterviewerReplyFilterBuilder) FilterType(filterType string) *AiSearchInterviewerReplyFilterBuilder {
+	builder.filterType = filterType
+	builder.filterTypeSet = true
+	return builder
+}
+
+// 面试官答复状态列表。0 为未回复，1 为接受，2 为拒绝，3 为待定。
+//
+// 示例值：
+func (builder *AiSearchInterviewerReplyFilterBuilder) ReplyStatuses(replyStatuses []string) *AiSearchInterviewerReplyFilterBuilder {
+	builder.replyStatuses = replyStatuses
+	builder.replyStatusesSet = true
+	return builder
+}
+
+func (builder *AiSearchInterviewerReplyFilterBuilder) Build() *AiSearchInterviewerReplyFilter {
+	req := &AiSearchInterviewerReplyFilter{}
+	if builder.filterTypeSet {
+		req.FilterType = &builder.filterType
+
+	}
+	if builder.replyStatusesSet {
+		req.ReplyStatuses = builder.replyStatuses
+	}
+	return req
+}
+
+type AiSearchJobRequestFilter struct {
+	JobIds []string `json:"job_ids,omitempty"` // 招聘职位标识列表
+
+	Statuses []int `json:"statuses,omitempty"` // 职位状态。最多传一个值：1 招聘中、2 已关闭；省略或空数组表示不限。
+
+	DepartmentIds []string `json:"department_ids,omitempty"` // 部门标识列表
+
+	RecruiterIds []string `json:"recruiter_ids,omitempty"` // 招聘人员标识列表
+
+	HiringManagerIds []string `json:"hiring_manager_ids,omitempty"` // 招聘经理标识列表
+
+	AssistantIds []string `json:"assistant_ids,omitempty"` // 招聘协助人员标识列表
+
+	LocationCodes []string `json:"location_codes,omitempty"` // 工作地点代码列表。取职位搜索字段接口返回的站内工作地点代码，支持按地区筛选。
+
+	JobTypeIds []string `json:"job_type_ids,omitempty"` // 职位类型标识列表
+
+	SubjectIds []string `json:"subject_ids,omitempty"` // 招聘项目筛选值。可传招聘项目 ID，或筛选配置返回的站内项目分组选项。
+
+	CreateTime *TestSchedule `json:"create_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	UpdateTime *TestSchedule `json:"update_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	ExpiryTime *TestSchedule `json:"expiry_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	PublishSearchRequests []*AiJobChannelSearchFilter `json:"publish_search_requests,omitempty"` // 按渠道及渠道状态筛选。任一渠道的任一所选状态匹配即可。渠道和状态取职位搜索字段接口返回的选项。
+
+	RecruitmentTypeIds []string `json:"recruitment_type_ids,omitempty"` // 站内招聘类型 ID 列表。候选值按当前流程或可见流程返回。
+
+	HunterSourceIds []string `json:"hunter_source_ids,omitempty"` // 已分配猎头的供应商或顾问 ID 列表。
+
+	JobCategory *int `json:"job_category,omitempty"` // 职位类别（是否虚拟职位）：1 为实体职位，2 为虚拟职位。也可通过职位搜索字段接口获取。
+
+	StorefrontMode *int `json:"storefront_mode,omitempty"` // 是否为门店职位：1 为非门店职位，2 为门店职位。也可通过职位搜索字段接口获取。
+
+	JobTagIds []string `json:"job_tag_ids,omitempty"` // 职位标签 ID 列表。
+
+	JobFunctionIds []string `json:"job_function_ids,omitempty"` // 职能分类 ID 列表。
+
+	InterviewerAppointmentSwitch *int `json:"interviewer_appointment_switch,omitempty"` // 面试官自助约面开关：1 为开启，2 为关闭。也可通过职位搜索字段接口获取。
+
+	JobCreateSource *int `json:"job_create_source,omitempty"` // 职位来源：1 为 OpenAPI 创建，2 为手动创建。也可通过职位搜索字段接口获取。
+
+	BrandIds []string `json:"brand_ids,omitempty"` // 职位品牌 ID 列表。
+
+	JobCompleteness *string `json:"job_completeness,omitempty"` // 职位信息状态，取值为 "1" 或 "2"；具体多语言标签请通过职位搜索字段接口（GET /v1/ai/jobs/search_schema）获取。
+
+	JobProcessId *string `json:"job_process_id,omitempty"` // 招聘流程 ID。指定时查询该流程，不指定时跨可见流程搜索。
+
+	PermissionRoles []int `json:"permission_roles,omitempty"` // 当前用户在职位上的角色。2 为用人经理，3 为协助人，10 为招聘负责人。
+
+	ExcludedJobIds []string `json:"excluded_job_ids,omitempty"` // 需要从搜索结果中排除的职位 ID 列表。
+}
+
+type AiSearchJobRequestFilterBuilder struct {
+	jobIds    []string // 招聘职位标识列表
+	jobIdsSet bool
+
+	statuses    []int // 职位状态。最多传一个值：1 招聘中、2 已关闭；省略或空数组表示不限。
+	statusesSet bool
+
+	departmentIds    []string // 部门标识列表
+	departmentIdsSet bool
+
+	recruiterIds    []string // 招聘人员标识列表
+	recruiterIdsSet bool
+
+	hiringManagerIds    []string // 招聘经理标识列表
+	hiringManagerIdsSet bool
+
+	assistantIds    []string // 招聘协助人员标识列表
+	assistantIdsSet bool
+
+	locationCodes    []string // 工作地点代码列表。取职位搜索字段接口返回的站内工作地点代码，支持按地区筛选。
+	locationCodesSet bool
+
+	jobTypeIds    []string // 职位类型标识列表
+	jobTypeIdsSet bool
+
+	subjectIds    []string // 招聘项目筛选值。可传招聘项目 ID，或筛选配置返回的站内项目分组选项。
+	subjectIdsSet bool
+
+	createTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	createTimeSet bool
+
+	updateTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	updateTimeSet bool
+
+	expiryTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	expiryTimeSet bool
+
+	publishSearchRequests    []*AiJobChannelSearchFilter // 按渠道及渠道状态筛选。任一渠道的任一所选状态匹配即可。渠道和状态取职位搜索字段接口返回的选项。
+	publishSearchRequestsSet bool
+
+	recruitmentTypeIds    []string // 站内招聘类型 ID 列表。候选值按当前流程或可见流程返回。
+	recruitmentTypeIdsSet bool
+
+	hunterSourceIds    []string // 已分配猎头的供应商或顾问 ID 列表。
+	hunterSourceIdsSet bool
+
+	jobCategory    int // 职位类别（是否虚拟职位）：1 为实体职位，2 为虚拟职位。也可通过职位搜索字段接口获取。
+	jobCategorySet bool
+
+	storefrontMode    int // 是否为门店职位：1 为非门店职位，2 为门店职位。也可通过职位搜索字段接口获取。
+	storefrontModeSet bool
+
+	jobTagIds    []string // 职位标签 ID 列表。
+	jobTagIdsSet bool
+
+	jobFunctionIds    []string // 职能分类 ID 列表。
+	jobFunctionIdsSet bool
+
+	interviewerAppointmentSwitch    int // 面试官自助约面开关：1 为开启，2 为关闭。也可通过职位搜索字段接口获取。
+	interviewerAppointmentSwitchSet bool
+
+	jobCreateSource    int // 职位来源：1 为 OpenAPI 创建，2 为手动创建。也可通过职位搜索字段接口获取。
+	jobCreateSourceSet bool
+
+	brandIds    []string // 职位品牌 ID 列表。
+	brandIdsSet bool
+
+	jobCompleteness    string // 职位信息状态，取值为 "1" 或 "2"；具体多语言标签请通过职位搜索字段接口（GET /v1/ai/jobs/search_schema）获取。
+	jobCompletenessSet bool
+
+	jobProcessId    string // 招聘流程 ID。指定时查询该流程，不指定时跨可见流程搜索。
+	jobProcessIdSet bool
+
+	permissionRoles    []int // 当前用户在职位上的角色。2 为用人经理，3 为协助人，10 为招聘负责人。
+	permissionRolesSet bool
+
+	excludedJobIds    []string // 需要从搜索结果中排除的职位 ID 列表。
+	excludedJobIdsSet bool
+}
+
+func NewAiSearchJobRequestFilterBuilder() *AiSearchJobRequestFilterBuilder {
+	builder := &AiSearchJobRequestFilterBuilder{}
+	return builder
+}
+
+// 招聘职位标识列表
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) JobIds(jobIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.jobIds = jobIds
+	builder.jobIdsSet = true
+	return builder
+}
+
+// 职位状态。最多传一个值：1 招聘中、2 已关闭；省略或空数组表示不限。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) Statuses(statuses []int) *AiSearchJobRequestFilterBuilder {
+	builder.statuses = statuses
+	builder.statusesSet = true
+	return builder
+}
+
+// 部门标识列表
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) DepartmentIds(departmentIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.departmentIds = departmentIds
+	builder.departmentIdsSet = true
+	return builder
+}
+
+// 招聘人员标识列表
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) RecruiterIds(recruiterIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.recruiterIds = recruiterIds
+	builder.recruiterIdsSet = true
+	return builder
+}
+
+// 招聘经理标识列表
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) HiringManagerIds(hiringManagerIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.hiringManagerIds = hiringManagerIds
+	builder.hiringManagerIdsSet = true
+	return builder
+}
+
+// 招聘协助人员标识列表
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) AssistantIds(assistantIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.assistantIds = assistantIds
+	builder.assistantIdsSet = true
+	return builder
+}
+
+// 工作地点代码列表。取职位搜索字段接口返回的站内工作地点代码，支持按地区筛选。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) LocationCodes(locationCodes []string) *AiSearchJobRequestFilterBuilder {
+	builder.locationCodes = locationCodes
+	builder.locationCodesSet = true
+	return builder
+}
+
+// 职位类型标识列表
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) JobTypeIds(jobTypeIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.jobTypeIds = jobTypeIds
+	builder.jobTypeIdsSet = true
+	return builder
+}
+
+// 招聘项目筛选值。可传招聘项目 ID，或筛选配置返回的站内项目分组选项。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) SubjectIds(subjectIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.subjectIds = subjectIds
+	builder.subjectIdsSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) CreateTime(createTime *TestSchedule) *AiSearchJobRequestFilterBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) UpdateTime(updateTime *TestSchedule) *AiSearchJobRequestFilterBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) ExpiryTime(expiryTime *TestSchedule) *AiSearchJobRequestFilterBuilder {
+	builder.expiryTime = expiryTime
+	builder.expiryTimeSet = true
+	return builder
+}
+
+// 按渠道及渠道状态筛选。任一渠道的任一所选状态匹配即可。渠道和状态取职位搜索字段接口返回的选项。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) PublishSearchRequests(publishSearchRequests []*AiJobChannelSearchFilter) *AiSearchJobRequestFilterBuilder {
+	builder.publishSearchRequests = publishSearchRequests
+	builder.publishSearchRequestsSet = true
+	return builder
+}
+
+// 站内招聘类型 ID 列表。候选值按当前流程或可见流程返回。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) RecruitmentTypeIds(recruitmentTypeIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.recruitmentTypeIds = recruitmentTypeIds
+	builder.recruitmentTypeIdsSet = true
+	return builder
+}
+
+// 已分配猎头的供应商或顾问 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) HunterSourceIds(hunterSourceIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.hunterSourceIds = hunterSourceIds
+	builder.hunterSourceIdsSet = true
+	return builder
+}
+
+// 职位类别（是否虚拟职位）：1 为实体职位，2 为虚拟职位。也可通过职位搜索字段接口获取。
+//
+// 示例值：1
+func (builder *AiSearchJobRequestFilterBuilder) JobCategory(jobCategory int) *AiSearchJobRequestFilterBuilder {
+	builder.jobCategory = jobCategory
+	builder.jobCategorySet = true
+	return builder
+}
+
+// 是否为门店职位：1 为非门店职位，2 为门店职位。也可通过职位搜索字段接口获取。
+//
+// 示例值：1
+func (builder *AiSearchJobRequestFilterBuilder) StorefrontMode(storefrontMode int) *AiSearchJobRequestFilterBuilder {
+	builder.storefrontMode = storefrontMode
+	builder.storefrontModeSet = true
+	return builder
+}
+
+// 职位标签 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) JobTagIds(jobTagIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.jobTagIds = jobTagIds
+	builder.jobTagIdsSet = true
+	return builder
+}
+
+// 职能分类 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) JobFunctionIds(jobFunctionIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.jobFunctionIds = jobFunctionIds
+	builder.jobFunctionIdsSet = true
+	return builder
+}
+
+// 面试官自助约面开关：1 为开启，2 为关闭。也可通过职位搜索字段接口获取。
+//
+// 示例值：1
+func (builder *AiSearchJobRequestFilterBuilder) InterviewerAppointmentSwitch(interviewerAppointmentSwitch int) *AiSearchJobRequestFilterBuilder {
+	builder.interviewerAppointmentSwitch = interviewerAppointmentSwitch
+	builder.interviewerAppointmentSwitchSet = true
+	return builder
+}
+
+// 职位来源：1 为 OpenAPI 创建，2 为手动创建。也可通过职位搜索字段接口获取。
+//
+// 示例值：1
+func (builder *AiSearchJobRequestFilterBuilder) JobCreateSource(jobCreateSource int) *AiSearchJobRequestFilterBuilder {
+	builder.jobCreateSource = jobCreateSource
+	builder.jobCreateSourceSet = true
+	return builder
+}
+
+// 职位品牌 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) BrandIds(brandIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.brandIds = brandIds
+	builder.brandIdsSet = true
+	return builder
+}
+
+// 职位信息状态，取值为 "1" 或 "2"；具体多语言标签请通过职位搜索字段接口（GET /v1/ai/jobs/search_schema）获取。
+//
+// 示例值：1
+func (builder *AiSearchJobRequestFilterBuilder) JobCompleteness(jobCompleteness string) *AiSearchJobRequestFilterBuilder {
+	builder.jobCompleteness = jobCompleteness
+	builder.jobCompletenessSet = true
+	return builder
+}
+
+// 招聘流程 ID。指定时查询该流程，不指定时跨可见流程搜索。
+//
+// 示例值：示例标识
+func (builder *AiSearchJobRequestFilterBuilder) JobProcessId(jobProcessId string) *AiSearchJobRequestFilterBuilder {
+	builder.jobProcessId = jobProcessId
+	builder.jobProcessIdSet = true
+	return builder
+}
+
+// 当前用户在职位上的角色。2 为用人经理，3 为协助人，10 为招聘负责人。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) PermissionRoles(permissionRoles []int) *AiSearchJobRequestFilterBuilder {
+	builder.permissionRoles = permissionRoles
+	builder.permissionRolesSet = true
+	return builder
+}
+
+// 需要从搜索结果中排除的职位 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchJobRequestFilterBuilder) ExcludedJobIds(excludedJobIds []string) *AiSearchJobRequestFilterBuilder {
+	builder.excludedJobIds = excludedJobIds
+	builder.excludedJobIdsSet = true
+	return builder
+}
+
+func (builder *AiSearchJobRequestFilterBuilder) Build() *AiSearchJobRequestFilter {
+	req := &AiSearchJobRequestFilter{}
+	if builder.jobIdsSet {
+		req.JobIds = builder.jobIds
+	}
+	if builder.statusesSet {
+		req.Statuses = builder.statuses
+	}
+	if builder.departmentIdsSet {
+		req.DepartmentIds = builder.departmentIds
+	}
+	if builder.recruiterIdsSet {
+		req.RecruiterIds = builder.recruiterIds
+	}
+	if builder.hiringManagerIdsSet {
+		req.HiringManagerIds = builder.hiringManagerIds
+	}
+	if builder.assistantIdsSet {
+		req.AssistantIds = builder.assistantIds
+	}
+	if builder.locationCodesSet {
+		req.LocationCodes = builder.locationCodes
+	}
+	if builder.jobTypeIdsSet {
+		req.JobTypeIds = builder.jobTypeIds
+	}
+	if builder.subjectIdsSet {
+		req.SubjectIds = builder.subjectIds
+	}
+	if builder.createTimeSet {
+		req.CreateTime = builder.createTime
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = builder.updateTime
+	}
+	if builder.expiryTimeSet {
+		req.ExpiryTime = builder.expiryTime
+	}
+	if builder.publishSearchRequestsSet {
+		req.PublishSearchRequests = builder.publishSearchRequests
+	}
+	if builder.recruitmentTypeIdsSet {
+		req.RecruitmentTypeIds = builder.recruitmentTypeIds
+	}
+	if builder.hunterSourceIdsSet {
+		req.HunterSourceIds = builder.hunterSourceIds
+	}
+	if builder.jobCategorySet {
+		req.JobCategory = &builder.jobCategory
+
+	}
+	if builder.storefrontModeSet {
+		req.StorefrontMode = &builder.storefrontMode
+
+	}
+	if builder.jobTagIdsSet {
+		req.JobTagIds = builder.jobTagIds
+	}
+	if builder.jobFunctionIdsSet {
+		req.JobFunctionIds = builder.jobFunctionIds
+	}
+	if builder.interviewerAppointmentSwitchSet {
+		req.InterviewerAppointmentSwitch = &builder.interviewerAppointmentSwitch
+
+	}
+	if builder.jobCreateSourceSet {
+		req.JobCreateSource = &builder.jobCreateSource
+
+	}
+	if builder.brandIdsSet {
+		req.BrandIds = builder.brandIds
+	}
+	if builder.jobCompletenessSet {
+		req.JobCompleteness = &builder.jobCompleteness
+
+	}
+	if builder.jobProcessIdSet {
+		req.JobProcessId = &builder.jobProcessId
+
+	}
+	if builder.permissionRolesSet {
+		req.PermissionRoles = builder.permissionRoles
+	}
+	if builder.excludedJobIdsSet {
+		req.ExcludedJobIds = builder.excludedJobIds
+	}
+	return req
+}
+
+type AiSearchJobRequirementRequestFilter struct {
+	DepartmentIds []string `json:"department_ids,omitempty"` // 部门 ID 列表，ID 类型由 department_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+
+	OwnerIds []string `json:"owner_ids,omitempty"` // 招聘负责人用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+
+	HiringManagerIds []string `json:"hiring_manager_ids,omitempty"` // 用人经理用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+
+	ViewStatuses []int `json:"view_statuses,omitempty"` // 招聘需求进度列表：1 待启动、2 进行中、3 已取消、4 已暂停、5 已完成、6 已超期。也可通过 GET /v1/ai/job_requirements/search_schema 获取。
+
+	SubjectIds []string `json:"subject_ids,omitempty"` // 招聘项目 ID 列表，同时支持站内聚合枚举值 -10（无项目）、-12（社招项目）、-14（校招项目）。
+
+	ProcessTypes []int `json:"process_types,omitempty"` // 招聘类型列表：1 为社招，2 为校招。也可通过 batch_query(job.process_type) 或 search_schema 获取。
+
+	EmployeeTypeIds []string `json:"employee_type_ids,omitempty"` // 招聘性质（人员类型）ID 列表，使用 employee_type_enum_id，请通过 GET /v1/ai/job_requirements/search_schema 或 batch_query(job_requirement.employee_type) 获取。
+
+	LocationCodes []string `json:"location_codes,omitempty"` // 工作地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+
+	StartTime *TestSchedule `json:"start_time,omitempty"` // 笔试时间（毫秒时间戳）
+
+	Deadline *TestSchedule `json:"deadline,omitempty"` // 笔试时间（毫秒时间戳）
+
+	DraftIds []string `json:"draft_ids,omitempty"` // 草稿标识列表
+
+	ApprovalStatuses []string `json:"approval_statuses,omitempty"` // 审批状态列表，最多 5 项且不可重复，可选值：not_submitted（未发起）、approving（审批中）、approved（已通过）、cancelled（已撤销）、rejected（已拒绝）。租户未开启招聘需求审批时不生效。
+
+	AddressIds []string `json:"address_ids,omitempty"` // 办公地址 ID 列表，可通过 GET /v1/ai/job_requirements/search_schema 或 batch_query(common.location, context={resource_type:"job_requirement",scenario:"address"}) 获取。
+
+	CentralReportProjectIds []string `json:"central_report_project_ids,omitempty"` // 集中申报项目 ID 列表。
+
+	CampusAreaIds []string `json:"campus_area_ids,omitempty"` // 校招区域候选值，仅在租户配置校招区域自定义字段映射时生效；未配置时传入将返回 400 / 1002002。
+
+	Categories []string `json:"categories,omitempty"` // 招聘需求类别候选值列表。
+
+	CreatorTypes []int `json:"creator_types,omitempty"` // 创建来源列表。1 为开放平台创建，2 为招聘人员创建。
+}
+
+type AiSearchJobRequirementRequestFilterBuilder struct {
+	departmentIds    []string // 部门 ID 列表，ID 类型由 department_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+	departmentIdsSet bool
+
+	ownerIds    []string // 招聘负责人用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+	ownerIdsSet bool
+
+	hiringManagerIds    []string // 用人经理用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+	hiringManagerIdsSet bool
+
+	viewStatuses    []int // 招聘需求进度列表：1 待启动、2 进行中、3 已取消、4 已暂停、5 已完成、6 已超期。也可通过 GET /v1/ai/job_requirements/search_schema 获取。
+	viewStatusesSet bool
+
+	subjectIds    []string // 招聘项目 ID 列表，同时支持站内聚合枚举值 -10（无项目）、-12（社招项目）、-14（校招项目）。
+	subjectIdsSet bool
+
+	processTypes    []int // 招聘类型列表：1 为社招，2 为校招。也可通过 batch_query(job.process_type) 或 search_schema 获取。
+	processTypesSet bool
+
+	employeeTypeIds    []string // 招聘性质（人员类型）ID 列表，使用 employee_type_enum_id，请通过 GET /v1/ai/job_requirements/search_schema 或 batch_query(job_requirement.employee_type) 获取。
+	employeeTypeIdsSet bool
+
+	locationCodes    []string // 工作地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+	locationCodesSet bool
+
+	startTime    *TestSchedule // 笔试时间（毫秒时间戳）
+	startTimeSet bool
+
+	deadline    *TestSchedule // 笔试时间（毫秒时间戳）
+	deadlineSet bool
+
+	draftIds    []string // 草稿标识列表
+	draftIdsSet bool
+
+	approvalStatuses    []string // 审批状态列表，最多 5 项且不可重复，可选值：not_submitted（未发起）、approving（审批中）、approved（已通过）、cancelled（已撤销）、rejected（已拒绝）。租户未开启招聘需求审批时不生效。
+	approvalStatusesSet bool
+
+	addressIds    []string // 办公地址 ID 列表，可通过 GET /v1/ai/job_requirements/search_schema 或 batch_query(common.location, context={resource_type:"job_requirement",scenario:"address"}) 获取。
+	addressIdsSet bool
+
+	centralReportProjectIds    []string // 集中申报项目 ID 列表。
+	centralReportProjectIdsSet bool
+
+	campusAreaIds    []string // 校招区域候选值，仅在租户配置校招区域自定义字段映射时生效；未配置时传入将返回 400 / 1002002。
+	campusAreaIdsSet bool
+
+	categories    []string // 招聘需求类别候选值列表。
+	categoriesSet bool
+
+	creatorTypes    []int // 创建来源列表。1 为开放平台创建，2 为招聘人员创建。
+	creatorTypesSet bool
+}
+
+func NewAiSearchJobRequirementRequestFilterBuilder() *AiSearchJobRequirementRequestFilterBuilder {
+	builder := &AiSearchJobRequirementRequestFilterBuilder{}
+	return builder
+}
+
+// 部门 ID 列表，ID 类型由 department_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) DepartmentIds(departmentIds []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.departmentIds = departmentIds
+	builder.departmentIdsSet = true
+	return builder
+}
+
+// 招聘负责人用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) OwnerIds(ownerIds []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.ownerIds = ownerIds
+	builder.ownerIdsSet = true
+	return builder
+}
+
+// 用人经理用户 ID 列表，ID 类型由 user_id_type 指定，请通过飞书通讯录接口 / lark-cli 获取。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) HiringManagerIds(hiringManagerIds []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.hiringManagerIds = hiringManagerIds
+	builder.hiringManagerIdsSet = true
+	return builder
+}
+
+// 招聘需求进度列表：1 待启动、2 进行中、3 已取消、4 已暂停、5 已完成、6 已超期。也可通过 GET /v1/ai/job_requirements/search_schema 获取。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) ViewStatuses(viewStatuses []int) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.viewStatuses = viewStatuses
+	builder.viewStatusesSet = true
+	return builder
+}
+
+// 招聘项目 ID 列表，同时支持站内聚合枚举值 -10（无项目）、-12（社招项目）、-14（校招项目）。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) SubjectIds(subjectIds []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.subjectIds = subjectIds
+	builder.subjectIdsSet = true
+	return builder
+}
+
+// 招聘类型列表：1 为社招，2 为校招。也可通过 batch_query(job.process_type) 或 search_schema 获取。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) ProcessTypes(processTypes []int) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.processTypes = processTypes
+	builder.processTypesSet = true
+	return builder
+}
+
+// 招聘性质（人员类型）ID 列表，使用 employee_type_enum_id，请通过 GET /v1/ai/job_requirements/search_schema 或 batch_query(job_requirement.employee_type) 获取。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) EmployeeTypeIds(employeeTypeIds []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.employeeTypeIds = employeeTypeIds
+	builder.employeeTypeIdsSet = true
+	return builder
+}
+
+// 工作地点代码列表（如 CT_11），可通过 batch_query(common.location) 获取。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) LocationCodes(locationCodes []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.locationCodes = locationCodes
+	builder.locationCodesSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) StartTime(startTime *TestSchedule) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) Deadline(deadline *TestSchedule) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.deadline = deadline
+	builder.deadlineSet = true
+	return builder
+}
+
+// 草稿标识列表
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) DraftIds(draftIds []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.draftIds = draftIds
+	builder.draftIdsSet = true
+	return builder
+}
+
+// 审批状态列表，最多 5 项且不可重复，可选值：not_submitted（未发起）、approving（审批中）、approved（已通过）、cancelled（已撤销）、rejected（已拒绝）。租户未开启招聘需求审批时不生效。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) ApprovalStatuses(approvalStatuses []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.approvalStatuses = approvalStatuses
+	builder.approvalStatusesSet = true
+	return builder
+}
+
+// 办公地址 ID 列表，可通过 GET /v1/ai/job_requirements/search_schema 或 batch_query(common.location, context={resource_type:"job_requirement",scenario:"address"}) 获取。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) AddressIds(addressIds []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.addressIds = addressIds
+	builder.addressIdsSet = true
+	return builder
+}
+
+// 集中申报项目 ID 列表。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) CentralReportProjectIds(centralReportProjectIds []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.centralReportProjectIds = centralReportProjectIds
+	builder.centralReportProjectIdsSet = true
+	return builder
+}
+
+// 校招区域候选值，仅在租户配置校招区域自定义字段映射时生效；未配置时传入将返回 400 / 1002002。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) CampusAreaIds(campusAreaIds []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.campusAreaIds = campusAreaIds
+	builder.campusAreaIdsSet = true
+	return builder
+}
+
+// 招聘需求类别候选值列表。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) Categories(categories []string) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.categories = categories
+	builder.categoriesSet = true
+	return builder
+}
+
+// 创建来源列表。1 为开放平台创建，2 为招聘人员创建。
+//
+// 示例值：
+func (builder *AiSearchJobRequirementRequestFilterBuilder) CreatorTypes(creatorTypes []int) *AiSearchJobRequirementRequestFilterBuilder {
+	builder.creatorTypes = creatorTypes
+	builder.creatorTypesSet = true
+	return builder
+}
+
+func (builder *AiSearchJobRequirementRequestFilterBuilder) Build() *AiSearchJobRequirementRequestFilter {
+	req := &AiSearchJobRequirementRequestFilter{}
+	if builder.departmentIdsSet {
+		req.DepartmentIds = builder.departmentIds
+	}
+	if builder.ownerIdsSet {
+		req.OwnerIds = builder.ownerIds
+	}
+	if builder.hiringManagerIdsSet {
+		req.HiringManagerIds = builder.hiringManagerIds
+	}
+	if builder.viewStatusesSet {
+		req.ViewStatuses = builder.viewStatuses
+	}
+	if builder.subjectIdsSet {
+		req.SubjectIds = builder.subjectIds
+	}
+	if builder.processTypesSet {
+		req.ProcessTypes = builder.processTypes
+	}
+	if builder.employeeTypeIdsSet {
+		req.EmployeeTypeIds = builder.employeeTypeIds
+	}
+	if builder.locationCodesSet {
+		req.LocationCodes = builder.locationCodes
+	}
+	if builder.startTimeSet {
+		req.StartTime = builder.startTime
+	}
+	if builder.deadlineSet {
+		req.Deadline = builder.deadline
+	}
+	if builder.draftIdsSet {
+		req.DraftIds = builder.draftIds
+	}
+	if builder.approvalStatusesSet {
+		req.ApprovalStatuses = builder.approvalStatuses
+	}
+	if builder.addressIdsSet {
+		req.AddressIds = builder.addressIds
+	}
+	if builder.centralReportProjectIdsSet {
+		req.CentralReportProjectIds = builder.centralReportProjectIds
+	}
+	if builder.campusAreaIdsSet {
+		req.CampusAreaIds = builder.campusAreaIds
+	}
+	if builder.categoriesSet {
+		req.Categories = builder.categories
+	}
+	if builder.creatorTypesSet {
+		req.CreatorTypes = builder.creatorTypes
+	}
+	return req
+}
+
+type AiSearchJobResponseItemsItem struct {
+	JobId *string `json:"job_id,omitempty"` // 招聘职位 ID。
+
+	Title *string `json:"title,omitempty"` // 招聘职位名称。
+
+	Status *int `json:"status,omitempty"` // 招聘职位当前状态。1 为启用，2 为已关闭。
+
+	Department *JobDetailDepartment `json:"department,omitempty"` // 招聘职位所属部门的标识和多语言名称。
+
+	JobProcessId *string `json:"job_process_id,omitempty"` // 招聘流程 ID，用于确定职位的流程阶段。
+
+	Recruiters []*JobUserInfo `json:"recruiters,omitempty"` // 招聘人员
+
+	HiringManagers []*JobUserInfo `json:"hiring_managers,omitempty"` // 招聘经理
+
+	Code *string `json:"code,omitempty"` // 职位编码
+
+	DepartmentPath *I18n `json:"department_path,omitempty"` // 部门层级路径。仅在站内职位搜索返回部门完整路径时提供。
+
+	RecruitmentType *JobDetailRecruitmentType `json:"recruitment_type,omitempty"` // 招聘人员类型。仅返回站内职位搜索提供的属性。
+
+	JobType *JobDetailType `json:"job_type,omitempty"` // 职位类型
+
+	Locations []*CodeNameObject `json:"locations,omitempty"` // 工作地点列表
+
+	CreateTime *string `json:"create_time,omitempty"` // 职位创建时间，Unix 毫秒时间戳。
+
+	ExpiryTime *string `json:"expiry_time,omitempty"` // 职位有效期截止时间，Unix 毫秒时间戳。
+
+	NeverExpiry *bool `json:"never_expiry,omitempty"` // 职位是否长期有效。
+
+	JobCategoryType *int `json:"job_category_type,omitempty"` // 职位类型代码（如普通职位/虚拟职位）。
+
+	JobBrand *IdNameObject `json:"job_brand,omitempty"` // 阶段信息
+
+	Subject *IdNameObject `json:"subject,omitempty"` // 阶段信息
+
+	Tags []*IdNameObject `json:"tags,omitempty"` // 职位标签列表。
+
+	PublishTime *int `json:"publish_time,omitempty"` // 职位发布时间，Unix 毫秒时间戳。
+}
+
+type AiSearchJobResponseItemsItemBuilder struct {
+	jobId    string // 招聘职位 ID。
+	jobIdSet bool
+
+	title    string // 招聘职位名称。
+	titleSet bool
+
+	status    int // 招聘职位当前状态。1 为启用，2 为已关闭。
+	statusSet bool
+
+	department    *JobDetailDepartment // 招聘职位所属部门的标识和多语言名称。
+	departmentSet bool
+
+	jobProcessId    string // 招聘流程 ID，用于确定职位的流程阶段。
+	jobProcessIdSet bool
+
+	recruiters    []*JobUserInfo // 招聘人员
+	recruitersSet bool
+
+	hiringManagers    []*JobUserInfo // 招聘经理
+	hiringManagersSet bool
+
+	code    string // 职位编码
+	codeSet bool
+
+	departmentPath    *I18n // 部门层级路径。仅在站内职位搜索返回部门完整路径时提供。
+	departmentPathSet bool
+
+	recruitmentType    *JobDetailRecruitmentType // 招聘人员类型。仅返回站内职位搜索提供的属性。
+	recruitmentTypeSet bool
+
+	jobType    *JobDetailType // 职位类型
+	jobTypeSet bool
+
+	locations    []*CodeNameObject // 工作地点列表
+	locationsSet bool
+
+	createTime    string // 职位创建时间，Unix 毫秒时间戳。
+	createTimeSet bool
+
+	expiryTime    string // 职位有效期截止时间，Unix 毫秒时间戳。
+	expiryTimeSet bool
+
+	neverExpiry    bool // 职位是否长期有效。
+	neverExpirySet bool
+
+	jobCategoryType    int // 职位类型代码（如普通职位/虚拟职位）。
+	jobCategoryTypeSet bool
+
+	jobBrand    *IdNameObject // 阶段信息
+	jobBrandSet bool
+
+	subject    *IdNameObject // 阶段信息
+	subjectSet bool
+
+	tags    []*IdNameObject // 职位标签列表。
+	tagsSet bool
+
+	publishTime    int // 职位发布时间，Unix 毫秒时间戳。
+	publishTimeSet bool
+}
+
+func NewAiSearchJobResponseItemsItemBuilder() *AiSearchJobResponseItemsItemBuilder {
+	builder := &AiSearchJobResponseItemsItemBuilder{}
+	return builder
+}
+
+// 招聘职位 ID。
+//
+// 示例值：sample_job_id
+func (builder *AiSearchJobResponseItemsItemBuilder) JobId(jobId string) *AiSearchJobResponseItemsItemBuilder {
+	builder.jobId = jobId
+	builder.jobIdSet = true
+	return builder
+}
+
+// 招聘职位名称。
+//
+// 示例值：示例标题
+func (builder *AiSearchJobResponseItemsItemBuilder) Title(title string) *AiSearchJobResponseItemsItemBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+// 招聘职位当前状态。1 为启用，2 为已关闭。
+//
+// 示例值：1
+func (builder *AiSearchJobResponseItemsItemBuilder) Status(status int) *AiSearchJobResponseItemsItemBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 招聘职位所属部门的标识和多语言名称。
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) Department(department *JobDetailDepartment) *AiSearchJobResponseItemsItemBuilder {
+	builder.department = department
+	builder.departmentSet = true
+	return builder
+}
+
+// 招聘流程 ID，用于确定职位的流程阶段。
+//
+// 示例值：sample_job_process_id
+func (builder *AiSearchJobResponseItemsItemBuilder) JobProcessId(jobProcessId string) *AiSearchJobResponseItemsItemBuilder {
+	builder.jobProcessId = jobProcessId
+	builder.jobProcessIdSet = true
+	return builder
+}
+
+// 招聘人员
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) Recruiters(recruiters []*JobUserInfo) *AiSearchJobResponseItemsItemBuilder {
+	builder.recruiters = recruiters
+	builder.recruitersSet = true
+	return builder
+}
+
+// 招聘经理
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) HiringManagers(hiringManagers []*JobUserInfo) *AiSearchJobResponseItemsItemBuilder {
+	builder.hiringManagers = hiringManagers
+	builder.hiringManagersSet = true
+	return builder
+}
+
+// 职位编码
+//
+// 示例值：示例编码
+func (builder *AiSearchJobResponseItemsItemBuilder) Code(code string) *AiSearchJobResponseItemsItemBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// 部门层级路径。仅在站内职位搜索返回部门完整路径时提供。
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) DepartmentPath(departmentPath *I18n) *AiSearchJobResponseItemsItemBuilder {
+	builder.departmentPath = departmentPath
+	builder.departmentPathSet = true
+	return builder
+}
+
+// 招聘人员类型。仅返回站内职位搜索提供的属性。
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) RecruitmentType(recruitmentType *JobDetailRecruitmentType) *AiSearchJobResponseItemsItemBuilder {
+	builder.recruitmentType = recruitmentType
+	builder.recruitmentTypeSet = true
+	return builder
+}
+
+// 职位类型
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) JobType(jobType *JobDetailType) *AiSearchJobResponseItemsItemBuilder {
+	builder.jobType = jobType
+	builder.jobTypeSet = true
+	return builder
+}
+
+// 工作地点列表
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) Locations(locations []*CodeNameObject) *AiSearchJobResponseItemsItemBuilder {
+	builder.locations = locations
+	builder.locationsSet = true
+	return builder
+}
+
+// 职位创建时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchJobResponseItemsItemBuilder) CreateTime(createTime string) *AiSearchJobResponseItemsItemBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 职位有效期截止时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchJobResponseItemsItemBuilder) ExpiryTime(expiryTime string) *AiSearchJobResponseItemsItemBuilder {
+	builder.expiryTime = expiryTime
+	builder.expiryTimeSet = true
+	return builder
+}
+
+// 职位是否长期有效。
+//
+// 示例值：false
+func (builder *AiSearchJobResponseItemsItemBuilder) NeverExpiry(neverExpiry bool) *AiSearchJobResponseItemsItemBuilder {
+	builder.neverExpiry = neverExpiry
+	builder.neverExpirySet = true
+	return builder
+}
+
+// 职位类型代码（如普通职位/虚拟职位）。
+//
+// 示例值：1
+func (builder *AiSearchJobResponseItemsItemBuilder) JobCategoryType(jobCategoryType int) *AiSearchJobResponseItemsItemBuilder {
+	builder.jobCategoryType = jobCategoryType
+	builder.jobCategoryTypeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) JobBrand(jobBrand *IdNameObject) *AiSearchJobResponseItemsItemBuilder {
+	builder.jobBrand = jobBrand
+	builder.jobBrandSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) Subject(subject *IdNameObject) *AiSearchJobResponseItemsItemBuilder {
+	builder.subject = subject
+	builder.subjectSet = true
+	return builder
+}
+
+// 职位标签列表。
+//
+// 示例值：
+func (builder *AiSearchJobResponseItemsItemBuilder) Tags(tags []*IdNameObject) *AiSearchJobResponseItemsItemBuilder {
+	builder.tags = tags
+	builder.tagsSet = true
+	return builder
+}
+
+// 职位发布时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchJobResponseItemsItemBuilder) PublishTime(publishTime int) *AiSearchJobResponseItemsItemBuilder {
+	builder.publishTime = publishTime
+	builder.publishTimeSet = true
+	return builder
+}
+
+func (builder *AiSearchJobResponseItemsItemBuilder) Build() *AiSearchJobResponseItemsItem {
+	req := &AiSearchJobResponseItemsItem{}
+	if builder.jobIdSet {
+		req.JobId = &builder.jobId
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.departmentSet {
+		req.Department = builder.department
+	}
+	if builder.jobProcessIdSet {
+		req.JobProcessId = &builder.jobProcessId
+
+	}
+	if builder.recruitersSet {
+		req.Recruiters = builder.recruiters
+	}
+	if builder.hiringManagersSet {
+		req.HiringManagers = builder.hiringManagers
+	}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.departmentPathSet {
+		req.DepartmentPath = builder.departmentPath
+	}
+	if builder.recruitmentTypeSet {
+		req.RecruitmentType = builder.recruitmentType
+	}
+	if builder.jobTypeSet {
+		req.JobType = builder.jobType
+	}
+	if builder.locationsSet {
+		req.Locations = builder.locations
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.expiryTimeSet {
+		req.ExpiryTime = &builder.expiryTime
+
+	}
+	if builder.neverExpirySet {
+		req.NeverExpiry = &builder.neverExpiry
+
+	}
+	if builder.jobCategoryTypeSet {
+		req.JobCategoryType = &builder.jobCategoryType
+
+	}
+	if builder.jobBrandSet {
+		req.JobBrand = builder.jobBrand
+	}
+	if builder.subjectSet {
+		req.Subject = builder.subject
+	}
+	if builder.tagsSet {
+		req.Tags = builder.tags
+	}
+	if builder.publishTimeSet {
+		req.PublishTime = &builder.publishTime
+
+	}
+	return req
+}
+
+type AiSearchSameApplicationEvaluation struct {
+	Id *string `json:"id,omitempty"` // 评估记录 ID。
+
+	EvaluatorUserId *string `json:"evaluator_user_id,omitempty"` // 评估人用户 ID。
+
+	Conclusion *int `json:"conclusion,omitempty"` // 评估结论代码。
+
+	ConclusionName *I18n `json:"conclusion_name,omitempty"` // 评估结论多语言名称。
+
+	CommitStatus *int `json:"commit_status,omitempty"` // 评估提交状态。
+
+	EvaluationTime *string `json:"evaluation_time,omitempty"` // 评估完成时间，Unix 毫秒时间戳。
+
+	CreateTime *string `json:"create_time,omitempty"` // 评估创建时间，Unix 毫秒时间戳。
+}
+
+type AiSearchSameApplicationEvaluationBuilder struct {
+	id    string // 评估记录 ID。
+	idSet bool
+
+	evaluatorUserId    string // 评估人用户 ID。
+	evaluatorUserIdSet bool
+
+	conclusion    int // 评估结论代码。
+	conclusionSet bool
+
+	conclusionName    *I18n // 评估结论多语言名称。
+	conclusionNameSet bool
+
+	commitStatus    int // 评估提交状态。
+	commitStatusSet bool
+
+	evaluationTime    string // 评估完成时间，Unix 毫秒时间戳。
+	evaluationTimeSet bool
+
+	createTime    string // 评估创建时间，Unix 毫秒时间戳。
+	createTimeSet bool
+}
+
+func NewAiSearchSameApplicationEvaluationBuilder() *AiSearchSameApplicationEvaluationBuilder {
+	builder := &AiSearchSameApplicationEvaluationBuilder{}
+	return builder
+}
+
+// 评估记录 ID。
+//
+// 示例值：sample_evaluation_id
+func (builder *AiSearchSameApplicationEvaluationBuilder) Id(id string) *AiSearchSameApplicationEvaluationBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 评估人用户 ID。
+//
+// 示例值：ou_efk39117c300506837def50545420c6a
+func (builder *AiSearchSameApplicationEvaluationBuilder) EvaluatorUserId(evaluatorUserId string) *AiSearchSameApplicationEvaluationBuilder {
+	builder.evaluatorUserId = evaluatorUserId
+	builder.evaluatorUserIdSet = true
+	return builder
+}
+
+// 评估结论代码。
+//
+// 示例值：1
+func (builder *AiSearchSameApplicationEvaluationBuilder) Conclusion(conclusion int) *AiSearchSameApplicationEvaluationBuilder {
+	builder.conclusion = conclusion
+	builder.conclusionSet = true
+	return builder
+}
+
+// 评估结论多语言名称。
+//
+// 示例值：
+func (builder *AiSearchSameApplicationEvaluationBuilder) ConclusionName(conclusionName *I18n) *AiSearchSameApplicationEvaluationBuilder {
+	builder.conclusionName = conclusionName
+	builder.conclusionNameSet = true
+	return builder
+}
+
+// 评估提交状态。
+//
+// 示例值：1
+func (builder *AiSearchSameApplicationEvaluationBuilder) CommitStatus(commitStatus int) *AiSearchSameApplicationEvaluationBuilder {
+	builder.commitStatus = commitStatus
+	builder.commitStatusSet = true
+	return builder
+}
+
+// 评估完成时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchSameApplicationEvaluationBuilder) EvaluationTime(evaluationTime string) *AiSearchSameApplicationEvaluationBuilder {
+	builder.evaluationTime = evaluationTime
+	builder.evaluationTimeSet = true
+	return builder
+}
+
+// 评估创建时间，Unix 毫秒时间戳。
+//
+// 示例值：1764585600000
+func (builder *AiSearchSameApplicationEvaluationBuilder) CreateTime(createTime string) *AiSearchSameApplicationEvaluationBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+func (builder *AiSearchSameApplicationEvaluationBuilder) Build() *AiSearchSameApplicationEvaluation {
+	req := &AiSearchSameApplicationEvaluation{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.evaluatorUserIdSet {
+		req.EvaluatorUserId = &builder.evaluatorUserId
+
+	}
+	if builder.conclusionSet {
+		req.Conclusion = &builder.conclusion
+
+	}
+	if builder.conclusionNameSet {
+		req.ConclusionName = builder.conclusionName
+	}
+	if builder.commitStatusSet {
+		req.CommitStatus = &builder.commitStatus
+
+	}
+	if builder.evaluationTimeSet {
+		req.EvaluationTime = &builder.evaluationTime
+
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	return req
+}
+
+type AiSearchSchema struct {
+	Scene *string `json:"scene,omitempty"` // 该搜索配置适用的招聘业务场景。
+
+	Fields []*AiSearchField `json:"fields,omitempty"` // 当前场景可用的搜索字段及筛选规则。
+}
+
+type AiSearchSchemaBuilder struct {
+	scene    string // 该搜索配置适用的招聘业务场景。
+	sceneSet bool
+
+	fields    []*AiSearchField // 当前场景可用的搜索字段及筛选规则。
+	fieldsSet bool
+}
+
+func NewAiSearchSchemaBuilder() *AiSearchSchemaBuilder {
+	builder := &AiSearchSchemaBuilder{}
+	return builder
+}
+
+// 该搜索配置适用的招聘业务场景。
+//
+// 示例值：application_management
+func (builder *AiSearchSchemaBuilder) Scene(scene string) *AiSearchSchemaBuilder {
+	builder.scene = scene
+	builder.sceneSet = true
+	return builder
+}
+
+// 当前场景可用的搜索字段及筛选规则。
+//
+// 示例值：
+func (builder *AiSearchSchemaBuilder) Fields(fields []*AiSearchField) *AiSearchSchemaBuilder {
+	builder.fields = fields
+	builder.fieldsSet = true
+	return builder
+}
+
+func (builder *AiSearchSchemaBuilder) Build() *AiSearchSchema {
+	req := &AiSearchSchema{}
+	if builder.sceneSet {
+		req.Scene = &builder.scene
+
+	}
+	if builder.fieldsSet {
+		req.Fields = builder.fields
+	}
+	return req
+}
+
+type AiSearchStageTimeRange struct {
+	StageId *string `json:"stage_id,omitempty"` // 招聘流程阶段 ID。
+
+	TimeRange *TestSchedule `json:"time_range,omitempty"` // 笔试时间（毫秒时间戳）
+}
+
+type AiSearchStageTimeRangeBuilder struct {
+	stageId    string // 招聘流程阶段 ID。
+	stageIdSet bool
+
+	timeRange    *TestSchedule // 笔试时间（毫秒时间戳）
+	timeRangeSet bool
+}
+
+func NewAiSearchStageTimeRangeBuilder() *AiSearchStageTimeRangeBuilder {
+	builder := &AiSearchStageTimeRangeBuilder{}
+	return builder
+}
+
+// 招聘流程阶段 ID。
+//
+// 示例值：7700000000000000001
+func (builder *AiSearchStageTimeRangeBuilder) StageId(stageId string) *AiSearchStageTimeRangeBuilder {
+	builder.stageId = stageId
+	builder.stageIdSet = true
+	return builder
+}
+
+// 笔试时间（毫秒时间戳）
+//
+// 示例值：
+func (builder *AiSearchStageTimeRangeBuilder) TimeRange(timeRange *TestSchedule) *AiSearchStageTimeRangeBuilder {
+	builder.timeRange = timeRange
+	builder.timeRangeSet = true
+	return builder
+}
+
+func (builder *AiSearchStageTimeRangeBuilder) Build() *AiSearchStageTimeRange {
+	req := &AiSearchStageTimeRange{}
+	if builder.stageIdSet {
+		req.StageId = &builder.stageId
+
+	}
+	if builder.timeRangeSet {
+		req.TimeRange = builder.timeRange
+	}
+	return req
+}
+
+type AiSearchTalentCareer struct {
+	Id *string `json:"id,omitempty"` // 记录 ID。
+
+	Company *string `json:"company,omitempty"` // 公司。
+
+	Title *string `json:"title,omitempty"` // 职位名称。
+
+	Description *string `json:"description,omitempty"` // 描述。
+
+	StartTime *string `json:"start_time,omitempty"` // 开始时间。
+
+	EndTime *string `json:"end_time,omitempty"` // 结束时间。
+}
+
+type AiSearchTalentCareerBuilder struct {
+	id    string // 记录 ID。
+	idSet bool
+
+	company    string // 公司。
+	companySet bool
+
+	title    string // 职位名称。
+	titleSet bool
+
+	description    string // 描述。
+	descriptionSet bool
+
+	startTime    string // 开始时间。
+	startTimeSet bool
+
+	endTime    string // 结束时间。
+	endTimeSet bool
+}
+
+func NewAiSearchTalentCareerBuilder() *AiSearchTalentCareerBuilder {
+	builder := &AiSearchTalentCareerBuilder{}
+	return builder
+}
+
+// 记录 ID。
+//
+// 示例值：示例
+func (builder *AiSearchTalentCareerBuilder) Id(id string) *AiSearchTalentCareerBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 公司。
+//
+// 示例值：示例
+func (builder *AiSearchTalentCareerBuilder) Company(company string) *AiSearchTalentCareerBuilder {
+	builder.company = company
+	builder.companySet = true
+	return builder
+}
+
+// 职位名称。
+//
+// 示例值：示例
+func (builder *AiSearchTalentCareerBuilder) Title(title string) *AiSearchTalentCareerBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+// 描述。
+//
+// 示例值：示例
+func (builder *AiSearchTalentCareerBuilder) Description(description string) *AiSearchTalentCareerBuilder {
+	builder.description = description
+	builder.descriptionSet = true
+	return builder
+}
+
+// 开始时间。
+//
+// 示例值：示例
+func (builder *AiSearchTalentCareerBuilder) StartTime(startTime string) *AiSearchTalentCareerBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 结束时间。
+//
+// 示例值：示例
+func (builder *AiSearchTalentCareerBuilder) EndTime(endTime string) *AiSearchTalentCareerBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+func (builder *AiSearchTalentCareerBuilder) Build() *AiSearchTalentCareer {
+	req := &AiSearchTalentCareer{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.companySet {
+		req.Company = &builder.company
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	if builder.descriptionSet {
+		req.Description = &builder.description
+
+	}
+	if builder.startTimeSet {
+		req.StartTime = &builder.startTime
+
+	}
+	if builder.endTimeSet {
+		req.EndTime = &builder.endTime
+
+	}
+	return req
+}
+
+type AiSearchTalentEducation struct {
+	Id *string `json:"id,omitempty"` // 记录 ID。
+
+	School *string `json:"school,omitempty"` // 学校。
+
+	Major *string `json:"major,omitempty"` // 专业。
+
+	Degree *int `json:"degree,omitempty"` // 学历筛选。
+
+	StartTime *string `json:"start_time,omitempty"` // 开始时间。
+
+	EndTime *string `json:"end_time,omitempty"` // 结束时间。
+}
+
+type AiSearchTalentEducationBuilder struct {
+	id    string // 记录 ID。
+	idSet bool
+
+	school    string // 学校。
+	schoolSet bool
+
+	major    string // 专业。
+	majorSet bool
+
+	degree    int // 学历筛选。
+	degreeSet bool
+
+	startTime    string // 开始时间。
+	startTimeSet bool
+
+	endTime    string // 结束时间。
+	endTimeSet bool
+}
+
+func NewAiSearchTalentEducationBuilder() *AiSearchTalentEducationBuilder {
+	builder := &AiSearchTalentEducationBuilder{}
+	return builder
+}
+
+// 记录 ID。
+//
+// 示例值：示例
+func (builder *AiSearchTalentEducationBuilder) Id(id string) *AiSearchTalentEducationBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 学校。
+//
+// 示例值：示例
+func (builder *AiSearchTalentEducationBuilder) School(school string) *AiSearchTalentEducationBuilder {
+	builder.school = school
+	builder.schoolSet = true
+	return builder
+}
+
+// 专业。
+//
+// 示例值：示例
+func (builder *AiSearchTalentEducationBuilder) Major(major string) *AiSearchTalentEducationBuilder {
+	builder.major = major
+	builder.majorSet = true
+	return builder
+}
+
+// 学历筛选。
+//
+// 示例值：1
+func (builder *AiSearchTalentEducationBuilder) Degree(degree int) *AiSearchTalentEducationBuilder {
+	builder.degree = degree
+	builder.degreeSet = true
+	return builder
+}
+
+// 开始时间。
+//
+// 示例值：示例
+func (builder *AiSearchTalentEducationBuilder) StartTime(startTime string) *AiSearchTalentEducationBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 结束时间。
+//
+// 示例值：示例
+func (builder *AiSearchTalentEducationBuilder) EndTime(endTime string) *AiSearchTalentEducationBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+func (builder *AiSearchTalentEducationBuilder) Build() *AiSearchTalentEducation {
+	req := &AiSearchTalentEducation{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.schoolSet {
+		req.School = &builder.school
+
+	}
+	if builder.majorSet {
+		req.Major = &builder.major
+
+	}
+	if builder.degreeSet {
+		req.Degree = &builder.degree
+
+	}
+	if builder.startTimeSet {
+		req.StartTime = &builder.startTime
+
+	}
+	if builder.endTimeSet {
+		req.EndTime = &builder.endTime
+
+	}
+	return req
+}
+
+type AiSearchTalentNote struct {
+	Id *string `json:"id,omitempty"` // 记录 ID。
+
+	Content *string `json:"content,omitempty"` // 招聘站内搜索结果中当前用户可见的备注正文。
+
+	NoteTime *string `json:"note_time,omitempty"` // 备注时间，毫秒时间戳字符串。
+
+	Creator *JobUserInfo `json:"creator,omitempty"` // 招聘站内提供的creator。
+
+	Privacy *int `json:"privacy,omitempty"` // 站内备注隐私级别。
+}
+
+type AiSearchTalentNoteBuilder struct {
+	id    string // 记录 ID。
+	idSet bool
+
+	content    string // 招聘站内搜索结果中当前用户可见的备注正文。
+	contentSet bool
+
+	noteTime    string // 备注时间，毫秒时间戳字符串。
+	noteTimeSet bool
+
+	creator    *JobUserInfo // 招聘站内提供的creator。
+	creatorSet bool
+
+	privacy    int // 站内备注隐私级别。
+	privacySet bool
+}
+
+func NewAiSearchTalentNoteBuilder() *AiSearchTalentNoteBuilder {
+	builder := &AiSearchTalentNoteBuilder{}
+	return builder
+}
+
+// 记录 ID。
+//
+// 示例值：示例
+func (builder *AiSearchTalentNoteBuilder) Id(id string) *AiSearchTalentNoteBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 招聘站内搜索结果中当前用户可见的备注正文。
+//
+// 示例值：示例
+func (builder *AiSearchTalentNoteBuilder) Content(content string) *AiSearchTalentNoteBuilder {
+	builder.content = content
+	builder.contentSet = true
+	return builder
+}
+
+// 备注时间，毫秒时间戳字符串。
+//
+// 示例值：示例
+func (builder *AiSearchTalentNoteBuilder) NoteTime(noteTime string) *AiSearchTalentNoteBuilder {
+	builder.noteTime = noteTime
+	builder.noteTimeSet = true
+	return builder
+}
+
+// 招聘站内提供的creator。
+//
+// 示例值：
+func (builder *AiSearchTalentNoteBuilder) Creator(creator *JobUserInfo) *AiSearchTalentNoteBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
+// 站内备注隐私级别。
+//
+// 示例值：1
+func (builder *AiSearchTalentNoteBuilder) Privacy(privacy int) *AiSearchTalentNoteBuilder {
+	builder.privacy = privacy
+	builder.privacySet = true
+	return builder
+}
+
+func (builder *AiSearchTalentNoteBuilder) Build() *AiSearchTalentNote {
+	req := &AiSearchTalentNote{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.contentSet {
+		req.Content = &builder.content
+
+	}
+	if builder.noteTimeSet {
+		req.NoteTime = &builder.noteTime
+
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
+	}
+	if builder.privacySet {
+		req.Privacy = &builder.privacy
+
+	}
+	return req
+}
+
+type AiSort struct {
+	Field *string `json:"field,omitempty"` // 排序字段代码，取值见对应搜索方法的 sorts 参数说明。
+
+	Order *string `json:"order,omitempty"` // 排序方向：asc 为升序，desc 为降序。
+}
+
+type AiSortBuilder struct {
+	field    string // 排序字段代码，取值见对应搜索方法的 sorts 参数说明。
+	fieldSet bool
+
+	order    string // 排序方向：asc 为升序，desc 为降序。
+	orderSet bool
+}
+
+func NewAiSortBuilder() *AiSortBuilder {
+	builder := &AiSortBuilder{}
+	return builder
+}
+
+// 排序字段代码，取值见对应搜索方法的 sorts 参数说明。
+//
+// 示例值：示例field
+func (builder *AiSortBuilder) Field(field string) *AiSortBuilder {
+	builder.field = field
+	builder.fieldSet = true
+	return builder
+}
+
+// 排序方向：asc 为升序，desc 为降序。
+//
+// 示例值：asc
+func (builder *AiSortBuilder) Order(order string) *AiSortBuilder {
+	builder.order = order
+	builder.orderSet = true
+	return builder
+}
+
+func (builder *AiSortBuilder) Build() *AiSort {
+	req := &AiSort{}
+	if builder.fieldSet {
+		req.Field = &builder.field
+
+	}
+	if builder.orderSet {
+		req.Order = &builder.order
+
+	}
+	return req
+}
+
+type AiUatApplicationContext struct {
+	ApplicationId *string `json:"application_id,omitempty"` // 投递 ID
+
+	Talent *ObjectIdName `json:"talent,omitempty"` // 人才信息
+
+	Job *AiUatJobContext `json:"job,omitempty"` // 投递所属招聘职位信息，其部门与 Offer 入职部门分别表示。
+
+	Stage *ApplicationStageInfo `json:"stage,omitempty"` // 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+}
+
+type AiUatApplicationContextBuilder struct {
+	applicationId    string // 投递 ID
+	applicationIdSet bool
+
+	talent    *ObjectIdName // 人才信息
+	talentSet bool
+
+	job    *AiUatJobContext // 投递所属招聘职位信息，其部门与 Offer 入职部门分别表示。
+	jobSet bool
+
+	stage    *ApplicationStageInfo // 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+	stageSet bool
+}
+
+func NewAiUatApplicationContextBuilder() *AiUatApplicationContextBuilder {
+	builder := &AiUatApplicationContextBuilder{}
+	return builder
+}
+
+// 投递 ID
+//
+// 示例值：sample_application_id
+func (builder *AiUatApplicationContextBuilder) ApplicationId(applicationId string) *AiUatApplicationContextBuilder {
+	builder.applicationId = applicationId
+	builder.applicationIdSet = true
+	return builder
+}
+
+// 人才信息
+//
+// 示例值：
+func (builder *AiUatApplicationContextBuilder) Talent(talent *ObjectIdName) *AiUatApplicationContextBuilder {
+	builder.talent = talent
+	builder.talentSet = true
+	return builder
+}
+
+// 投递所属招聘职位信息，其部门与 Offer 入职部门分别表示。
+//
+// 示例值：
+func (builder *AiUatApplicationContextBuilder) Job(job *AiUatJobContext) *AiUatApplicationContextBuilder {
+	builder.job = job
+	builder.jobSet = true
+	return builder
+}
+
+// 投递阶段，如果变更类型为阶段变更，则为变更后的投递阶段
+//
+// 示例值：
+func (builder *AiUatApplicationContextBuilder) Stage(stage *ApplicationStageInfo) *AiUatApplicationContextBuilder {
+	builder.stage = stage
+	builder.stageSet = true
+	return builder
+}
+
+func (builder *AiUatApplicationContextBuilder) Build() *AiUatApplicationContext {
+	req := &AiUatApplicationContext{}
+	if builder.applicationIdSet {
+		req.ApplicationId = &builder.applicationId
+
+	}
+	if builder.talentSet {
+		req.Talent = builder.talent
+	}
+	if builder.jobSet {
+		req.Job = builder.job
+	}
+	if builder.stageSet {
+		req.Stage = builder.stage
+	}
+	return req
+}
+
+type AiUatApprovalNode struct {
+	ApprovalInstanceId *string `json:"approval_instance_id,omitempty"` // 该节点所属的审批实例标识。
+
+	Id *string `json:"id,omitempty"` // 审批节点 ID
+
+	Name *I18n `json:"name,omitempty"` // 审批流程节点的名称。
+
+	Assignees []*BasicUserInfo `json:"assignees,omitempty"` // 审批人
+}
+
+type AiUatApprovalNodeBuilder struct {
+	approvalInstanceId    string // 该节点所属的审批实例标识。
+	approvalInstanceIdSet bool
+
+	id    string // 审批节点 ID
+	idSet bool
+
+	name    *I18n // 审批流程节点的名称。
+	nameSet bool
+
+	assignees    []*BasicUserInfo // 审批人
+	assigneesSet bool
+}
+
+func NewAiUatApprovalNodeBuilder() *AiUatApprovalNodeBuilder {
+	builder := &AiUatApprovalNodeBuilder{}
+	return builder
+}
+
+// 该节点所属的审批实例标识。
+//
+// 示例值：sample_approval_instance_id
+func (builder *AiUatApprovalNodeBuilder) ApprovalInstanceId(approvalInstanceId string) *AiUatApprovalNodeBuilder {
+	builder.approvalInstanceId = approvalInstanceId
+	builder.approvalInstanceIdSet = true
+	return builder
+}
+
+// 审批节点 ID
+//
+// 示例值：sample_id
+func (builder *AiUatApprovalNodeBuilder) Id(id string) *AiUatApprovalNodeBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 审批流程节点的名称。
+//
+// 示例值：
+func (builder *AiUatApprovalNodeBuilder) Name(name *I18n) *AiUatApprovalNodeBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 审批人
+//
+// 示例值：
+func (builder *AiUatApprovalNodeBuilder) Assignees(assignees []*BasicUserInfo) *AiUatApprovalNodeBuilder {
+	builder.assignees = assignees
+	builder.assigneesSet = true
+	return builder
+}
+
+func (builder *AiUatApprovalNodeBuilder) Build() *AiUatApprovalNode {
+	req := &AiUatApprovalNode{}
+	if builder.approvalInstanceIdSet {
+		req.ApprovalInstanceId = &builder.approvalInstanceId
+
+	}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.assigneesSet {
+		req.Assignees = builder.assignees
+	}
+	return req
+}
+
+type AiUatCountLabels struct {
+	OfferCount *I18n `json:"offer_count,omitempty"` // Offer沟通中
+
+	PreHireCount *I18n `json:"pre_hire_count,omitempty"` // 待入职中
+
+	CompleteCount *I18n `json:"complete_count,omitempty"` // 已入职
+}
+
+type AiUatCountLabelsBuilder struct {
+	offerCount    *I18n // Offer沟通中
+	offerCountSet bool
+
+	preHireCount    *I18n // 待入职中
+	preHireCountSet bool
+
+	completeCount    *I18n // 已入职
+	completeCountSet bool
+}
+
+func NewAiUatCountLabelsBuilder() *AiUatCountLabelsBuilder {
+	builder := &AiUatCountLabelsBuilder{}
+	return builder
+}
+
+// Offer沟通中
+//
+// 示例值：
+func (builder *AiUatCountLabelsBuilder) OfferCount(offerCount *I18n) *AiUatCountLabelsBuilder {
+	builder.offerCount = offerCount
+	builder.offerCountSet = true
+	return builder
+}
+
+// 待入职中
+//
+// 示例值：
+func (builder *AiUatCountLabelsBuilder) PreHireCount(preHireCount *I18n) *AiUatCountLabelsBuilder {
+	builder.preHireCount = preHireCount
+	builder.preHireCountSet = true
+	return builder
+}
+
+// 已入职
+//
+// 示例值：
+func (builder *AiUatCountLabelsBuilder) CompleteCount(completeCount *I18n) *AiUatCountLabelsBuilder {
+	builder.completeCount = completeCount
+	builder.completeCountSet = true
+	return builder
+}
+
+func (builder *AiUatCountLabelsBuilder) Build() *AiUatCountLabels {
+	req := &AiUatCountLabels{}
+	if builder.offerCountSet {
+		req.OfferCount = builder.offerCount
+	}
+	if builder.preHireCountSet {
+		req.PreHireCount = builder.preHireCount
+	}
+	if builder.completeCountSet {
+		req.CompleteCount = builder.completeCount
+	}
+	return req
+}
+
+type AiUatEvaluationSearchRange struct {
+	LowLimit *string `json:"low_limit,omitempty"` // 范围下界。年龄、工作年限使用数值字符串，毕业年份、投递时间使用 Unix 毫秒时间戳字符串。毕业年份需要下界。
+
+	HighLimit *string `json:"high_limit,omitempty"` // 范围上界，单位与下界相同。
+
+	RangeType *string `json:"range_type,omitempty"` // 站内范围类型。需要时可传 YEAR、MONTH 或 DATE。
+}
+
+type AiUatEvaluationSearchRangeBuilder struct {
+	lowLimit    string // 范围下界。年龄、工作年限使用数值字符串，毕业年份、投递时间使用 Unix 毫秒时间戳字符串。毕业年份需要下界。
+	lowLimitSet bool
+
+	highLimit    string // 范围上界，单位与下界相同。
+	highLimitSet bool
+
+	rangeType    string // 站内范围类型。需要时可传 YEAR、MONTH 或 DATE。
+	rangeTypeSet bool
+}
+
+func NewAiUatEvaluationSearchRangeBuilder() *AiUatEvaluationSearchRangeBuilder {
+	builder := &AiUatEvaluationSearchRangeBuilder{}
+	return builder
+}
+
+// 范围下界。年龄、工作年限使用数值字符串，毕业年份、投递时间使用 Unix 毫秒时间戳字符串。毕业年份需要下界。
+//
+// 示例值：18
+func (builder *AiUatEvaluationSearchRangeBuilder) LowLimit(lowLimit string) *AiUatEvaluationSearchRangeBuilder {
+	builder.lowLimit = lowLimit
+	builder.lowLimitSet = true
+	return builder
+}
+
+// 范围上界，单位与下界相同。
+//
+// 示例值：35
+func (builder *AiUatEvaluationSearchRangeBuilder) HighLimit(highLimit string) *AiUatEvaluationSearchRangeBuilder {
+	builder.highLimit = highLimit
+	builder.highLimitSet = true
+	return builder
+}
+
+// 站内范围类型。需要时可传 YEAR、MONTH 或 DATE。
+//
+// 示例值：YEAR
+func (builder *AiUatEvaluationSearchRangeBuilder) RangeType(rangeType string) *AiUatEvaluationSearchRangeBuilder {
+	builder.rangeType = rangeType
+	builder.rangeTypeSet = true
+	return builder
+}
+
+func (builder *AiUatEvaluationSearchRangeBuilder) Build() *AiUatEvaluationSearchRange {
+	req := &AiUatEvaluationSearchRange{}
+	if builder.lowLimitSet {
+		req.LowLimit = &builder.lowLimit
+
+	}
+	if builder.highLimitSet {
+		req.HighLimit = &builder.highLimit
+
+	}
+	if builder.rangeTypeSet {
+		req.RangeType = &builder.rangeType
+
+	}
+	return req
+}
+
+type AiUatJobContext struct {
+	Id *string `json:"id,omitempty"` // 招聘职位 ID
+
+	Name *string `json:"name,omitempty"` // 招聘职位名称
+
+	Department *JobDetailDepartment `json:"department,omitempty"` // 投递关联招聘职位的部门
+
+	RecruitmentType *JobDetailRecruitmentType `json:"recruitment_type,omitempty"` // 招聘人员类型
+}
+
+type AiUatJobContextBuilder struct {
+	id    string // 招聘职位 ID
+	idSet bool
+
+	name    string // 招聘职位名称
+	nameSet bool
+
+	department    *JobDetailDepartment // 投递关联招聘职位的部门
+	departmentSet bool
+
+	recruitmentType    *JobDetailRecruitmentType // 招聘人员类型
+	recruitmentTypeSet bool
+}
+
+func NewAiUatJobContextBuilder() *AiUatJobContextBuilder {
+	builder := &AiUatJobContextBuilder{}
+	return builder
+}
+
+// 招聘职位 ID
+//
+// 示例值：sample_id
+func (builder *AiUatJobContextBuilder) Id(id string) *AiUatJobContextBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 招聘职位名称
+//
+// 示例值：示例名称
+func (builder *AiUatJobContextBuilder) Name(name string) *AiUatJobContextBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 投递关联招聘职位的部门
+//
+// 示例值：
+func (builder *AiUatJobContextBuilder) Department(department *JobDetailDepartment) *AiUatJobContextBuilder {
+	builder.department = department
+	builder.departmentSet = true
+	return builder
+}
+
+// 招聘人员类型
+//
+// 示例值：
+func (builder *AiUatJobContextBuilder) RecruitmentType(recruitmentType *JobDetailRecruitmentType) *AiUatJobContextBuilder {
+	builder.recruitmentType = recruitmentType
+	builder.recruitmentTypeSet = true
+	return builder
+}
+
+func (builder *AiUatJobContextBuilder) Build() *AiUatJobContext {
+	req := &AiUatJobContext{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.departmentSet {
+		req.Department = builder.department
+	}
+	if builder.recruitmentTypeSet {
+		req.RecruitmentType = builder.recruitmentType
+	}
+	return req
+}
+
+type AiUatV4JrCountDataInfo struct {
+	OfferCount *int `json:"offer_count,omitempty"` // 为 Offer 沟通中的数量
+
+	PreHireCount *int `json:"pre_hire_count,omitempty"` // 待入职中的数量
+
+	CompleteCount *int `json:"complete_count,omitempty"` // 已完成的数量
+
+	JobCount *int `json:"job_count,omitempty"` // 已关联的招聘职位数量。
+}
+
+type AiUatV4JrCountDataInfoBuilder struct {
+	offerCount    int // 为 Offer 沟通中的数量
+	offerCountSet bool
+
+	preHireCount    int // 待入职中的数量
+	preHireCountSet bool
+
+	completeCount    int // 已完成的数量
+	completeCountSet bool
+
+	jobCount    int // 已关联的招聘职位数量。
+	jobCountSet bool
+}
+
+func NewAiUatV4JrCountDataInfoBuilder() *AiUatV4JrCountDataInfoBuilder {
+	builder := &AiUatV4JrCountDataInfoBuilder{}
+	return builder
+}
+
+// 为 Offer 沟通中的数量
+//
+// 示例值：1
+func (builder *AiUatV4JrCountDataInfoBuilder) OfferCount(offerCount int) *AiUatV4JrCountDataInfoBuilder {
+	builder.offerCount = offerCount
+	builder.offerCountSet = true
+	return builder
+}
+
+// 待入职中的数量
+//
+// 示例值：2
+func (builder *AiUatV4JrCountDataInfoBuilder) PreHireCount(preHireCount int) *AiUatV4JrCountDataInfoBuilder {
+	builder.preHireCount = preHireCount
+	builder.preHireCountSet = true
+	return builder
+}
+
+// 已完成的数量
+//
+// 示例值：3
+func (builder *AiUatV4JrCountDataInfoBuilder) CompleteCount(completeCount int) *AiUatV4JrCountDataInfoBuilder {
+	builder.completeCount = completeCount
+	builder.completeCountSet = true
+	return builder
+}
+
+// 已关联的招聘职位数量。
+//
+// 示例值：1
+func (builder *AiUatV4JrCountDataInfoBuilder) JobCount(jobCount int) *AiUatV4JrCountDataInfoBuilder {
+	builder.jobCount = jobCount
+	builder.jobCountSet = true
+	return builder
+}
+
+func (builder *AiUatV4JrCountDataInfoBuilder) Build() *AiUatV4JrCountDataInfo {
+	req := &AiUatV4JrCountDataInfo{}
+	if builder.offerCountSet {
+		req.OfferCount = &builder.offerCount
+
+	}
+	if builder.preHireCountSet {
+		req.PreHireCount = &builder.preHireCount
+
+	}
+	if builder.completeCountSet {
+		req.CompleteCount = &builder.completeCount
+
+	}
+	if builder.jobCountSet {
+		req.JobCount = &builder.jobCount
+
+	}
+	return req
+}
+
+type AiUatV4TalentTag struct {
+	Id *string `json:"id,omitempty"` // 标签 ID，可通过以下接口;获取人才标签信息;获取人才标签信息列表
+
+	Name *I18n `json:"name,omitempty"` // 标签名称
+
+	Description *I18n `json:"description,omitempty"` // 描述名称
+
+	Type *int `json:"type,omitempty"` // 标签类型
+
+	ActiveStatus *int `json:"active_status,omitempty"` // 启停用状态
+}
+
+type AiUatV4TalentTagBuilder struct {
+	id    string // 标签 ID，可通过以下接口;获取人才标签信息;获取人才标签信息列表
+	idSet bool
+
+	name    *I18n // 标签名称
+	nameSet bool
+
+	description    *I18n // 描述名称
+	descriptionSet bool
+
+	type_    int // 标签类型
+	type_Set bool
+
+	activeStatus    int // 启停用状态
+	activeStatusSet bool
+}
+
+func NewAiUatV4TalentTagBuilder() *AiUatV4TalentTagBuilder {
+	builder := &AiUatV4TalentTagBuilder{}
+	return builder
+}
+
+// 标签 ID，可通过以下接口;获取人才标签信息;获取人才标签信息列表
+//
+// 示例值：sample_id
+func (builder *AiUatV4TalentTagBuilder) Id(id string) *AiUatV4TalentTagBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 标签名称
+//
+// 示例值：
+func (builder *AiUatV4TalentTagBuilder) Name(name *I18n) *AiUatV4TalentTagBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 描述名称
+//
+// 示例值：
+func (builder *AiUatV4TalentTagBuilder) Description(description *I18n) *AiUatV4TalentTagBuilder {
+	builder.description = description
+	builder.descriptionSet = true
+	return builder
+}
+
+// 标签类型
+//
+// 示例值：1
+func (builder *AiUatV4TalentTagBuilder) Type(type_ int) *AiUatV4TalentTagBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 启停用状态
+//
+// 示例值：1
+func (builder *AiUatV4TalentTagBuilder) ActiveStatus(activeStatus int) *AiUatV4TalentTagBuilder {
+	builder.activeStatus = activeStatus
+	builder.activeStatusSet = true
+	return builder
+}
+
+func (builder *AiUatV4TalentTagBuilder) Build() *AiUatV4TalentTag {
+	req := &AiUatV4TalentTag{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	if builder.descriptionSet {
+		req.Description = builder.description
+	}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.activeStatusSet {
+		req.ActiveStatus = &builder.activeStatus
 
 	}
 	return req
@@ -5963,6 +18939,52 @@ type ApplicationOfferBasicInfo struct {
 	CommonAttachmentIdList []string `json:"common_attachment_id_list,omitempty"` // Offer 附件 ID 列表
 
 	PathwayId *string `json:"pathway_id,omitempty"` // 通道 ID
+
+	Department *BasicDepartmentInfo `json:"department,omitempty"` // 职位负责人部门
+
+	Owner *JobUserInfo `json:"owner,omitempty"` // 负责人信息，包含标识及当前用户有权查看的名称。
+
+	Creator *JobUserInfo `json:"creator,omitempty"` // 创建人信息，包含标识及当前用户有权查看的名称。
+
+	Leader *JobUserInfo `json:"leader,omitempty"` // 直属上级信息，包含标识及当前用户有权查看的名称。
+
+	Position *IdNameObject `json:"position,omitempty"` // 阶段信息
+
+	EmploymentJob *IdNameObject `json:"employment_job,omitempty"` // 阶段信息
+
+	EmployeeSubtype *IdNameObject `json:"employee_subtype,omitempty"` // 阶段信息
+
+	JobGrade *IdNameObject `json:"job_grade,omitempty"` // 阶段信息
+
+	Pathway *IdNameObject `json:"pathway,omitempty"` // 阶段信息
+
+	CompanyMainBodyId *string `json:"company_main_body_id,omitempty"` // 已保存的公司主体 ID。
+
+	EmployeeSubtypeId *string `json:"employee_subtype_id,omitempty"` // 已保存的人员子类型 ID。
+
+	ContractTypeId *string `json:"contract_type_id,omitempty"` // 已保存的合同类型 ID。
+
+	ContractTermTypeId *string `json:"contract_term_type_id,omitempty"` // 已保存的合同期限类型 ID。
+
+	SocialSecurityCityId *string `json:"social_security_city_id,omitempty"` // 已保存的社保城市 ID。
+
+	ProvidentFundCityId *string `json:"provident_fund_city_id,omitempty"` // 已保存的公积金城市 ID。
+
+	CostCenters []*OfferCostCenterAllocation `json:"cost_centers,omitempty"` // 已保存的成本中心 ID 和分摊比例，以及可读名称。
+
+	NationalityCode *string `json:"nationality_code,omitempty"` // Offer 中保存的国籍代码。
+
+	CompanyMainBody *IdNameObject `json:"company_main_body,omitempty"` // 阶段信息
+
+	ContractType *IdNameObject `json:"contract_type,omitempty"` // 阶段信息
+
+	ContractTermType *IdNameObject `json:"contract_term_type,omitempty"` // 阶段信息
+
+	SocialSecurityCity *OfferWorkforceCity `json:"social_security_city,omitempty"` // 社保城市的 ID 和名称。
+
+	ProvidentFundCity *OfferWorkforceCity `json:"provident_fund_city,omitempty"` // 公积金城市的 ID 和名称。
+
+	Nationality *OfferNationality `json:"nationality,omitempty"` // 已保存国籍的代码和名称。
 }
 
 type ApplicationOfferBasicInfoBuilder struct {
@@ -6040,6 +19062,75 @@ type ApplicationOfferBasicInfoBuilder struct {
 
 	pathwayId    string // 通道 ID
 	pathwayIdSet bool
+
+	department    *BasicDepartmentInfo // 职位负责人部门
+	departmentSet bool
+
+	owner    *JobUserInfo // 负责人信息，包含标识及当前用户有权查看的名称。
+	ownerSet bool
+
+	creator    *JobUserInfo // 创建人信息，包含标识及当前用户有权查看的名称。
+	creatorSet bool
+
+	leader    *JobUserInfo // 直属上级信息，包含标识及当前用户有权查看的名称。
+	leaderSet bool
+
+	position    *IdNameObject // 阶段信息
+	positionSet bool
+
+	employmentJob    *IdNameObject // 阶段信息
+	employmentJobSet bool
+
+	employeeSubtype    *IdNameObject // 阶段信息
+	employeeSubtypeSet bool
+
+	jobGrade    *IdNameObject // 阶段信息
+	jobGradeSet bool
+
+	pathway    *IdNameObject // 阶段信息
+	pathwaySet bool
+
+	companyMainBodyId    string // 已保存的公司主体 ID。
+	companyMainBodyIdSet bool
+
+	employeeSubtypeId    string // 已保存的人员子类型 ID。
+	employeeSubtypeIdSet bool
+
+	contractTypeId    string // 已保存的合同类型 ID。
+	contractTypeIdSet bool
+
+	contractTermTypeId    string // 已保存的合同期限类型 ID。
+	contractTermTypeIdSet bool
+
+	socialSecurityCityId    string // 已保存的社保城市 ID。
+	socialSecurityCityIdSet bool
+
+	providentFundCityId    string // 已保存的公积金城市 ID。
+	providentFundCityIdSet bool
+
+	costCenters    []*OfferCostCenterAllocation // 已保存的成本中心 ID 和分摊比例，以及可读名称。
+	costCentersSet bool
+
+	nationalityCode    string // Offer 中保存的国籍代码。
+	nationalityCodeSet bool
+
+	companyMainBody    *IdNameObject // 阶段信息
+	companyMainBodySet bool
+
+	contractType    *IdNameObject // 阶段信息
+	contractTypeSet bool
+
+	contractTermType    *IdNameObject // 阶段信息
+	contractTermTypeSet bool
+
+	socialSecurityCity    *OfferWorkforceCity // 社保城市的 ID 和名称。
+	socialSecurityCitySet bool
+
+	providentFundCity    *OfferWorkforceCity // 公积金城市的 ID 和名称。
+	providentFundCitySet bool
+
+	nationality    *OfferNationality // 已保存国籍的代码和名称。
+	nationalitySet bool
 }
 
 func NewApplicationOfferBasicInfoBuilder() *ApplicationOfferBasicInfoBuilder {
@@ -6272,6 +19363,213 @@ func (builder *ApplicationOfferBasicInfoBuilder) PathwayId(pathwayId string) *Ap
 	return builder
 }
 
+// 职位负责人部门
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) Department(department *BasicDepartmentInfo) *ApplicationOfferBasicInfoBuilder {
+	builder.department = department
+	builder.departmentSet = true
+	return builder
+}
+
+// 负责人信息，包含标识及当前用户有权查看的名称。
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) Owner(owner *JobUserInfo) *ApplicationOfferBasicInfoBuilder {
+	builder.owner = owner
+	builder.ownerSet = true
+	return builder
+}
+
+// 创建人信息，包含标识及当前用户有权查看的名称。
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) Creator(creator *JobUserInfo) *ApplicationOfferBasicInfoBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
+// 直属上级信息，包含标识及当前用户有权查看的名称。
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) Leader(leader *JobUserInfo) *ApplicationOfferBasicInfoBuilder {
+	builder.leader = leader
+	builder.leaderSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) Position(position *IdNameObject) *ApplicationOfferBasicInfoBuilder {
+	builder.position = position
+	builder.positionSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) EmploymentJob(employmentJob *IdNameObject) *ApplicationOfferBasicInfoBuilder {
+	builder.employmentJob = employmentJob
+	builder.employmentJobSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) EmployeeSubtype(employeeSubtype *IdNameObject) *ApplicationOfferBasicInfoBuilder {
+	builder.employeeSubtype = employeeSubtype
+	builder.employeeSubtypeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) JobGrade(jobGrade *IdNameObject) *ApplicationOfferBasicInfoBuilder {
+	builder.jobGrade = jobGrade
+	builder.jobGradeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) Pathway(pathway *IdNameObject) *ApplicationOfferBasicInfoBuilder {
+	builder.pathway = pathway
+	builder.pathwaySet = true
+	return builder
+}
+
+// 已保存的公司主体 ID。
+//
+// 示例值：1234567890123456789
+func (builder *ApplicationOfferBasicInfoBuilder) CompanyMainBodyId(companyMainBodyId string) *ApplicationOfferBasicInfoBuilder {
+	builder.companyMainBodyId = companyMainBodyId
+	builder.companyMainBodyIdSet = true
+	return builder
+}
+
+// 已保存的人员子类型 ID。
+//
+// 示例值：1234567890123456789
+func (builder *ApplicationOfferBasicInfoBuilder) EmployeeSubtypeId(employeeSubtypeId string) *ApplicationOfferBasicInfoBuilder {
+	builder.employeeSubtypeId = employeeSubtypeId
+	builder.employeeSubtypeIdSet = true
+	return builder
+}
+
+// 已保存的合同类型 ID。
+//
+// 示例值：1234567890123456789
+func (builder *ApplicationOfferBasicInfoBuilder) ContractTypeId(contractTypeId string) *ApplicationOfferBasicInfoBuilder {
+	builder.contractTypeId = contractTypeId
+	builder.contractTypeIdSet = true
+	return builder
+}
+
+// 已保存的合同期限类型 ID。
+//
+// 示例值：1234567890123456789
+func (builder *ApplicationOfferBasicInfoBuilder) ContractTermTypeId(contractTermTypeId string) *ApplicationOfferBasicInfoBuilder {
+	builder.contractTermTypeId = contractTermTypeId
+	builder.contractTermTypeIdSet = true
+	return builder
+}
+
+// 已保存的社保城市 ID。
+//
+// 示例值：1234567890123456789
+func (builder *ApplicationOfferBasicInfoBuilder) SocialSecurityCityId(socialSecurityCityId string) *ApplicationOfferBasicInfoBuilder {
+	builder.socialSecurityCityId = socialSecurityCityId
+	builder.socialSecurityCityIdSet = true
+	return builder
+}
+
+// 已保存的公积金城市 ID。
+//
+// 示例值：1234567890123456789
+func (builder *ApplicationOfferBasicInfoBuilder) ProvidentFundCityId(providentFundCityId string) *ApplicationOfferBasicInfoBuilder {
+	builder.providentFundCityId = providentFundCityId
+	builder.providentFundCityIdSet = true
+	return builder
+}
+
+// 已保存的成本中心 ID 和分摊比例，以及可读名称。
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) CostCenters(costCenters []*OfferCostCenterAllocation) *ApplicationOfferBasicInfoBuilder {
+	builder.costCenters = costCenters
+	builder.costCentersSet = true
+	return builder
+}
+
+// Offer 中保存的国籍代码。
+//
+// 示例值：CN_183
+func (builder *ApplicationOfferBasicInfoBuilder) NationalityCode(nationalityCode string) *ApplicationOfferBasicInfoBuilder {
+	builder.nationalityCode = nationalityCode
+	builder.nationalityCodeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) CompanyMainBody(companyMainBody *IdNameObject) *ApplicationOfferBasicInfoBuilder {
+	builder.companyMainBody = companyMainBody
+	builder.companyMainBodySet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) ContractType(contractType *IdNameObject) *ApplicationOfferBasicInfoBuilder {
+	builder.contractType = contractType
+	builder.contractTypeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) ContractTermType(contractTermType *IdNameObject) *ApplicationOfferBasicInfoBuilder {
+	builder.contractTermType = contractTermType
+	builder.contractTermTypeSet = true
+	return builder
+}
+
+// 社保城市的 ID 和名称。
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) SocialSecurityCity(socialSecurityCity *OfferWorkforceCity) *ApplicationOfferBasicInfoBuilder {
+	builder.socialSecurityCity = socialSecurityCity
+	builder.socialSecurityCitySet = true
+	return builder
+}
+
+// 公积金城市的 ID 和名称。
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) ProvidentFundCity(providentFundCity *OfferWorkforceCity) *ApplicationOfferBasicInfoBuilder {
+	builder.providentFundCity = providentFundCity
+	builder.providentFundCitySet = true
+	return builder
+}
+
+// 已保存国籍的代码和名称。
+//
+// 示例值：
+func (builder *ApplicationOfferBasicInfoBuilder) Nationality(nationality *OfferNationality) *ApplicationOfferBasicInfoBuilder {
+	builder.nationality = nationality
+	builder.nationalitySet = true
+	return builder
+}
+
 func (builder *ApplicationOfferBasicInfoBuilder) Build() *ApplicationOfferBasicInfo {
 	req := &ApplicationOfferBasicInfo{}
 	if builder.offerTypeSet {
@@ -6363,6 +19661,82 @@ func (builder *ApplicationOfferBasicInfoBuilder) Build() *ApplicationOfferBasicI
 	if builder.pathwayIdSet {
 		req.PathwayId = &builder.pathwayId
 
+	}
+	if builder.departmentSet {
+		req.Department = builder.department
+	}
+	if builder.ownerSet {
+		req.Owner = builder.owner
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
+	}
+	if builder.leaderSet {
+		req.Leader = builder.leader
+	}
+	if builder.positionSet {
+		req.Position = builder.position
+	}
+	if builder.employmentJobSet {
+		req.EmploymentJob = builder.employmentJob
+	}
+	if builder.employeeSubtypeSet {
+		req.EmployeeSubtype = builder.employeeSubtype
+	}
+	if builder.jobGradeSet {
+		req.JobGrade = builder.jobGrade
+	}
+	if builder.pathwaySet {
+		req.Pathway = builder.pathway
+	}
+	if builder.companyMainBodyIdSet {
+		req.CompanyMainBodyId = &builder.companyMainBodyId
+
+	}
+	if builder.employeeSubtypeIdSet {
+		req.EmployeeSubtypeId = &builder.employeeSubtypeId
+
+	}
+	if builder.contractTypeIdSet {
+		req.ContractTypeId = &builder.contractTypeId
+
+	}
+	if builder.contractTermTypeIdSet {
+		req.ContractTermTypeId = &builder.contractTermTypeId
+
+	}
+	if builder.socialSecurityCityIdSet {
+		req.SocialSecurityCityId = &builder.socialSecurityCityId
+
+	}
+	if builder.providentFundCityIdSet {
+		req.ProvidentFundCityId = &builder.providentFundCityId
+
+	}
+	if builder.costCentersSet {
+		req.CostCenters = builder.costCenters
+	}
+	if builder.nationalityCodeSet {
+		req.NationalityCode = &builder.nationalityCode
+
+	}
+	if builder.companyMainBodySet {
+		req.CompanyMainBody = builder.companyMainBody
+	}
+	if builder.contractTypeSet {
+		req.ContractType = builder.contractType
+	}
+	if builder.contractTermTypeSet {
+		req.ContractTermType = builder.contractTermType
+	}
+	if builder.socialSecurityCitySet {
+		req.SocialSecurityCity = builder.socialSecurityCity
+	}
+	if builder.providentFundCitySet {
+		req.ProvidentFundCity = builder.providentFundCity
+	}
+	if builder.nationalitySet {
+		req.Nationality = builder.nationality
 	}
 	return req
 }
@@ -7756,7 +21130,7 @@ type ApplicationPrehireOfferBasic struct {
 
 	ExpireTime *int64 `json:"expire_time,omitempty"` // 过期时间
 
-	OnboardTime *int `json:"onboard_time,omitempty"` // 入职时间
+	OnboardTime *int64 `json:"onboard_time,omitempty"` // 入职时间
 
 	TimeZone *string `json:"time_zone,omitempty"` // 时区
 
@@ -7788,7 +21162,7 @@ type ApplicationPrehireOfferBasicBuilder struct {
 	expireTime    int64 // 过期时间
 	expireTimeSet bool
 
-	onboardTime    int // 入职时间
+	onboardTime    int64 // 入职时间
 	onboardTimeSet bool
 
 	timeZone    string // 时区
@@ -7869,7 +21243,7 @@ func (builder *ApplicationPrehireOfferBasicBuilder) ExpireTime(expireTime int64)
 // 入职时间
 //
 // 示例值：1111233344
-func (builder *ApplicationPrehireOfferBasicBuilder) OnboardTime(onboardTime int) *ApplicationPrehireOfferBasicBuilder {
+func (builder *ApplicationPrehireOfferBasicBuilder) OnboardTime(onboardTime int64) *ApplicationPrehireOfferBasicBuilder {
 	builder.onboardTime = onboardTime
 	builder.onboardTimeSet = true
 	return builder
@@ -10930,6 +24304,18 @@ type BackgroundCheckOrder struct {
 	LocationCode *string `json:"location_code,omitempty"` // 预计入职地点的编码，详见[查询地点列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/query)
 
 	Remark *string `json:"remark,omitempty"` // 备注
+
+	ExpectedEntryTime *int64 `json:"expected_entry_time,omitempty"` // 预计入职时间，Unix 毫秒时间戳
+
+	AttachmentResumeId *string `json:"attachment_resume_id,omitempty"` // 附件简历 ID
+
+	OfficeLocationCode *string `json:"office_location_code,omitempty"` // 入职后办公地区 code，可为 Country、State 或 City
+
+	Creator *JobUserInfo `json:"creator,omitempty"` // 创建人信息，包含标识及当前用户有权查看的名称。
+
+	Location *CodeNameObject `json:"location,omitempty"` // 候选人时区
+
+	OfficeLocation *CodeNameObject `json:"office_location,omitempty"` // 候选人时区
 }
 
 type BackgroundCheckOrderBuilder struct {
@@ -11001,6 +24387,24 @@ type BackgroundCheckOrderBuilder struct {
 
 	remark    string // 备注
 	remarkSet bool
+
+	expectedEntryTime    int64 // 预计入职时间，Unix 毫秒时间戳
+	expectedEntryTimeSet bool
+
+	attachmentResumeId    string // 附件简历 ID
+	attachmentResumeIdSet bool
+
+	officeLocationCode    string // 入职后办公地区 code，可为 Country、State 或 City
+	officeLocationCodeSet bool
+
+	creator    *JobUserInfo // 创建人信息，包含标识及当前用户有权查看的名称。
+	creatorSet bool
+
+	location    *CodeNameObject // 候选人时区
+	locationSet bool
+
+	officeLocation    *CodeNameObject // 候选人时区
+	officeLocationSet bool
 }
 
 func NewBackgroundCheckOrderBuilder() *BackgroundCheckOrderBuilder {
@@ -11215,6 +24619,60 @@ func (builder *BackgroundCheckOrderBuilder) Remark(remark string) *BackgroundChe
 	return builder
 }
 
+// 预计入职时间，Unix 毫秒时间戳
+//
+// 示例值：1767225600000
+func (builder *BackgroundCheckOrderBuilder) ExpectedEntryTime(expectedEntryTime int64) *BackgroundCheckOrderBuilder {
+	builder.expectedEntryTime = expectedEntryTime
+	builder.expectedEntryTimeSet = true
+	return builder
+}
+
+// 附件简历 ID
+//
+// 示例值：6985833807195212076
+func (builder *BackgroundCheckOrderBuilder) AttachmentResumeId(attachmentResumeId string) *BackgroundCheckOrderBuilder {
+	builder.attachmentResumeId = attachmentResumeId
+	builder.attachmentResumeIdSet = true
+	return builder
+}
+
+// 入职后办公地区 code，可为 Country、State 或 City
+//
+// 示例值：CN_1
+func (builder *BackgroundCheckOrderBuilder) OfficeLocationCode(officeLocationCode string) *BackgroundCheckOrderBuilder {
+	builder.officeLocationCode = officeLocationCode
+	builder.officeLocationCodeSet = true
+	return builder
+}
+
+// 创建人信息，包含标识及当前用户有权查看的名称。
+//
+// 示例值：
+func (builder *BackgroundCheckOrderBuilder) Creator(creator *JobUserInfo) *BackgroundCheckOrderBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
+// 候选人时区
+//
+// 示例值：
+func (builder *BackgroundCheckOrderBuilder) Location(location *CodeNameObject) *BackgroundCheckOrderBuilder {
+	builder.location = location
+	builder.locationSet = true
+	return builder
+}
+
+// 候选人时区
+//
+// 示例值：
+func (builder *BackgroundCheckOrderBuilder) OfficeLocation(officeLocation *CodeNameObject) *BackgroundCheckOrderBuilder {
+	builder.officeLocation = officeLocation
+	builder.officeLocationSet = true
+	return builder
+}
+
 func (builder *BackgroundCheckOrderBuilder) Build() *BackgroundCheckOrder {
 	req := &BackgroundCheckOrder{}
 	if builder.orderIdSet {
@@ -11300,6 +24758,27 @@ func (builder *BackgroundCheckOrderBuilder) Build() *BackgroundCheckOrder {
 		req.Remark = &builder.remark
 
 	}
+	if builder.expectedEntryTimeSet {
+		req.ExpectedEntryTime = &builder.expectedEntryTime
+
+	}
+	if builder.attachmentResumeIdSet {
+		req.AttachmentResumeId = &builder.attachmentResumeId
+
+	}
+	if builder.officeLocationCodeSet {
+		req.OfficeLocationCode = &builder.officeLocationCode
+
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
+	}
+	if builder.locationSet {
+		req.Location = builder.location
+	}
+	if builder.officeLocationSet {
+		req.OfficeLocation = builder.officeLocation
+	}
 	return req
 }
 
@@ -11349,6 +24828,8 @@ type BackgroundCheckOrderFeedbackInfo struct {
 	CreateTime *string `json:"create_time,omitempty"` // 创建时间
 
 	ReportName *string `json:"report_name,omitempty"` // 报告名称
+
+	InformationDisclosures []string `json:"information_disclosures,omitempty"` // 信息披露
 }
 
 type BackgroundCheckOrderFeedbackInfoBuilder struct {
@@ -11372,6 +24853,9 @@ type BackgroundCheckOrderFeedbackInfoBuilder struct {
 
 	reportName    string // 报告名称
 	reportNameSet bool
+
+	informationDisclosures    []string // 信息披露
+	informationDisclosuresSet bool
 }
 
 func NewBackgroundCheckOrderFeedbackInfoBuilder() *BackgroundCheckOrderFeedbackInfoBuilder {
@@ -11442,6 +24926,15 @@ func (builder *BackgroundCheckOrderFeedbackInfoBuilder) ReportName(reportName st
 	return builder
 }
 
+// 信息披露
+//
+// 示例值：
+func (builder *BackgroundCheckOrderFeedbackInfoBuilder) InformationDisclosures(informationDisclosures []string) *BackgroundCheckOrderFeedbackInfoBuilder {
+	builder.informationDisclosures = informationDisclosures
+	builder.informationDisclosuresSet = true
+	return builder
+}
+
 func (builder *BackgroundCheckOrderFeedbackInfoBuilder) Build() *BackgroundCheckOrderFeedbackInfo {
 	req := &BackgroundCheckOrderFeedbackInfo{}
 	if builder.idSet {
@@ -11471,6 +24964,9 @@ func (builder *BackgroundCheckOrderFeedbackInfoBuilder) Build() *BackgroundCheck
 	if builder.reportNameSet {
 		req.ReportName = &builder.reportName
 
+	}
+	if builder.informationDisclosuresSet {
+		req.InformationDisclosures = builder.informationDisclosures
 	}
 	return req
 }
@@ -13473,6 +26969,8 @@ type CombinedJob struct {
 	TargetMajorIdList []string `json:"target_major_id_list,omitempty"` // 目标专业ID List
 
 	PortalWebsiteApplyFormSchemaId *string `json:"portal_website_apply_form_schema_id,omitempty"` // 官网申请表ID
+
+	BrandId *string `json:"brand_id,omitempty"` // 职位品牌 ID
 }
 
 type CombinedJobBuilder struct {
@@ -13574,6 +27072,9 @@ type CombinedJobBuilder struct {
 
 	portalWebsiteApplyFormSchemaId    string // 官网申请表ID
 	portalWebsiteApplyFormSchemaIdSet bool
+
+	brandId    string // 职位品牌 ID
+	brandIdSet bool
 }
 
 func NewCombinedJobBuilder() *CombinedJobBuilder {
@@ -13878,6 +27379,15 @@ func (builder *CombinedJobBuilder) PortalWebsiteApplyFormSchemaId(portalWebsiteA
 	return builder
 }
 
+// 职位品牌 ID
+//
+// 示例值：7316896731624212780
+func (builder *CombinedJobBuilder) BrandId(brandId string) *CombinedJobBuilder {
+	builder.brandId = brandId
+	builder.brandIdSet = true
+	return builder
+}
+
 func (builder *CombinedJobBuilder) Build() *CombinedJob {
 	req := &CombinedJob{}
 	if builder.idSet {
@@ -14005,6 +27515,10 @@ func (builder *CombinedJobBuilder) Build() *CombinedJob {
 	}
 	if builder.portalWebsiteApplyFormSchemaIdSet {
 		req.PortalWebsiteApplyFormSchemaId = &builder.portalWebsiteApplyFormSchemaId
+
+	}
+	if builder.brandIdSet {
+		req.BrandId = &builder.brandId
 
 	}
 	return req
@@ -24463,6 +37977,8 @@ type InterviewFeedbackForm struct {
 	ScoreCalculationConfig *ScoreCalculationConfig `json:"score_calculation_config,omitempty"` // 面试评价表打分计算配置，当评价表类型为打分评价表（type=2）时，该字段生效
 
 	Modules []*InterviewFeedbackFormModule `json:"modules,omitempty"` // 面试评价表模块列表
+
+	BizId *string `json:"biz_id,omitempty"` // 面试评价表业务ID
 }
 
 type InterviewFeedbackFormBuilder struct {
@@ -24483,6 +37999,9 @@ type InterviewFeedbackFormBuilder struct {
 
 	modules    []*InterviewFeedbackFormModule // 面试评价表模块列表
 	modulesSet bool
+
+	bizId    string // 面试评价表业务ID
+	bizIdSet bool
 }
 
 func NewInterviewFeedbackFormBuilder() *InterviewFeedbackFormBuilder {
@@ -24544,6 +38063,15 @@ func (builder *InterviewFeedbackFormBuilder) Modules(modules []*InterviewFeedbac
 	return builder
 }
 
+// 面试评价表业务ID
+//
+// 示例值：3453137186734393644
+func (builder *InterviewFeedbackFormBuilder) BizId(bizId string) *InterviewFeedbackFormBuilder {
+	builder.bizId = bizId
+	builder.bizIdSet = true
+	return builder
+}
+
 func (builder *InterviewFeedbackFormBuilder) Build() *InterviewFeedbackForm {
 	req := &InterviewFeedbackForm{}
 	if builder.idSet {
@@ -24566,6 +38094,10 @@ func (builder *InterviewFeedbackFormBuilder) Build() *InterviewFeedbackForm {
 	}
 	if builder.modulesSet {
 		req.Modules = builder.modules
+	}
+	if builder.bizIdSet {
+		req.BizId = &builder.bizId
+
 	}
 	return req
 }
@@ -26349,15 +39881,15 @@ type Job struct {
 
 	ActiveStatus *int `json:"active_status,omitempty"` // 启用状态
 
-	CreateUserId *string `json:"create_user_id,omitempty"` // 创建人ID，若为空则为系统或其他对接系统创建
+	CreateUserId *string `json:"create_user_id,omitempty"` // 创建人ID，若为空则为系统创建，与入参`user_id_type`类型一致
 
-	CreateTime *int64 `json:"create_time,omitempty"` // 创建时间,请使用create_timestamp
+	CreateTime *int64 `json:"create_time,omitempty"` // 创建时间，此字段已废弃，请使用create_timestamp
 
-	UpdateTime *int64 `json:"update_time,omitempty"` // 更新时间，请使用update_timestamp
+	UpdateTime *int64 `json:"update_time,omitempty"` // 更新时间，此字段已废弃，请使用update_timestamp
 
 	ProcessType *int `json:"process_type,omitempty"` // 招聘流程类型
 
-	ProcessId *string `json:"process_id,omitempty"` // 职位流程 ID
+	ProcessId *string `json:"process_id,omitempty"` // 招聘流程 ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
 
 	ProcessName *string `json:"process_name,omitempty"` // 招聘流程中文名称
 
@@ -26371,27 +39903,29 @@ type Job struct {
 
 	HeadCount *int `json:"head_count,omitempty"` // 招聘数量
 
-	Experience *int `json:"experience,omitempty"` // 工作年限
+	Experience *int `json:"experience,omitempty"` // 工作经验要求
 
-	ExpiryTime *int64 `json:"expiry_time,omitempty"` // 到期日期,请使用expiry_timestamp
+	ExpiryTime *int64 `json:"expiry_time,omitempty"` // 到期日期，此字段已废弃，请使用expiry_timestamp
 
-	MinSalary *int `json:"min_salary,omitempty"` // 最低薪资，单位:k
+	MinSalary *int `json:"min_salary,omitempty"` // 最低月薪，单位：K
 
-	MaxSalary *int `json:"max_salary,omitempty"` // 最高薪资，单位:k
+	MaxSalary *int `json:"max_salary,omitempty"` // 最高月薪，单位：K
 
 	RequiredDegree *int `json:"required_degree,omitempty"` // 学历要求
 
-	CityList []*CodeNameObject `json:"city_list,omitempty"` // 工作地点列表
+	CityList []*CodeNameObject `json:"city_list,omitempty"` // 工作城市列表
 
-	JobAttribute *int `json:"job_attribute,omitempty"` // 职位属性，1是实体职位，2是虚拟职位
+	JobAttribute *int `json:"job_attribute,omitempty"` // 职位属性
 
-	CreateTimestamp *string `json:"create_timestamp,omitempty"` // 创建时间戳
+	CreateTimestamp *string `json:"create_timestamp,omitempty"` // 创建时间，毫秒时间戳
 
-	UpdateTimestamp *string `json:"update_timestamp,omitempty"` // 更新时间戳
+	UpdateTimestamp *string `json:"update_timestamp,omitempty"` // 更新时间，毫秒时间戳
 
-	ExpiryTimestamp *string `json:"expiry_timestamp,omitempty"` // 到期时间戳
+	ExpiryTimestamp *string `json:"expiry_timestamp,omitempty"` // 到期时间，毫秒时间戳，如果`is_never_expired`字段选择true，则不会实际使用该字段的值，职位为长期有效
 
-	TargetMajorList []*TargetMajorInfo `json:"target_major_list,omitempty"` // 目标专业
+	TargetMajorList []*TargetMajorInfo `json:"target_major_list,omitempty"` // 目标专业列表
+
+	Brand *JobBrand `json:"brand,omitempty"` // 职位品牌
 }
 
 type JobBuilder struct {
@@ -26437,19 +39971,19 @@ type JobBuilder struct {
 	activeStatus    int // 启用状态
 	activeStatusSet bool
 
-	createUserId    string // 创建人ID，若为空则为系统或其他对接系统创建
+	createUserId    string // 创建人ID，若为空则为系统创建，与入参`user_id_type`类型一致
 	createUserIdSet bool
 
-	createTime    int64 // 创建时间,请使用create_timestamp
+	createTime    int64 // 创建时间，此字段已废弃，请使用create_timestamp
 	createTimeSet bool
 
-	updateTime    int64 // 更新时间，请使用update_timestamp
+	updateTime    int64 // 更新时间，此字段已废弃，请使用update_timestamp
 	updateTimeSet bool
 
 	processType    int // 招聘流程类型
 	processTypeSet bool
 
-	processId    string // 职位流程 ID
+	processId    string // 招聘流程 ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
 	processIdSet bool
 
 	processName    string // 招聘流程中文名称
@@ -26470,38 +40004,41 @@ type JobBuilder struct {
 	headCount    int // 招聘数量
 	headCountSet bool
 
-	experience    int // 工作年限
+	experience    int // 工作经验要求
 	experienceSet bool
 
-	expiryTime    int64 // 到期日期,请使用expiry_timestamp
+	expiryTime    int64 // 到期日期，此字段已废弃，请使用expiry_timestamp
 	expiryTimeSet bool
 
-	minSalary    int // 最低薪资，单位:k
+	minSalary    int // 最低月薪，单位：K
 	minSalarySet bool
 
-	maxSalary    int // 最高薪资，单位:k
+	maxSalary    int // 最高月薪，单位：K
 	maxSalarySet bool
 
 	requiredDegree    int // 学历要求
 	requiredDegreeSet bool
 
-	cityList    []*CodeNameObject // 工作地点列表
+	cityList    []*CodeNameObject // 工作城市列表
 	cityListSet bool
 
-	jobAttribute    int // 职位属性，1是实体职位，2是虚拟职位
+	jobAttribute    int // 职位属性
 	jobAttributeSet bool
 
-	createTimestamp    string // 创建时间戳
+	createTimestamp    string // 创建时间，毫秒时间戳
 	createTimestampSet bool
 
-	updateTimestamp    string // 更新时间戳
+	updateTimestamp    string // 更新时间，毫秒时间戳
 	updateTimestampSet bool
 
-	expiryTimestamp    string // 到期时间戳
+	expiryTimestamp    string // 到期时间，毫秒时间戳，如果`is_never_expired`字段选择true，则不会实际使用该字段的值，职位为长期有效
 	expiryTimestampSet bool
 
-	targetMajorList    []*TargetMajorInfo // 目标专业
+	targetMajorList    []*TargetMajorInfo // 目标专业列表
 	targetMajorListSet bool
+
+	brand    *JobBrand // 职位品牌
+	brandSet bool
 }
 
 func NewJobBuilder() *JobBuilder {
@@ -26529,7 +40066,7 @@ func (builder *JobBuilder) Title(title string) *JobBuilder {
 
 // 职位描述
 //
-// 示例值：职位描述文本
+// 示例值：这是一个测试职位
 func (builder *JobBuilder) Description(description string) *JobBuilder {
 	builder.description = description
 	builder.descriptionSet = true
@@ -26547,7 +40084,7 @@ func (builder *JobBuilder) Code(code string) *JobBuilder {
 
 // 职位要求
 //
-// 示例值：职位要求文本
+// 示例值：要求高学历人才
 func (builder *JobBuilder) Requirement(requirement string) *JobBuilder {
 	builder.requirement = requirement
 	builder.requirementSet = true
@@ -26635,16 +40172,16 @@ func (builder *JobBuilder) ActiveStatus(activeStatus int) *JobBuilder {
 	return builder
 }
 
-// 创建人ID，若为空则为系统或其他对接系统创建
+// 创建人ID，若为空则为系统创建，与入参`user_id_type`类型一致
 //
-// 示例值：ou-xxx
+// 示例值：7281257045172308287
 func (builder *JobBuilder) CreateUserId(createUserId string) *JobBuilder {
 	builder.createUserId = createUserId
 	builder.createUserIdSet = true
 	return builder
 }
 
-// 创建时间,请使用create_timestamp
+// 创建时间，此字段已废弃，请使用create_timestamp
 //
 // 示例值：1617170925462
 func (builder *JobBuilder) CreateTime(createTime int64) *JobBuilder {
@@ -26653,7 +40190,7 @@ func (builder *JobBuilder) CreateTime(createTime int64) *JobBuilder {
 	return builder
 }
 
-// 更新时间，请使用update_timestamp
+// 更新时间，此字段已废弃，请使用update_timestamp
 //
 // 示例值：1617170925462
 func (builder *JobBuilder) UpdateTime(updateTime int64) *JobBuilder {
@@ -26671,7 +40208,7 @@ func (builder *JobBuilder) ProcessType(processType int) *JobBuilder {
 	return builder
 }
 
-// 职位流程 ID
+// 招聘流程 ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
 //
 // 示例值：1
 func (builder *JobBuilder) ProcessId(processId string) *JobBuilder {
@@ -26734,7 +40271,7 @@ func (builder *JobBuilder) HeadCount(headCount int) *JobBuilder {
 	return builder
 }
 
-// 工作年限
+// 工作经验要求
 //
 // 示例值：1
 func (builder *JobBuilder) Experience(experience int) *JobBuilder {
@@ -26743,7 +40280,7 @@ func (builder *JobBuilder) Experience(experience int) *JobBuilder {
 	return builder
 }
 
-// 到期日期,请使用expiry_timestamp
+// 到期日期，此字段已废弃，请使用expiry_timestamp
 //
 // 示例值：1622484739955
 func (builder *JobBuilder) ExpiryTime(expiryTime int64) *JobBuilder {
@@ -26752,7 +40289,7 @@ func (builder *JobBuilder) ExpiryTime(expiryTime int64) *JobBuilder {
 	return builder
 }
 
-// 最低薪资，单位:k
+// 最低月薪，单位：K
 //
 // 示例值：10
 func (builder *JobBuilder) MinSalary(minSalary int) *JobBuilder {
@@ -26761,7 +40298,7 @@ func (builder *JobBuilder) MinSalary(minSalary int) *JobBuilder {
 	return builder
 }
 
-// 最高薪资，单位:k
+// 最高月薪，单位：K
 //
 // 示例值：20
 func (builder *JobBuilder) MaxSalary(maxSalary int) *JobBuilder {
@@ -26779,7 +40316,7 @@ func (builder *JobBuilder) RequiredDegree(requiredDegree int) *JobBuilder {
 	return builder
 }
 
-// 工作地点列表
+// 工作城市列表
 //
 // 示例值：
 func (builder *JobBuilder) CityList(cityList []*CodeNameObject) *JobBuilder {
@@ -26788,7 +40325,7 @@ func (builder *JobBuilder) CityList(cityList []*CodeNameObject) *JobBuilder {
 	return builder
 }
 
-// 职位属性，1是实体职位，2是虚拟职位
+// 职位属性
 //
 // 示例值：1
 func (builder *JobBuilder) JobAttribute(jobAttribute int) *JobBuilder {
@@ -26797,7 +40334,7 @@ func (builder *JobBuilder) JobAttribute(jobAttribute int) *JobBuilder {
 	return builder
 }
 
-// 创建时间戳
+// 创建时间，毫秒时间戳
 //
 // 示例值：1617170925462
 func (builder *JobBuilder) CreateTimestamp(createTimestamp string) *JobBuilder {
@@ -26806,7 +40343,7 @@ func (builder *JobBuilder) CreateTimestamp(createTimestamp string) *JobBuilder {
 	return builder
 }
 
-// 更新时间戳
+// 更新时间，毫秒时间戳
 //
 // 示例值：1617170925462
 func (builder *JobBuilder) UpdateTimestamp(updateTimestamp string) *JobBuilder {
@@ -26815,7 +40352,7 @@ func (builder *JobBuilder) UpdateTimestamp(updateTimestamp string) *JobBuilder {
 	return builder
 }
 
-// 到期时间戳
+// 到期时间，毫秒时间戳，如果`is_never_expired`字段选择true，则不会实际使用该字段的值，职位为长期有效
 //
 // 示例值：1622484739955
 func (builder *JobBuilder) ExpiryTimestamp(expiryTimestamp string) *JobBuilder {
@@ -26824,12 +40361,21 @@ func (builder *JobBuilder) ExpiryTimestamp(expiryTimestamp string) *JobBuilder {
 	return builder
 }
 
-// 目标专业
+// 目标专业列表
 //
 // 示例值：
 func (builder *JobBuilder) TargetMajorList(targetMajorList []*TargetMajorInfo) *JobBuilder {
 	builder.targetMajorList = targetMajorList
 	builder.targetMajorListSet = true
+	return builder
+}
+
+// 职位品牌
+//
+// 示例值：
+func (builder *JobBuilder) Brand(brand *JobBrand) *JobBuilder {
+	builder.brand = brand
+	builder.brandSet = true
 	return builder
 }
 
@@ -26965,6 +40511,9 @@ func (builder *JobBuilder) Build() *Job {
 	}
 	if builder.targetMajorListSet {
 		req.TargetMajorList = builder.targetMajorList
+	}
+	if builder.brandSet {
+		req.Brand = builder.brand
 	}
 	return req
 }
@@ -27148,9 +40697,9 @@ type JobBasicInfo struct {
 
 	Requirement *string `json:"requirement,omitempty"` // 职位要求
 
-	RecruitmentType *JobDetailRecruitmentType `json:"recruitment_type,omitempty"` // 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+	RecruitmentType *JobDetailRecruitmentType `json:"recruitment_type,omitempty"` // 雇佣类型
 
-	Department *JobDetailDepartment `json:"department,omitempty"` // 职位部门
+	Department *JobDetailDepartment `json:"department,omitempty"` // 部门
 
 	ProcessType *int `json:"process_type,omitempty"` // 职位流程类型
 
@@ -27175,10 +40724,10 @@ type JobBasicInfoBuilder struct {
 	requirement    string // 职位要求
 	requirementSet bool
 
-	recruitmentType    *JobDetailRecruitmentType // 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+	recruitmentType    *JobDetailRecruitmentType // 雇佣类型
 	recruitmentTypeSet bool
 
-	department    *JobDetailDepartment // 职位部门
+	department    *JobDetailDepartment // 部门
 	departmentSet bool
 
 	processType    int // 职位流程类型
@@ -27241,7 +40790,7 @@ func (builder *JobBasicInfoBuilder) Requirement(requirement string) *JobBasicInf
 	return builder
 }
 
-// 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+// 雇佣类型
 //
 // 示例值：
 func (builder *JobBasicInfoBuilder) RecruitmentType(recruitmentType *JobDetailRecruitmentType) *JobBasicInfoBuilder {
@@ -27250,7 +40799,7 @@ func (builder *JobBasicInfoBuilder) RecruitmentType(recruitmentType *JobDetailRe
 	return builder
 }
 
-// 职位部门
+// 部门
 //
 // 示例值：
 func (builder *JobBasicInfoBuilder) Department(department *JobDetailDepartment) *JobBasicInfoBuilder {
@@ -27324,6 +40873,110 @@ func (builder *JobBasicInfoBuilder) Build() *JobBasicInfo {
 	}
 	if builder.cityListSet {
 		req.CityList = builder.cityList
+	}
+	return req
+}
+
+type JobBrand struct {
+	Id *string `json:"id,omitempty"` // 职位品牌 ID
+
+	ZhName *string `json:"zh_name,omitempty"` // 职位品牌中文名称
+
+	EnName *string `json:"en_name,omitempty"` // 职位品牌英文名称
+
+	I18nName *string `json:"i18n_name,omitempty"` // 职位品牌国际化名称
+
+	ActiveStatus *int `json:"active_status,omitempty"` // 启用状态
+}
+
+type JobBrandBuilder struct {
+	id    string // 职位品牌 ID
+	idSet bool
+
+	zhName    string // 职位品牌中文名称
+	zhNameSet bool
+
+	enName    string // 职位品牌英文名称
+	enNameSet bool
+
+	i18nName    string // 职位品牌国际化名称
+	i18nNameSet bool
+
+	activeStatus    int // 启用状态
+	activeStatusSet bool
+}
+
+func NewJobBrandBuilder() *JobBrandBuilder {
+	builder := &JobBrandBuilder{}
+	return builder
+}
+
+// 职位品牌 ID
+//
+// 示例值：7316896731624212780
+func (builder *JobBrandBuilder) Id(id string) *JobBrandBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 职位品牌中文名称
+//
+// 示例值：ByteDance
+func (builder *JobBrandBuilder) ZhName(zhName string) *JobBrandBuilder {
+	builder.zhName = zhName
+	builder.zhNameSet = true
+	return builder
+}
+
+// 职位品牌英文名称
+//
+// 示例值：ByteDance
+func (builder *JobBrandBuilder) EnName(enName string) *JobBrandBuilder {
+	builder.enName = enName
+	builder.enNameSet = true
+	return builder
+}
+
+// 职位品牌国际化名称
+//
+// 示例值：ByteDance
+func (builder *JobBrandBuilder) I18nName(i18nName string) *JobBrandBuilder {
+	builder.i18nName = i18nName
+	builder.i18nNameSet = true
+	return builder
+}
+
+// 启用状态
+//
+// 示例值：1
+func (builder *JobBrandBuilder) ActiveStatus(activeStatus int) *JobBrandBuilder {
+	builder.activeStatus = activeStatus
+	builder.activeStatusSet = true
+	return builder
+}
+
+func (builder *JobBrandBuilder) Build() *JobBrand {
+	req := &JobBrand{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.zhNameSet {
+		req.ZhName = &builder.zhName
+
+	}
+	if builder.enNameSet {
+		req.EnName = &builder.enName
+
+	}
+	if builder.i18nNameSet {
+		req.I18nName = &builder.i18nName
+
+	}
+	if builder.activeStatusSet {
+		req.ActiveStatus = &builder.activeStatus
+
 	}
 	return req
 }
@@ -27491,7 +41144,7 @@ type JobConfig struct {
 
 	UpdateOptionList []int `json:"update_option_list,omitempty"` // 更新选项，传入要更新的配置项;- 接口将按照所选择的「选项」进行设置参数校验和更新。若设置的必填字段更新时未填写内容，接口将报错无法完成更新。
 
-	AssessmentTemplateBizId *string `json:"assessment_template_biz_id,omitempty"` // 面试评价表 ID，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;- `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
+	AssessmentTemplateBizId *string `json:"assessment_template_biz_id,omitempty"` // 面试评价表 biz_id，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;- `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
 
 	InterviewRoundConfList []*JobConfigInterviewRoundConf `json:"interview_round_conf_list,omitempty"` // 建议面试官列表，当`update_option_list`包含`更新建议面试官`时，该参数必填
 
@@ -27523,7 +41176,7 @@ type JobConfigBuilder struct {
 	updateOptionList    []int // 更新选项，传入要更新的配置项;- 接口将按照所选择的「选项」进行设置参数校验和更新。若设置的必填字段更新时未填写内容，接口将报错无法完成更新。
 	updateOptionListSet bool
 
-	assessmentTemplateBizId    string // 面试评价表 ID，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;- `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
+	assessmentTemplateBizId    string // 面试评价表 biz_id，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;- `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
 	assessmentTemplateBizIdSet bool
 
 	interviewRoundConfList    []*JobConfigInterviewRoundConf // 建议面试官列表，当`update_option_list`包含`更新建议面试官`时，该参数必填
@@ -27592,7 +41245,7 @@ func (builder *JobConfigBuilder) UpdateOptionList(updateOptionList []int) *JobCo
 	return builder
 }
 
-// 面试评价表 ID，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;- `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
+// 面试评价表 biz_id，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;- `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
 //
 // 示例值：
 func (builder *JobConfigBuilder) AssessmentTemplateBizId(assessmentTemplateBizId string) *JobConfigBuilder {
@@ -27728,13 +41381,13 @@ type JobConfigDetail struct {
 
 	OfferProcessConf *IdNameObject `json:"offer_process_conf,omitempty"` // 阶段信息
 
-	RecommendedEvaluatorList []*IdNameObject `json:"recommended_evaluator_list,omitempty"` // 建议评估人列表
+	RecommendedEvaluatorList []*IdNameObject `json:"recommended_evaluator_list,omitempty"` // 建议评估人，可多位
 
 	AssessmentTemplate *IdNameObject `json:"assessment_template,omitempty"` // 阶段信息
 
 	Id *string `json:"id,omitempty"` // 职位 ID
 
-	InterviewRoundList []*JobConfigInterviewRound `json:"interview_round_list,omitempty"` // 建议面试官列表
+	InterviewRoundList []*JobConfigInterviewRound `json:"interview_round_list,omitempty"` // 建议面试官列表，可多位
 
 	InterviewRegistration *RegistrationInfo `json:"interview_registration,omitempty"` // 面试登记表
 
@@ -27758,7 +41411,7 @@ type JobConfigDetailBuilder struct {
 	offerProcessConf    *IdNameObject // 阶段信息
 	offerProcessConfSet bool
 
-	recommendedEvaluatorList    []*IdNameObject // 建议评估人列表
+	recommendedEvaluatorList    []*IdNameObject // 建议评估人，可多位
 	recommendedEvaluatorListSet bool
 
 	assessmentTemplate    *IdNameObject // 阶段信息
@@ -27767,7 +41420,7 @@ type JobConfigDetailBuilder struct {
 	id    string // 职位 ID
 	idSet bool
 
-	interviewRoundList    []*JobConfigInterviewRound // 建议面试官列表
+	interviewRoundList    []*JobConfigInterviewRound // 建议面试官列表，可多位
 	interviewRoundListSet bool
 
 	interviewRegistration    *RegistrationInfo // 面试登记表
@@ -27815,7 +41468,7 @@ func (builder *JobConfigDetailBuilder) OfferProcessConf(offerProcessConf *IdName
 	return builder
 }
 
-// 建议评估人列表
+// 建议评估人，可多位
 //
 // 示例值：
 func (builder *JobConfigDetailBuilder) RecommendedEvaluatorList(recommendedEvaluatorList []*IdNameObject) *JobConfigDetailBuilder {
@@ -27842,7 +41495,7 @@ func (builder *JobConfigDetailBuilder) Id(id string) *JobConfigDetailBuilder {
 	return builder
 }
 
-// 建议面试官列表
+// 建议面试官列表，可多位
 //
 // 示例值：
 func (builder *JobConfigDetailBuilder) InterviewRoundList(interviewRoundList []*JobConfigInterviewRound) *JobConfigDetailBuilder {
@@ -28781,13 +42434,13 @@ func (builder *JobDepartmentBuilder) Build() *JobDepartment {
 }
 
 type JobDepartmentSimple struct {
-	Id *string `json:"id,omitempty"` // 部门 ID，与入参中的`department_id_type`类型一致
+	Id *string `json:"id,omitempty"` // 部门 ID
 
 	Name *I18n `json:"name,omitempty"` // 部门名称
 }
 
 type JobDepartmentSimpleBuilder struct {
-	id    string // 部门 ID，与入参中的`department_id_type`类型一致
+	id    string // 部门 ID
 	idSet bool
 
 	name    *I18n // 部门名称
@@ -28799,9 +42452,9 @@ func NewJobDepartmentSimpleBuilder() *JobDepartmentSimpleBuilder {
 	return builder
 }
 
-// 部门 ID，与入参中的`department_id_type`类型一致
+// 部门 ID
 //
-// 示例值：7392444731470563625
+// 示例值：od-xxxx
 func (builder *JobDepartmentSimpleBuilder) Id(id string) *JobDepartmentSimpleBuilder {
 	builder.id = id
 	builder.idSet = true
@@ -28844,9 +42497,9 @@ type JobDetail struct {
 
 	JobConfig *JobConfigDetail `json:"job_config,omitempty"` // 职位设置
 
-	StorefrontList []*JobStorefront `json:"storefront_list,omitempty"` // 门店列表，仅当 `storefront_mode` 值为`2`的时候会填充
+	StorefrontList []*JobStorefront `json:"storefront_list,omitempty"` // 门店列表
 
-	TagList []*JobDetailTag `json:"tag_list,omitempty"` // 职位标签列表，根据标签顺序降序排列返回。
+	TagList []*JobDetailTag `json:"tag_list,omitempty"` // 职位标签列表
 
 	StageCountList []*StageCountInfo `json:"stage_count_list,omitempty"` // 招聘进展阶段统计数据
 }
@@ -28873,10 +42526,10 @@ type JobDetailBuilder struct {
 	jobConfig    *JobConfigDetail // 职位设置
 	jobConfigSet bool
 
-	storefrontList    []*JobStorefront // 门店列表，仅当 `storefront_mode` 值为`2`的时候会填充
+	storefrontList    []*JobStorefront // 门店列表
 	storefrontListSet bool
 
-	tagList    []*JobDetailTag // 职位标签列表，根据标签顺序降序排列返回。
+	tagList    []*JobDetailTag // 职位标签列表
 	tagListSet bool
 
 	stageCountList    []*StageCountInfo // 招聘进展阶段统计数据
@@ -28951,7 +42604,7 @@ func (builder *JobDetailBuilder) JobConfig(jobConfig *JobConfigDetail) *JobDetai
 	return builder
 }
 
-// 门店列表，仅当 `storefront_mode` 值为`2`的时候会填充
+// 门店列表
 //
 // 示例值：
 func (builder *JobDetailBuilder) StorefrontList(storefrontList []*JobStorefront) *JobDetailBuilder {
@@ -28960,7 +42613,7 @@ func (builder *JobDetailBuilder) StorefrontList(storefrontList []*JobStorefront)
 	return builder
 }
 
-// 职位标签列表，根据标签顺序降序排列返回。
+// 职位标签列表
 //
 // 示例值：
 func (builder *JobDetailBuilder) TagList(tagList []*JobDetailTag) *JobDetailBuilder {
@@ -29024,9 +42677,9 @@ type JobDetailBasicInfo struct {
 
 	Requirement *string `json:"requirement,omitempty"` // 职位要求
 
-	RecruitmentType *JobDetailRecruitmentType `json:"recruitment_type,omitempty"` // 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+	RecruitmentType *JobDetailRecruitmentType `json:"recruitment_type,omitempty"` // 雇佣类型
 
-	Department *JobDetailDepartment `json:"department,omitempty"` // 职位部门
+	Department *JobDetailDepartment `json:"department,omitempty"` // 部门
 
 	MinJobLevel *JobDetailLevel `json:"min_job_level,omitempty"` // 最低职级
 
@@ -29040,15 +42693,15 @@ type JobDetailBasicInfo struct {
 
 	ActiveStatus *int `json:"active_status,omitempty"` // 启用状态
 
-	CreatorId *string `json:"creator_id,omitempty"` // 创建人ID，与入参`user_id_type`类型一致，若为空则为系统或其他对接系统创建
+	CreatorId *string `json:"creator_id,omitempty"` // 创建人ID，若为空则为系统或其他对接系统创建
 
-	CreateTime *string `json:"create_time,omitempty"` // 创建时间，毫秒时间戳
+	CreateTime *string `json:"create_time,omitempty"` // 创建时间, 毫秒级时间戳
 
-	UpdateTime *string `json:"update_time,omitempty"` // 更新时间，毫秒时间戳
+	UpdateTime *string `json:"update_time,omitempty"` // 更新时间，毫秒级时间戳
 
 	ProcessType *int `json:"process_type,omitempty"` // 职位流程类型
 
-	ProcessId *string `json:"process_id,omitempty"` // 职位流程 ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
+	ProcessId *string `json:"process_id,omitempty"` // 职位流程 ID
 
 	ProcessName *I18n `json:"process_name,omitempty"` // 职位流程名称
 
@@ -29062,21 +42715,23 @@ type JobDetailBasicInfo struct {
 
 	Experience *int `json:"experience,omitempty"` // 工作年限
 
-	ExpiryTime *string `json:"expiry_time,omitempty"` // 到期日期，毫秒时间戳
+	ExpiryTime *string `json:"expiry_time,omitempty"` // 到期日期,毫秒级时间戳
 
-	MinSalary *int `json:"min_salary,omitempty"` // 月薪范围-最低薪资，单位：千
+	MinSalary *int `json:"min_salary,omitempty"` // 最低薪资，单位:k
 
-	MaxSalary *int `json:"max_salary,omitempty"` // 月薪范围-最高薪资，单位：千
+	MaxSalary *int `json:"max_salary,omitempty"` // 最高薪资，单位:k
 
 	RequiredDegree *int `json:"required_degree,omitempty"` // 学历要求
 
 	CityList []*CodeNameObject `json:"city_list,omitempty"` // 工作地点列表
 
-	JobAttribute *int `json:"job_attribute,omitempty"` // 职位属性
+	JobAttribute *int `json:"job_attribute,omitempty"` // 职位属性，1是实体职位，2是虚拟职位
 
 	TargetMajorList []*JobDetailTargetMajorInfo `json:"target_major_list,omitempty"` // 目标专业
 
-	StorefrontMode *int `json:"storefront_mode,omitempty"` // 标志是否门店职位
+	StorefrontMode *int `json:"storefront_mode,omitempty"` // 标志是否门店职位，1是普通职位，2是门店职位
+
+	Brand *JobDetailBrand `json:"brand,omitempty"` // 职位品牌
 }
 
 type JobDetailBasicInfoBuilder struct {
@@ -29095,10 +42750,10 @@ type JobDetailBasicInfoBuilder struct {
 	requirement    string // 职位要求
 	requirementSet bool
 
-	recruitmentType    *JobDetailRecruitmentType // 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+	recruitmentType    *JobDetailRecruitmentType // 雇佣类型
 	recruitmentTypeSet bool
 
-	department    *JobDetailDepartment // 职位部门
+	department    *JobDetailDepartment // 部门
 	departmentSet bool
 
 	minJobLevel    *JobDetailLevel // 最低职级
@@ -29119,19 +42774,19 @@ type JobDetailBasicInfoBuilder struct {
 	activeStatus    int // 启用状态
 	activeStatusSet bool
 
-	creatorId    string // 创建人ID，与入参`user_id_type`类型一致，若为空则为系统或其他对接系统创建
+	creatorId    string // 创建人ID，若为空则为系统或其他对接系统创建
 	creatorIdSet bool
 
-	createTime    string // 创建时间，毫秒时间戳
+	createTime    string // 创建时间, 毫秒级时间戳
 	createTimeSet bool
 
-	updateTime    string // 更新时间，毫秒时间戳
+	updateTime    string // 更新时间，毫秒级时间戳
 	updateTimeSet bool
 
 	processType    int // 职位流程类型
 	processTypeSet bool
 
-	processId    string // 职位流程 ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
+	processId    string // 职位流程 ID
 	processIdSet bool
 
 	processName    *I18n // 职位流程名称
@@ -29152,13 +42807,13 @@ type JobDetailBasicInfoBuilder struct {
 	experience    int // 工作年限
 	experienceSet bool
 
-	expiryTime    string // 到期日期，毫秒时间戳
+	expiryTime    string // 到期日期,毫秒级时间戳
 	expiryTimeSet bool
 
-	minSalary    int // 月薪范围-最低薪资，单位：千
+	minSalary    int // 最低薪资，单位:k
 	minSalarySet bool
 
-	maxSalary    int // 月薪范围-最高薪资，单位：千
+	maxSalary    int // 最高薪资，单位:k
 	maxSalarySet bool
 
 	requiredDegree    int // 学历要求
@@ -29167,14 +42822,17 @@ type JobDetailBasicInfoBuilder struct {
 	cityList    []*CodeNameObject // 工作地点列表
 	cityListSet bool
 
-	jobAttribute    int // 职位属性
+	jobAttribute    int // 职位属性，1是实体职位，2是虚拟职位
 	jobAttributeSet bool
 
 	targetMajorList    []*JobDetailTargetMajorInfo // 目标专业
 	targetMajorListSet bool
 
-	storefrontMode    int // 标志是否门店职位
+	storefrontMode    int // 标志是否门店职位，1是普通职位，2是门店职位
 	storefrontModeSet bool
+
+	brand    *JobDetailBrand // 职位品牌
+	brandSet bool
 }
 
 func NewJobDetailBasicInfoBuilder() *JobDetailBasicInfoBuilder {
@@ -29184,7 +42842,7 @@ func NewJobDetailBasicInfoBuilder() *JobDetailBasicInfoBuilder {
 
 // 职位 ID
 //
-// 示例值：7395082456917805339
+// 示例值：6001
 func (builder *JobDetailBasicInfoBuilder) Id(id string) *JobDetailBasicInfoBuilder {
 	builder.id = id
 	builder.idSet = true
@@ -29202,7 +42860,7 @@ func (builder *JobDetailBasicInfoBuilder) Title(title string) *JobDetailBasicInf
 
 // 职位描述
 //
-// 示例值：这是一个测试职位，仅仅用来测试。
+// 示例值：职位描述文本
 func (builder *JobDetailBasicInfoBuilder) Description(description string) *JobDetailBasicInfoBuilder {
 	builder.description = description
 	builder.descriptionSet = true
@@ -29227,7 +42885,7 @@ func (builder *JobDetailBasicInfoBuilder) Requirement(requirement string) *JobDe
 	return builder
 }
 
-// 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+// 雇佣类型
 //
 // 示例值：
 func (builder *JobDetailBasicInfoBuilder) RecruitmentType(recruitmentType *JobDetailRecruitmentType) *JobDetailBasicInfoBuilder {
@@ -29236,7 +42894,7 @@ func (builder *JobDetailBasicInfoBuilder) RecruitmentType(recruitmentType *JobDe
 	return builder
 }
 
-// 职位部门
+// 部门
 //
 // 示例值：
 func (builder *JobDetailBasicInfoBuilder) Department(department *JobDetailDepartment) *JobDetailBasicInfoBuilder {
@@ -29299,16 +42957,16 @@ func (builder *JobDetailBasicInfoBuilder) ActiveStatus(activeStatus int) *JobDet
 	return builder
 }
 
-// 创建人ID，与入参`user_id_type`类型一致，若为空则为系统或其他对接系统创建
+// 创建人ID，若为空则为系统或其他对接系统创建
 //
-// 示例值：7395082456917805339
+// 示例值：ou-xxx
 func (builder *JobDetailBasicInfoBuilder) CreatorId(creatorId string) *JobDetailBasicInfoBuilder {
 	builder.creatorId = creatorId
 	builder.creatorIdSet = true
 	return builder
 }
 
-// 创建时间，毫秒时间戳
+// 创建时间, 毫秒级时间戳
 //
 // 示例值：1617170925462
 func (builder *JobDetailBasicInfoBuilder) CreateTime(createTime string) *JobDetailBasicInfoBuilder {
@@ -29317,7 +42975,7 @@ func (builder *JobDetailBasicInfoBuilder) CreateTime(createTime string) *JobDeta
 	return builder
 }
 
-// 更新时间，毫秒时间戳
+// 更新时间，毫秒级时间戳
 //
 // 示例值：1617170925462
 func (builder *JobDetailBasicInfoBuilder) UpdateTime(updateTime string) *JobDetailBasicInfoBuilder {
@@ -29335,7 +42993,7 @@ func (builder *JobDetailBasicInfoBuilder) ProcessType(processType int) *JobDetai
 	return builder
 }
 
-// 职位流程 ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
+// 职位流程 ID
 //
 // 示例值：1
 func (builder *JobDetailBasicInfoBuilder) ProcessId(processId string) *JobDetailBasicInfoBuilder {
@@ -29398,7 +43056,7 @@ func (builder *JobDetailBasicInfoBuilder) Experience(experience int) *JobDetailB
 	return builder
 }
 
-// 到期日期，毫秒时间戳
+// 到期日期,毫秒级时间戳
 //
 // 示例值：1622484739955
 func (builder *JobDetailBasicInfoBuilder) ExpiryTime(expiryTime string) *JobDetailBasicInfoBuilder {
@@ -29407,7 +43065,7 @@ func (builder *JobDetailBasicInfoBuilder) ExpiryTime(expiryTime string) *JobDeta
 	return builder
 }
 
-// 月薪范围-最低薪资，单位：千
+// 最低薪资，单位:k
 //
 // 示例值：10
 func (builder *JobDetailBasicInfoBuilder) MinSalary(minSalary int) *JobDetailBasicInfoBuilder {
@@ -29416,7 +43074,7 @@ func (builder *JobDetailBasicInfoBuilder) MinSalary(minSalary int) *JobDetailBas
 	return builder
 }
 
-// 月薪范围-最高薪资，单位：千
+// 最高薪资，单位:k
 //
 // 示例值：20
 func (builder *JobDetailBasicInfoBuilder) MaxSalary(maxSalary int) *JobDetailBasicInfoBuilder {
@@ -29443,7 +43101,7 @@ func (builder *JobDetailBasicInfoBuilder) CityList(cityList []*CodeNameObject) *
 	return builder
 }
 
-// 职位属性
+// 职位属性，1是实体职位，2是虚拟职位
 //
 // 示例值：1
 func (builder *JobDetailBasicInfoBuilder) JobAttribute(jobAttribute int) *JobDetailBasicInfoBuilder {
@@ -29461,12 +43119,21 @@ func (builder *JobDetailBasicInfoBuilder) TargetMajorList(targetMajorList []*Job
 	return builder
 }
 
-// 标志是否门店职位
+// 标志是否门店职位，1是普通职位，2是门店职位
 //
 // 示例值：1
 func (builder *JobDetailBasicInfoBuilder) StorefrontMode(storefrontMode int) *JobDetailBasicInfoBuilder {
 	builder.storefrontMode = storefrontMode
 	builder.storefrontModeSet = true
+	return builder
+}
+
+// 职位品牌
+//
+// 示例值：
+func (builder *JobDetailBasicInfoBuilder) Brand(brand *JobDetailBrand) *JobDetailBasicInfoBuilder {
+	builder.brand = brand
+	builder.brandSet = true
 	return builder
 }
 
@@ -29587,11 +43254,118 @@ func (builder *JobDetailBasicInfoBuilder) Build() *JobDetailBasicInfo {
 		req.StorefrontMode = &builder.storefrontMode
 
 	}
+	if builder.brandSet {
+		req.Brand = builder.brand
+	}
+	return req
+}
+
+type JobDetailBrand struct {
+	Id *string `json:"id,omitempty"` // 职位品牌 ID
+
+	ZhName *string `json:"zh_name,omitempty"` // 职位品牌中文名称
+
+	EnName *string `json:"en_name,omitempty"` // 职位品牌英文名称
+
+	I18nName *string `json:"i18n_name,omitempty"` // 职位品牌国际化名称
+
+	ActiveStatus *int `json:"active_status,omitempty"` // 启用状态
+}
+
+type JobDetailBrandBuilder struct {
+	id    string // 职位品牌 ID
+	idSet bool
+
+	zhName    string // 职位品牌中文名称
+	zhNameSet bool
+
+	enName    string // 职位品牌英文名称
+	enNameSet bool
+
+	i18nName    string // 职位品牌国际化名称
+	i18nNameSet bool
+
+	activeStatus    int // 启用状态
+	activeStatusSet bool
+}
+
+func NewJobDetailBrandBuilder() *JobDetailBrandBuilder {
+	builder := &JobDetailBrandBuilder{}
+	return builder
+}
+
+// 职位品牌 ID
+//
+// 示例值：7316896731624212780
+func (builder *JobDetailBrandBuilder) Id(id string) *JobDetailBrandBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 职位品牌中文名称
+//
+// 示例值：ByteDance
+func (builder *JobDetailBrandBuilder) ZhName(zhName string) *JobDetailBrandBuilder {
+	builder.zhName = zhName
+	builder.zhNameSet = true
+	return builder
+}
+
+// 职位品牌英文名称
+//
+// 示例值：ByteDance
+func (builder *JobDetailBrandBuilder) EnName(enName string) *JobDetailBrandBuilder {
+	builder.enName = enName
+	builder.enNameSet = true
+	return builder
+}
+
+// 职位品牌国际化名称
+//
+// 示例值：ByteDance
+func (builder *JobDetailBrandBuilder) I18nName(i18nName string) *JobDetailBrandBuilder {
+	builder.i18nName = i18nName
+	builder.i18nNameSet = true
+	return builder
+}
+
+// 启用状态
+//
+// 示例值：1
+func (builder *JobDetailBrandBuilder) ActiveStatus(activeStatus int) *JobDetailBrandBuilder {
+	builder.activeStatus = activeStatus
+	builder.activeStatusSet = true
+	return builder
+}
+
+func (builder *JobDetailBrandBuilder) Build() *JobDetailBrand {
+	req := &JobDetailBrand{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.zhNameSet {
+		req.ZhName = &builder.zhName
+
+	}
+	if builder.enNameSet {
+		req.EnName = &builder.enName
+
+	}
+	if builder.i18nNameSet {
+		req.I18nName = &builder.i18nName
+
+	}
+	if builder.activeStatusSet {
+		req.ActiveStatus = &builder.activeStatus
+
+	}
 	return req
 }
 
 type JobDetailCategory struct {
-	Id *string `json:"id,omitempty"` // 职位序列 ID，与入参`job_family_id_type` 类型一致
+	Id *string `json:"id,omitempty"` // 职位序列 ID
 
 	Name *I18n `json:"name,omitempty"` // 职位序列名称
 
@@ -29599,7 +43373,7 @@ type JobDetailCategory struct {
 }
 
 type JobDetailCategoryBuilder struct {
-	id    string // 职位序列 ID，与入参`job_family_id_type` 类型一致
+	id    string // 职位序列 ID
 	idSet bool
 
 	name    *I18n // 职位序列名称
@@ -29614,9 +43388,9 @@ func NewJobDetailCategoryBuilder() *JobDetailCategoryBuilder {
 	return builder
 }
 
-// 职位序列 ID，与入参`job_family_id_type` 类型一致
+// 职位序列 ID
 //
-// 示例值：7395082456917805339
+// 示例值：6301
 func (builder *JobDetailCategoryBuilder) Id(id string) *JobDetailCategoryBuilder {
 	builder.id = id
 	builder.idSet = true
@@ -29658,13 +43432,13 @@ func (builder *JobDetailCategoryBuilder) Build() *JobDetailCategory {
 }
 
 type JobDetailDepartment struct {
-	Id *string `json:"id,omitempty"` // 部门 ID，与入参中的`department_id_type`类型一致，详情请查看：[获取单个部门信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/get)
+	Id *string `json:"id,omitempty"` // 部门 ID
 
 	Name *I18n `json:"name,omitempty"` // 部门名称
 }
 
 type JobDetailDepartmentBuilder struct {
-	id    string // 部门 ID，与入参中的`department_id_type`类型一致，详情请查看：[获取单个部门信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/get)
+	id    string // 部门 ID
 	idSet bool
 
 	name    *I18n // 部门名称
@@ -29676,9 +43450,9 @@ func NewJobDetailDepartmentBuilder() *JobDetailDepartmentBuilder {
 	return builder
 }
 
-// 部门 ID，与入参中的`department_id_type`类型一致，详情请查看：[获取单个部门信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/get)
+// 部门 ID
 //
-// 示例值：7395082456917805339
+// 示例值：od-xxxx
 func (builder *JobDetailDepartmentBuilder) Id(id string) *JobDetailDepartmentBuilder {
 	builder.id = id
 	builder.idSet = true
@@ -29707,13 +43481,13 @@ func (builder *JobDetailDepartmentBuilder) Build() *JobDetailDepartment {
 }
 
 type JobDetailHighlight struct {
-	Id *string `json:"id,omitempty"` // 职位亮点 ID，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中「职位亮点枚举定义」
+	Id *string `json:"id,omitempty"` // 职位亮点 ID
 
 	Name *I18n `json:"name,omitempty"` // 职位亮点名称
 }
 
 type JobDetailHighlightBuilder struct {
-	id    string // 职位亮点 ID，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中「职位亮点枚举定义」
+	id    string // 职位亮点 ID
 	idSet bool
 
 	name    *I18n // 职位亮点名称
@@ -29725,9 +43499,9 @@ func NewJobDetailHighlightBuilder() *JobDetailHighlightBuilder {
 	return builder
 }
 
-// 职位亮点 ID，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中「职位亮点枚举定义」
+// 职位亮点 ID
 //
-// 示例值：7395082456917805339
+// 示例值：6301
 func (builder *JobDetailHighlightBuilder) Id(id string) *JobDetailHighlightBuilder {
 	builder.id = id
 	builder.idSet = true
@@ -29756,7 +43530,7 @@ func (builder *JobDetailHighlightBuilder) Build() *JobDetailHighlight {
 }
 
 type JobDetailLevel struct {
-	Id *string `json:"id,omitempty"` // 职级 ID，与入参`job_level_id_type` 类型一致
+	Id *string `json:"id,omitempty"` // 职级 ID
 
 	Name *I18n `json:"name,omitempty"` // 职级名称
 
@@ -29764,7 +43538,7 @@ type JobDetailLevel struct {
 }
 
 type JobDetailLevelBuilder struct {
-	id    string // 职级 ID，与入参`job_level_id_type` 类型一致
+	id    string // 职级 ID
 	idSet bool
 
 	name    *I18n // 职级名称
@@ -29779,9 +43553,9 @@ func NewJobDetailLevelBuilder() *JobDetailLevelBuilder {
 	return builder
 }
 
-// 职级 ID，与入参`job_level_id_type` 类型一致
+// 职级 ID
 //
-// 示例值：6890840777044265230
+// 示例值：6301
 func (builder *JobDetailLevelBuilder) Id(id string) *JobDetailLevelBuilder {
 	builder.id = id
 	builder.idSet = true
@@ -29848,7 +43622,7 @@ func NewJobDetailRecruitmentTypeBuilder() *JobDetailRecruitmentTypeBuilder {
 
 // 雇佣类型 ID
 //
-// 示例值：7395082456917805339
+// 示例值：6001
 func (builder *JobDetailRecruitmentTypeBuilder) Id(id string) *JobDetailRecruitmentTypeBuilder {
 	builder.id = id
 	builder.idSet = true
@@ -29957,13 +43731,13 @@ func (builder *JobDetailTagBuilder) Build() *JobDetailTag {
 }
 
 type JobDetailTargetMajorInfo struct {
-	Id *string `json:"id,omitempty"` // 目标专业ID，「0」 为不限专业，其他情况可通过[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)获取专业详情
+	Id *string `json:"id,omitempty"` // 目标专业ID
 
 	Name *I18n `json:"name,omitempty"` // 目标专业名称
 }
 
 type JobDetailTargetMajorInfoBuilder struct {
-	id    string // 目标专业ID，「0」 为不限专业，其他情况可通过[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)获取专业详情
+	id    string // 目标专业ID
 	idSet bool
 
 	name    *I18n // 目标专业名称
@@ -29975,7 +43749,7 @@ func NewJobDetailTargetMajorInfoBuilder() *JobDetailTargetMajorInfoBuilder {
 	return builder
 }
 
-// 目标专业ID，「0」 为不限专业，其他情况可通过[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)获取专业详情
+// 目标专业ID
 //
 // 示例值：6930815272790114324
 func (builder *JobDetailTargetMajorInfoBuilder) Id(id string) *JobDetailTargetMajorInfoBuilder {
@@ -30006,13 +43780,13 @@ func (builder *JobDetailTargetMajorInfoBuilder) Build() *JobDetailTargetMajorInf
 }
 
 type JobDetailType struct {
-	Id *string `json:"id,omitempty"` // 职位类别 ID，详情请查看：[获取职位类别列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_type/list)
+	Id *string `json:"id,omitempty"` // 职位类别 ID
 
 	Name *I18n `json:"name,omitempty"` // 职位类别名称
 }
 
 type JobDetailTypeBuilder struct {
-	id    string // 职位类别 ID，详情请查看：[获取职位类别列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_type/list)
+	id    string // 职位类别 ID
 	idSet bool
 
 	name    *I18n // 职位类别名称
@@ -30024,7 +43798,7 @@ func NewJobDetailTypeBuilder() *JobDetailTypeBuilder {
 	return builder
 }
 
-// 职位类别 ID，详情请查看：[获取职位类别列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_type/list)
+// 职位类别 ID
 //
 // 示例值：6890840777044265230
 func (builder *JobDetailTypeBuilder) Id(id string) *JobDetailTypeBuilder {
@@ -30828,6 +44602,8 @@ type JobRequirement struct {
 	PositionId *string `json:"position_id,omitempty"` // 岗位 ID，可通过[查询岗位信息](https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/position/query)获取（仅限飞书人事租户使用，若链接无法打开，则说明飞书人事未启用岗位，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)开通）
 
 	UpdateOption *JobRequirementUpdateOption `json:"update_option,omitempty"` // 招聘需求修改确认控制
+
+	EmployeeSubtypeId *string `json:"employee_subtype_id,omitempty"` // 人员子类型 ID，CoreHR WKID；未传不提交，空串按表单必填规则校验
 }
 
 type JobRequirementBuilder struct {
@@ -30917,6 +44693,9 @@ type JobRequirementBuilder struct {
 
 	updateOption    *JobRequirementUpdateOption // 招聘需求修改确认控制
 	updateOptionSet bool
+
+	employeeSubtypeId    string // 人员子类型 ID，CoreHR WKID；未传不提交，空串按表单必填规则校验
+	employeeSubtypeIdSet bool
 }
 
 func NewJobRequirementBuilder() *JobRequirementBuilder {
@@ -31183,6 +44962,15 @@ func (builder *JobRequirementBuilder) UpdateOption(updateOption *JobRequirementU
 	return builder
 }
 
+// 人员子类型 ID，CoreHR WKID；未传不提交，空串按表单必填规则校验
+//
+// 示例值：7703482335863064108
+func (builder *JobRequirementBuilder) EmployeeSubtypeId(employeeSubtypeId string) *JobRequirementBuilder {
+	builder.employeeSubtypeId = employeeSubtypeId
+	builder.employeeSubtypeIdSet = true
+	return builder
+}
+
 func (builder *JobRequirementBuilder) Build() *JobRequirement {
 	req := &JobRequirement{}
 	if builder.shortCodeSet {
@@ -31294,6 +45082,10 @@ func (builder *JobRequirementBuilder) Build() *JobRequirement {
 	}
 	if builder.updateOptionSet {
 		req.UpdateOption = builder.updateOption
+	}
+	if builder.employeeSubtypeIdSet {
+		req.EmployeeSubtypeId = &builder.employeeSubtypeId
+
 	}
 	return req
 }
@@ -31720,6 +45512,18 @@ type JobRequirementDto struct {
 	ApprovalStatus *int `json:"approval_status,omitempty"` // 审批状态（灰度范围内的租户可见该字段）
 
 	CountData *JrCountDataInfo `json:"count_data,omitempty"` // 招聘需求招聘进展统计数值
+
+	EmployeeSubtypeId *string `json:"employee_subtype_id,omitempty"` // 人员子类型 ID，CoreHR WKID，不受 employee_type_id_type 影响
+
+	EmploymentJob *IdNameObject `json:"employment_job,omitempty"` // 阶段信息
+
+	Position *IdNameObject `json:"position,omitempty"` // 阶段信息
+
+	EmployeeSubtype *IdNameObject `json:"employee_subtype,omitempty"` // 阶段信息
+
+	Creator *JobUserInfo `json:"creator,omitempty"` // 创建人信息，包含标识及当前用户有权查看的名称。
+
+	Jobs []*ObjectIdName `json:"jobs,omitempty"` // 关联招聘职位信息，包含标识及当前用户有权查看的名称。
 }
 
 type JobRequirementDtoBuilder struct {
@@ -31827,6 +45631,24 @@ type JobRequirementDtoBuilder struct {
 
 	countData    *JrCountDataInfo // 招聘需求招聘进展统计数值
 	countDataSet bool
+
+	employeeSubtypeId    string // 人员子类型 ID，CoreHR WKID，不受 employee_type_id_type 影响
+	employeeSubtypeIdSet bool
+
+	employmentJob    *IdNameObject // 阶段信息
+	employmentJobSet bool
+
+	position    *IdNameObject // 阶段信息
+	positionSet bool
+
+	employeeSubtype    *IdNameObject // 阶段信息
+	employeeSubtypeSet bool
+
+	creator    *JobUserInfo // 创建人信息，包含标识及当前用户有权查看的名称。
+	creatorSet bool
+
+	jobs    []*ObjectIdName // 关联招聘职位信息，包含标识及当前用户有权查看的名称。
+	jobsSet bool
 }
 
 func NewJobRequirementDtoBuilder() *JobRequirementDtoBuilder {
@@ -32149,6 +45971,60 @@ func (builder *JobRequirementDtoBuilder) CountData(countData *JrCountDataInfo) *
 	return builder
 }
 
+// 人员子类型 ID，CoreHR WKID，不受 employee_type_id_type 影响
+//
+// 示例值：7703482335863064108
+func (builder *JobRequirementDtoBuilder) EmployeeSubtypeId(employeeSubtypeId string) *JobRequirementDtoBuilder {
+	builder.employeeSubtypeId = employeeSubtypeId
+	builder.employeeSubtypeIdSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *JobRequirementDtoBuilder) EmploymentJob(employmentJob *IdNameObject) *JobRequirementDtoBuilder {
+	builder.employmentJob = employmentJob
+	builder.employmentJobSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *JobRequirementDtoBuilder) Position(position *IdNameObject) *JobRequirementDtoBuilder {
+	builder.position = position
+	builder.positionSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *JobRequirementDtoBuilder) EmployeeSubtype(employeeSubtype *IdNameObject) *JobRequirementDtoBuilder {
+	builder.employeeSubtype = employeeSubtype
+	builder.employeeSubtypeSet = true
+	return builder
+}
+
+// 创建人信息，包含标识及当前用户有权查看的名称。
+//
+// 示例值：
+func (builder *JobRequirementDtoBuilder) Creator(creator *JobUserInfo) *JobRequirementDtoBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
+// 关联招聘职位信息，包含标识及当前用户有权查看的名称。
+//
+// 示例值：
+func (builder *JobRequirementDtoBuilder) Jobs(jobs []*ObjectIdName) *JobRequirementDtoBuilder {
+	builder.jobs = jobs
+	builder.jobsSet = true
+	return builder
+}
+
 func (builder *JobRequirementDtoBuilder) Build() *JobRequirementDto {
 	req := &JobRequirementDto{}
 	if builder.idSet {
@@ -32277,6 +46153,25 @@ func (builder *JobRequirementDtoBuilder) Build() *JobRequirementDto {
 	if builder.countDataSet {
 		req.CountData = builder.countData
 	}
+	if builder.employeeSubtypeIdSet {
+		req.EmployeeSubtypeId = &builder.employeeSubtypeId
+
+	}
+	if builder.employmentJobSet {
+		req.EmploymentJob = builder.employmentJob
+	}
+	if builder.positionSet {
+		req.Position = builder.position
+	}
+	if builder.employeeSubtypeSet {
+		req.EmployeeSubtype = builder.employeeSubtype
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
+	}
+	if builder.jobsSet {
+		req.Jobs = builder.jobs
+	}
 	return req
 }
 
@@ -32347,17 +46242,25 @@ func (builder *JobRequirementSchemaBuilder) Build() *JobRequirementSchema {
 }
 
 type JobRequirementSimple struct {
-	Id *string `json:"id,omitempty"` // 招聘需求 ID，详情请查看：[获取招聘需求信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_by_id)
+	Id *string `json:"id,omitempty"` // 招聘需求 ID
 
 	ShortCode *string `json:"short_code,omitempty"` // 招聘需求编号
 
 	Name *string `json:"name,omitempty"` // 需求名称
 
-	DepartmentId *string `json:"department_id,omitempty"` // 需求部门 ID，与入参中的`department_id_type`类型一致
+	DepartmentId *string `json:"department_id,omitempty"` // 需求部门 ID
+
+	Department *BasicDepartmentInfo `json:"department,omitempty"` // 职位负责人部门
+
+	EmploymentJob *IdNameObject `json:"employment_job,omitempty"` // 阶段信息
+
+	Position *IdNameObject `json:"position,omitempty"` // 阶段信息
+
+	EmployeeType *IdNameObject `json:"employee_type,omitempty"` // 阶段信息
 }
 
 type JobRequirementSimpleBuilder struct {
-	id    string // 招聘需求 ID，详情请查看：[获取招聘需求信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_by_id)
+	id    string // 招聘需求 ID
 	idSet bool
 
 	shortCode    string // 招聘需求编号
@@ -32366,8 +46269,20 @@ type JobRequirementSimpleBuilder struct {
 	name    string // 需求名称
 	nameSet bool
 
-	departmentId    string // 需求部门 ID，与入参中的`department_id_type`类型一致
+	departmentId    string // 需求部门 ID
 	departmentIdSet bool
+
+	department    *BasicDepartmentInfo // 职位负责人部门
+	departmentSet bool
+
+	employmentJob    *IdNameObject // 阶段信息
+	employmentJobSet bool
+
+	position    *IdNameObject // 阶段信息
+	positionSet bool
+
+	employeeType    *IdNameObject // 阶段信息
+	employeeTypeSet bool
 }
 
 func NewJobRequirementSimpleBuilder() *JobRequirementSimpleBuilder {
@@ -32375,7 +46290,7 @@ func NewJobRequirementSimpleBuilder() *JobRequirementSimpleBuilder {
 	return builder
 }
 
-// 招聘需求 ID，详情请查看：[获取招聘需求信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_by_id)
+// 招聘需求 ID
 //
 // 示例值：6949805467799537964
 func (builder *JobRequirementSimpleBuilder) Id(id string) *JobRequirementSimpleBuilder {
@@ -32386,7 +46301,7 @@ func (builder *JobRequirementSimpleBuilder) Id(id string) *JobRequirementSimpleB
 
 // 招聘需求编号
 //
-// 示例值：2232
+// 示例值：xx1
 func (builder *JobRequirementSimpleBuilder) ShortCode(shortCode string) *JobRequirementSimpleBuilder {
 	builder.shortCode = shortCode
 	builder.shortCodeSet = true
@@ -32402,12 +46317,48 @@ func (builder *JobRequirementSimpleBuilder) Name(name string) *JobRequirementSim
 	return builder
 }
 
-// 需求部门 ID，与入参中的`department_id_type`类型一致
+// 需求部门 ID
 //
 // 示例值：6833685612520950030
 func (builder *JobRequirementSimpleBuilder) DepartmentId(departmentId string) *JobRequirementSimpleBuilder {
 	builder.departmentId = departmentId
 	builder.departmentIdSet = true
+	return builder
+}
+
+// 职位负责人部门
+//
+// 示例值：
+func (builder *JobRequirementSimpleBuilder) Department(department *BasicDepartmentInfo) *JobRequirementSimpleBuilder {
+	builder.department = department
+	builder.departmentSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *JobRequirementSimpleBuilder) EmploymentJob(employmentJob *IdNameObject) *JobRequirementSimpleBuilder {
+	builder.employmentJob = employmentJob
+	builder.employmentJobSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *JobRequirementSimpleBuilder) Position(position *IdNameObject) *JobRequirementSimpleBuilder {
+	builder.position = position
+	builder.positionSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *JobRequirementSimpleBuilder) EmployeeType(employeeType *IdNameObject) *JobRequirementSimpleBuilder {
+	builder.employeeType = employeeType
+	builder.employeeTypeSet = true
 	return builder
 }
 
@@ -32428,6 +46379,18 @@ func (builder *JobRequirementSimpleBuilder) Build() *JobRequirementSimple {
 	if builder.departmentIdSet {
 		req.DepartmentId = &builder.departmentId
 
+	}
+	if builder.departmentSet {
+		req.Department = builder.department
+	}
+	if builder.employmentJobSet {
+		req.EmploymentJob = builder.employmentJob
+	}
+	if builder.positionSet {
+		req.Position = builder.position
+	}
+	if builder.employeeTypeSet {
+		req.EmployeeType = builder.employeeType
 	}
 	return req
 }
@@ -32549,7 +46512,7 @@ func (builder *JobSchemaBuilder) Build() *JobSchema {
 }
 
 type JobStorefront struct {
-	Id *string `json:"id,omitempty"` // 门店 ID，详情请查看：[获取门店信息列表](https://open.larkoffice.com/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/store/list)
+	Id *string `json:"id,omitempty"` // 门店ID
 
 	Name *I18n `json:"name,omitempty"` // 门店名称
 
@@ -32561,13 +46524,13 @@ type JobStorefront struct {
 
 	Manager *JobUserInfo `json:"manager,omitempty"` // 门店负责人
 
-	CreateTime *string `json:"create_time,omitempty"` // 创建时间，毫秒时间戳
+	CreateTime *string `json:"create_time,omitempty"` // 创建时间，毫秒级时间戳
 
 	Remark *I18n `json:"remark,omitempty"` // 备注
 }
 
 type JobStorefrontBuilder struct {
-	id    string // 门店 ID，详情请查看：[获取门店信息列表](https://open.larkoffice.com/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/store/list)
+	id    string // 门店ID
 	idSet bool
 
 	name    *I18n // 门店名称
@@ -32585,7 +46548,7 @@ type JobStorefrontBuilder struct {
 	manager    *JobUserInfo // 门店负责人
 	managerSet bool
 
-	createTime    string // 创建时间，毫秒时间戳
+	createTime    string // 创建时间，毫秒级时间戳
 	createTimeSet bool
 
 	remark    *I18n // 备注
@@ -32597,7 +46560,7 @@ func NewJobStorefrontBuilder() *JobStorefrontBuilder {
 	return builder
 }
 
-// 门店 ID，详情请查看：[获取门店信息列表](https://open.larkoffice.com/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/store/list)
+// 门店ID
 //
 // 示例值：6960663240925956547
 func (builder *JobStorefrontBuilder) Id(id string) *JobStorefrontBuilder {
@@ -32651,7 +46614,7 @@ func (builder *JobStorefrontBuilder) Manager(manager *JobUserInfo) *JobStorefron
 	return builder
 }
 
-// 创建时间，毫秒时间戳
+// 创建时间，毫秒级时间戳
 //
 // 示例值：1622484739955
 func (builder *JobStorefrontBuilder) CreateTime(createTime string) *JobStorefrontBuilder {
@@ -32837,13 +46800,13 @@ func (builder *JobTypeInfoBuilder) Build() *JobTypeInfo {
 }
 
 type JobUserInfo struct {
-	Id *string `json:"id,omitempty"` // 人员 ID，与入参`user_id_type`类型一致
+	Id *string `json:"id,omitempty"` // 人员 ID
 
 	Name *I18n `json:"name,omitempty"` // 名称
 }
 
 type JobUserInfoBuilder struct {
-	id    string // 人员 ID，与入参`user_id_type`类型一致
+	id    string // 人员 ID
 	idSet bool
 
 	name    *I18n // 名称
@@ -32855,7 +46818,7 @@ func NewJobUserInfoBuilder() *JobUserInfoBuilder {
 	return builder
 }
 
-// 人员 ID，与入参`user_id_type`类型一致
+// 人员 ID
 //
 // 示例值：ou_efk39117c300506837def50545420c6a
 func (builder *JobUserInfoBuilder) Id(id string) *JobUserInfoBuilder {
@@ -34669,6 +48632,8 @@ type Offer struct {
 	JobRequirementId *string `json:"job_requirement_id,omitempty"` // 招聘需求 ID，可通过[获取招聘需求列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list)接口获取
 
 	OfferSendRecordList []*OfferSendRecord `json:"offer_send_record_list,omitempty"` // offer 发送记录列表
+
+	OfferUsageStatus *int `json:"offer_usage_status,omitempty"` // Offer 使用状态。仅在有权查看且服务返回时提供，缺失不能视为未使用。与录用流程的 offer_status 分开判断。
 }
 
 type OfferBuilder struct {
@@ -34704,6 +48669,9 @@ type OfferBuilder struct {
 
 	offerSendRecordList    []*OfferSendRecord // offer 发送记录列表
 	offerSendRecordListSet bool
+
+	offerUsageStatus    int // Offer 使用状态。仅在有权查看且服务返回时提供，缺失不能视为未使用。与录用流程的 offer_status 分开判断。
+	offerUsageStatusSet bool
 }
 
 func NewOfferBuilder() *OfferBuilder {
@@ -34810,6 +48778,15 @@ func (builder *OfferBuilder) OfferSendRecordList(offerSendRecordList []*OfferSen
 	return builder
 }
 
+// Offer 使用状态。仅在有权查看且服务返回时提供，缺失不能视为未使用。与录用流程的 offer_status 分开判断。
+//
+// 示例值：0
+func (builder *OfferBuilder) OfferUsageStatus(offerUsageStatus int) *OfferBuilder {
+	builder.offerUsageStatus = offerUsageStatus
+	builder.offerUsageStatusSet = true
+	return builder
+}
+
 func (builder *OfferBuilder) Build() *Offer {
 	req := &Offer{}
 	if builder.idSet {
@@ -34850,6 +48827,10 @@ func (builder *OfferBuilder) Build() *Offer {
 	}
 	if builder.offerSendRecordListSet {
 		req.OfferSendRecordList = builder.offerSendRecordList
+	}
+	if builder.offerUsageStatusSet {
+		req.OfferUsageStatus = &builder.offerUsageStatus
+
 	}
 	return req
 }
@@ -35981,6 +49962,22 @@ type OfferBasicInfo struct {
 	JobGradeId *string `json:"job_grade_id,omitempty"` // 职等 ID
 
 	PathwayId *string `json:"pathway_id,omitempty"` // 通道 ID
+
+	CompanyMainBodyId *string `json:"company_main_body_id,omitempty"` // 公司主体 ID，使用当前租户 Offer 申请表对应的候选值。
+
+	EmployeeSubtypeId *string `json:"employee_subtype_id,omitempty"` // 人员子类型 ID，需与人员类型及工作地点匹配。
+
+	ContractTypeId *string `json:"contract_type_id,omitempty"` // 合同类型 ID，使用 Offer 申请表对应的候选值。
+
+	ContractTermTypeId *string `json:"contract_term_type_id,omitempty"` // 合同期限类型 ID，期限长度由 contract_period 单独填写。
+
+	SocialSecurityCityId *string `json:"social_security_city_id,omitempty"` // 社保城市 ID，使用 Offer 申请表的社保城市候选值。
+
+	ProvidentFundCityId *string `json:"provident_fund_city_id,omitempty"` // 公积金城市 ID，使用 Offer 申请表的公积金城市候选值。
+
+	CostCenters []*OfferCostCenterAllocationInput `json:"cost_centers,omitempty"` // 成本中心分摊。更新时传空数组清空分摊。启用成本中心校验时，优先按 new_rate 计算，各项合计须为 100%。
+
+	NationalityCode *string `json:"nationality_code,omitempty"` // 国籍代码，使用人才国籍字典返回的代码。Offer 保存后，符合条件时异步同步关联人才档案。
 }
 
 type OfferBasicInfoBuilder struct {
@@ -36055,6 +50052,30 @@ type OfferBasicInfoBuilder struct {
 
 	pathwayId    string // 通道 ID
 	pathwayIdSet bool
+
+	companyMainBodyId    string // 公司主体 ID，使用当前租户 Offer 申请表对应的候选值。
+	companyMainBodyIdSet bool
+
+	employeeSubtypeId    string // 人员子类型 ID，需与人员类型及工作地点匹配。
+	employeeSubtypeIdSet bool
+
+	contractTypeId    string // 合同类型 ID，使用 Offer 申请表对应的候选值。
+	contractTypeIdSet bool
+
+	contractTermTypeId    string // 合同期限类型 ID，期限长度由 contract_period 单独填写。
+	contractTermTypeIdSet bool
+
+	socialSecurityCityId    string // 社保城市 ID，使用 Offer 申请表的社保城市候选值。
+	socialSecurityCityIdSet bool
+
+	providentFundCityId    string // 公积金城市 ID，使用 Offer 申请表的公积金城市候选值。
+	providentFundCityIdSet bool
+
+	costCenters    []*OfferCostCenterAllocationInput // 成本中心分摊。更新时传空数组清空分摊。启用成本中心校验时，优先按 new_rate 计算，各项合计须为 100%。
+	costCentersSet bool
+
+	nationalityCode    string // 国籍代码，使用人才国籍字典返回的代码。Offer 保存后，符合条件时异步同步关联人才档案。
+	nationalityCodeSet bool
 }
 
 func NewOfferBasicInfoBuilder() *OfferBasicInfoBuilder {
@@ -36278,6 +50299,78 @@ func (builder *OfferBasicInfoBuilder) PathwayId(pathwayId string) *OfferBasicInf
 	return builder
 }
 
+// 公司主体 ID，使用当前租户 Offer 申请表对应的候选值。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoBuilder) CompanyMainBodyId(companyMainBodyId string) *OfferBasicInfoBuilder {
+	builder.companyMainBodyId = companyMainBodyId
+	builder.companyMainBodyIdSet = true
+	return builder
+}
+
+// 人员子类型 ID，需与人员类型及工作地点匹配。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoBuilder) EmployeeSubtypeId(employeeSubtypeId string) *OfferBasicInfoBuilder {
+	builder.employeeSubtypeId = employeeSubtypeId
+	builder.employeeSubtypeIdSet = true
+	return builder
+}
+
+// 合同类型 ID，使用 Offer 申请表对应的候选值。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoBuilder) ContractTypeId(contractTypeId string) *OfferBasicInfoBuilder {
+	builder.contractTypeId = contractTypeId
+	builder.contractTypeIdSet = true
+	return builder
+}
+
+// 合同期限类型 ID，期限长度由 contract_period 单独填写。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoBuilder) ContractTermTypeId(contractTermTypeId string) *OfferBasicInfoBuilder {
+	builder.contractTermTypeId = contractTermTypeId
+	builder.contractTermTypeIdSet = true
+	return builder
+}
+
+// 社保城市 ID，使用 Offer 申请表的社保城市候选值。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoBuilder) SocialSecurityCityId(socialSecurityCityId string) *OfferBasicInfoBuilder {
+	builder.socialSecurityCityId = socialSecurityCityId
+	builder.socialSecurityCityIdSet = true
+	return builder
+}
+
+// 公积金城市 ID，使用 Offer 申请表的公积金城市候选值。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoBuilder) ProvidentFundCityId(providentFundCityId string) *OfferBasicInfoBuilder {
+	builder.providentFundCityId = providentFundCityId
+	builder.providentFundCityIdSet = true
+	return builder
+}
+
+// 成本中心分摊。更新时传空数组清空分摊。启用成本中心校验时，优先按 new_rate 计算，各项合计须为 100%。
+//
+// 示例值：
+func (builder *OfferBasicInfoBuilder) CostCenters(costCenters []*OfferCostCenterAllocationInput) *OfferBasicInfoBuilder {
+	builder.costCenters = costCenters
+	builder.costCentersSet = true
+	return builder
+}
+
+// 国籍代码，使用人才国籍字典返回的代码。Offer 保存后，符合条件时异步同步关联人才档案。
+//
+// 示例值：CN_183
+func (builder *OfferBasicInfoBuilder) NationalityCode(nationalityCode string) *OfferBasicInfoBuilder {
+	builder.nationalityCode = nationalityCode
+	builder.nationalityCodeSet = true
+	return builder
+}
+
 func (builder *OfferBasicInfoBuilder) Build() *OfferBasicInfo {
 	req := &OfferBasicInfo{}
 	if builder.departmentIdSet {
@@ -36373,6 +50466,37 @@ func (builder *OfferBasicInfoBuilder) Build() *OfferBasicInfo {
 		req.PathwayId = &builder.pathwayId
 
 	}
+	if builder.companyMainBodyIdSet {
+		req.CompanyMainBodyId = &builder.companyMainBodyId
+
+	}
+	if builder.employeeSubtypeIdSet {
+		req.EmployeeSubtypeId = &builder.employeeSubtypeId
+
+	}
+	if builder.contractTypeIdSet {
+		req.ContractTypeId = &builder.contractTypeId
+
+	}
+	if builder.contractTermTypeIdSet {
+		req.ContractTermTypeId = &builder.contractTermTypeId
+
+	}
+	if builder.socialSecurityCityIdSet {
+		req.SocialSecurityCityId = &builder.socialSecurityCityId
+
+	}
+	if builder.providentFundCityIdSet {
+		req.ProvidentFundCityId = &builder.providentFundCityId
+
+	}
+	if builder.costCentersSet {
+		req.CostCenters = builder.costCenters
+	}
+	if builder.nationalityCodeSet {
+		req.NationalityCode = &builder.nationalityCode
+
+	}
 	return req
 }
 
@@ -36416,6 +50540,42 @@ type OfferBasicInfoV2 struct {
 	CustomizeInfoList []*ApplicationOfferCustomValue `json:"customize_info_list,omitempty"` // Offer 自定义字段数据
 
 	CreateTime *string `json:"create_time,omitempty"` // Offer 创建时间戳（单位：毫秒）
+
+	Position *IdNameObject `json:"position,omitempty"` // 阶段信息
+
+	EmploymentJob *IdNameObject `json:"employment_job,omitempty"` // 阶段信息
+
+	EmployeeSubtype *IdNameObject `json:"employee_subtype,omitempty"` // 阶段信息
+
+	JobGrade *IdNameObject `json:"job_grade,omitempty"` // 阶段信息
+
+	Pathway *IdNameObject `json:"pathway,omitempty"` // 阶段信息
+
+	CompanyMainBodyId *string `json:"company_main_body_id,omitempty"` // 已保存的公司主体 ID。
+
+	EmployeeSubtypeId *string `json:"employee_subtype_id,omitempty"` // 已保存的人员子类型 ID。
+
+	ContractTypeId *string `json:"contract_type_id,omitempty"` // 已保存的合同类型 ID。
+
+	ContractTermTypeId *string `json:"contract_term_type_id,omitempty"` // 已保存的合同期限类型 ID。
+
+	SocialSecurityCityId *string `json:"social_security_city_id,omitempty"` // 已保存的社保城市 ID。
+
+	ProvidentFundCityId *string `json:"provident_fund_city_id,omitempty"` // 已保存的公积金城市 ID。
+
+	CostCenters []*OfferCostCenterAllocation `json:"cost_centers,omitempty"` // 已保存的成本中心 ID 和分摊比例，以及可读名称。
+
+	NationalityCode *string `json:"nationality_code,omitempty"` // Offer 中保存的国籍代码。
+
+	ContractType *IdNameObject `json:"contract_type,omitempty"` // 阶段信息
+
+	ContractTermType *IdNameObject `json:"contract_term_type,omitempty"` // 阶段信息
+
+	SocialSecurityCity *IdNameObject `json:"social_security_city,omitempty"` // 阶段信息
+
+	ProvidentFundCity *IdNameObject `json:"provident_fund_city,omitempty"` // 阶段信息
+
+	Nationality *OfferNationality `json:"nationality,omitempty"` // 已保存国籍的代码和名称。
 }
 
 type OfferBasicInfoV2Builder struct {
@@ -36478,6 +50638,60 @@ type OfferBasicInfoV2Builder struct {
 
 	createTime    string // Offer 创建时间戳（单位：毫秒）
 	createTimeSet bool
+
+	position    *IdNameObject // 阶段信息
+	positionSet bool
+
+	employmentJob    *IdNameObject // 阶段信息
+	employmentJobSet bool
+
+	employeeSubtype    *IdNameObject // 阶段信息
+	employeeSubtypeSet bool
+
+	jobGrade    *IdNameObject // 阶段信息
+	jobGradeSet bool
+
+	pathway    *IdNameObject // 阶段信息
+	pathwaySet bool
+
+	companyMainBodyId    string // 已保存的公司主体 ID。
+	companyMainBodyIdSet bool
+
+	employeeSubtypeId    string // 已保存的人员子类型 ID。
+	employeeSubtypeIdSet bool
+
+	contractTypeId    string // 已保存的合同类型 ID。
+	contractTypeIdSet bool
+
+	contractTermTypeId    string // 已保存的合同期限类型 ID。
+	contractTermTypeIdSet bool
+
+	socialSecurityCityId    string // 已保存的社保城市 ID。
+	socialSecurityCityIdSet bool
+
+	providentFundCityId    string // 已保存的公积金城市 ID。
+	providentFundCityIdSet bool
+
+	costCenters    []*OfferCostCenterAllocation // 已保存的成本中心 ID 和分摊比例，以及可读名称。
+	costCentersSet bool
+
+	nationalityCode    string // Offer 中保存的国籍代码。
+	nationalityCodeSet bool
+
+	contractType    *IdNameObject // 阶段信息
+	contractTypeSet bool
+
+	contractTermType    *IdNameObject // 阶段信息
+	contractTermTypeSet bool
+
+	socialSecurityCity    *IdNameObject // 阶段信息
+	socialSecurityCitySet bool
+
+	providentFundCity    *IdNameObject // 阶段信息
+	providentFundCitySet bool
+
+	nationality    *OfferNationality // 已保存国籍的代码和名称。
+	nationalitySet bool
 }
 
 func NewOfferBasicInfoV2Builder() *OfferBasicInfoV2Builder {
@@ -36665,6 +50879,168 @@ func (builder *OfferBasicInfoV2Builder) CreateTime(createTime string) *OfferBasi
 	return builder
 }
 
+// 阶段信息
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) Position(position *IdNameObject) *OfferBasicInfoV2Builder {
+	builder.position = position
+	builder.positionSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) EmploymentJob(employmentJob *IdNameObject) *OfferBasicInfoV2Builder {
+	builder.employmentJob = employmentJob
+	builder.employmentJobSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) EmployeeSubtype(employeeSubtype *IdNameObject) *OfferBasicInfoV2Builder {
+	builder.employeeSubtype = employeeSubtype
+	builder.employeeSubtypeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) JobGrade(jobGrade *IdNameObject) *OfferBasicInfoV2Builder {
+	builder.jobGrade = jobGrade
+	builder.jobGradeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) Pathway(pathway *IdNameObject) *OfferBasicInfoV2Builder {
+	builder.pathway = pathway
+	builder.pathwaySet = true
+	return builder
+}
+
+// 已保存的公司主体 ID。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoV2Builder) CompanyMainBodyId(companyMainBodyId string) *OfferBasicInfoV2Builder {
+	builder.companyMainBodyId = companyMainBodyId
+	builder.companyMainBodyIdSet = true
+	return builder
+}
+
+// 已保存的人员子类型 ID。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoV2Builder) EmployeeSubtypeId(employeeSubtypeId string) *OfferBasicInfoV2Builder {
+	builder.employeeSubtypeId = employeeSubtypeId
+	builder.employeeSubtypeIdSet = true
+	return builder
+}
+
+// 已保存的合同类型 ID。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoV2Builder) ContractTypeId(contractTypeId string) *OfferBasicInfoV2Builder {
+	builder.contractTypeId = contractTypeId
+	builder.contractTypeIdSet = true
+	return builder
+}
+
+// 已保存的合同期限类型 ID。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoV2Builder) ContractTermTypeId(contractTermTypeId string) *OfferBasicInfoV2Builder {
+	builder.contractTermTypeId = contractTermTypeId
+	builder.contractTermTypeIdSet = true
+	return builder
+}
+
+// 已保存的社保城市 ID。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoV2Builder) SocialSecurityCityId(socialSecurityCityId string) *OfferBasicInfoV2Builder {
+	builder.socialSecurityCityId = socialSecurityCityId
+	builder.socialSecurityCityIdSet = true
+	return builder
+}
+
+// 已保存的公积金城市 ID。
+//
+// 示例值：1234567890123456789
+func (builder *OfferBasicInfoV2Builder) ProvidentFundCityId(providentFundCityId string) *OfferBasicInfoV2Builder {
+	builder.providentFundCityId = providentFundCityId
+	builder.providentFundCityIdSet = true
+	return builder
+}
+
+// 已保存的成本中心 ID 和分摊比例，以及可读名称。
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) CostCenters(costCenters []*OfferCostCenterAllocation) *OfferBasicInfoV2Builder {
+	builder.costCenters = costCenters
+	builder.costCentersSet = true
+	return builder
+}
+
+// Offer 中保存的国籍代码。
+//
+// 示例值：CN_183
+func (builder *OfferBasicInfoV2Builder) NationalityCode(nationalityCode string) *OfferBasicInfoV2Builder {
+	builder.nationalityCode = nationalityCode
+	builder.nationalityCodeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) ContractType(contractType *IdNameObject) *OfferBasicInfoV2Builder {
+	builder.contractType = contractType
+	builder.contractTypeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) ContractTermType(contractTermType *IdNameObject) *OfferBasicInfoV2Builder {
+	builder.contractTermType = contractTermType
+	builder.contractTermTypeSet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) SocialSecurityCity(socialSecurityCity *IdNameObject) *OfferBasicInfoV2Builder {
+	builder.socialSecurityCity = socialSecurityCity
+	builder.socialSecurityCitySet = true
+	return builder
+}
+
+// 阶段信息
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) ProvidentFundCity(providentFundCity *IdNameObject) *OfferBasicInfoV2Builder {
+	builder.providentFundCity = providentFundCity
+	builder.providentFundCitySet = true
+	return builder
+}
+
+// 已保存国籍的代码和名称。
+//
+// 示例值：
+func (builder *OfferBasicInfoV2Builder) Nationality(nationality *OfferNationality) *OfferBasicInfoV2Builder {
+	builder.nationality = nationality
+	builder.nationalitySet = true
+	return builder
+}
+
 func (builder *OfferBasicInfoV2Builder) Build() *OfferBasicInfoV2 {
 	req := &OfferBasicInfoV2{}
 	if builder.idSet {
@@ -36733,6 +51109,239 @@ func (builder *OfferBasicInfoV2Builder) Build() *OfferBasicInfoV2 {
 	}
 	if builder.createTimeSet {
 		req.CreateTime = &builder.createTime
+
+	}
+	if builder.positionSet {
+		req.Position = builder.position
+	}
+	if builder.employmentJobSet {
+		req.EmploymentJob = builder.employmentJob
+	}
+	if builder.employeeSubtypeSet {
+		req.EmployeeSubtype = builder.employeeSubtype
+	}
+	if builder.jobGradeSet {
+		req.JobGrade = builder.jobGrade
+	}
+	if builder.pathwaySet {
+		req.Pathway = builder.pathway
+	}
+	if builder.companyMainBodyIdSet {
+		req.CompanyMainBodyId = &builder.companyMainBodyId
+
+	}
+	if builder.employeeSubtypeIdSet {
+		req.EmployeeSubtypeId = &builder.employeeSubtypeId
+
+	}
+	if builder.contractTypeIdSet {
+		req.ContractTypeId = &builder.contractTypeId
+
+	}
+	if builder.contractTermTypeIdSet {
+		req.ContractTermTypeId = &builder.contractTermTypeId
+
+	}
+	if builder.socialSecurityCityIdSet {
+		req.SocialSecurityCityId = &builder.socialSecurityCityId
+
+	}
+	if builder.providentFundCityIdSet {
+		req.ProvidentFundCityId = &builder.providentFundCityId
+
+	}
+	if builder.costCentersSet {
+		req.CostCenters = builder.costCenters
+	}
+	if builder.nationalityCodeSet {
+		req.NationalityCode = &builder.nationalityCode
+
+	}
+	if builder.contractTypeSet {
+		req.ContractType = builder.contractType
+	}
+	if builder.contractTermTypeSet {
+		req.ContractTermType = builder.contractTermType
+	}
+	if builder.socialSecurityCitySet {
+		req.SocialSecurityCity = builder.socialSecurityCity
+	}
+	if builder.providentFundCitySet {
+		req.ProvidentFundCity = builder.providentFundCity
+	}
+	if builder.nationalitySet {
+		req.Nationality = builder.nationality
+	}
+	return req
+}
+
+type OfferCostCenterAllocation struct {
+	Id *string `json:"id,omitempty"` // 成本中心 ID。
+
+	Rate *int `json:"rate,omitempty"` // 整数分摊比例，60 表示 60%。
+
+	NewRate *float64 `json:"new_rate,omitempty"` // 可带小数的分摊比例，60.02 表示 60.02%。
+
+	Name *string `json:"name,omitempty"` // 成本中心中文名称。
+
+	EnName *string `json:"en_name,omitempty"` // 成本中心英文名称。
+}
+
+type OfferCostCenterAllocationBuilder struct {
+	id    string // 成本中心 ID。
+	idSet bool
+
+	rate    int // 整数分摊比例，60 表示 60%。
+	rateSet bool
+
+	newRate    float64 // 可带小数的分摊比例，60.02 表示 60.02%。
+	newRateSet bool
+
+	name    string // 成本中心中文名称。
+	nameSet bool
+
+	enName    string // 成本中心英文名称。
+	enNameSet bool
+}
+
+func NewOfferCostCenterAllocationBuilder() *OfferCostCenterAllocationBuilder {
+	builder := &OfferCostCenterAllocationBuilder{}
+	return builder
+}
+
+// 成本中心 ID。
+//
+// 示例值：1234567890123456789
+func (builder *OfferCostCenterAllocationBuilder) Id(id string) *OfferCostCenterAllocationBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 整数分摊比例，60 表示 60%。
+//
+// 示例值：60
+func (builder *OfferCostCenterAllocationBuilder) Rate(rate int) *OfferCostCenterAllocationBuilder {
+	builder.rate = rate
+	builder.rateSet = true
+	return builder
+}
+
+// 可带小数的分摊比例，60.02 表示 60.02%。
+//
+// 示例值：60.02
+func (builder *OfferCostCenterAllocationBuilder) NewRate(newRate float64) *OfferCostCenterAllocationBuilder {
+	builder.newRate = newRate
+	builder.newRateSet = true
+	return builder
+}
+
+// 成本中心中文名称。
+//
+// 示例值：研发成本中心
+func (builder *OfferCostCenterAllocationBuilder) Name(name string) *OfferCostCenterAllocationBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 成本中心英文名称。
+//
+// 示例值：Engineering cost center
+func (builder *OfferCostCenterAllocationBuilder) EnName(enName string) *OfferCostCenterAllocationBuilder {
+	builder.enName = enName
+	builder.enNameSet = true
+	return builder
+}
+
+func (builder *OfferCostCenterAllocationBuilder) Build() *OfferCostCenterAllocation {
+	req := &OfferCostCenterAllocation{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.rateSet {
+		req.Rate = &builder.rate
+
+	}
+	if builder.newRateSet {
+		req.NewRate = &builder.newRate
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.enNameSet {
+		req.EnName = &builder.enName
+
+	}
+	return req
+}
+
+type OfferCostCenterAllocationInput struct {
+	Id *string `json:"id,omitempty"` // 成本中心 ID。
+
+	Rate *int `json:"rate,omitempty"` // 整数分摊比例，60 表示 60%。
+
+	NewRate *float64 `json:"new_rate,omitempty"` // 可带小数的分摊比例，60.02 表示 60.02%。
+}
+
+type OfferCostCenterAllocationInputBuilder struct {
+	id    string // 成本中心 ID。
+	idSet bool
+
+	rate    int // 整数分摊比例，60 表示 60%。
+	rateSet bool
+
+	newRate    float64 // 可带小数的分摊比例，60.02 表示 60.02%。
+	newRateSet bool
+}
+
+func NewOfferCostCenterAllocationInputBuilder() *OfferCostCenterAllocationInputBuilder {
+	builder := &OfferCostCenterAllocationInputBuilder{}
+	return builder
+}
+
+// 成本中心 ID。
+//
+// 示例值：1234567890123456789
+func (builder *OfferCostCenterAllocationInputBuilder) Id(id string) *OfferCostCenterAllocationInputBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 整数分摊比例，60 表示 60%。
+//
+// 示例值：60
+func (builder *OfferCostCenterAllocationInputBuilder) Rate(rate int) *OfferCostCenterAllocationInputBuilder {
+	builder.rate = rate
+	builder.rateSet = true
+	return builder
+}
+
+// 可带小数的分摊比例，60.02 表示 60.02%。
+//
+// 示例值：60.02
+func (builder *OfferCostCenterAllocationInputBuilder) NewRate(newRate float64) *OfferCostCenterAllocationInputBuilder {
+	builder.newRate = newRate
+	builder.newRateSet = true
+	return builder
+}
+
+func (builder *OfferCostCenterAllocationInputBuilder) Build() *OfferCostCenterAllocationInput {
+	req := &OfferCostCenterAllocationInput{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.rateSet {
+		req.Rate = &builder.rate
+
+	}
+	if builder.newRateSet {
+		req.NewRate = &builder.newRate
 
 	}
 	return req
@@ -37454,6 +52063,74 @@ func (builder *OfferListInfoBuilder) Build() *OfferListInfo {
 	}
 	if builder.applicationIdSet {
 		req.ApplicationId = &builder.applicationId
+
+	}
+	return req
+}
+
+type OfferNationality struct {
+	NationalityCode *string `json:"nationality_code,omitempty"` // 国籍字典代码。
+
+	Name *string `json:"name,omitempty"` // 国籍中文名称。
+
+	EnName *string `json:"en_name,omitempty"` // 国籍英文名称。
+}
+
+type OfferNationalityBuilder struct {
+	nationalityCode    string // 国籍字典代码。
+	nationalityCodeSet bool
+
+	name    string // 国籍中文名称。
+	nameSet bool
+
+	enName    string // 国籍英文名称。
+	enNameSet bool
+}
+
+func NewOfferNationalityBuilder() *OfferNationalityBuilder {
+	builder := &OfferNationalityBuilder{}
+	return builder
+}
+
+// 国籍字典代码。
+//
+// 示例值：CN_183
+func (builder *OfferNationalityBuilder) NationalityCode(nationalityCode string) *OfferNationalityBuilder {
+	builder.nationalityCode = nationalityCode
+	builder.nationalityCodeSet = true
+	return builder
+}
+
+// 国籍中文名称。
+//
+// 示例值：中国
+func (builder *OfferNationalityBuilder) Name(name string) *OfferNationalityBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 国籍英文名称。
+//
+// 示例值：China
+func (builder *OfferNationalityBuilder) EnName(enName string) *OfferNationalityBuilder {
+	builder.enName = enName
+	builder.enNameSet = true
+	return builder
+}
+
+func (builder *OfferNationalityBuilder) Build() *OfferNationality {
+	req := &OfferNationality{}
+	if builder.nationalityCodeSet {
+		req.NationalityCode = &builder.nationalityCode
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.enNameSet {
+		req.EnName = &builder.enName
 
 	}
 	return req
@@ -38478,6 +53155,74 @@ func (builder *OfferSignatureInfoBuilder) Build() *OfferSignatureInfo {
 	}
 	if builder.attachmentListSet {
 		req.AttachmentList = builder.attachmentList
+	}
+	return req
+}
+
+type OfferWorkforceCity struct {
+	Id *string `json:"id,omitempty"` // 城市主数据 ID。
+
+	ZhName *string `json:"zh_name,omitempty"` // 城市中文名称。
+
+	EnName *string `json:"en_name,omitempty"` // 城市英文名称。
+}
+
+type OfferWorkforceCityBuilder struct {
+	id    string // 城市主数据 ID。
+	idSet bool
+
+	zhName    string // 城市中文名称。
+	zhNameSet bool
+
+	enName    string // 城市英文名称。
+	enNameSet bool
+}
+
+func NewOfferWorkforceCityBuilder() *OfferWorkforceCityBuilder {
+	builder := &OfferWorkforceCityBuilder{}
+	return builder
+}
+
+// 城市主数据 ID。
+//
+// 示例值：1234567890123456789
+func (builder *OfferWorkforceCityBuilder) Id(id string) *OfferWorkforceCityBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 城市中文名称。
+//
+// 示例值：上海
+func (builder *OfferWorkforceCityBuilder) ZhName(zhName string) *OfferWorkforceCityBuilder {
+	builder.zhName = zhName
+	builder.zhNameSet = true
+	return builder
+}
+
+// 城市英文名称。
+//
+// 示例值：Shanghai
+func (builder *OfferWorkforceCityBuilder) EnName(enName string) *OfferWorkforceCityBuilder {
+	builder.enName = enName
+	builder.enNameSet = true
+	return builder
+}
+
+func (builder *OfferWorkforceCityBuilder) Build() *OfferWorkforceCity {
+	req := &OfferWorkforceCity{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.zhNameSet {
+		req.ZhName = &builder.zhName
+
+	}
+	if builder.enNameSet {
+		req.EnName = &builder.enName
+
 	}
 	return req
 }
@@ -39928,6 +54673,180 @@ func (builder *RecordScoreBuilder) Build() *RecordScore {
 	}
 	if builder.totalScoreSet {
 		req.TotalScore = &builder.totalScore
+
+	}
+	return req
+}
+
+type RecruitmentOption struct {
+	Value *string `json:"value,omitempty"` // 该选项填写到目标字段时使用的提交值。
+
+	Label *I18n `json:"label,omitempty"` // 显示名称
+
+	Selectable *bool `json:"selectable,omitempty"` // 当前用户能否在本次操作中选择该候选项。
+
+	Active *bool `json:"active,omitempty"` // 该候选项是否处于启用状态。
+
+	IdSource *string `json:"id_source,omitempty"` // 选项 ID 所属系统，用于区分招聘、通讯录和人事数据。
+
+	IdType *string `json:"id_type,omitempty"` // 该选项在所属系统中的 ID 类型。
+
+	ParentValue *string `json:"parent_value,omitempty"` // 父级选项值
+
+	PathLabel *I18n `json:"path_label,omitempty"` // 包含层级的显示名称
+
+	Code *string `json:"code,omitempty"` // 业务编码，可用于区分同名选项。
+}
+
+type RecruitmentOptionBuilder struct {
+	value    string // 该选项填写到目标字段时使用的提交值。
+	valueSet bool
+
+	label    *I18n // 显示名称
+	labelSet bool
+
+	selectable    bool // 当前用户能否在本次操作中选择该候选项。
+	selectableSet bool
+
+	active    bool // 该候选项是否处于启用状态。
+	activeSet bool
+
+	idSource    string // 选项 ID 所属系统，用于区分招聘、通讯录和人事数据。
+	idSourceSet bool
+
+	idType    string // 该选项在所属系统中的 ID 类型。
+	idTypeSet bool
+
+	parentValue    string // 父级选项值
+	parentValueSet bool
+
+	pathLabel    *I18n // 包含层级的显示名称
+	pathLabelSet bool
+
+	code    string // 业务编码，可用于区分同名选项。
+	codeSet bool
+}
+
+func NewRecruitmentOptionBuilder() *RecruitmentOptionBuilder {
+	builder := &RecruitmentOptionBuilder{}
+	return builder
+}
+
+// 该选项填写到目标字段时使用的提交值。
+//
+// 示例值：示例字段值
+func (builder *RecruitmentOptionBuilder) Value(value string) *RecruitmentOptionBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+// 显示名称
+//
+// 示例值：
+func (builder *RecruitmentOptionBuilder) Label(label *I18n) *RecruitmentOptionBuilder {
+	builder.label = label
+	builder.labelSet = true
+	return builder
+}
+
+// 当前用户能否在本次操作中选择该候选项。
+//
+// 示例值：false
+func (builder *RecruitmentOptionBuilder) Selectable(selectable bool) *RecruitmentOptionBuilder {
+	builder.selectable = selectable
+	builder.selectableSet = true
+	return builder
+}
+
+// 该候选项是否处于启用状态。
+//
+// 示例值：false
+func (builder *RecruitmentOptionBuilder) Active(active bool) *RecruitmentOptionBuilder {
+	builder.active = active
+	builder.activeSet = true
+	return builder
+}
+
+// 选项 ID 所属系统，用于区分招聘、通讯录和人事数据。
+//
+// 示例值：示例id_source
+func (builder *RecruitmentOptionBuilder) IdSource(idSource string) *RecruitmentOptionBuilder {
+	builder.idSource = idSource
+	builder.idSourceSet = true
+	return builder
+}
+
+// 该选项在所属系统中的 ID 类型。
+//
+// 示例值：示例id_type
+func (builder *RecruitmentOptionBuilder) IdType(idType string) *RecruitmentOptionBuilder {
+	builder.idType = idType
+	builder.idTypeSet = true
+	return builder
+}
+
+// 父级选项值
+//
+// 示例值：示例parent_value
+func (builder *RecruitmentOptionBuilder) ParentValue(parentValue string) *RecruitmentOptionBuilder {
+	builder.parentValue = parentValue
+	builder.parentValueSet = true
+	return builder
+}
+
+// 包含层级的显示名称
+//
+// 示例值：
+func (builder *RecruitmentOptionBuilder) PathLabel(pathLabel *I18n) *RecruitmentOptionBuilder {
+	builder.pathLabel = pathLabel
+	builder.pathLabelSet = true
+	return builder
+}
+
+// 业务编码，可用于区分同名选项。
+//
+// 示例值：示例编码
+func (builder *RecruitmentOptionBuilder) Code(code string) *RecruitmentOptionBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+func (builder *RecruitmentOptionBuilder) Build() *RecruitmentOption {
+	req := &RecruitmentOption{}
+	if builder.valueSet {
+		req.Value = &builder.value
+
+	}
+	if builder.labelSet {
+		req.Label = builder.label
+	}
+	if builder.selectableSet {
+		req.Selectable = &builder.selectable
+
+	}
+	if builder.activeSet {
+		req.Active = &builder.active
+
+	}
+	if builder.idSourceSet {
+		req.IdSource = &builder.idSource
+
+	}
+	if builder.idTypeSet {
+		req.IdType = &builder.idType
+
+	}
+	if builder.parentValueSet {
+		req.ParentValue = &builder.parentValue
+
+	}
+	if builder.pathLabelSet {
+		req.PathLabel = builder.pathLabel
+	}
+	if builder.codeSet {
+		req.Code = &builder.code
 
 	}
 	return req
@@ -50458,7 +65377,7 @@ func (builder *TalentWorksInfoBuilder) Build() *TalentWorksInfo {
 }
 
 type TargetMajorInfo struct {
-	Id *string `json:"id,omitempty"` // 目标专业 ID，详情请查看：[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)
+	Id *string `json:"id,omitempty"` // 目标专业 ID
 
 	ZhName *string `json:"zh_name,omitempty"` // 目标专业中文名称
 
@@ -50466,7 +65385,7 @@ type TargetMajorInfo struct {
 }
 
 type TargetMajorInfoBuilder struct {
-	id    string // 目标专业 ID，详情请查看：[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)
+	id    string // 目标专业 ID
 	idSet bool
 
 	zhName    string // 目标专业中文名称
@@ -50481,7 +65400,7 @@ func NewTargetMajorInfoBuilder() *TargetMajorInfoBuilder {
 	return builder
 }
 
-// 目标专业 ID，详情请查看：[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)
+// 目标专业 ID
 //
 // 示例值：MDMJ00000067
 func (builder *TargetMajorInfoBuilder) Id(id string) *TargetMajorInfoBuilder {
@@ -50800,6 +65719,8 @@ type Test struct {
 	ReviewCreatedAt *string `json:"review_created_at,omitempty"` // 阅卷安排时间（毫秒时间戳）
 
 	CreatedAt *string `json:"created_at,omitempty"` // 笔试创建时间（毫秒时间戳）
+
+	ReviewerAssignmentId *string `json:"reviewer_assignment_id,omitempty"` // 阅卷任务 ID。使用用户访问凭证（`user_access_token`）查询笔试时可返回。更换阅卷人时，须同时使用同一条记录的笔试 ID。
 }
 
 type TestBuilder struct {
@@ -50862,6 +65783,9 @@ type TestBuilder struct {
 
 	createdAt    string // 笔试创建时间（毫秒时间戳）
 	createdAtSet bool
+
+	reviewerAssignmentId    string // 阅卷任务 ID。使用用户访问凭证（`user_access_token`）查询笔试时可返回。更换阅卷人时，须同时使用同一条记录的笔试 ID。
+	reviewerAssignmentIdSet bool
 }
 
 func NewTestBuilder() *TestBuilder {
@@ -51049,6 +65973,15 @@ func (builder *TestBuilder) CreatedAt(createdAt string) *TestBuilder {
 	return builder
 }
 
+// 阅卷任务 ID。使用用户访问凭证（`user_access_token`）查询笔试时可返回。更换阅卷人时，须同时使用同一条记录的笔试 ID。
+//
+// 示例值：7700000000000000001
+func (builder *TestBuilder) ReviewerAssignmentId(reviewerAssignmentId string) *TestBuilder {
+	builder.reviewerAssignmentId = reviewerAssignmentId
+	builder.reviewerAssignmentIdSet = true
+	return builder
+}
+
 func (builder *TestBuilder) Build() *Test {
 	req := &Test{}
 	if builder.testIdSet {
@@ -51125,6 +66058,10 @@ func (builder *TestBuilder) Build() *Test {
 	}
 	if builder.createdAtSet {
 		req.CreatedAt = &builder.createdAt
+
+	}
+	if builder.reviewerAssignmentIdSet {
+		req.ReviewerAssignmentId = &builder.reviewerAssignmentId
 
 	}
 	return req
@@ -51450,20 +66387,22 @@ func (builder *TradeDetailBuilder) Build() *TradeDetail {
 type TripartiteAgreementInfo struct {
 	Id *string `json:"id,omitempty"` // 三方协议 ID
 
-	ApplicationId *string `json:"application_id,omitempty"` // 投递ID
+	ApplicationId *string `json:"application_id,omitempty"` // 投递 ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
 
 	State *int `json:"state,omitempty"` // 三方协议状态
 
 	CreateTime *string `json:"create_time,omitempty"` // 三方协议创建时间，毫秒时间戳
 
 	ModifyTime *string `json:"modify_time,omitempty"` // 三方协议修改时间，毫秒时间戳;;;**注意**：不可小于创建时间或者上次修改时间
+
+	DetailUrl *string `json:"detail_url,omitempty"` // 三方协议详情跳转链接
 }
 
 type TripartiteAgreementInfoBuilder struct {
 	id    string // 三方协议 ID
 	idSet bool
 
-	applicationId    string // 投递ID
+	applicationId    string // 投递 ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
 	applicationIdSet bool
 
 	state    int // 三方协议状态
@@ -51474,6 +66413,9 @@ type TripartiteAgreementInfoBuilder struct {
 
 	modifyTime    string // 三方协议修改时间，毫秒时间戳;;;**注意**：不可小于创建时间或者上次修改时间
 	modifyTimeSet bool
+
+	detailUrl    string // 三方协议详情跳转链接
+	detailUrlSet bool
 }
 
 func NewTripartiteAgreementInfoBuilder() *TripartiteAgreementInfoBuilder {
@@ -51490,7 +66432,7 @@ func (builder *TripartiteAgreementInfoBuilder) Id(id string) *TripartiteAgreemen
 	return builder
 }
 
-// 投递ID
+// 投递 ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
 //
 // 示例值：6930815272790114325
 func (builder *TripartiteAgreementInfoBuilder) ApplicationId(applicationId string) *TripartiteAgreementInfoBuilder {
@@ -51526,6 +66468,15 @@ func (builder *TripartiteAgreementInfoBuilder) ModifyTime(modifyTime string) *Tr
 	return builder
 }
 
+// 三方协议详情跳转链接
+//
+// 示例值：https://example.com/tripartite-agreement/detail
+func (builder *TripartiteAgreementInfoBuilder) DetailUrl(detailUrl string) *TripartiteAgreementInfoBuilder {
+	builder.detailUrl = detailUrl
+	builder.detailUrlSet = true
+	return builder
+}
+
 func (builder *TripartiteAgreementInfoBuilder) Build() *TripartiteAgreementInfo {
 	req := &TripartiteAgreementInfo{}
 	if builder.idSet {
@@ -51546,6 +66497,10 @@ func (builder *TripartiteAgreementInfoBuilder) Build() *TripartiteAgreementInfo 
 	}
 	if builder.modifyTimeSet {
 		req.ModifyTime = &builder.modifyTime
+
+	}
+	if builder.detailUrlSet {
+		req.DetailUrl = &builder.detailUrl
 
 	}
 	return req
@@ -56071,10 +71026,10 @@ type ProtectAgencyReqBodyBuilder struct {
 	consultantId    string // 猎头顾问ID，需与`user_id_type`类型一致
 	consultantIdSet bool
 
-	protectCreateTime    int // 保护期创建时间（int64类型），毫秒时间戳
+	protectCreateTime    int64 // 保护期创建时间（int64类型），毫秒时间戳
 	protectCreateTimeSet bool
 
-	protectExpireTime    int // 保护期过期时间（int64类型），毫秒时间戳
+	protectExpireTime    int64 // 保护期过期时间（int64类型），毫秒时间戳
 	protectExpireTimeSet bool
 
 	comment    string // 推荐语
@@ -56122,7 +71077,7 @@ func (builder *ProtectAgencyReqBodyBuilder) ConsultantId(consultantId string) *P
 // 保护期创建时间（int64类型），毫秒时间戳
 //
 // 示例值：1610695587000
-func (builder *ProtectAgencyReqBodyBuilder) ProtectCreateTime(protectCreateTime int) *ProtectAgencyReqBodyBuilder {
+func (builder *ProtectAgencyReqBodyBuilder) ProtectCreateTime(protectCreateTime int64) *ProtectAgencyReqBodyBuilder {
 	builder.protectCreateTime = protectCreateTime
 	builder.protectCreateTimeSet = true
 	return builder
@@ -56131,7 +71086,7 @@ func (builder *ProtectAgencyReqBodyBuilder) ProtectCreateTime(protectCreateTime 
 // 保护期过期时间（int64类型），毫秒时间戳
 //
 // 示例值：1626333987000
-func (builder *ProtectAgencyReqBodyBuilder) ProtectExpireTime(protectExpireTime int) *ProtectAgencyReqBodyBuilder {
+func (builder *ProtectAgencyReqBodyBuilder) ProtectExpireTime(protectExpireTime int64) *ProtectAgencyReqBodyBuilder {
 	builder.protectExpireTime = protectExpireTime
 	builder.protectExpireTimeSet = true
 	return builder
@@ -56200,9 +71155,9 @@ type ProtectAgencyPathReqBodyBuilder struct {
 	supplierIdSet        bool
 	consultantId         string
 	consultantIdSet      bool
-	protectCreateTime    int
+	protectCreateTime    int64
 	protectCreateTimeSet bool
-	protectExpireTime    int
+	protectExpireTime    int64
 	protectExpireTimeSet bool
 	comment              string
 	commentSet           bool
@@ -56247,7 +71202,7 @@ func (builder *ProtectAgencyPathReqBodyBuilder) ConsultantId(consultantId string
 // 保护期创建时间（int64类型），毫秒时间戳
 //
 // 示例值：1610695587000
-func (builder *ProtectAgencyPathReqBodyBuilder) ProtectCreateTime(protectCreateTime int) *ProtectAgencyPathReqBodyBuilder {
+func (builder *ProtectAgencyPathReqBodyBuilder) ProtectCreateTime(protectCreateTime int64) *ProtectAgencyPathReqBodyBuilder {
 	builder.protectCreateTime = protectCreateTime
 	builder.protectCreateTimeSet = true
 	return builder
@@ -56256,7 +71211,7 @@ func (builder *ProtectAgencyPathReqBodyBuilder) ProtectCreateTime(protectCreateT
 // 保护期过期时间（int64类型），毫秒时间戳
 //
 // 示例值：1626333987000
-func (builder *ProtectAgencyPathReqBodyBuilder) ProtectExpireTime(protectExpireTime int) *ProtectAgencyPathReqBodyBuilder {
+func (builder *ProtectAgencyPathReqBodyBuilder) ProtectExpireTime(protectExpireTime int64) *ProtectAgencyPathReqBodyBuilder {
 	builder.protectExpireTime = protectExpireTime
 	builder.protectExpireTimeSet = true
 	return builder
@@ -56361,9 +71316,9 @@ type ProtectAgencyReqBody struct {
 
 	ConsultantId *string `json:"consultant_id,omitempty"` // 猎头顾问ID，需与`user_id_type`类型一致
 
-	ProtectCreateTime *int `json:"protect_create_time,omitempty"` // 保护期创建时间（int64类型），毫秒时间戳
+	ProtectCreateTime *int64 `json:"protect_create_time,omitempty"` // 保护期创建时间（int64类型），毫秒时间戳
 
-	ProtectExpireTime *int `json:"protect_expire_time,omitempty"` // 保护期过期时间（int64类型），毫秒时间戳
+	ProtectExpireTime *int64 `json:"protect_expire_time,omitempty"` // 保护期过期时间（int64类型），毫秒时间戳
 
 	Comment *string `json:"comment,omitempty"` // 推荐语
 
@@ -57767,10 +72722,10 @@ func (resp *TerminateApplicationResp) Success() bool {
 }
 
 type TransferOnboardApplicationReqBodyBuilder struct {
-	actualOnboardTime    int // 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
+	actualOnboardTime    int64 // 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
 	actualOnboardTimeSet bool
 
-	expectedConversionTime    int // 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
+	expectedConversionTime    int64 // 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
 	expectedConversionTimeSet bool
 
 	jobRequirementId    string // 招聘需求 ID，可通过接口 [获取招聘需求列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list) 获取。是否必须传入取决于管理员在系统后台「招聘需求关联设置」的配置。入职完成后招聘需求的「已入职」人数会加1
@@ -57806,7 +72761,7 @@ func NewTransferOnboardApplicationReqBodyBuilder() *TransferOnboardApplicationRe
 // 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
 //
 // 示例值：1616428800000
-func (builder *TransferOnboardApplicationReqBodyBuilder) ActualOnboardTime(actualOnboardTime int) *TransferOnboardApplicationReqBodyBuilder {
+func (builder *TransferOnboardApplicationReqBodyBuilder) ActualOnboardTime(actualOnboardTime int64) *TransferOnboardApplicationReqBodyBuilder {
 	builder.actualOnboardTime = actualOnboardTime
 	builder.actualOnboardTimeSet = true
 	return builder
@@ -57815,7 +72770,7 @@ func (builder *TransferOnboardApplicationReqBodyBuilder) ActualOnboardTime(actua
 // 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
 //
 // 示例值：1616428800000
-func (builder *TransferOnboardApplicationReqBodyBuilder) ExpectedConversionTime(expectedConversionTime int) *TransferOnboardApplicationReqBodyBuilder {
+func (builder *TransferOnboardApplicationReqBodyBuilder) ExpectedConversionTime(expectedConversionTime int64) *TransferOnboardApplicationReqBodyBuilder {
 	builder.expectedConversionTime = expectedConversionTime
 	builder.expectedConversionTimeSet = true
 	return builder
@@ -57929,9 +72884,9 @@ func (builder *TransferOnboardApplicationReqBodyBuilder) Build() *TransferOnboar
 }
 
 type TransferOnboardApplicationPathReqBodyBuilder struct {
-	actualOnboardTime         int
+	actualOnboardTime         int64
 	actualOnboardTimeSet      bool
-	expectedConversionTime    int
+	expectedConversionTime    int64
 	expectedConversionTimeSet bool
 	jobRequirementId          string
 	jobRequirementIdSet       bool
@@ -57959,7 +72914,7 @@ func NewTransferOnboardApplicationPathReqBodyBuilder() *TransferOnboardApplicati
 // 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
 //
 // 示例值：1616428800000
-func (builder *TransferOnboardApplicationPathReqBodyBuilder) ActualOnboardTime(actualOnboardTime int) *TransferOnboardApplicationPathReqBodyBuilder {
+func (builder *TransferOnboardApplicationPathReqBodyBuilder) ActualOnboardTime(actualOnboardTime int64) *TransferOnboardApplicationPathReqBodyBuilder {
 	builder.actualOnboardTime = actualOnboardTime
 	builder.actualOnboardTimeSet = true
 	return builder
@@ -57968,7 +72923,7 @@ func (builder *TransferOnboardApplicationPathReqBodyBuilder) ActualOnboardTime(a
 // 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
 //
 // 示例值：1616428800000
-func (builder *TransferOnboardApplicationPathReqBodyBuilder) ExpectedConversionTime(expectedConversionTime int) *TransferOnboardApplicationPathReqBodyBuilder {
+func (builder *TransferOnboardApplicationPathReqBodyBuilder) ExpectedConversionTime(expectedConversionTime int64) *TransferOnboardApplicationPathReqBodyBuilder {
 	builder.expectedConversionTime = expectedConversionTime
 	builder.expectedConversionTimeSet = true
 	return builder
@@ -58159,9 +73114,9 @@ func (builder *TransferOnboardApplicationReqBuilder) Build() *TransferOnboardApp
 }
 
 type TransferOnboardApplicationReqBody struct {
-	ActualOnboardTime *int `json:"actual_onboard_time,omitempty"` // 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
+	ActualOnboardTime *int64 `json:"actual_onboard_time,omitempty"` // 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
 
-	ExpectedConversionTime *int `json:"expected_conversion_time,omitempty"` // 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
+	ExpectedConversionTime *int64 `json:"expected_conversion_time,omitempty"` // 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
 
 	JobRequirementId *string `json:"job_requirement_id,omitempty"` // 招聘需求 ID，可通过接口 [获取招聘需求列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list) 获取。是否必须传入取决于管理员在系统后台「招聘需求关联设置」的配置。入职完成后招聘需求的「已入职」人数会加1
 
@@ -59384,6 +74339,9 @@ type UpdateProgressEcoBackgroundCheckReqBodyBuilder struct {
 
 	reportFileList    []*EcoBackgroundCheckReportFile // 报告列表
 	reportFileListSet bool
+
+	informationDisclosure    []string // 信息披露文本列表，数组顺序为展示顺序
+	informationDisclosureSet bool
 }
 
 func NewUpdateProgressEcoBackgroundCheckReqBodyBuilder() *UpdateProgressEcoBackgroundCheckReqBodyBuilder {
@@ -59463,6 +74421,15 @@ func (builder *UpdateProgressEcoBackgroundCheckReqBodyBuilder) ReportFileList(re
 	return builder
 }
 
+// 信息披露文本列表，数组顺序为展示顺序
+//
+// 示例值：
+func (builder *UpdateProgressEcoBackgroundCheckReqBodyBuilder) InformationDisclosure(informationDisclosure []string) *UpdateProgressEcoBackgroundCheckReqBodyBuilder {
+	builder.informationDisclosure = informationDisclosure
+	builder.informationDisclosureSet = true
+	return builder
+}
+
 func (builder *UpdateProgressEcoBackgroundCheckReqBodyBuilder) Build() *UpdateProgressEcoBackgroundCheckReqBody {
 	req := &UpdateProgressEcoBackgroundCheckReqBody{}
 	if builder.backgroundCheckIdSet {
@@ -59489,26 +74456,31 @@ func (builder *UpdateProgressEcoBackgroundCheckReqBodyBuilder) Build() *UpdatePr
 	if builder.reportFileListSet {
 		req.ReportFileList = builder.reportFileList
 	}
+	if builder.informationDisclosureSet {
+		req.InformationDisclosure = builder.informationDisclosure
+	}
 	return req
 }
 
 type UpdateProgressEcoBackgroundCheckPathReqBodyBuilder struct {
-	backgroundCheckId    string
-	backgroundCheckIdSet bool
-	stageId              string
-	stageIdSet           bool
-	stageEnName          string
-	stageEnNameSet       bool
-	stageName            string
-	stageNameSet         bool
-	stageTime            string
-	stageTimeSet         bool
-	result               string
-	resultSet            bool
-	operatorRole         int
-	operatorRoleSet      bool
-	reportFileList       []*EcoBackgroundCheckReportFile
-	reportFileListSet    bool
+	backgroundCheckId        string
+	backgroundCheckIdSet     bool
+	stageId                  string
+	stageIdSet               bool
+	stageEnName              string
+	stageEnNameSet           bool
+	stageName                string
+	stageNameSet             bool
+	stageTime                string
+	stageTimeSet             bool
+	result                   string
+	resultSet                bool
+	operatorRole             int
+	operatorRoleSet          bool
+	reportFileList           []*EcoBackgroundCheckReportFile
+	reportFileListSet        bool
+	informationDisclosure    []string
+	informationDisclosureSet bool
 }
 
 func NewUpdateProgressEcoBackgroundCheckPathReqBodyBuilder() *UpdateProgressEcoBackgroundCheckPathReqBodyBuilder {
@@ -59588,6 +74560,15 @@ func (builder *UpdateProgressEcoBackgroundCheckPathReqBodyBuilder) ReportFileLis
 	return builder
 }
 
+// 信息披露文本列表，数组顺序为展示顺序
+//
+// 示例值：
+func (builder *UpdateProgressEcoBackgroundCheckPathReqBodyBuilder) InformationDisclosure(informationDisclosure []string) *UpdateProgressEcoBackgroundCheckPathReqBodyBuilder {
+	builder.informationDisclosure = informationDisclosure
+	builder.informationDisclosureSet = true
+	return builder
+}
+
 func (builder *UpdateProgressEcoBackgroundCheckPathReqBodyBuilder) Build() (*UpdateProgressEcoBackgroundCheckReqBody, error) {
 	req := &UpdateProgressEcoBackgroundCheckReqBody{}
 	if builder.backgroundCheckIdSet {
@@ -59613,6 +74594,9 @@ func (builder *UpdateProgressEcoBackgroundCheckPathReqBodyBuilder) Build() (*Upd
 	}
 	if builder.reportFileListSet {
 		req.ReportFileList = builder.reportFileList
+	}
+	if builder.informationDisclosureSet {
+		req.InformationDisclosure = builder.informationDisclosure
 	}
 	return req, nil
 }
@@ -59660,6 +74644,8 @@ type UpdateProgressEcoBackgroundCheckReqBody struct {
 	OperatorRole *int `json:"operator_role,omitempty"` // 操作人角色，默认值为 1
 
 	ReportFileList []*EcoBackgroundCheckReportFile `json:"report_file_list,omitempty"` // 报告列表
+
+	InformationDisclosure []string `json:"information_disclosure,omitempty"` // 信息披露文本列表，数组顺序为展示顺序
 }
 
 type UpdateProgressEcoBackgroundCheckReq struct {
@@ -59691,6 +74677,9 @@ type UpdateResultEcoBackgroundCheckReqBodyBuilder struct {
 
 	reportFileList    []*EcoBackgroundCheckReportFile // 报告列表
 	reportFileListSet bool
+
+	informationDisclosure    []string // 信息披露文本列表，数组顺序为展示顺序
+	informationDisclosureSet bool
 }
 
 func NewUpdateResultEcoBackgroundCheckReqBodyBuilder() *UpdateResultEcoBackgroundCheckReqBodyBuilder {
@@ -59743,6 +74732,15 @@ func (builder *UpdateResultEcoBackgroundCheckReqBodyBuilder) ReportFileList(repo
 	return builder
 }
 
+// 信息披露文本列表，数组顺序为展示顺序
+//
+// 示例值：
+func (builder *UpdateResultEcoBackgroundCheckReqBodyBuilder) InformationDisclosure(informationDisclosure []string) *UpdateResultEcoBackgroundCheckReqBodyBuilder {
+	builder.informationDisclosure = informationDisclosure
+	builder.informationDisclosureSet = true
+	return builder
+}
+
 func (builder *UpdateResultEcoBackgroundCheckReqBodyBuilder) Build() *UpdateResultEcoBackgroundCheckReqBody {
 	req := &UpdateResultEcoBackgroundCheckReqBody{}
 	if builder.backgroundCheckIdSet {
@@ -59760,20 +74758,25 @@ func (builder *UpdateResultEcoBackgroundCheckReqBodyBuilder) Build() *UpdateResu
 	if builder.reportFileListSet {
 		req.ReportFileList = builder.reportFileList
 	}
+	if builder.informationDisclosureSet {
+		req.InformationDisclosure = builder.informationDisclosure
+	}
 	return req
 }
 
 type UpdateResultEcoBackgroundCheckPathReqBodyBuilder struct {
-	backgroundCheckId    string
-	backgroundCheckIdSet bool
-	result               string
-	resultSet            bool
-	resultTime           string
-	resultTimeSet        bool
-	operatorRole         int
-	operatorRoleSet      bool
-	reportFileList       []*EcoBackgroundCheckReportFile
-	reportFileListSet    bool
+	backgroundCheckId        string
+	backgroundCheckIdSet     bool
+	result                   string
+	resultSet                bool
+	resultTime               string
+	resultTimeSet            bool
+	operatorRole             int
+	operatorRoleSet          bool
+	reportFileList           []*EcoBackgroundCheckReportFile
+	reportFileListSet        bool
+	informationDisclosure    []string
+	informationDisclosureSet bool
 }
 
 func NewUpdateResultEcoBackgroundCheckPathReqBodyBuilder() *UpdateResultEcoBackgroundCheckPathReqBodyBuilder {
@@ -59826,6 +74829,15 @@ func (builder *UpdateResultEcoBackgroundCheckPathReqBodyBuilder) ReportFileList(
 	return builder
 }
 
+// 信息披露文本列表，数组顺序为展示顺序
+//
+// 示例值：
+func (builder *UpdateResultEcoBackgroundCheckPathReqBodyBuilder) InformationDisclosure(informationDisclosure []string) *UpdateResultEcoBackgroundCheckPathReqBodyBuilder {
+	builder.informationDisclosure = informationDisclosure
+	builder.informationDisclosureSet = true
+	return builder
+}
+
 func (builder *UpdateResultEcoBackgroundCheckPathReqBodyBuilder) Build() (*UpdateResultEcoBackgroundCheckReqBody, error) {
 	req := &UpdateResultEcoBackgroundCheckReqBody{}
 	if builder.backgroundCheckIdSet {
@@ -59842,6 +74854,9 @@ func (builder *UpdateResultEcoBackgroundCheckPathReqBodyBuilder) Build() (*Updat
 	}
 	if builder.reportFileListSet {
 		req.ReportFileList = builder.reportFileList
+	}
+	if builder.informationDisclosureSet {
+		req.InformationDisclosure = builder.informationDisclosure
 	}
 	return req, nil
 }
@@ -59883,6 +74898,8 @@ type UpdateResultEcoBackgroundCheckReqBody struct {
 	OperatorRole *int `json:"operator_role,omitempty"` // 操作人角色，默认值为 1
 
 	ReportFileList []*EcoBackgroundCheckReportFile `json:"report_file_list,omitempty"` // 报告列表
+
+	InformationDisclosure []string `json:"information_disclosure,omitempty"` // 信息披露文本列表，数组顺序为展示顺序
 }
 
 type UpdateResultEcoBackgroundCheckReq struct {
@@ -64556,7 +79573,7 @@ func (resp *ListJobResp) Success() bool {
 }
 
 type OpenJobReqBodyBuilder struct {
-	expiryTime    int // 到期日期，毫秒时间戳（int64类型）;**注意**：当`is_never_expired`为`false`时该字段必填且大于当前时间
+	expiryTime    int64 // 到期日期，毫秒时间戳（int64类型）;**注意**：当`is_never_expired`为`false`时该字段必填且大于当前时间
 	expiryTimeSet bool
 
 	isNeverExpired    bool // 是否长期有效;**可选值有**：;* `true`：长期有效;* `false`：指定到期日期
@@ -64571,7 +79588,7 @@ func NewOpenJobReqBodyBuilder() *OpenJobReqBodyBuilder {
 // 到期日期，毫秒时间戳（int64类型）;**注意**：当`is_never_expired`为`false`时该字段必填且大于当前时间
 //
 // 示例值：1830259120000
-func (builder *OpenJobReqBodyBuilder) ExpiryTime(expiryTime int) *OpenJobReqBodyBuilder {
+func (builder *OpenJobReqBodyBuilder) ExpiryTime(expiryTime int64) *OpenJobReqBodyBuilder {
 	builder.expiryTime = expiryTime
 	builder.expiryTimeSet = true
 	return builder
@@ -64598,7 +79615,7 @@ func (builder *OpenJobReqBodyBuilder) Build() *OpenJobReqBody {
 }
 
 type OpenJobPathReqBodyBuilder struct {
-	expiryTime        int
+	expiryTime        int64
 	expiryTimeSet     bool
 	isNeverExpired    bool
 	isNeverExpiredSet bool
@@ -64612,7 +79629,7 @@ func NewOpenJobPathReqBodyBuilder() *OpenJobPathReqBodyBuilder {
 // 到期日期，毫秒时间戳（int64类型）;**注意**：当`is_never_expired`为`false`时该字段必填且大于当前时间
 //
 // 示例值：1830259120000
-func (builder *OpenJobPathReqBodyBuilder) ExpiryTime(expiryTime int) *OpenJobPathReqBodyBuilder {
+func (builder *OpenJobPathReqBodyBuilder) ExpiryTime(expiryTime int64) *OpenJobPathReqBodyBuilder {
 	builder.expiryTime = expiryTime
 	builder.expiryTimeSet = true
 	return builder
@@ -64675,7 +79692,7 @@ func (builder *OpenJobReqBuilder) Build() *OpenJobReq {
 }
 
 type OpenJobReqBody struct {
-	ExpiryTime *int `json:"expiry_time,omitempty"` // 到期日期，毫秒时间戳（int64类型）;**注意**：当`is_never_expired`为`false`时该字段必填且大于当前时间
+	ExpiryTime *int64 `json:"expiry_time,omitempty"` // 到期日期，毫秒时间戳（int64类型）;**注意**：当`is_never_expired`为`false`时该字段必填且大于当前时间
 
 	IsNeverExpired *bool `json:"is_never_expired,omitempty"` // 是否长期有效;**可选值有**：;* `true`：长期有效;* `false`：指定到期日期
 }
@@ -65929,8 +80946,11 @@ type UpdateJobRequirementReqBodyBuilder struct {
 	positionId    string // 岗位 ID，可通过[查询岗位信息](https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/position/query)获取（仅限飞书人事租户使用，若链接无法打开，则说明飞书人事未启用岗位，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)开通）
 	positionIdSet bool
 
-	updateOption    *JobRequirementUpdateOption //
+	updateOption    *JobRequirementUpdateOption // 招聘需求修改确认控制
 	updateOptionSet bool
+
+	employeeSubtypeId    string // 人员子类型 ID，CoreHR WKID；未传不主动修改，空串请求清空
+	employeeSubtypeIdSet bool
 }
 
 func NewUpdateJobRequirementReqBodyBuilder() *UpdateJobRequirementReqBodyBuilder {
@@ -66181,6 +81201,15 @@ func (builder *UpdateJobRequirementReqBodyBuilder) PositionId(positionId string)
 	return builder
 }
 
+// 人员子类型 ID，CoreHR WKID；未传不主动修改，空串请求清空
+//
+// 示例值：7703482335863064108
+func (builder *UpdateJobRequirementReqBodyBuilder) EmployeeSubtypeId(employeeSubtypeId string) *UpdateJobRequirementReqBodyBuilder {
+	builder.employeeSubtypeId = employeeSubtypeId
+	builder.employeeSubtypeIdSet = true
+	return builder
+}
+
 func (builder *UpdateJobRequirementReqBodyBuilder) Build() *UpdateJobRequirementReqBody {
 	req := &UpdateJobRequirementReqBody{}
 	if builder.nameSet {
@@ -66264,6 +81293,9 @@ func (builder *UpdateJobRequirementReqBodyBuilder) Build() *UpdateJobRequirement
 	if builder.positionIdSet {
 		req.PositionId = &builder.positionId
 	}
+	if builder.employeeSubtypeIdSet {
+		req.EmployeeSubtypeId = &builder.employeeSubtypeId
+	}
 	return req
 }
 
@@ -66324,6 +81356,8 @@ type UpdateJobRequirementPathReqBodyBuilder struct {
 	positionIdSet            bool
 	updateOption             *JobRequirementUpdateOption
 	updateOptionSet          bool
+	employeeSubtypeId        string
+	employeeSubtypeIdSet     bool
 }
 
 func NewUpdateJobRequirementPathReqBodyBuilder() *UpdateJobRequirementPathReqBodyBuilder {
@@ -66574,6 +81608,15 @@ func (builder *UpdateJobRequirementPathReqBodyBuilder) PositionId(positionId str
 	return builder
 }
 
+// 人员子类型 ID，CoreHR WKID；未传不主动修改，空串请求清空
+//
+// 示例值：7703482335863064108
+func (builder *UpdateJobRequirementPathReqBodyBuilder) EmployeeSubtypeId(employeeSubtypeId string) *UpdateJobRequirementPathReqBodyBuilder {
+	builder.employeeSubtypeId = employeeSubtypeId
+	builder.employeeSubtypeIdSet = true
+	return builder
+}
+
 func (builder *UpdateJobRequirementPathReqBodyBuilder) Build() (*UpdateJobRequirementReqBody, error) {
 	req := &UpdateJobRequirementReqBody{}
 	if builder.nameSet {
@@ -66656,6 +81699,9 @@ func (builder *UpdateJobRequirementPathReqBodyBuilder) Build() (*UpdateJobRequir
 	}
 	if builder.positionIdSet {
 		req.PositionId = &builder.positionId
+	}
+	if builder.employeeSubtypeIdSet {
+		req.EmployeeSubtypeId = &builder.employeeSubtypeId
 	}
 	return req, nil
 }
@@ -66792,7 +81838,9 @@ type UpdateJobRequirementReqBody struct {
 
 	PositionId *string `json:"position_id,omitempty"` // 岗位 ID，可通过[查询岗位信息](https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/position/query)获取（仅限飞书人事租户使用，若链接无法打开，则说明飞书人事未启用岗位，请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)开通）
 
-	UpdateOption *JobRequirementUpdateOption `json:"update_option,omitempty"` //
+	UpdateOption *JobRequirementUpdateOption `json:"update_option,omitempty"` // 招聘需求修改确认控制
+
+	EmployeeSubtypeId *string `json:"employee_subtype_id,omitempty"` // 人员子类型 ID，CoreHR WKID；未传不主动修改，空串请求清空
 }
 
 type UpdateJobRequirementReq struct {
@@ -72002,6 +87050,14 @@ func (builder *ListTalentReqBuilder) QueryOption(queryOption string) *ListTalent
 	return builder
 }
 
+// 人才库 ID，用于筛选人才列表
+//
+// 示例值：6891560630172518670
+func (builder *ListTalentReqBuilder) TalentPoolId(talentPoolId string) *ListTalentReqBuilder {
+	builder.apiReq.QueryParams.Set("talent_pool_id", fmt.Sprint(talentPoolId))
+	return builder
+}
+
 func (builder *ListTalentReqBuilder) Build() *ListTalentReq {
 	req := &ListTalentReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -75688,6 +90744,12 @@ type P2EcoBackgroundCheckCreatedV1Data struct {
 	ClientContactInfo *EcoBackgroundCheckCreateEventContactInfo `json:"client_contact_info,omitempty"` // 联系人（委托人）信息
 
 	CustomFieldList []*EcoBackgroundCheckCreateEventCustomKv `json:"custom_field_list,omitempty"` // 自定义字段键值对
+
+	ExpectedEntryTime *int64 `json:"expected_entry_time,omitempty"` // 预计入职时间，Unix 毫秒时间戳
+
+	AttachmentResumeId *string `json:"attachment_resume_id,omitempty"` // 人才附件简历记录 ID
+
+	OfficeLocationCode *string `json:"office_location_code,omitempty"` // 单一招聘地点节点 code，可为 Country、State 或 City
 }
 
 type P2EcoBackgroundCheckCreatedV1 struct {
@@ -75709,11 +90771,11 @@ type P2EcoExamCreatedV1Data struct {
 
 	CandidateInfo *EcoExamCreateEventCandidateInfo `json:"candidate_info,omitempty"` // 候选人信息
 
-	TalentId *string `json:"talent_id,omitempty"` // 人才ID。灰度字段，灰度内才会返回。
+	TalentId *string `json:"talent_id,omitempty"` // 人才ID。仅字节可用。
 
-	ApplicationId *string `json:"application_id,omitempty"` // 投递ID。灰度字段，灰度内才会返回。
+	ApplicationId *string `json:"application_id,omitempty"` // 投递ID。仅字节可用。
 
-	JobInfo *EcoExamCreateEventJobInfo `json:"job_info,omitempty"` // 职位信息。灰度字段，灰度内才会返回。
+	JobInfo *EcoExamCreateEventJobInfo `json:"job_info,omitempty"` // 职位信息。仅字节可用。
 }
 
 type P2EcoExamCreatedV1 struct {

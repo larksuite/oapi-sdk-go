@@ -717,6 +717,56 @@ func (builder *DeviceApplyRecordEventBuilder) Build() *DeviceApplyRecordEvent {
 	return req
 }
 
+type DeviceCert struct {
+	SerialNumber *string `json:"serial_number,omitempty"` // 十六进制编码的证书序列号
+
+	Issuer *string `json:"issuer,omitempty"` // 证书签发CA
+}
+
+type DeviceCertBuilder struct {
+	serialNumber    string // 十六进制编码的证书序列号
+	serialNumberSet bool
+
+	issuer    string // 证书签发CA
+	issuerSet bool
+}
+
+func NewDeviceCertBuilder() *DeviceCertBuilder {
+	builder := &DeviceCertBuilder{}
+	return builder
+}
+
+// 十六进制编码的证书序列号
+//
+// 示例值：B8A2FAF01XXXXXD600A41
+func (builder *DeviceCertBuilder) SerialNumber(serialNumber string) *DeviceCertBuilder {
+	builder.serialNumber = serialNumber
+	builder.serialNumberSet = true
+	return builder
+}
+
+// 证书签发CA
+//
+// 示例值：Trusted-Device-ICA-Flinco
+func (builder *DeviceCertBuilder) Issuer(issuer string) *DeviceCertBuilder {
+	builder.issuer = issuer
+	builder.issuerSet = true
+	return builder
+}
+
+func (builder *DeviceCertBuilder) Build() *DeviceCert {
+	req := &DeviceCert{}
+	if builder.serialNumberSet {
+		req.SerialNumber = &builder.serialNumber
+
+	}
+	if builder.issuerSet {
+		req.Issuer = &builder.issuer
+
+	}
+	return req
+}
+
 type DeviceChangeEvent struct {
 	DeviceRecordId *string `json:"device_record_id,omitempty"` // 设备认证编码
 
@@ -4745,6 +4795,12 @@ type TenantRestrictionDeviceAllowListPolicy struct {
 	AllowTenants []string `json:"allow_tenants,omitempty"` // 除本企业外，允许登录的其他企业租户编码。企业编码可已通过登录目标企业的飞书管理后台查看
 
 	ObserveMode *bool `json:"observe_mode,omitempty"` // 限制登录租户范围策略，是否仅验证
+
+	ControlOpenapiEnabled *bool `json:"control_openapi_enabled,omitempty"` // 是否管控OpenAPI
+
+	OpenapiApplicableLsaClients []string `json:"openapi_applicable_lsa_clients,omitempty"` // OpenAPI管控生效的LSA范围
+
+	OpenapiInapplicableLsaClients []string `json:"openapi_inapplicable_lsa_clients,omitempty"` // OpenAPI管控排除的LSA范围
 }
 
 type TenantRestrictionDeviceAllowListPolicyBuilder struct {
@@ -4756,6 +4812,15 @@ type TenantRestrictionDeviceAllowListPolicyBuilder struct {
 
 	observeMode    bool // 限制登录租户范围策略，是否仅验证
 	observeModeSet bool
+
+	controlOpenapiEnabled    bool // 是否管控OpenAPI
+	controlOpenapiEnabledSet bool
+
+	openapiApplicableLsaClients    []string // OpenAPI管控生效的LSA范围
+	openapiApplicableLsaClientsSet bool
+
+	openapiInapplicableLsaClients    []string // OpenAPI管控排除的LSA范围
+	openapiInapplicableLsaClientsSet bool
 }
 
 func NewTenantRestrictionDeviceAllowListPolicyBuilder() *TenantRestrictionDeviceAllowListPolicyBuilder {
@@ -4790,6 +4855,33 @@ func (builder *TenantRestrictionDeviceAllowListPolicyBuilder) ObserveMode(observ
 	return builder
 }
 
+// 是否管控OpenAPI
+//
+// 示例值：
+func (builder *TenantRestrictionDeviceAllowListPolicyBuilder) ControlOpenapiEnabled(controlOpenapiEnabled bool) *TenantRestrictionDeviceAllowListPolicyBuilder {
+	builder.controlOpenapiEnabled = controlOpenapiEnabled
+	builder.controlOpenapiEnabledSet = true
+	return builder
+}
+
+// OpenAPI管控生效的LSA范围
+//
+// 示例值：
+func (builder *TenantRestrictionDeviceAllowListPolicyBuilder) OpenapiApplicableLsaClients(openapiApplicableLsaClients []string) *TenantRestrictionDeviceAllowListPolicyBuilder {
+	builder.openapiApplicableLsaClients = openapiApplicableLsaClients
+	builder.openapiApplicableLsaClientsSet = true
+	return builder
+}
+
+// OpenAPI管控排除的LSA范围
+//
+// 示例值：
+func (builder *TenantRestrictionDeviceAllowListPolicyBuilder) OpenapiInapplicableLsaClients(openapiInapplicableLsaClients []string) *TenantRestrictionDeviceAllowListPolicyBuilder {
+	builder.openapiInapplicableLsaClients = openapiInapplicableLsaClients
+	builder.openapiInapplicableLsaClientsSet = true
+	return builder
+}
+
 func (builder *TenantRestrictionDeviceAllowListPolicyBuilder) Build() *TenantRestrictionDeviceAllowListPolicy {
 	req := &TenantRestrictionDeviceAllowListPolicy{}
 	if builder.selfOnlySet {
@@ -4802,6 +4894,16 @@ func (builder *TenantRestrictionDeviceAllowListPolicyBuilder) Build() *TenantRes
 	if builder.observeModeSet {
 		req.ObserveMode = &builder.observeMode
 
+	}
+	if builder.controlOpenapiEnabledSet {
+		req.ControlOpenapiEnabled = &builder.controlOpenapiEnabled
+
+	}
+	if builder.openapiApplicableLsaClientsSet {
+		req.OpenapiApplicableLsaClients = builder.openapiApplicableLsaClients
+	}
+	if builder.openapiInapplicableLsaClientsSet {
+		req.OpenapiInapplicableLsaClients = builder.openapiInapplicableLsaClients
 	}
 	return req
 }
@@ -4861,6 +4963,8 @@ type TenantRestrictionNetworkAllowListPolicy struct {
 	AllowTenants []string `json:"allow_tenants,omitempty"` // 除本企业外，允许登录的其他企业租户编码。企业编码可已通过登录目标企业的飞书管理后台查看
 
 	ObserveMode *bool `json:"observe_mode,omitempty"` // 限制登录租户范围策略，是否仅验证
+
+	ControlOpenapiEnabled *bool `json:"control_openapi_enabled,omitempty"` // 是否管控OpenAPI
 }
 
 type TenantRestrictionNetworkAllowListPolicyBuilder struct {
@@ -4872,6 +4976,9 @@ type TenantRestrictionNetworkAllowListPolicyBuilder struct {
 
 	observeMode    bool // 限制登录租户范围策略，是否仅验证
 	observeModeSet bool
+
+	controlOpenapiEnabled    bool // 是否管控OpenAPI
+	controlOpenapiEnabledSet bool
 }
 
 func NewTenantRestrictionNetworkAllowListPolicyBuilder() *TenantRestrictionNetworkAllowListPolicyBuilder {
@@ -4906,6 +5013,15 @@ func (builder *TenantRestrictionNetworkAllowListPolicyBuilder) ObserveMode(obser
 	return builder
 }
 
+// 是否管控OpenAPI
+//
+// 示例值：
+func (builder *TenantRestrictionNetworkAllowListPolicyBuilder) ControlOpenapiEnabled(controlOpenapiEnabled bool) *TenantRestrictionNetworkAllowListPolicyBuilder {
+	builder.controlOpenapiEnabled = controlOpenapiEnabled
+	builder.controlOpenapiEnabledSet = true
+	return builder
+}
+
 func (builder *TenantRestrictionNetworkAllowListPolicyBuilder) Build() *TenantRestrictionNetworkAllowListPolicy {
 	req := &TenantRestrictionNetworkAllowListPolicy{}
 	if builder.selfOnlySet {
@@ -4917,6 +5033,10 @@ func (builder *TenantRestrictionNetworkAllowListPolicyBuilder) Build() *TenantRe
 	}
 	if builder.observeModeSet {
 		req.ObserveMode = &builder.observeMode
+
+	}
+	if builder.controlOpenapiEnabledSet {
+		req.ControlOpenapiEnabled = &builder.controlOpenapiEnabled
 
 	}
 	return req
@@ -5957,7 +6077,7 @@ func NewCreateDeviceRecordReqBuilder() *CreateDeviceRecordReqBuilder {
 	return builder
 }
 
-// 使用该接口在设备管理中新增一台设备。新增设备的类型为管理员导入
+// 使用该接口在设备管理中新增一台设备。新增设备的注册方式为预注册
 func (builder *CreateDeviceRecordReqBuilder) Body(body *CreateDeviceRecordReqBody) *CreateDeviceRecordReqBuilder {
 	builder.body = body
 	return builder

@@ -363,12 +363,9 @@ func (a *agentSkill) Get(ctx context.Context, req *GetAgentSkillReq, options ...
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=agent_skill&version=v1
 //
 // - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/helpdeskv1/list_agentSkill.go
-func (a *agentSkill) List(ctx context.Context, options ...larkcore.RequestOptionFunc) (*ListAgentSkillResp, error) {
+func (a *agentSkill) List(ctx context.Context, req *ListAgentSkillReq, options ...larkcore.RequestOptionFunc) (*ListAgentSkillResp, error) {
 	// 发起请求
-	apiReq := &larkcore.ApiReq{
-		PathParams:  larkcore.PathParams{},
-		QueryParams: larkcore.QueryParams{},
-	}
+	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/helpdesk/v1/agent_skills"
 	apiReq.HttpMethod = http.MethodGet
 	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}

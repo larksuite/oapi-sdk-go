@@ -45,6 +45,7 @@ import (
 	"github.com/larksuite/oapi-sdk-go/v3/service/compensation"
 	"github.com/larksuite/oapi-sdk-go/v3/service/contact"
 	"github.com/larksuite/oapi-sdk-go/v3/service/corehr"
+	"github.com/larksuite/oapi-sdk-go/v3/service/coworker"
 	"github.com/larksuite/oapi-sdk-go/v3/service/directory"
 	"github.com/larksuite/oapi-sdk-go/v3/service/docs"
 	"github.com/larksuite/oapi-sdk-go/v3/service/document_ai"
@@ -110,6 +111,7 @@ type Client struct {
 	Compensation           *compensation.Service
 	Contact                *contact.Service
 	Corehr                 *corehr.Service
+	Coworker               *coworker.Service
 	Directory              *directory.Service
 	Docs                   *docs.Service
 	DocumentAi             *document_ai.Service
@@ -322,6 +324,7 @@ func initService(client *Client, config *larkcore.Config) {
 	client.Compensation = compensation.NewService(config)
 	client.Contact = contact.NewService(config)
 	client.Corehr = corehr.NewService(config)
+	client.Coworker = coworker.NewService(config)
 	client.Directory = directory.NewService(config)
 	client.Docs = docs.NewService(config)
 	client.DocumentAi = document_ai.NewService(config)
