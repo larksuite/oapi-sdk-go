@@ -21,6 +21,8 @@ type V1 struct {
 	User                          *user                          // user
 	UserMailbox                   *userMailbox                   // user_mailbox
 	UserMailboxAlias              *userMailboxAlias              // user_mailbox.alias
+	UserMailboxAllowSender        *userMailboxAllowSender        // user_mailbox.allow_sender
+	UserMailboxBlockedSender      *userMailboxBlockedSender      // user_mailbox.blocked_sender
 	UserMailboxDraft              *userMailboxDraft              // user_mailbox.draft
 	UserMailboxEvent              *userMailboxEvent              // user_mailbox.event
 	UserMailboxFolder             *userMailboxFolder             // user_mailbox.folder
@@ -50,6 +52,8 @@ func New(config *larkcore.Config) *V1 {
 		User:                          &user{config: config},
 		UserMailbox:                   &userMailbox{config: config},
 		UserMailboxAlias:              &userMailboxAlias{config: config},
+		UserMailboxAllowSender:        &userMailboxAllowSender{config: config},
+		UserMailboxBlockedSender:      &userMailboxBlockedSender{config: config},
 		UserMailboxDraft:              &userMailboxDraft{config: config},
 		UserMailboxEvent:              &userMailboxEvent{config: config},
 		UserMailboxFolder:             &userMailboxFolder{config: config},
@@ -100,6 +104,12 @@ type userMailbox struct {
 	config *larkcore.Config
 }
 type userMailboxAlias struct {
+	config *larkcore.Config
+}
+type userMailboxAllowSender struct {
+	config *larkcore.Config
+}
+type userMailboxBlockedSender struct {
 	config *larkcore.Config
 }
 type userMailboxDraft struct {
@@ -1504,6 +1514,178 @@ func (u *userMailboxAlias) List(ctx context.Context, req *ListUserMailboxAliasRe
 	return resp, err
 }
 
+// BatchCreate 批量创建信任发件人
+//
+// - 批量将发件人加入指定用户邮箱的信任发件人名单。支持按完整邮箱地址或邮箱域名添加，单次最多 100 项。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_create&project=mail&resource=user_mailbox.allow_sender&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/mailv1/batchCreate_userMailboxAllowSender.go
+func (u *userMailboxAllowSender) BatchCreate(ctx context.Context, req *BatchCreateUserMailboxAllowSenderReq, options ...larkcore.RequestOptionFunc) (*BatchCreateUserMailboxAllowSenderResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders/batch_create"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &BatchCreateUserMailboxAllowSenderResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, u.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// BatchRemove 批量删除信任发件人
+//
+// - 批量从指定用户邮箱的信任发件人名单中移除发件人。支持按完整邮箱地址或邮箱域名删除，单次最多 100 项。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_remove&project=mail&resource=user_mailbox.allow_sender&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/mailv1/batchRemove_userMailboxAllowSender.go
+func (u *userMailboxAllowSender) BatchRemove(ctx context.Context, req *BatchRemoveUserMailboxAllowSenderReq, options ...larkcore.RequestOptionFunc) (*BatchRemoveUserMailboxAllowSenderResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders/batch_remove"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &BatchRemoveUserMailboxAllowSenderResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, u.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// List 获取信任发件人列表
+//
+// - 获取指定用户邮箱的信任发件人名单，支持分页查询。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=mail&resource=user_mailbox.allow_sender&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/mailv1/list_userMailboxAllowSender.go
+func (u *userMailboxAllowSender) List(ctx context.Context, req *ListUserMailboxAllowSenderReq, options ...larkcore.RequestOptionFunc) (*ListUserMailboxAllowSenderResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/allow_senders"
+	apiReq.HttpMethod = http.MethodGet
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &ListUserMailboxAllowSenderResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, u.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+func (u *userMailboxAllowSender) ListByIterator(ctx context.Context, req *ListUserMailboxAllowSenderReq, options ...larkcore.RequestOptionFunc) (*ListUserMailboxAllowSenderIterator, error) {
+	return &ListUserMailboxAllowSenderIterator{
+		ctx:      ctx,
+		req:      req,
+		listFunc: u.List,
+		options:  options,
+		limit:    req.Limit}, nil
+}
+
+// BatchCreate 批量创建拦截发件人
+//
+// - 批量将发件人加入指定用户邮箱的拦截发件人名单。支持按完整邮箱地址或邮箱域名添加，单次最多 100 项。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_create&project=mail&resource=user_mailbox.blocked_sender&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/mailv1/batchCreate_userMailboxBlockedSender.go
+func (u *userMailboxBlockedSender) BatchCreate(ctx context.Context, req *BatchCreateUserMailboxBlockedSenderReq, options ...larkcore.RequestOptionFunc) (*BatchCreateUserMailboxBlockedSenderResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders/batch_create"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &BatchCreateUserMailboxBlockedSenderResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, u.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// BatchRemove 批量删除拦截发件人
+//
+// - 批量从指定用户邮箱的拦截发件人名单中移除发件人。支持按完整邮箱地址或邮箱域名删除，单次最多 100 项。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_remove&project=mail&resource=user_mailbox.blocked_sender&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/mailv1/batchRemove_userMailboxBlockedSender.go
+func (u *userMailboxBlockedSender) BatchRemove(ctx context.Context, req *BatchRemoveUserMailboxBlockedSenderReq, options ...larkcore.RequestOptionFunc) (*BatchRemoveUserMailboxBlockedSenderResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders/batch_remove"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &BatchRemoveUserMailboxBlockedSenderResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, u.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// List 获取拦截发件人列表
+//
+// - 获取指定用户邮箱的拦截发件人名单，支持分页查询。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=mail&resource=user_mailbox.blocked_sender&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/mailv1/list_userMailboxBlockedSender.go
+func (u *userMailboxBlockedSender) List(ctx context.Context, req *ListUserMailboxBlockedSenderReq, options ...larkcore.RequestOptionFunc) (*ListUserMailboxBlockedSenderResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/blocked_senders"
+	apiReq.HttpMethod = http.MethodGet
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &ListUserMailboxBlockedSenderResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, u.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+func (u *userMailboxBlockedSender) ListByIterator(ctx context.Context, req *ListUserMailboxBlockedSenderReq, options ...larkcore.RequestOptionFunc) (*ListUserMailboxBlockedSenderIterator, error) {
+	return &ListUserMailboxBlockedSenderIterator{
+		ctx:      ctx,
+		req:      req,
+		listFunc: u.List,
+		options:  options,
+		limit:    req.Limit}, nil
+}
+
 // CancelScheduledSend 取消定时发送
 //
 // - 取消定时发送的邮件，被取消的邮件将变成草稿
@@ -2692,6 +2874,58 @@ func (u *userMailboxSentMessage) Recall(ctx context.Context, req *RecallUserMail
 	return resp, err
 }
 
+// DownloadUrlAutoReplyImage 获取自动回复图片下载链接
+//
+// - 获取指定用户邮箱自动回复图片的临时下载链接。请先调用「获取自动回复」接口，从自动回复图片附件中获取 file_key，再调用本接口批量获取下载链接。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=download_url_auto_reply_image&project=mail&resource=user_mailbox.setting&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/mailv1/downloadUrlAutoReplyImage_userMailboxSetting.go
+func (u *userMailboxSetting) DownloadUrlAutoReplyImage(ctx context.Context, req *DownloadUrlAutoReplyImageUserMailboxSettingReq, options ...larkcore.RequestOptionFunc) (*DownloadUrlAutoReplyImageUserMailboxSettingResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply/images/download_url"
+	apiReq.HttpMethod = http.MethodGet
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &DownloadUrlAutoReplyImageUserMailboxSettingResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, u.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// GetAutoReply 获取自动回复
+//
+// - 获取指定用户邮箱的自动回复设置及回复内容。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get_auto_reply&project=mail&resource=user_mailbox.setting&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/mailv1/getAutoReply_userMailboxSetting.go
+func (u *userMailboxSetting) GetAutoReply(ctx context.Context, req *GetAutoReplyUserMailboxSettingReq, options ...larkcore.RequestOptionFunc) (*GetAutoReplyUserMailboxSettingResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply"
+	apiReq.HttpMethod = http.MethodGet
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &GetAutoReplyUserMailboxSettingResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, u.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
 // GetSignatures 获取用户的签名列表
 //
 // - 获取用户的签名列表
@@ -2737,6 +2971,32 @@ func (u *userMailboxSetting) SendAs(ctx context.Context, req *SendAsUserMailboxS
 	}
 	// 反序列响应结果
 	resp := &SendAsUserMailboxSettingResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, u.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// UpdateAutoReply 更新自动回复
+//
+// - 更新指定用户邮箱的自动回复设置，包括启用状态、回复时段与回复内容。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_auto_reply&project=mail&resource=user_mailbox.setting&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/mailv1/updateAutoReply_userMailboxSetting.go
+func (u *userMailboxSetting) UpdateAutoReply(ctx context.Context, req *UpdateAutoReplyUserMailboxSettingReq, options ...larkcore.RequestOptionFunc) (*UpdateAutoReplyUserMailboxSettingResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply"
+	apiReq.HttpMethod = http.MethodPut
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, u.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &UpdateAutoReplyUserMailboxSettingResp{ApiResp: apiResp}
 	err = apiResp.JSONUnmarshalBody(resp, u.config)
 	if err != nil {
 		return nil, err

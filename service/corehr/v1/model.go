@@ -4255,6 +4255,8 @@ type CpstMatchItem struct {
 	Grade *CpstGrade `json:"grade,omitempty"` // 薪资等级
 
 	EffectiveTime *string `json:"effective_time,omitempty"` // 生效时间（毫秒级时间戳）
+
+	StandardName *CpstI18n `json:"standard_name,omitempty"` // 币种名称
 }
 
 type CpstMatchItemBuilder struct {
@@ -4266,6 +4268,9 @@ type CpstMatchItemBuilder struct {
 
 	effectiveTime    string // 生效时间（毫秒级时间戳）
 	effectiveTimeSet bool
+
+	standardName    *CpstI18n // 币种名称
+	standardNameSet bool
 }
 
 func NewCpstMatchItemBuilder() *CpstMatchItemBuilder {
@@ -4300,6 +4305,15 @@ func (builder *CpstMatchItemBuilder) EffectiveTime(effectiveTime string) *CpstMa
 	return builder
 }
 
+// 币种名称
+//
+// 示例值：
+func (builder *CpstMatchItemBuilder) StandardName(standardName *CpstI18n) *CpstMatchItemBuilder {
+	builder.standardName = standardName
+	builder.standardNameSet = true
+	return builder
+}
+
 func (builder *CpstMatchItemBuilder) Build() *CpstMatchItem {
 	req := &CpstMatchItem{}
 	if builder.standardIdSet {
@@ -4312,6 +4326,9 @@ func (builder *CpstMatchItemBuilder) Build() *CpstMatchItem {
 	if builder.effectiveTimeSet {
 		req.EffectiveTime = &builder.effectiveTime
 
+	}
+	if builder.standardNameSet {
+		req.StandardName = builder.standardName
 	}
 	return req
 }
@@ -10630,6 +10647,8 @@ type JobData struct {
 	JobDataReason *Enum `json:"job_data_reason,omitempty"` // 任职原因;- 可通过[【获取字段详情】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口查询，查询参数如下：; - object_api_name = "job_data"; - custom_api_name = "job_data_reason"
 
 	WorkCalendarId *string `json:"work_calendar_id,omitempty"` // 工作日历 ID
+
+	SocialSecurityCityChinaOnly *string `json:"social_security_city_china_only,omitempty"` // social_security_city_china_only
 }
 
 type JobDataBuilder struct {
@@ -10734,6 +10753,9 @@ type JobDataBuilder struct {
 
 	workCalendarId    string // 工作日历 ID
 	workCalendarIdSet bool
+
+	socialSecurityCityChinaOnly    string // social_security_city_china_only
+	socialSecurityCityChinaOnlySet bool
 }
 
 func NewJobDataBuilder() *JobDataBuilder {
@@ -11047,6 +11069,15 @@ func (builder *JobDataBuilder) WorkCalendarId(workCalendarId string) *JobDataBui
 	return builder
 }
 
+// social_security_city_china_only
+//
+// 示例值：example
+func (builder *JobDataBuilder) SocialSecurityCityChinaOnly(socialSecurityCityChinaOnly string) *JobDataBuilder {
+	builder.socialSecurityCityChinaOnly = socialSecurityCityChinaOnly
+	builder.socialSecurityCityChinaOnlySet = true
+	return builder
+}
+
 func (builder *JobDataBuilder) Build() *JobData {
 	req := &JobData{}
 	if builder.idSet {
@@ -11175,6 +11206,10 @@ func (builder *JobDataBuilder) Build() *JobData {
 	}
 	if builder.workCalendarIdSet {
 		req.WorkCalendarId = &builder.workCalendarId
+
+	}
+	if builder.socialSecurityCityChinaOnlySet {
+		req.SocialSecurityCityChinaOnly = &builder.socialSecurityCityChinaOnly
 
 	}
 	return req
@@ -13683,7 +13718,7 @@ func (builder *LeaveTimeBuilder) Date(date string) *LeaveTimeBuilder {
 
 // 时间（小时假时需要填写，如：12:00）
 //
-// 示例值：
+// 示例值：12:00
 func (builder *LeaveTimeBuilder) Time(time string) *LeaveTimeBuilder {
 	builder.time = time
 	builder.timeSet = true
@@ -19835,6 +19870,8 @@ type TransferInfo struct {
 	OriginalPathway *string `json:"original_pathway,omitempty"` // 原通道
 
 	TargetPathway *string `json:"target_pathway,omitempty"` // 新通道
+
+	JobRequirementId *string `json:"job_requirement_id,omitempty"` // 招聘需求ID
 }
 
 type TransferInfoBuilder struct {
@@ -20017,6 +20054,9 @@ type TransferInfoBuilder struct {
 
 	targetPathway    string // 新通道
 	targetPathwaySet bool
+
+	jobRequirementId    string // 招聘需求ID
+	jobRequirementIdSet bool
 }
 
 func NewTransferInfoBuilder() *TransferInfoBuilder {
@@ -20564,6 +20604,15 @@ func (builder *TransferInfoBuilder) TargetPathway(targetPathway string) *Transfe
 	return builder
 }
 
+// 招聘需求ID
+//
+// 示例值：7712639566377863468
+func (builder *TransferInfoBuilder) JobRequirementId(jobRequirementId string) *TransferInfoBuilder {
+	builder.jobRequirementId = jobRequirementId
+	builder.jobRequirementIdSet = true
+	return builder
+}
+
 func (builder *TransferInfoBuilder) Build() *TransferInfo {
 	req := &TransferInfo{}
 	if builder.remarkSet {
@@ -20800,6 +20849,10 @@ func (builder *TransferInfoBuilder) Build() *TransferInfo {
 	}
 	if builder.targetPathwaySet {
 		req.TargetPathway = &builder.targetPathway
+
+	}
+	if builder.jobRequirementIdSet {
+		req.JobRequirementId = &builder.jobRequirementId
 
 	}
 	return req
@@ -22145,6 +22198,22 @@ func (builder *AddRoleAssignAuthorizationReqBuilder) UserIdType(userIdType strin
 // 示例值：7358732070333613619
 func (builder *AddRoleAssignAuthorizationReqBuilder) RoleId(roleId string) *AddRoleAssignAuthorizationReqBuilder {
 	builder.apiReq.QueryParams.Set("role_id", fmt.Sprint(roleId))
+	return builder
+}
+
+// 生效日期 ;> ;生效日期与失效日期须同时填写或均不填写;> ;- **同时填写**：失效日期须晚于生效日期。授权有效区间为 [生效日期, 失效日期);- **均不填写**：授权立即生效，按同一员工、角色及组织范围分为以下三种情况：; - **已有生效中的授权：** 保留原失效日期。; - **已有未来生效的授权：** 提前生效，保留原失效日期。; - **没有授权：** 默认长期有效。;
+//
+// 示例值：2026-11-01 00:00:00
+func (builder *AddRoleAssignAuthorizationReqBuilder) EffectiveTime(effectiveTime string) *AddRoleAssignAuthorizationReqBuilder {
+	builder.apiReq.QueryParams.Set("effective_time", fmt.Sprint(effectiveTime))
+	return builder
+}
+
+// 失效日期
+//
+// 示例值：2026-11-30 00:00:00
+func (builder *AddRoleAssignAuthorizationReqBuilder) ExpirationTime(expirationTime string) *AddRoleAssignAuthorizationReqBuilder {
+	builder.apiReq.QueryParams.Set("expiration_time", fmt.Sprint(expirationTime))
 	return builder
 }
 
@@ -23553,6 +23622,8 @@ type MatchCompensationStandardRespData struct {
 	Grade *CpstGrade `json:"grade,omitempty"` // 薪资等级
 
 	EffectiveTime *string `json:"effective_time,omitempty"` // 生效时间（毫秒级时间戳）
+
+	StandardName *CpstI18n `json:"standard_name,omitempty"` // 币种名称
 }
 
 type MatchCompensationStandardResp struct {

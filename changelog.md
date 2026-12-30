@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## v3.17.0 (Unreleased)
+
+- Add Coworker sessions and message streaming, bot menu APIs, mail settings, and CoreHR severance pay APIs and events.
+- Update Hire timestamps to int64. The Helpdesk agent skill list now requires a request object.
+- Change the CoreHR department search total count from string to int and remove the IM tag creation failure reason field.
+- Require a tenant access token to delete attendance reports.
+
 ## v3.0.11
 
 Added

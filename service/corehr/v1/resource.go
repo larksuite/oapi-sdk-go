@@ -1190,7 +1190,7 @@ func (e *employeeType) Patch(ctx context.Context, req *PatchEmployeeTypeReq, opt
 //
 // - 创建人员的雇佣信息，需要先[创建个人信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/person/create)。
 //
-// - - 非必填字段，不传时默认为空;- 若开启工号自动编码规则则无需输入人员“工号”，系统将自动进行工号生成；若手动输入工号，则会按照手动输入工号内容进行人员档案建立
+// - - 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;- 非必填字段，不传时默认为空;- 若开启工号自动编码规则则无需输入人员“工号”，系统将自动进行工号生成；若手动输入工号，则会按照手动输入工号内容进行人员档案建立
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=employment&version=v1
 //
@@ -1470,7 +1470,7 @@ func (j *jobChange) Create(ctx context.Context, req *CreateJobChangeReq, options
 //
 // - 在系统中第一次创建员工任职数据，通常在员工入职或者做数据批量导入的时候使用，【任职原因】只支持填写“onboarding”。
 //
-// - - 非必填字段，不传时默认为空
+// - - 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;- 非必填字段，不传时默认为空
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=job_data&version=v1
 //

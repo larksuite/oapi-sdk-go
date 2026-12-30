@@ -536,6 +536,20 @@ func (dispatcher *EventDispatcher) OnP2PreHireOnboardingTaskChangedV2(handler fu
 	return dispatcher
 }
 
+// 入职信息变更
+//
+// - 待入职信息更新后，触发此事件，包括：;- 在飞书人事-入职系统更新待入职;- 通过开放平台接口[更新待入职](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/pre_hire/patch)
+//
+// - 事件描述文档链接:
+func (dispatcher *EventDispatcher) OnP2PreHireUpdatedV2(handler func(ctx context.Context, event *larkcorehr.P2PreHireUpdatedV2) error) *EventDispatcher {
+	_, existed := dispatcher.eventType2EventHandler["corehr.pre_hire.updated_v2"]
+	if existed {
+		panic("event: multiple handler registrations for " + "corehr.pre_hire.updated_v2")
+	}
+	dispatcher.eventType2EventHandler["corehr.pre_hire.updated_v2"] = larkcorehr.NewP2PreHireUpdatedV2Handler(handler)
+	return dispatcher
+}
+
 // 试用期状态变更
 //
 // - 当试用期记录状态发生变更时，触发该事件。
@@ -631,6 +645,34 @@ func (dispatcher *EventDispatcher) OnP2ProcessCommentInfoUpdatedV2(handler func(
 		panic("event: multiple handler registrations for " + "corehr.process_comment_info.updated_v2")
 	}
 	dispatcher.eventType2EventHandler["corehr.process_comment_info.updated_v2"] = larkcorehr.NewP2ProcessCommentInfoUpdatedV2Handler(handler)
+	return dispatcher
+}
+
+// 被动离职补偿金计算状态变更
+//
+// - 当被动离职补偿金测算状态发生变化时推送该事件。
+//
+// - 事件描述文档链接:
+func (dispatcher *EventDispatcher) OnP2SeverancePayCalculateStatusUpdateV2(handler func(ctx context.Context, event *larkcorehr.P2SeverancePayCalculateStatusUpdateV2) error) *EventDispatcher {
+	_, existed := dispatcher.eventType2EventHandler["corehr.severance_pay.calculate_status_update_v2"]
+	if existed {
+		panic("event: multiple handler registrations for " + "corehr.severance_pay.calculate_status_update_v2")
+	}
+	dispatcher.eventType2EventHandler["corehr.severance_pay.calculate_status_update_v2"] = larkcorehr.NewP2SeverancePayCalculateStatusUpdateV2Handler(handler)
+	return dispatcher
+}
+
+// 被动离职补偿金信息状态变更
+//
+// - 当被动离职补偿金记录状态发生变化时推送该事件。
+//
+// - 事件描述文档链接:
+func (dispatcher *EventDispatcher) OnP2SeverancePayStatusUpdateV2(handler func(ctx context.Context, event *larkcorehr.P2SeverancePayStatusUpdateV2) error) *EventDispatcher {
+	_, existed := dispatcher.eventType2EventHandler["corehr.severance_pay.status_update_v2"]
+	if existed {
+		panic("event: multiple handler registrations for " + "corehr.severance_pay.status_update_v2")
+	}
+	dispatcher.eventType2EventHandler["corehr.severance_pay.status_update_v2"] = larkcorehr.NewP2SeverancePayStatusUpdateV2Handler(handler)
 	return dispatcher
 }
 

@@ -1102,6 +1102,110 @@ func (builder *ChunkBuilder) Build() *Chunk {
 	return req
 }
 
+type Citation struct {
+	Url *string `json:"url,omitempty"` // 链接
+
+	SourceType *int `json:"source_type,omitempty"` // 来源类型
+
+	Title *string `json:"title,omitempty"` // 标题
+
+	Snippet *string `json:"snippet,omitempty"` // 摘要
+
+	PublishTime *string `json:"publish_time,omitempty"` // 发布时间（iso8601）
+}
+
+type CitationBuilder struct {
+	url    string // 链接
+	urlSet bool
+
+	sourceType    int // 来源类型
+	sourceTypeSet bool
+
+	title    string // 标题
+	titleSet bool
+
+	snippet    string // 摘要
+	snippetSet bool
+
+	publishTime    string // 发布时间（iso8601）
+	publishTimeSet bool
+}
+
+func NewCitationBuilder() *CitationBuilder {
+	builder := &CitationBuilder{}
+	return builder
+}
+
+// 链接
+//
+// 示例值：https://example.feishu.cn/docx/example
+func (builder *CitationBuilder) Url(url string) *CitationBuilder {
+	builder.url = url
+	builder.urlSet = true
+	return builder
+}
+
+// 来源类型
+//
+// 示例值：1
+func (builder *CitationBuilder) SourceType(sourceType int) *CitationBuilder {
+	builder.sourceType = sourceType
+	builder.sourceTypeSet = true
+	return builder
+}
+
+// 标题
+//
+// 示例值：示例文档
+func (builder *CitationBuilder) Title(title string) *CitationBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+// 摘要
+//
+// 示例值：示例摘要
+func (builder *CitationBuilder) Snippet(snippet string) *CitationBuilder {
+	builder.snippet = snippet
+	builder.snippetSet = true
+	return builder
+}
+
+// 发布时间（iso8601）
+//
+// 示例值：2026-03-21T16:15:30+08:00
+func (builder *CitationBuilder) PublishTime(publishTime string) *CitationBuilder {
+	builder.publishTime = publishTime
+	builder.publishTimeSet = true
+	return builder
+}
+
+func (builder *CitationBuilder) Build() *Citation {
+	req := &Citation{}
+	if builder.urlSet {
+		req.Url = &builder.url
+
+	}
+	if builder.sourceTypeSet {
+		req.SourceType = &builder.sourceType
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	if builder.snippetSet {
+		req.Snippet = &builder.snippet
+
+	}
+	if builder.publishTimeSet {
+		req.PublishTime = &builder.publishTime
+
+	}
+	return req
+}
+
 type ConnectDataSource struct {
 	ServiceUrl *string `json:"service_url,omitempty"` // 要托管的服务API地址，例如https://open.feishu.cn/xxxx/xxxx
 
@@ -2197,6 +2301,8 @@ type DocFilter struct {
 	MyCommentTime *TimeRange `json:"my_comment_time,omitempty"` // 【我评论的文档】的时间范围（秒级时间戳，包含start和end字段）
 
 	OriginalCreatorIds []string `json:"original_creator_ids,omitempty"` // 文档创建者者OpenID，注意和creator_ids区分开
+
+	SecureLabelIds []string `json:"secure_label_ids,omitempty"` // 文档密级ID列表
 }
 
 type DocFilterBuilder struct {
@@ -2238,6 +2344,9 @@ type DocFilterBuilder struct {
 
 	originalCreatorIds    []string // 文档创建者者OpenID，注意和creator_ids区分开
 	originalCreatorIdsSet bool
+
+	secureLabelIds    []string // 文档密级ID列表
+	secureLabelIdsSet bool
 }
 
 func NewDocFilterBuilder() *DocFilterBuilder {
@@ -2362,6 +2471,15 @@ func (builder *DocFilterBuilder) OriginalCreatorIds(originalCreatorIds []string)
 	return builder
 }
 
+// 文档密级ID列表
+//
+// 示例值：
+func (builder *DocFilterBuilder) SecureLabelIds(secureLabelIds []string) *DocFilterBuilder {
+	builder.secureLabelIds = secureLabelIds
+	builder.secureLabelIdsSet = true
+	return builder
+}
+
 func (builder *DocFilterBuilder) Build() *DocFilter {
 	req := &DocFilter{}
 	if builder.creatorIdsSet {
@@ -2405,6 +2523,9 @@ func (builder *DocFilterBuilder) Build() *DocFilter {
 	}
 	if builder.originalCreatorIdsSet {
 		req.OriginalCreatorIds = builder.originalCreatorIds
+	}
+	if builder.secureLabelIdsSet {
+		req.SecureLabelIds = builder.secureLabelIds
 	}
 	return req
 }
@@ -3113,6 +3234,874 @@ func (builder *DocResponseBuilder) Build() *DocResponse {
 	if builder.paginationTokenSet {
 		req.PaginationToken = &builder.paginationToken
 
+	}
+	return req
+}
+
+type DocSearchActivity struct {
+	CreateDocActivity *DocSearchCreateActivity `json:"create_doc_activity,omitempty"` // doc_search_create_activity 数据类型。
+
+	SendDocActivity *DocSearchSendActivity `json:"send_doc_activity,omitempty"` // doc_search_send_activity 数据类型。
+
+	OpenDocActivity *DocSearchOpenActivity `json:"open_doc_activity,omitempty"` // doc_search_open_activity 数据类型。
+
+	EditDocActivity *DocSearchEditActivity `json:"edit_doc_activity,omitempty"` // doc_search_edit_activity 数据类型。
+
+	CastDocActivity *DocSearchCastActivity `json:"cast_doc_activity,omitempty"` // doc_search_cast_activity 数据类型。
+
+	CommentDocActivity *DocSearchCommentActivity `json:"comment_doc_activity,omitempty"` // doc_search_comment_activity 数据类型。
+}
+
+type DocSearchActivityBuilder struct {
+	createDocActivity    *DocSearchCreateActivity // doc_search_create_activity 数据类型。
+	createDocActivitySet bool
+
+	sendDocActivity    *DocSearchSendActivity // doc_search_send_activity 数据类型。
+	sendDocActivitySet bool
+
+	openDocActivity    *DocSearchOpenActivity // doc_search_open_activity 数据类型。
+	openDocActivitySet bool
+
+	editDocActivity    *DocSearchEditActivity // doc_search_edit_activity 数据类型。
+	editDocActivitySet bool
+
+	castDocActivity    *DocSearchCastActivity // doc_search_cast_activity 数据类型。
+	castDocActivitySet bool
+
+	commentDocActivity    *DocSearchCommentActivity // doc_search_comment_activity 数据类型。
+	commentDocActivitySet bool
+}
+
+func NewDocSearchActivityBuilder() *DocSearchActivityBuilder {
+	builder := &DocSearchActivityBuilder{}
+	return builder
+}
+
+// doc_search_create_activity 数据类型。
+//
+// 示例值：{"time_range":{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"},"creator_ids":["ou_example_user"]}
+func (builder *DocSearchActivityBuilder) CreateDocActivity(createDocActivity *DocSearchCreateActivity) *DocSearchActivityBuilder {
+	builder.createDocActivity = createDocActivity
+	builder.createDocActivitySet = true
+	return builder
+}
+
+// doc_search_send_activity 数据类型。
+//
+// 示例值：{"time_range":{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"},"sender_ids":["ou_example_user"],"receiver_ids":["ou_example_user"],"chat_ids":["oc_example_chat"]}
+func (builder *DocSearchActivityBuilder) SendDocActivity(sendDocActivity *DocSearchSendActivity) *DocSearchActivityBuilder {
+	builder.sendDocActivity = sendDocActivity
+	builder.sendDocActivitySet = true
+	return builder
+}
+
+// doc_search_open_activity 数据类型。
+//
+// 示例值：{"time_range":{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"},"opener_ids":["ou_example_user"]}
+func (builder *DocSearchActivityBuilder) OpenDocActivity(openDocActivity *DocSearchOpenActivity) *DocSearchActivityBuilder {
+	builder.openDocActivity = openDocActivity
+	builder.openDocActivitySet = true
+	return builder
+}
+
+// doc_search_edit_activity 数据类型。
+//
+// 示例值：{"time_range":{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"},"editor_ids":["ou_example_user"]}
+func (builder *DocSearchActivityBuilder) EditDocActivity(editDocActivity *DocSearchEditActivity) *DocSearchActivityBuilder {
+	builder.editDocActivity = editDocActivity
+	builder.editDocActivitySet = true
+	return builder
+}
+
+// doc_search_cast_activity 数据类型。
+//
+// 示例值：{"time_range":{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"},"castor_ids":["ou_example_user"]}
+func (builder *DocSearchActivityBuilder) CastDocActivity(castDocActivity *DocSearchCastActivity) *DocSearchActivityBuilder {
+	builder.castDocActivity = castDocActivity
+	builder.castDocActivitySet = true
+	return builder
+}
+
+// doc_search_comment_activity 数据类型。
+//
+// 示例值：{"time_range":{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"},"commentor_ids":["ou_example_user"],"mention_user_ids":["ou_example_user"]}
+func (builder *DocSearchActivityBuilder) CommentDocActivity(commentDocActivity *DocSearchCommentActivity) *DocSearchActivityBuilder {
+	builder.commentDocActivity = commentDocActivity
+	builder.commentDocActivitySet = true
+	return builder
+}
+
+func (builder *DocSearchActivityBuilder) Build() *DocSearchActivity {
+	req := &DocSearchActivity{}
+	if builder.createDocActivitySet {
+		req.CreateDocActivity = builder.createDocActivity
+	}
+	if builder.sendDocActivitySet {
+		req.SendDocActivity = builder.sendDocActivity
+	}
+	if builder.openDocActivitySet {
+		req.OpenDocActivity = builder.openDocActivity
+	}
+	if builder.editDocActivitySet {
+		req.EditDocActivity = builder.editDocActivity
+	}
+	if builder.castDocActivitySet {
+		req.CastDocActivity = builder.castDocActivity
+	}
+	if builder.commentDocActivitySet {
+		req.CommentDocActivity = builder.commentDocActivity
+	}
+	return req
+}
+
+type DocSearchCastActivity struct {
+	TimeRange *IsoTimeRange `json:"time_range,omitempty"` // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+
+	CastorIds []string `json:"castor_ids,omitempty"` // 投屏人；填写当前应用的 open_id，转换失败直接报错。
+}
+
+type DocSearchCastActivityBuilder struct {
+	timeRange    *IsoTimeRange // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+	timeRangeSet bool
+
+	castorIds    []string // 投屏人；填写当前应用的 open_id，转换失败直接报错。
+	castorIdsSet bool
+}
+
+func NewDocSearchCastActivityBuilder() *DocSearchCastActivityBuilder {
+	builder := &DocSearchCastActivityBuilder{}
+	return builder
+}
+
+// 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+//
+// 示例值：{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"}
+func (builder *DocSearchCastActivityBuilder) TimeRange(timeRange *IsoTimeRange) *DocSearchCastActivityBuilder {
+	builder.timeRange = timeRange
+	builder.timeRangeSet = true
+	return builder
+}
+
+// 投屏人；填写当前应用的 open_id，转换失败直接报错。
+//
+// 示例值：["ou_example_user"]
+func (builder *DocSearchCastActivityBuilder) CastorIds(castorIds []string) *DocSearchCastActivityBuilder {
+	builder.castorIds = castorIds
+	builder.castorIdsSet = true
+	return builder
+}
+
+func (builder *DocSearchCastActivityBuilder) Build() *DocSearchCastActivity {
+	req := &DocSearchCastActivity{}
+	if builder.timeRangeSet {
+		req.TimeRange = builder.timeRange
+	}
+	if builder.castorIdsSet {
+		req.CastorIds = builder.castorIds
+	}
+	return req
+}
+
+type DocSearchCommentActivity struct {
+	TimeRange *IsoTimeRange `json:"time_range,omitempty"` // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+
+	CommentorIds []string `json:"commentor_ids,omitempty"` // 评论人；填写当前应用的 open_id，转换失败直接报错。
+
+	MentionUserIds []string `json:"mention_user_ids,omitempty"` // 评论中提及的用户；填写当前应用的 open_id，转换失败直接报错。
+}
+
+type DocSearchCommentActivityBuilder struct {
+	timeRange    *IsoTimeRange // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+	timeRangeSet bool
+
+	commentorIds    []string // 评论人；填写当前应用的 open_id，转换失败直接报错。
+	commentorIdsSet bool
+
+	mentionUserIds    []string // 评论中提及的用户；填写当前应用的 open_id，转换失败直接报错。
+	mentionUserIdsSet bool
+}
+
+func NewDocSearchCommentActivityBuilder() *DocSearchCommentActivityBuilder {
+	builder := &DocSearchCommentActivityBuilder{}
+	return builder
+}
+
+// 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+//
+// 示例值：{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"}
+func (builder *DocSearchCommentActivityBuilder) TimeRange(timeRange *IsoTimeRange) *DocSearchCommentActivityBuilder {
+	builder.timeRange = timeRange
+	builder.timeRangeSet = true
+	return builder
+}
+
+// 评论人；填写当前应用的 open_id，转换失败直接报错。
+//
+// 示例值：["ou_example_user"]
+func (builder *DocSearchCommentActivityBuilder) CommentorIds(commentorIds []string) *DocSearchCommentActivityBuilder {
+	builder.commentorIds = commentorIds
+	builder.commentorIdsSet = true
+	return builder
+}
+
+// 评论中提及的用户；填写当前应用的 open_id，转换失败直接报错。
+//
+// 示例值：["ou_example_user"]
+func (builder *DocSearchCommentActivityBuilder) MentionUserIds(mentionUserIds []string) *DocSearchCommentActivityBuilder {
+	builder.mentionUserIds = mentionUserIds
+	builder.mentionUserIdsSet = true
+	return builder
+}
+
+func (builder *DocSearchCommentActivityBuilder) Build() *DocSearchCommentActivity {
+	req := &DocSearchCommentActivity{}
+	if builder.timeRangeSet {
+		req.TimeRange = builder.timeRange
+	}
+	if builder.commentorIdsSet {
+		req.CommentorIds = builder.commentorIds
+	}
+	if builder.mentionUserIdsSet {
+		req.MentionUserIds = builder.mentionUserIds
+	}
+	return req
+}
+
+type DocSearchCreateActivity struct {
+	TimeRange *IsoTimeRange `json:"time_range,omitempty"` // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+
+	CreatorIds []string `json:"creator_ids,omitempty"` // 创建人；填写当前应用的 open_id，转换失败直接报错。
+}
+
+type DocSearchCreateActivityBuilder struct {
+	timeRange    *IsoTimeRange // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+	timeRangeSet bool
+
+	creatorIds    []string // 创建人；填写当前应用的 open_id，转换失败直接报错。
+	creatorIdsSet bool
+}
+
+func NewDocSearchCreateActivityBuilder() *DocSearchCreateActivityBuilder {
+	builder := &DocSearchCreateActivityBuilder{}
+	return builder
+}
+
+// 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+//
+// 示例值：{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"}
+func (builder *DocSearchCreateActivityBuilder) TimeRange(timeRange *IsoTimeRange) *DocSearchCreateActivityBuilder {
+	builder.timeRange = timeRange
+	builder.timeRangeSet = true
+	return builder
+}
+
+// 创建人；填写当前应用的 open_id，转换失败直接报错。
+//
+// 示例值：["ou_example_user"]
+func (builder *DocSearchCreateActivityBuilder) CreatorIds(creatorIds []string) *DocSearchCreateActivityBuilder {
+	builder.creatorIds = creatorIds
+	builder.creatorIdsSet = true
+	return builder
+}
+
+func (builder *DocSearchCreateActivityBuilder) Build() *DocSearchCreateActivity {
+	req := &DocSearchCreateActivity{}
+	if builder.timeRangeSet {
+		req.TimeRange = builder.timeRange
+	}
+	if builder.creatorIdsSet {
+		req.CreatorIds = builder.creatorIds
+	}
+	return req
+}
+
+type DocSearchEditActivity struct {
+	TimeRange *IsoTimeRange `json:"time_range,omitempty"` // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+
+	EditorIds []string `json:"editor_ids,omitempty"` // 编辑人；填写当前应用的 open_id，转换失败直接报错。
+}
+
+type DocSearchEditActivityBuilder struct {
+	timeRange    *IsoTimeRange // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+	timeRangeSet bool
+
+	editorIds    []string // 编辑人；填写当前应用的 open_id，转换失败直接报错。
+	editorIdsSet bool
+}
+
+func NewDocSearchEditActivityBuilder() *DocSearchEditActivityBuilder {
+	builder := &DocSearchEditActivityBuilder{}
+	return builder
+}
+
+// 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+//
+// 示例值：{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"}
+func (builder *DocSearchEditActivityBuilder) TimeRange(timeRange *IsoTimeRange) *DocSearchEditActivityBuilder {
+	builder.timeRange = timeRange
+	builder.timeRangeSet = true
+	return builder
+}
+
+// 编辑人；填写当前应用的 open_id，转换失败直接报错。
+//
+// 示例值：["ou_example_user"]
+func (builder *DocSearchEditActivityBuilder) EditorIds(editorIds []string) *DocSearchEditActivityBuilder {
+	builder.editorIds = editorIds
+	builder.editorIdsSet = true
+	return builder
+}
+
+func (builder *DocSearchEditActivityBuilder) Build() *DocSearchEditActivity {
+	req := &DocSearchEditActivity{}
+	if builder.timeRangeSet {
+		req.TimeRange = builder.timeRange
+	}
+	if builder.editorIdsSet {
+		req.EditorIds = builder.editorIds
+	}
+	return req
+}
+
+type DocSearchMeta struct {
+	DocTypes *string `json:"doc_types,omitempty"` // 单个文档子类型，不是数组。
+
+	Url *string `json:"url,omitempty"` // 文档或 Wiki 节点链接。
+
+	Token *string `json:"token,omitempty"` // 与 URL 指向同一资源；WIKI 返回节点 token，DOC 返回文档 token。不做用户 ID 转换。
+
+	OwnerName *string `json:"owner_name,omitempty"` // 所有者名称。
+
+	OwnerId *string `json:"owner_id,omitempty"` // 当前应用的所有者 open_id。
+
+	CreateTime *string `json:"create_time,omitempty"` // 创建时间，Unix 秒。
+
+	UpdateTime *string `json:"update_time,omitempty"` // 更新时间，Unix 秒。
+
+	EditUserId *string `json:"edit_user_id,omitempty"` // 编辑人 open_id；首版暂不返回，字段保留。
+
+	EditUserName *string `json:"edit_user_name,omitempty"` // 编辑人名称；首版暂不返回，字段保留。
+
+	FileType *string `json:"file_type,omitempty"` // FILE 后缀类型；首版暂不返回，字段保留。
+}
+
+type DocSearchMetaBuilder struct {
+	docTypes    string // 单个文档子类型，不是数组。
+	docTypesSet bool
+
+	url    string // 文档或 Wiki 节点链接。
+	urlSet bool
+
+	token    string // 与 URL 指向同一资源；WIKI 返回节点 token，DOC 返回文档 token。不做用户 ID 转换。
+	tokenSet bool
+
+	ownerName    string // 所有者名称。
+	ownerNameSet bool
+
+	ownerId    string // 当前应用的所有者 open_id。
+	ownerIdSet bool
+
+	createTime    string // 创建时间，Unix 秒。
+	createTimeSet bool
+
+	updateTime    string // 更新时间，Unix 秒。
+	updateTimeSet bool
+
+	editUserId    string // 编辑人 open_id；首版暂不返回，字段保留。
+	editUserIdSet bool
+
+	editUserName    string // 编辑人名称；首版暂不返回，字段保留。
+	editUserNameSet bool
+
+	fileType    string // FILE 后缀类型；首版暂不返回，字段保留。
+	fileTypeSet bool
+}
+
+func NewDocSearchMetaBuilder() *DocSearchMetaBuilder {
+	builder := &DocSearchMetaBuilder{}
+	return builder
+}
+
+// 单个文档子类型，不是数组。
+//
+// 示例值：DOC
+func (builder *DocSearchMetaBuilder) DocTypes(docTypes string) *DocSearchMetaBuilder {
+	builder.docTypes = docTypes
+	builder.docTypesSet = true
+	return builder
+}
+
+// 文档或 Wiki 节点链接。
+//
+// 示例值：https://example.feishu.cn/docx/doxcnExampleToken
+func (builder *DocSearchMetaBuilder) Url(url string) *DocSearchMetaBuilder {
+	builder.url = url
+	builder.urlSet = true
+	return builder
+}
+
+// 与 URL 指向同一资源；WIKI 返回节点 token，DOC 返回文档 token。不做用户 ID 转换。
+//
+// 示例值：doxcnExampleToken
+func (builder *DocSearchMetaBuilder) Token(token string) *DocSearchMetaBuilder {
+	builder.token = token
+	builder.tokenSet = true
+	return builder
+}
+
+// 所有者名称。
+//
+// 示例值：张明
+func (builder *DocSearchMetaBuilder) OwnerName(ownerName string) *DocSearchMetaBuilder {
+	builder.ownerName = ownerName
+	builder.ownerNameSet = true
+	return builder
+}
+
+// 当前应用的所有者 open_id。
+//
+// 示例值：ou_example_owner
+func (builder *DocSearchMetaBuilder) OwnerId(ownerId string) *DocSearchMetaBuilder {
+	builder.ownerId = ownerId
+	builder.ownerIdSet = true
+	return builder
+}
+
+// 创建时间，Unix 秒。
+//
+// 示例值：1789459200
+func (builder *DocSearchMetaBuilder) CreateTime(createTime string) *DocSearchMetaBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 更新时间，Unix 秒。
+//
+// 示例值：1789545600
+func (builder *DocSearchMetaBuilder) UpdateTime(updateTime string) *DocSearchMetaBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 编辑人 open_id；首版暂不返回，字段保留。
+//
+// 示例值：ou_example_editor
+func (builder *DocSearchMetaBuilder) EditUserId(editUserId string) *DocSearchMetaBuilder {
+	builder.editUserId = editUserId
+	builder.editUserIdSet = true
+	return builder
+}
+
+// 编辑人名称；首版暂不返回，字段保留。
+//
+// 示例值：李华
+func (builder *DocSearchMetaBuilder) EditUserName(editUserName string) *DocSearchMetaBuilder {
+	builder.editUserName = editUserName
+	builder.editUserNameSet = true
+	return builder
+}
+
+// FILE 后缀类型；首版暂不返回，字段保留。
+//
+// 示例值：pdf
+func (builder *DocSearchMetaBuilder) FileType(fileType string) *DocSearchMetaBuilder {
+	builder.fileType = fileType
+	builder.fileTypeSet = true
+	return builder
+}
+
+func (builder *DocSearchMetaBuilder) Build() *DocSearchMeta {
+	req := &DocSearchMeta{}
+	if builder.docTypesSet {
+		req.DocTypes = &builder.docTypes
+
+	}
+	if builder.urlSet {
+		req.Url = &builder.url
+
+	}
+	if builder.tokenSet {
+		req.Token = &builder.token
+
+	}
+	if builder.ownerNameSet {
+		req.OwnerName = &builder.ownerName
+
+	}
+	if builder.ownerIdSet {
+		req.OwnerId = &builder.ownerId
+
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.editUserIdSet {
+		req.EditUserId = &builder.editUserId
+
+	}
+	if builder.editUserNameSet {
+		req.EditUserName = &builder.editUserName
+
+	}
+	if builder.fileTypeSet {
+		req.FileType = &builder.fileType
+
+	}
+	return req
+}
+
+type DocSearchMetaFilter struct {
+	OwnerIds []string `json:"owner_ids,omitempty"` // 文档 owner；不是最初创建人；填写当前应用的 open_id，转换失败直接报错。
+
+	DocTypes []string `json:"doc_types,omitempty"` // 支持 11 种文档类型。KEYWORD 使用关键词检索；SEMANTIC 的语义检索支持 DOC/DOCX/SHEET/BITABLE/MINDNOTE/FILE/SLIDES，WIKI/FOLDER/CATALOG/SHORTCUT 使用关键词检索。
+
+	FolderTokens []string `json:"folder_tokens,omitempty"` // 文件夹 token，保持原值，不做人员/群 ID 转换。
+
+	SpaceIds []string `json:"space_ids,omitempty"` // Wiki 空间 ID；当前服务 要求正整数的十进制字符串，不做人员 ID 转换。
+
+	SecureLabelIds []string `json:"secure_label_ids,omitempty"` // 密级 ID，保持原值，不做人员/群 ID 转换。
+
+	SearchField *string `json:"search_field,omitempty"` // SEMANTIC 只允许 DEFAULT。
+
+	ChatIds []string `json:"chat_ids,omitempty"` // 群 open_chat_id；当前仅在无 activity 时转为发送行为。设置 activity 时请统一用 send_doc_activity.chat_ids。
+}
+
+type DocSearchMetaFilterBuilder struct {
+	ownerIds    []string // 文档 owner；不是最初创建人；填写当前应用的 open_id，转换失败直接报错。
+	ownerIdsSet bool
+
+	docTypes    []string // 支持 11 种文档类型。KEYWORD 使用关键词检索；SEMANTIC 的语义检索支持 DOC/DOCX/SHEET/BITABLE/MINDNOTE/FILE/SLIDES，WIKI/FOLDER/CATALOG/SHORTCUT 使用关键词检索。
+	docTypesSet bool
+
+	folderTokens    []string // 文件夹 token，保持原值，不做人员/群 ID 转换。
+	folderTokensSet bool
+
+	spaceIds    []string // Wiki 空间 ID；当前服务 要求正整数的十进制字符串，不做人员 ID 转换。
+	spaceIdsSet bool
+
+	secureLabelIds    []string // 密级 ID，保持原值，不做人员/群 ID 转换。
+	secureLabelIdsSet bool
+
+	searchField    string // SEMANTIC 只允许 DEFAULT。
+	searchFieldSet bool
+
+	chatIds    []string // 群 open_chat_id；当前仅在无 activity 时转为发送行为。设置 activity 时请统一用 send_doc_activity.chat_ids。
+	chatIdsSet bool
+}
+
+func NewDocSearchMetaFilterBuilder() *DocSearchMetaFilterBuilder {
+	builder := &DocSearchMetaFilterBuilder{}
+	return builder
+}
+
+// 文档 owner；不是最初创建人；填写当前应用的 open_id，转换失败直接报错。
+//
+// 示例值：["ou_example_user"]
+func (builder *DocSearchMetaFilterBuilder) OwnerIds(ownerIds []string) *DocSearchMetaFilterBuilder {
+	builder.ownerIds = ownerIds
+	builder.ownerIdsSet = true
+	return builder
+}
+
+// 支持 11 种文档类型。KEYWORD 使用关键词检索；SEMANTIC 的语义检索支持 DOC/DOCX/SHEET/BITABLE/MINDNOTE/FILE/SLIDES，WIKI/FOLDER/CATALOG/SHORTCUT 使用关键词检索。
+//
+// 示例值：["DOC"]
+func (builder *DocSearchMetaFilterBuilder) DocTypes(docTypes []string) *DocSearchMetaFilterBuilder {
+	builder.docTypes = docTypes
+	builder.docTypesSet = true
+	return builder
+}
+
+// 文件夹 token，保持原值，不做人员/群 ID 转换。
+//
+// 示例值：["fldcnExampleToken"]
+func (builder *DocSearchMetaFilterBuilder) FolderTokens(folderTokens []string) *DocSearchMetaFilterBuilder {
+	builder.folderTokens = folderTokens
+	builder.folderTokensSet = true
+	return builder
+}
+
+// Wiki 空间 ID；当前服务 要求正整数的十进制字符串，不做人员 ID 转换。
+//
+// 示例值：["7612345678901234567"]
+func (builder *DocSearchMetaFilterBuilder) SpaceIds(spaceIds []string) *DocSearchMetaFilterBuilder {
+	builder.spaceIds = spaceIds
+	builder.spaceIdsSet = true
+	return builder
+}
+
+// 密级 ID，保持原值，不做人员/群 ID 转换。
+//
+// 示例值：["7612345678901234568"]
+func (builder *DocSearchMetaFilterBuilder) SecureLabelIds(secureLabelIds []string) *DocSearchMetaFilterBuilder {
+	builder.secureLabelIds = secureLabelIds
+	builder.secureLabelIdsSet = true
+	return builder
+}
+
+// SEMANTIC 只允许 DEFAULT。
+//
+// 示例值：DEFAULT
+func (builder *DocSearchMetaFilterBuilder) SearchField(searchField string) *DocSearchMetaFilterBuilder {
+	builder.searchField = searchField
+	builder.searchFieldSet = true
+	return builder
+}
+
+// 群 open_chat_id；当前仅在无 activity 时转为发送行为。设置 activity 时请统一用 send_doc_activity.chat_ids。
+//
+// 示例值：["oc_example_chat"]
+func (builder *DocSearchMetaFilterBuilder) ChatIds(chatIds []string) *DocSearchMetaFilterBuilder {
+	builder.chatIds = chatIds
+	builder.chatIdsSet = true
+	return builder
+}
+
+func (builder *DocSearchMetaFilterBuilder) Build() *DocSearchMetaFilter {
+	req := &DocSearchMetaFilter{}
+	if builder.ownerIdsSet {
+		req.OwnerIds = builder.ownerIds
+	}
+	if builder.docTypesSet {
+		req.DocTypes = builder.docTypes
+	}
+	if builder.folderTokensSet {
+		req.FolderTokens = builder.folderTokens
+	}
+	if builder.spaceIdsSet {
+		req.SpaceIds = builder.spaceIds
+	}
+	if builder.secureLabelIdsSet {
+		req.SecureLabelIds = builder.secureLabelIds
+	}
+	if builder.searchFieldSet {
+		req.SearchField = &builder.searchField
+
+	}
+	if builder.chatIdsSet {
+		req.ChatIds = builder.chatIds
+	}
+	return req
+}
+
+type DocSearchOpenActivity struct {
+	TimeRange *IsoTimeRange `json:"time_range,omitempty"` // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+
+	OpenerIds []string `json:"opener_ids,omitempty"` // 打开人；填写当前应用的 open_id，转换失败直接报错。
+}
+
+type DocSearchOpenActivityBuilder struct {
+	timeRange    *IsoTimeRange // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+	timeRangeSet bool
+
+	openerIds    []string // 打开人；填写当前应用的 open_id，转换失败直接报错。
+	openerIdsSet bool
+}
+
+func NewDocSearchOpenActivityBuilder() *DocSearchOpenActivityBuilder {
+	builder := &DocSearchOpenActivityBuilder{}
+	return builder
+}
+
+// 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+//
+// 示例值：{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"}
+func (builder *DocSearchOpenActivityBuilder) TimeRange(timeRange *IsoTimeRange) *DocSearchOpenActivityBuilder {
+	builder.timeRange = timeRange
+	builder.timeRangeSet = true
+	return builder
+}
+
+// 打开人；填写当前应用的 open_id，转换失败直接报错。
+//
+// 示例值：["ou_example_user"]
+func (builder *DocSearchOpenActivityBuilder) OpenerIds(openerIds []string) *DocSearchOpenActivityBuilder {
+	builder.openerIds = openerIds
+	builder.openerIdsSet = true
+	return builder
+}
+
+func (builder *DocSearchOpenActivityBuilder) Build() *DocSearchOpenActivity {
+	req := &DocSearchOpenActivity{}
+	if builder.timeRangeSet {
+		req.TimeRange = builder.timeRange
+	}
+	if builder.openerIdsSet {
+		req.OpenerIds = builder.openerIds
+	}
+	return req
+}
+
+type DocSearchResult struct {
+	TitleHighlighted *string `json:"title_highlighted,omitempty"` // 检索返回的标题文本，当前不承诺一定包含高亮标记。
+
+	SummaryHighlighted *string `json:"summary_highlighted,omitempty"` // 摘要或语义检索片段，当前不承诺一定包含高亮标记。
+
+	EntityType *string `json:"entity_type,omitempty"` // 结果所在容器，与文档子类型不同。
+
+	ResultMeta *DocSearchMeta `json:"result_meta,omitempty"` // doc_search_meta 数据类型。
+}
+
+type DocSearchResultBuilder struct {
+	titleHighlighted    string // 检索返回的标题文本，当前不承诺一定包含高亮标记。
+	titleHighlightedSet bool
+
+	summaryHighlighted    string // 摘要或语义检索片段，当前不承诺一定包含高亮标记。
+	summaryHighlightedSet bool
+
+	entityType    string // 结果所在容器，与文档子类型不同。
+	entityTypeSet bool
+
+	resultMeta    *DocSearchMeta // doc_search_meta 数据类型。
+	resultMetaSet bool
+}
+
+func NewDocSearchResultBuilder() *DocSearchResultBuilder {
+	builder := &DocSearchResultBuilder{}
+	return builder
+}
+
+// 检索返回的标题文本，当前不承诺一定包含高亮标记。
+//
+// 示例值：季度总结
+func (builder *DocSearchResultBuilder) TitleHighlighted(titleHighlighted string) *DocSearchResultBuilder {
+	builder.titleHighlighted = titleHighlighted
+	builder.titleHighlightedSet = true
+	return builder
+}
+
+// 摘要或语义检索片段，当前不承诺一定包含高亮标记。
+//
+// 示例值：本季度完成了项目目标。
+func (builder *DocSearchResultBuilder) SummaryHighlighted(summaryHighlighted string) *DocSearchResultBuilder {
+	builder.summaryHighlighted = summaryHighlighted
+	builder.summaryHighlightedSet = true
+	return builder
+}
+
+// 结果所在容器，与文档子类型不同。
+//
+// 示例值：DOC
+func (builder *DocSearchResultBuilder) EntityType(entityType string) *DocSearchResultBuilder {
+	builder.entityType = entityType
+	builder.entityTypeSet = true
+	return builder
+}
+
+// doc_search_meta 数据类型。
+//
+// 示例值：{"doc_types":"DOC","url":"https://example.feishu.cn/docx/doxcnExampleToken","token":"doxcnExampleToken","owner_name":"张明","owner_id":"ou_example_owner","create_time":"1789459200","update_time":"1789545600"}
+func (builder *DocSearchResultBuilder) ResultMeta(resultMeta *DocSearchMeta) *DocSearchResultBuilder {
+	builder.resultMeta = resultMeta
+	builder.resultMetaSet = true
+	return builder
+}
+
+func (builder *DocSearchResultBuilder) Build() *DocSearchResult {
+	req := &DocSearchResult{}
+	if builder.titleHighlightedSet {
+		req.TitleHighlighted = &builder.titleHighlighted
+
+	}
+	if builder.summaryHighlightedSet {
+		req.SummaryHighlighted = &builder.summaryHighlighted
+
+	}
+	if builder.entityTypeSet {
+		req.EntityType = &builder.entityType
+
+	}
+	if builder.resultMetaSet {
+		req.ResultMeta = builder.resultMeta
+	}
+	return req
+}
+
+type DocSearchSendActivity struct {
+	TimeRange *IsoTimeRange `json:"time_range,omitempty"` // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+
+	SenderIds []string `json:"sender_ids,omitempty"` // 发送人；填写当前应用的 open_id，转换失败直接报错。
+
+	ReceiverIds []string `json:"receiver_ids,omitempty"` // 接收人；填写当前应用的 open_id，转换失败直接报错。
+
+	ChatIds []string `json:"chat_ids,omitempty"` // 发送所在群；填写 open_chat_id，转换失败直接报错。
+}
+
+type DocSearchSendActivityBuilder struct {
+	timeRange    *IsoTimeRange // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+	timeRangeSet bool
+
+	senderIds    []string // 发送人；填写当前应用的 open_id，转换失败直接报错。
+	senderIdsSet bool
+
+	receiverIds    []string // 接收人；填写当前应用的 open_id，转换失败直接报错。
+	receiverIdsSet bool
+
+	chatIds    []string // 发送所在群；填写 open_chat_id，转换失败直接报错。
+	chatIdsSet bool
+}
+
+func NewDocSearchSendActivityBuilder() *DocSearchSendActivityBuilder {
+	builder := &DocSearchSendActivityBuilder{}
+	return builder
+}
+
+// 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+//
+// 示例值：{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"}
+func (builder *DocSearchSendActivityBuilder) TimeRange(timeRange *IsoTimeRange) *DocSearchSendActivityBuilder {
+	builder.timeRange = timeRange
+	builder.timeRangeSet = true
+	return builder
+}
+
+// 发送人；填写当前应用的 open_id，转换失败直接报错。
+//
+// 示例值：["ou_example_user"]
+func (builder *DocSearchSendActivityBuilder) SenderIds(senderIds []string) *DocSearchSendActivityBuilder {
+	builder.senderIds = senderIds
+	builder.senderIdsSet = true
+	return builder
+}
+
+// 接收人；填写当前应用的 open_id，转换失败直接报错。
+//
+// 示例值：["ou_example_user"]
+func (builder *DocSearchSendActivityBuilder) ReceiverIds(receiverIds []string) *DocSearchSendActivityBuilder {
+	builder.receiverIds = receiverIds
+	builder.receiverIdsSet = true
+	return builder
+}
+
+// 发送所在群；填写 open_chat_id，转换失败直接报错。
+//
+// 示例值：["oc_example_chat"]
+func (builder *DocSearchSendActivityBuilder) ChatIds(chatIds []string) *DocSearchSendActivityBuilder {
+	builder.chatIds = chatIds
+	builder.chatIdsSet = true
+	return builder
+}
+
+func (builder *DocSearchSendActivityBuilder) Build() *DocSearchSendActivity {
+	req := &DocSearchSendActivity{}
+	if builder.timeRangeSet {
+		req.TimeRange = builder.timeRange
+	}
+	if builder.senderIdsSet {
+		req.SenderIds = builder.senderIds
+	}
+	if builder.receiverIdsSet {
+		req.ReceiverIds = builder.receiverIds
+	}
+	if builder.chatIdsSet {
+		req.ChatIds = builder.chatIds
 	}
 	return req
 }
@@ -3877,6 +4866,1425 @@ func (builder *FilterSchemaBuilder) Build() *FilterSchema {
 	return req
 }
 
+type GraphDetail struct {
+	Format *string `json:"format,omitempty"` // 详情内容格式
+
+	SchemaVersion *string `json:"schema_version,omitempty"` // 详情结构版本
+
+	Content *string `json:"content,omitempty"` // 详情内容
+
+	Source []*GraphDetailSource `json:"source,omitempty"` // 详情引用的来源实体列表，与 GraphNode.source_id 独立
+
+	Markdown *string `json:"markdown,omitempty"` // 详情的 Markdown 正文；独立于旧 content 字段
+}
+
+type GraphDetailBuilder struct {
+	format    string // 详情内容格式
+	formatSet bool
+
+	schemaVersion    string // 详情结构版本
+	schemaVersionSet bool
+
+	content    string // 详情内容
+	contentSet bool
+
+	source    []*GraphDetailSource // 详情引用的来源实体列表，与 GraphNode.source_id 独立
+	sourceSet bool
+
+	markdown    string // 详情的 Markdown 正文；独立于旧 content 字段
+	markdownSet bool
+}
+
+func NewGraphDetailBuilder() *GraphDetailBuilder {
+	builder := &GraphDetailBuilder{}
+	return builder
+}
+
+// 详情内容格式
+//
+// 示例值：json
+func (builder *GraphDetailBuilder) Format(format string) *GraphDetailBuilder {
+	builder.format = format
+	builder.formatSet = true
+	return builder
+}
+
+// 详情结构版本
+//
+// 示例值：v1
+func (builder *GraphDetailBuilder) SchemaVersion(schemaVersion string) *GraphDetailBuilder {
+	builder.schemaVersion = schemaVersion
+	builder.schemaVersionSet = true
+	return builder
+}
+
+// 详情内容
+//
+// 示例值：sample_content
+func (builder *GraphDetailBuilder) Content(content string) *GraphDetailBuilder {
+	builder.content = content
+	builder.contentSet = true
+	return builder
+}
+
+// 详情引用的来源实体列表，与 GraphNode.source_id 独立
+//
+// 示例值：
+func (builder *GraphDetailBuilder) Source(source []*GraphDetailSource) *GraphDetailBuilder {
+	builder.source = source
+	builder.sourceSet = true
+	return builder
+}
+
+// 详情的 Markdown 正文；独立于旧 content 字段
+//
+// 示例值：sample_markdown
+func (builder *GraphDetailBuilder) Markdown(markdown string) *GraphDetailBuilder {
+	builder.markdown = markdown
+	builder.markdownSet = true
+	return builder
+}
+
+func (builder *GraphDetailBuilder) Build() *GraphDetail {
+	req := &GraphDetail{}
+	if builder.formatSet {
+		req.Format = &builder.format
+
+	}
+	if builder.schemaVersionSet {
+		req.SchemaVersion = &builder.schemaVersion
+
+	}
+	if builder.contentSet {
+		req.Content = &builder.content
+
+	}
+	if builder.sourceSet {
+		req.Source = builder.source
+	}
+	if builder.markdownSet {
+		req.Markdown = &builder.markdown
+
+	}
+	return req
+}
+
+type GraphDetailSource struct {
+	EntityId *string `json:"entity_id,omitempty"` // 来源实体的原始字符串 ID
+
+	EntityType *string `json:"entity_type,omitempty"` // 来源实体类型
+
+	DocTitle *string `json:"doc_title,omitempty"` // 来源文档的标题
+
+	Topic *string `json:"topic,omitempty"` // 来源会议的主题
+
+	ChatName *string `json:"chat_name,omitempty"` // 来源会话的名称
+}
+
+type GraphDetailSourceBuilder struct {
+	entityId    string // 来源实体的原始字符串 ID
+	entityIdSet bool
+
+	entityType    string // 来源实体类型
+	entityTypeSet bool
+
+	docTitle    string // 来源文档的标题
+	docTitleSet bool
+
+	topic    string // 来源会议的主题
+	topicSet bool
+
+	chatName    string // 来源会话的名称
+	chatNameSet bool
+}
+
+func NewGraphDetailSourceBuilder() *GraphDetailSourceBuilder {
+	builder := &GraphDetailSourceBuilder{}
+	return builder
+}
+
+// 来源实体的原始字符串 ID
+//
+// 示例值：7000000000000000001
+func (builder *GraphDetailSourceBuilder) EntityId(entityId string) *GraphDetailSourceBuilder {
+	builder.entityId = entityId
+	builder.entityIdSet = true
+	return builder
+}
+
+// 来源实体类型
+//
+// 示例值：doc
+func (builder *GraphDetailSourceBuilder) EntityType(entityType string) *GraphDetailSourceBuilder {
+	builder.entityType = entityType
+	builder.entityTypeSet = true
+	return builder
+}
+
+// 来源文档的标题
+//
+// 示例值：项目计划
+func (builder *GraphDetailSourceBuilder) DocTitle(docTitle string) *GraphDetailSourceBuilder {
+	builder.docTitle = docTitle
+	builder.docTitleSet = true
+	return builder
+}
+
+// 来源会议的主题
+//
+// 示例值：项目进度同步
+func (builder *GraphDetailSourceBuilder) Topic(topic string) *GraphDetailSourceBuilder {
+	builder.topic = topic
+	builder.topicSet = true
+	return builder
+}
+
+// 来源会话的名称
+//
+// 示例值：项目讨论群
+func (builder *GraphDetailSourceBuilder) ChatName(chatName string) *GraphDetailSourceBuilder {
+	builder.chatName = chatName
+	builder.chatNameSet = true
+	return builder
+}
+
+func (builder *GraphDetailSourceBuilder) Build() *GraphDetailSource {
+	req := &GraphDetailSource{}
+	if builder.entityIdSet {
+		req.EntityId = &builder.entityId
+
+	}
+	if builder.entityTypeSet {
+		req.EntityType = &builder.entityType
+
+	}
+	if builder.docTitleSet {
+		req.DocTitle = &builder.docTitle
+
+	}
+	if builder.topicSet {
+		req.Topic = &builder.topic
+
+	}
+	if builder.chatNameSet {
+		req.ChatName = &builder.chatName
+
+	}
+	return req
+}
+
+type GraphEdge struct {
+	EdgeId *string `json:"edge_id,omitempty"` // Graph 边标识
+
+	RelationType *string `json:"relation_type,omitempty"` // Graph 关系类型
+
+	FromNodeId *string `json:"from_node_id,omitempty"` // 起始节点标识
+
+	ToNodeId *string `json:"to_node_id,omitempty"` // 目标节点标识
+
+	EventTimeSec *int `json:"event_time_sec,omitempty"` // 事件时间，Unix 秒级时间戳
+
+	Detail *GraphDetail `json:"detail,omitempty"` // Graph 节点或边的详情
+}
+
+type GraphEdgeBuilder struct {
+	edgeId    string // Graph 边标识
+	edgeIdSet bool
+
+	relationType    string // Graph 关系类型
+	relationTypeSet bool
+
+	fromNodeId    string // 起始节点标识
+	fromNodeIdSet bool
+
+	toNodeId    string // 目标节点标识
+	toNodeIdSet bool
+
+	eventTimeSec    int // 事件时间，Unix 秒级时间戳
+	eventTimeSecSet bool
+
+	detail    *GraphDetail // Graph 节点或边的详情
+	detailSet bool
+}
+
+func NewGraphEdgeBuilder() *GraphEdgeBuilder {
+	builder := &GraphEdgeBuilder{}
+	return builder
+}
+
+// Graph 边标识
+//
+// 示例值：sample_edge
+func (builder *GraphEdgeBuilder) EdgeId(edgeId string) *GraphEdgeBuilder {
+	builder.edgeId = edgeId
+	builder.edgeIdSet = true
+	return builder
+}
+
+// Graph 关系类型
+//
+// 示例值：sample_relation
+func (builder *GraphEdgeBuilder) RelationType(relationType string) *GraphEdgeBuilder {
+	builder.relationType = relationType
+	builder.relationTypeSet = true
+	return builder
+}
+
+// 起始节点标识
+//
+// 示例值：sample_from_node
+func (builder *GraphEdgeBuilder) FromNodeId(fromNodeId string) *GraphEdgeBuilder {
+	builder.fromNodeId = fromNodeId
+	builder.fromNodeIdSet = true
+	return builder
+}
+
+// 目标节点标识
+//
+// 示例值：sample_to_node
+func (builder *GraphEdgeBuilder) ToNodeId(toNodeId string) *GraphEdgeBuilder {
+	builder.toNodeId = toNodeId
+	builder.toNodeIdSet = true
+	return builder
+}
+
+// 事件时间，Unix 秒级时间戳
+//
+// 示例值：1717286400
+func (builder *GraphEdgeBuilder) EventTimeSec(eventTimeSec int) *GraphEdgeBuilder {
+	builder.eventTimeSec = eventTimeSec
+	builder.eventTimeSecSet = true
+	return builder
+}
+
+// Graph 节点或边的详情
+//
+// 示例值：
+func (builder *GraphEdgeBuilder) Detail(detail *GraphDetail) *GraphEdgeBuilder {
+	builder.detail = detail
+	builder.detailSet = true
+	return builder
+}
+
+func (builder *GraphEdgeBuilder) Build() *GraphEdge {
+	req := &GraphEdge{}
+	if builder.edgeIdSet {
+		req.EdgeId = &builder.edgeId
+
+	}
+	if builder.relationTypeSet {
+		req.RelationType = &builder.relationType
+
+	}
+	if builder.fromNodeIdSet {
+		req.FromNodeId = &builder.fromNodeId
+
+	}
+	if builder.toNodeIdSet {
+		req.ToNodeId = &builder.toNodeId
+
+	}
+	if builder.eventTimeSecSet {
+		req.EventTimeSec = &builder.eventTimeSec
+
+	}
+	if builder.detailSet {
+		req.Detail = builder.detail
+	}
+	return req
+}
+
+type GraphExpandData struct {
+	Results []*GraphExpandResult `json:"results,omitempty"` // 与请求 sources 按下标一一对应的扩展结果
+
+	Complete *bool `json:"complete,omitempty"` // 仅当所有 result 均为 resolved 且各自 complete=true 时为 true
+}
+
+type GraphExpandDataBuilder struct {
+	results    []*GraphExpandResult // 与请求 sources 按下标一一对应的扩展结果
+	resultsSet bool
+
+	complete    bool // 仅当所有 result 均为 resolved 且各自 complete=true 时为 true
+	completeSet bool
+}
+
+func NewGraphExpandDataBuilder() *GraphExpandDataBuilder {
+	builder := &GraphExpandDataBuilder{}
+	return builder
+}
+
+// 与请求 sources 按下标一一对应的扩展结果
+//
+// 示例值：
+func (builder *GraphExpandDataBuilder) Results(results []*GraphExpandResult) *GraphExpandDataBuilder {
+	builder.results = results
+	builder.resultsSet = true
+	return builder
+}
+
+// 仅当所有 result 均为 resolved 且各自 complete=true 时为 true
+//
+// 示例值：true
+func (builder *GraphExpandDataBuilder) Complete(complete bool) *GraphExpandDataBuilder {
+	builder.complete = complete
+	builder.completeSet = true
+	return builder
+}
+
+func (builder *GraphExpandDataBuilder) Build() *GraphExpandData {
+	req := &GraphExpandData{}
+	if builder.resultsSet {
+		req.Results = builder.results
+	}
+	if builder.completeSet {
+		req.Complete = &builder.complete
+
+	}
+	return req
+}
+
+type GraphExpandNode struct {
+	GraphNode *GraphNode `json:"graph_node,omitempty"` // Graph 节点
+
+	ResourceRef *GraphExpandResourceRef `json:"resource_ref,omitempty"` // GraphExpand 业务资源引用
+
+	NextSource *string `json:"next_source,omitempty"` // 继续从该节点扩展时使用的凭据
+
+	ResourceRefStatus *string `json:"resource_ref_status,omitempty"` // 业务资源反向转换状态
+
+	ResourceRefReason *string `json:"resource_ref_reason,omitempty"` // 业务资源反向转换未成功的原因
+}
+
+type GraphExpandNodeBuilder struct {
+	graphNode    *GraphNode // Graph 节点
+	graphNodeSet bool
+
+	resourceRef    *GraphExpandResourceRef // GraphExpand 业务资源引用
+	resourceRefSet bool
+
+	nextSource    string // 继续从该节点扩展时使用的凭据
+	nextSourceSet bool
+
+	resourceRefStatus    string // 业务资源反向转换状态
+	resourceRefStatusSet bool
+
+	resourceRefReason    string // 业务资源反向转换未成功的原因
+	resourceRefReasonSet bool
+}
+
+func NewGraphExpandNodeBuilder() *GraphExpandNodeBuilder {
+	builder := &GraphExpandNodeBuilder{}
+	return builder
+}
+
+// Graph 节点
+//
+// 示例值：
+func (builder *GraphExpandNodeBuilder) GraphNode(graphNode *GraphNode) *GraphExpandNodeBuilder {
+	builder.graphNode = graphNode
+	builder.graphNodeSet = true
+	return builder
+}
+
+// GraphExpand 业务资源引用
+//
+// 示例值：
+func (builder *GraphExpandNodeBuilder) ResourceRef(resourceRef *GraphExpandResourceRef) *GraphExpandNodeBuilder {
+	builder.resourceRef = resourceRef
+	builder.resourceRefSet = true
+	return builder
+}
+
+// 继续从该节点扩展时使用的凭据
+//
+// 示例值：gx1:opaque_source
+func (builder *GraphExpandNodeBuilder) NextSource(nextSource string) *GraphExpandNodeBuilder {
+	builder.nextSource = nextSource
+	builder.nextSourceSet = true
+	return builder
+}
+
+// 业务资源反向转换状态
+//
+// 示例值：resolved
+func (builder *GraphExpandNodeBuilder) ResourceRefStatus(resourceRefStatus string) *GraphExpandNodeBuilder {
+	builder.resourceRefStatus = resourceRefStatus
+	builder.resourceRefStatusSet = true
+	return builder
+}
+
+// 业务资源反向转换未成功的原因
+//
+// 示例值：chat_not_found
+func (builder *GraphExpandNodeBuilder) ResourceRefReason(resourceRefReason string) *GraphExpandNodeBuilder {
+	builder.resourceRefReason = resourceRefReason
+	builder.resourceRefReasonSet = true
+	return builder
+}
+
+func (builder *GraphExpandNodeBuilder) Build() *GraphExpandNode {
+	req := &GraphExpandNode{}
+	if builder.graphNodeSet {
+		req.GraphNode = builder.graphNode
+	}
+	if builder.resourceRefSet {
+		req.ResourceRef = builder.resourceRef
+	}
+	if builder.nextSourceSet {
+		req.NextSource = &builder.nextSource
+
+	}
+	if builder.resourceRefStatusSet {
+		req.ResourceRefStatus = &builder.resourceRefStatus
+
+	}
+	if builder.resourceRefReasonSet {
+		req.ResourceRefReason = &builder.resourceRefReason
+
+	}
+	return req
+}
+
+type GraphExpandResourceRef struct {
+	Type *string `json:"type,omitempty"` // 业务资源类型；当前启用 doc、chat，meeting 仅预留且暂不支持查询
+
+	Id *string `json:"id,omitempty"` // 业务资源标识；当前 doc 使用完整文档或 Wiki URL，chat 使用 open_chat_id
+}
+
+type GraphExpandResourceRefBuilder struct {
+	type_    string // 业务资源类型；当前启用 doc、chat，meeting 仅预留且暂不支持查询
+	type_Set bool
+
+	id    string // 业务资源标识；当前 doc 使用完整文档或 Wiki URL，chat 使用 open_chat_id
+	idSet bool
+}
+
+func NewGraphExpandResourceRefBuilder() *GraphExpandResourceRefBuilder {
+	builder := &GraphExpandResourceRefBuilder{}
+	return builder
+}
+
+// 业务资源类型；当前启用 doc、chat，meeting 仅预留且暂不支持查询
+//
+// 示例值：doc
+func (builder *GraphExpandResourceRefBuilder) Type(type_ string) *GraphExpandResourceRefBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 业务资源标识；当前 doc 使用完整文档或 Wiki URL，chat 使用 open_chat_id
+//
+// 示例值：
+func (builder *GraphExpandResourceRefBuilder) Id(id string) *GraphExpandResourceRefBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+func (builder *GraphExpandResourceRefBuilder) Build() *GraphExpandResourceRef {
+	req := &GraphExpandResourceRef{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	return req
+}
+
+type GraphExpandResult struct {
+	Index *int `json:"index,omitempty"` // 对应请求 sources 的下标，results 顺序与 sources 一致
+
+	Status *string `json:"status,omitempty"` // 该来源的解析和查询状态：resolved、not_found、invalid、failed 或 timeout
+
+	NodeType *int `json:"node_type,omitempty"` // 服务端解析得到的 Graph 节点类型
+
+	RootId *string `json:"root_id,omitempty"` // Root 模式使用的 Graph 根 ID
+
+	NodeId *string `json:"node_id,omitempty"` // NodeID 模式使用的精确 Graph 节点 ID
+
+	Nodes []*GraphExpandNode `json:"nodes,omitempty"` // 该来源独立查询得到的 Graph 节点
+
+	Edges []*GraphEdge `json:"edges,omitempty"` // 该来源独立查询得到的原始 Graph 边
+
+	Complete *bool `json:"complete,omitempty"` // 该来源的 Graph 查询是否完整；resolved 且空点边可为 true，业务资源反向映射失败不影响该值
+
+	ErrorCode *string `json:"error_code,omitempty"` // 该来源失败或结果不完整时的稳定错误码
+
+	ErrorMessage *string `json:"error_message,omitempty"` // 该来源失败或结果不完整时的安全可读说明
+
+	Retryable *bool `json:"retryable,omitempty"` // 该来源失败或结果不完整时，重试是否可能成功
+
+	LogId *string `json:"log_id,omitempty"` // 该来源失败时可用于排查的下游日志 ID
+}
+
+type GraphExpandResultBuilder struct {
+	index    int // 对应请求 sources 的下标，results 顺序与 sources 一致
+	indexSet bool
+
+	status    string // 该来源的解析和查询状态：resolved、not_found、invalid、failed 或 timeout
+	statusSet bool
+
+	nodeType    int // 服务端解析得到的 Graph 节点类型
+	nodeTypeSet bool
+
+	rootId    string // Root 模式使用的 Graph 根 ID
+	rootIdSet bool
+
+	nodeId    string // NodeID 模式使用的精确 Graph 节点 ID
+	nodeIdSet bool
+
+	nodes    []*GraphExpandNode // 该来源独立查询得到的 Graph 节点
+	nodesSet bool
+
+	edges    []*GraphEdge // 该来源独立查询得到的原始 Graph 边
+	edgesSet bool
+
+	complete    bool // 该来源的 Graph 查询是否完整；resolved 且空点边可为 true，业务资源反向映射失败不影响该值
+	completeSet bool
+
+	errorCode    string // 该来源失败或结果不完整时的稳定错误码
+	errorCodeSet bool
+
+	errorMessage    string // 该来源失败或结果不完整时的安全可读说明
+	errorMessageSet bool
+
+	retryable    bool // 该来源失败或结果不完整时，重试是否可能成功
+	retryableSet bool
+
+	logId    string // 该来源失败时可用于排查的下游日志 ID
+	logIdSet bool
+}
+
+func NewGraphExpandResultBuilder() *GraphExpandResultBuilder {
+	builder := &GraphExpandResultBuilder{}
+	return builder
+}
+
+// 对应请求 sources 的下标，results 顺序与 sources 一致
+//
+// 示例值：0
+func (builder *GraphExpandResultBuilder) Index(index int) *GraphExpandResultBuilder {
+	builder.index = index
+	builder.indexSet = true
+	return builder
+}
+
+// 该来源的解析和查询状态：resolved、not_found、invalid、failed 或 timeout
+//
+// 示例值：resolved
+func (builder *GraphExpandResultBuilder) Status(status string) *GraphExpandResultBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 服务端解析得到的 Graph 节点类型
+//
+// 示例值：2
+func (builder *GraphExpandResultBuilder) NodeType(nodeType int) *GraphExpandResultBuilder {
+	builder.nodeType = nodeType
+	builder.nodeTypeSet = true
+	return builder
+}
+
+// Root 模式使用的 Graph 根 ID
+//
+// 示例值：700000000000000001
+func (builder *GraphExpandResultBuilder) RootId(rootId string) *GraphExpandResultBuilder {
+	builder.rootId = rootId
+	builder.rootIdSet = true
+	return builder
+}
+
+// NodeID 模式使用的精确 Graph 节点 ID
+//
+// 示例值：meeting:sample_meeting:2026-01-01
+func (builder *GraphExpandResultBuilder) NodeId(nodeId string) *GraphExpandResultBuilder {
+	builder.nodeId = nodeId
+	builder.nodeIdSet = true
+	return builder
+}
+
+// 该来源独立查询得到的 Graph 节点
+//
+// 示例值：
+func (builder *GraphExpandResultBuilder) Nodes(nodes []*GraphExpandNode) *GraphExpandResultBuilder {
+	builder.nodes = nodes
+	builder.nodesSet = true
+	return builder
+}
+
+// 该来源独立查询得到的原始 Graph 边
+//
+// 示例值：
+func (builder *GraphExpandResultBuilder) Edges(edges []*GraphEdge) *GraphExpandResultBuilder {
+	builder.edges = edges
+	builder.edgesSet = true
+	return builder
+}
+
+// 该来源的 Graph 查询是否完整；resolved 且空点边可为 true，业务资源反向映射失败不影响该值
+//
+// 示例值：true
+func (builder *GraphExpandResultBuilder) Complete(complete bool) *GraphExpandResultBuilder {
+	builder.complete = complete
+	builder.completeSet = true
+	return builder
+}
+
+// 该来源失败或结果不完整时的稳定错误码
+//
+// 示例值：chat_not_found
+func (builder *GraphExpandResultBuilder) ErrorCode(errorCode string) *GraphExpandResultBuilder {
+	builder.errorCode = errorCode
+	builder.errorCodeSet = true
+	return builder
+}
+
+// 该来源失败或结果不完整时的安全可读说明
+//
+// 示例值：resource_not_found
+func (builder *GraphExpandResultBuilder) ErrorMessage(errorMessage string) *GraphExpandResultBuilder {
+	builder.errorMessage = errorMessage
+	builder.errorMessageSet = true
+	return builder
+}
+
+// 该来源失败或结果不完整时，重试是否可能成功
+//
+// 示例值：false
+func (builder *GraphExpandResultBuilder) Retryable(retryable bool) *GraphExpandResultBuilder {
+	builder.retryable = retryable
+	builder.retryableSet = true
+	return builder
+}
+
+// 该来源失败时可用于排查的下游日志 ID
+//
+// 示例值：sample_log_id
+func (builder *GraphExpandResultBuilder) LogId(logId string) *GraphExpandResultBuilder {
+	builder.logId = logId
+	builder.logIdSet = true
+	return builder
+}
+
+func (builder *GraphExpandResultBuilder) Build() *GraphExpandResult {
+	req := &GraphExpandResult{}
+	if builder.indexSet {
+		req.Index = &builder.index
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.nodeTypeSet {
+		req.NodeType = &builder.nodeType
+
+	}
+	if builder.rootIdSet {
+		req.RootId = &builder.rootId
+
+	}
+	if builder.nodeIdSet {
+		req.NodeId = &builder.nodeId
+
+	}
+	if builder.nodesSet {
+		req.Nodes = builder.nodes
+	}
+	if builder.edgesSet {
+		req.Edges = builder.edges
+	}
+	if builder.completeSet {
+		req.Complete = &builder.complete
+
+	}
+	if builder.errorCodeSet {
+		req.ErrorCode = &builder.errorCode
+
+	}
+	if builder.errorMessageSet {
+		req.ErrorMessage = &builder.errorMessage
+
+	}
+	if builder.retryableSet {
+		req.Retryable = &builder.retryable
+
+	}
+	if builder.logIdSet {
+		req.LogId = &builder.logId
+
+	}
+	return req
+}
+
+type GraphExpandSource struct {
+	ResourceRef *GraphExpandResourceRef `json:"resource_ref,omitempty"` // GraphExpand 业务资源引用
+
+	NextSource *string `json:"next_source,omitempty"` // 继续扩展时原样回传的服务端凭据
+}
+
+type GraphExpandSourceBuilder struct {
+	resourceRef    *GraphExpandResourceRef // GraphExpand 业务资源引用
+	resourceRefSet bool
+
+	nextSource    string // 继续扩展时原样回传的服务端凭据
+	nextSourceSet bool
+}
+
+func NewGraphExpandSourceBuilder() *GraphExpandSourceBuilder {
+	builder := &GraphExpandSourceBuilder{}
+	return builder
+}
+
+// GraphExpand 业务资源引用
+//
+// 示例值：
+func (builder *GraphExpandSourceBuilder) ResourceRef(resourceRef *GraphExpandResourceRef) *GraphExpandSourceBuilder {
+	builder.resourceRef = resourceRef
+	builder.resourceRefSet = true
+	return builder
+}
+
+// 继续扩展时原样回传的服务端凭据
+//
+// 示例值：gx1:opaque
+func (builder *GraphExpandSourceBuilder) NextSource(nextSource string) *GraphExpandSourceBuilder {
+	builder.nextSource = nextSource
+	builder.nextSourceSet = true
+	return builder
+}
+
+func (builder *GraphExpandSourceBuilder) Build() *GraphExpandSource {
+	req := &GraphExpandSource{}
+	if builder.resourceRefSet {
+		req.ResourceRef = builder.resourceRef
+	}
+	if builder.nextSourceSet {
+		req.NextSource = &builder.nextSource
+
+	}
+	return req
+}
+
+type GraphExpandSourceResult struct {
+	Index *int `json:"index,omitempty"` // 对应请求 sources 的下标
+
+	Status *string `json:"status,omitempty"` // 该来源的处理状态
+
+	ErrorCode *string `json:"error_code,omitempty"` // 该来源未成功时的稳定错误码
+
+	ErrorMessage *string `json:"error_message,omitempty"` // 该来源未成功时的可读说明
+}
+
+type GraphExpandSourceResultBuilder struct {
+	index    int // 对应请求 sources 的下标
+	indexSet bool
+
+	status    string // 该来源的处理状态
+	statusSet bool
+
+	errorCode    string // 该来源未成功时的稳定错误码
+	errorCodeSet bool
+
+	errorMessage    string // 该来源未成功时的可读说明
+	errorMessageSet bool
+}
+
+func NewGraphExpandSourceResultBuilder() *GraphExpandSourceResultBuilder {
+	builder := &GraphExpandSourceResultBuilder{}
+	return builder
+}
+
+// 对应请求 sources 的下标
+//
+// 示例值：0
+func (builder *GraphExpandSourceResultBuilder) Index(index int) *GraphExpandSourceResultBuilder {
+	builder.index = index
+	builder.indexSet = true
+	return builder
+}
+
+// 该来源的处理状态
+//
+// 示例值：resolved
+func (builder *GraphExpandSourceResultBuilder) Status(status string) *GraphExpandSourceResultBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 该来源未成功时的稳定错误码
+//
+// 示例值：chat_not_found
+func (builder *GraphExpandSourceResultBuilder) ErrorCode(errorCode string) *GraphExpandSourceResultBuilder {
+	builder.errorCode = errorCode
+	builder.errorCodeSet = true
+	return builder
+}
+
+// 该来源未成功时的可读说明
+//
+// 示例值：resource_not_found
+func (builder *GraphExpandSourceResultBuilder) ErrorMessage(errorMessage string) *GraphExpandSourceResultBuilder {
+	builder.errorMessage = errorMessage
+	builder.errorMessageSet = true
+	return builder
+}
+
+func (builder *GraphExpandSourceResultBuilder) Build() *GraphExpandSourceResult {
+	req := &GraphExpandSourceResult{}
+	if builder.indexSet {
+		req.Index = &builder.index
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.errorCodeSet {
+		req.ErrorCode = &builder.errorCode
+
+	}
+	if builder.errorMessageSet {
+		req.ErrorMessage = &builder.errorMessage
+
+	}
+	return req
+}
+
+type GraphNode struct {
+	NodeId *string `json:"node_id,omitempty"` // Graph 节点标识
+
+	NodeType *int `json:"node_type,omitempty"` // Graph 节点类型
+
+	SourceId *string `json:"source_id,omitempty"` // Graph 节点来源标识
+
+	RootId *string `json:"root_id,omitempty"` // Graph 根节点标识
+
+	GraphDate *string `json:"graph_date,omitempty"` // Graph 日期
+
+	EventTimeSec *int `json:"event_time_sec,omitempty"` // 事件时间，Unix 秒级时间戳
+
+	Detail *GraphDetail `json:"detail,omitempty"` // Graph 节点或边的详情
+}
+
+type GraphNodeBuilder struct {
+	nodeId    string // Graph 节点标识
+	nodeIdSet bool
+
+	nodeType    int // Graph 节点类型
+	nodeTypeSet bool
+
+	sourceId    string // Graph 节点来源标识
+	sourceIdSet bool
+
+	rootId    string // Graph 根节点标识
+	rootIdSet bool
+
+	graphDate    string // Graph 日期
+	graphDateSet bool
+
+	eventTimeSec    int // 事件时间，Unix 秒级时间戳
+	eventTimeSecSet bool
+
+	detail    *GraphDetail // Graph 节点或边的详情
+	detailSet bool
+}
+
+func NewGraphNodeBuilder() *GraphNodeBuilder {
+	builder := &GraphNodeBuilder{}
+	return builder
+}
+
+// Graph 节点标识
+//
+// 示例值：sample_node
+func (builder *GraphNodeBuilder) NodeId(nodeId string) *GraphNodeBuilder {
+	builder.nodeId = nodeId
+	builder.nodeIdSet = true
+	return builder
+}
+
+// Graph 节点类型
+//
+// 示例值：1
+func (builder *GraphNodeBuilder) NodeType(nodeType int) *GraphNodeBuilder {
+	builder.nodeType = nodeType
+	builder.nodeTypeSet = true
+	return builder
+}
+
+// Graph 节点来源标识
+//
+// 示例值：sample_source
+func (builder *GraphNodeBuilder) SourceId(sourceId string) *GraphNodeBuilder {
+	builder.sourceId = sourceId
+	builder.sourceIdSet = true
+	return builder
+}
+
+// Graph 根节点标识
+//
+// 示例值：sample_root
+func (builder *GraphNodeBuilder) RootId(rootId string) *GraphNodeBuilder {
+	builder.rootId = rootId
+	builder.rootIdSet = true
+	return builder
+}
+
+// Graph 日期
+//
+// 示例值：2026-01-01
+func (builder *GraphNodeBuilder) GraphDate(graphDate string) *GraphNodeBuilder {
+	builder.graphDate = graphDate
+	builder.graphDateSet = true
+	return builder
+}
+
+// 事件时间，Unix 秒级时间戳
+//
+// 示例值：1717286400
+func (builder *GraphNodeBuilder) EventTimeSec(eventTimeSec int) *GraphNodeBuilder {
+	builder.eventTimeSec = eventTimeSec
+	builder.eventTimeSecSet = true
+	return builder
+}
+
+// Graph 节点或边的详情
+//
+// 示例值：
+func (builder *GraphNodeBuilder) Detail(detail *GraphDetail) *GraphNodeBuilder {
+	builder.detail = detail
+	builder.detailSet = true
+	return builder
+}
+
+func (builder *GraphNodeBuilder) Build() *GraphNode {
+	req := &GraphNode{}
+	if builder.nodeIdSet {
+		req.NodeId = &builder.nodeId
+
+	}
+	if builder.nodeTypeSet {
+		req.NodeType = &builder.nodeType
+
+	}
+	if builder.sourceIdSet {
+		req.SourceId = &builder.sourceId
+
+	}
+	if builder.rootIdSet {
+		req.RootId = &builder.rootId
+
+	}
+	if builder.graphDateSet {
+		req.GraphDate = &builder.graphDate
+
+	}
+	if builder.eventTimeSecSet {
+		req.EventTimeSec = &builder.eventTimeSec
+
+	}
+	if builder.detailSet {
+		req.Detail = builder.detail
+	}
+	return req
+}
+
+type GraphQueryData struct {
+	Nodes []*GraphNode `json:"nodes,omitempty"` // Graph 节点列表
+
+	Edges []*GraphEdge `json:"edges,omitempty"` // Graph 边列表
+}
+
+type GraphQueryDataBuilder struct {
+	nodes    []*GraphNode // Graph 节点列表
+	nodesSet bool
+
+	edges    []*GraphEdge // Graph 边列表
+	edgesSet bool
+}
+
+func NewGraphQueryDataBuilder() *GraphQueryDataBuilder {
+	builder := &GraphQueryDataBuilder{}
+	return builder
+}
+
+// Graph 节点列表
+//
+// 示例值：
+func (builder *GraphQueryDataBuilder) Nodes(nodes []*GraphNode) *GraphQueryDataBuilder {
+	builder.nodes = nodes
+	builder.nodesSet = true
+	return builder
+}
+
+// Graph 边列表
+//
+// 示例值：
+func (builder *GraphQueryDataBuilder) Edges(edges []*GraphEdge) *GraphQueryDataBuilder {
+	builder.edges = edges
+	builder.edgesSet = true
+	return builder
+}
+
+func (builder *GraphQueryDataBuilder) Build() *GraphQueryData {
+	req := &GraphQueryData{}
+	if builder.nodesSet {
+		req.Nodes = builder.nodes
+	}
+	if builder.edgesSet {
+		req.Edges = builder.edges
+	}
+	return req
+}
+
+type GraphQueryOptions struct {
+	UseV2 *bool `json:"use_v2,omitempty"` // 是否使用 V2 查询；未传时沿用服务端默认行为，区别于显式 false 或 true
+}
+
+type GraphQueryOptionsBuilder struct {
+	useV2    bool // 是否使用 V2 查询；未传时沿用服务端默认行为，区别于显式 false 或 true
+	useV2Set bool
+}
+
+func NewGraphQueryOptionsBuilder() *GraphQueryOptionsBuilder {
+	builder := &GraphQueryOptionsBuilder{}
+	return builder
+}
+
+// 是否使用 V2 查询；未传时沿用服务端默认行为，区别于显式 false 或 true
+//
+// 示例值：
+func (builder *GraphQueryOptionsBuilder) UseV2(useV2 bool) *GraphQueryOptionsBuilder {
+	builder.useV2 = useV2
+	builder.useV2Set = true
+	return builder
+}
+
+func (builder *GraphQueryOptionsBuilder) Build() *GraphQueryOptions {
+	req := &GraphQueryOptions{}
+	if builder.useV2Set {
+		req.UseV2 = &builder.useV2
+
+	}
+	return req
+}
+
+type GraphQueryTimeRange struct {
+	StartTimeSec *int `json:"start_time_sec,omitempty"` // 查询起始时间，Unix 秒级时间戳
+
+	EndTimeSec *int `json:"end_time_sec,omitempty"` // 查询结束时间，Unix 秒级时间戳
+}
+
+type GraphQueryTimeRangeBuilder struct {
+	startTimeSec    int // 查询起始时间，Unix 秒级时间戳
+	startTimeSecSet bool
+
+	endTimeSec    int // 查询结束时间，Unix 秒级时间戳
+	endTimeSecSet bool
+}
+
+func NewGraphQueryTimeRangeBuilder() *GraphQueryTimeRangeBuilder {
+	builder := &GraphQueryTimeRangeBuilder{}
+	return builder
+}
+
+// 查询起始时间，Unix 秒级时间戳
+//
+// 示例值：1717286400
+func (builder *GraphQueryTimeRangeBuilder) StartTimeSec(startTimeSec int) *GraphQueryTimeRangeBuilder {
+	builder.startTimeSec = startTimeSec
+	builder.startTimeSecSet = true
+	return builder
+}
+
+// 查询结束时间，Unix 秒级时间戳
+//
+// 示例值：1717290000
+func (builder *GraphQueryTimeRangeBuilder) EndTimeSec(endTimeSec int) *GraphQueryTimeRangeBuilder {
+	builder.endTimeSec = endTimeSec
+	builder.endTimeSecSet = true
+	return builder
+}
+
+func (builder *GraphQueryTimeRangeBuilder) Build() *GraphQueryTimeRange {
+	req := &GraphQueryTimeRange{}
+	if builder.startTimeSecSet {
+		req.StartTimeSec = &builder.startTimeSec
+
+	}
+	if builder.endTimeSecSet {
+		req.EndTimeSec = &builder.endTimeSec
+
+	}
+	return req
+}
+
+type GraphRangeData struct {
+	Nodes []*GraphRangeNode `json:"nodes,omitempty"` // Graph 节点列表
+
+	Edges []*GraphEdge `json:"edges,omitempty"` // Graph 边列表
+}
+
+type GraphRangeDataBuilder struct {
+	nodes    []*GraphRangeNode // Graph 节点列表
+	nodesSet bool
+
+	edges    []*GraphEdge // Graph 边列表
+	edgesSet bool
+}
+
+func NewGraphRangeDataBuilder() *GraphRangeDataBuilder {
+	builder := &GraphRangeDataBuilder{}
+	return builder
+}
+
+// Graph 节点列表
+//
+// 示例值：
+func (builder *GraphRangeDataBuilder) Nodes(nodes []*GraphRangeNode) *GraphRangeDataBuilder {
+	builder.nodes = nodes
+	builder.nodesSet = true
+	return builder
+}
+
+// Graph 边列表
+//
+// 示例值：
+func (builder *GraphRangeDataBuilder) Edges(edges []*GraphEdge) *GraphRangeDataBuilder {
+	builder.edges = edges
+	builder.edgesSet = true
+	return builder
+}
+
+func (builder *GraphRangeDataBuilder) Build() *GraphRangeData {
+	req := &GraphRangeData{}
+	if builder.nodesSet {
+		req.Nodes = builder.nodes
+	}
+	if builder.edgesSet {
+		req.Edges = builder.edges
+	}
+	return req
+}
+
+type GraphRangeNode struct {
+	NodeId *string `json:"node_id,omitempty"` // Graph 节点标识
+
+	NodeType *int `json:"node_type,omitempty"` // Graph 节点类型
+
+	SourceId *string `json:"source_id,omitempty"` // Graph 节点来源标识
+
+	RootId *string `json:"root_id,omitempty"` // Graph 根节点标识
+
+	GraphDate *string `json:"graph_date,omitempty"` // Graph 日期
+
+	EventTimeSec *int `json:"event_time_sec,omitempty"` // 事件时间，Unix 秒级时间戳
+
+	Detail *GraphDetail `json:"detail,omitempty"` // Graph 节点或边的详情
+
+	ResourceRef *GraphExpandResourceRef `json:"resource_ref,omitempty"` // GraphExpand 业务资源引用
+
+	NextSource *string `json:"next_source,omitempty"` // 继续从该节点扩展时使用的凭据
+
+	ResourceRefStatus *string `json:"resource_ref_status,omitempty"` // 业务资源反向转换状态
+
+	ResourceRefReason *string `json:"resource_ref_reason,omitempty"` // 业务资源反向转换未成功的原因
+}
+
+type GraphRangeNodeBuilder struct {
+	nodeId    string // Graph 节点标识
+	nodeIdSet bool
+
+	nodeType    int // Graph 节点类型
+	nodeTypeSet bool
+
+	sourceId    string // Graph 节点来源标识
+	sourceIdSet bool
+
+	rootId    string // Graph 根节点标识
+	rootIdSet bool
+
+	graphDate    string // Graph 日期
+	graphDateSet bool
+
+	eventTimeSec    int // 事件时间，Unix 秒级时间戳
+	eventTimeSecSet bool
+
+	detail    *GraphDetail // Graph 节点或边的详情
+	detailSet bool
+
+	resourceRef    *GraphExpandResourceRef // GraphExpand 业务资源引用
+	resourceRefSet bool
+
+	nextSource    string // 继续从该节点扩展时使用的凭据
+	nextSourceSet bool
+
+	resourceRefStatus    string // 业务资源反向转换状态
+	resourceRefStatusSet bool
+
+	resourceRefReason    string // 业务资源反向转换未成功的原因
+	resourceRefReasonSet bool
+}
+
+func NewGraphRangeNodeBuilder() *GraphRangeNodeBuilder {
+	builder := &GraphRangeNodeBuilder{}
+	return builder
+}
+
+// Graph 节点标识
+//
+// 示例值：sample_node
+func (builder *GraphRangeNodeBuilder) NodeId(nodeId string) *GraphRangeNodeBuilder {
+	builder.nodeId = nodeId
+	builder.nodeIdSet = true
+	return builder
+}
+
+// Graph 节点类型
+//
+// 示例值：1
+func (builder *GraphRangeNodeBuilder) NodeType(nodeType int) *GraphRangeNodeBuilder {
+	builder.nodeType = nodeType
+	builder.nodeTypeSet = true
+	return builder
+}
+
+// Graph 节点来源标识
+//
+// 示例值：sample_source
+func (builder *GraphRangeNodeBuilder) SourceId(sourceId string) *GraphRangeNodeBuilder {
+	builder.sourceId = sourceId
+	builder.sourceIdSet = true
+	return builder
+}
+
+// Graph 根节点标识
+//
+// 示例值：sample_root
+func (builder *GraphRangeNodeBuilder) RootId(rootId string) *GraphRangeNodeBuilder {
+	builder.rootId = rootId
+	builder.rootIdSet = true
+	return builder
+}
+
+// Graph 日期
+//
+// 示例值：2026-01-01
+func (builder *GraphRangeNodeBuilder) GraphDate(graphDate string) *GraphRangeNodeBuilder {
+	builder.graphDate = graphDate
+	builder.graphDateSet = true
+	return builder
+}
+
+// 事件时间，Unix 秒级时间戳
+//
+// 示例值：1717286400
+func (builder *GraphRangeNodeBuilder) EventTimeSec(eventTimeSec int) *GraphRangeNodeBuilder {
+	builder.eventTimeSec = eventTimeSec
+	builder.eventTimeSecSet = true
+	return builder
+}
+
+// Graph 节点或边的详情
+//
+// 示例值：
+func (builder *GraphRangeNodeBuilder) Detail(detail *GraphDetail) *GraphRangeNodeBuilder {
+	builder.detail = detail
+	builder.detailSet = true
+	return builder
+}
+
+// GraphExpand 业务资源引用
+//
+// 示例值：
+func (builder *GraphRangeNodeBuilder) ResourceRef(resourceRef *GraphExpandResourceRef) *GraphRangeNodeBuilder {
+	builder.resourceRef = resourceRef
+	builder.resourceRefSet = true
+	return builder
+}
+
+// 继续从该节点扩展时使用的凭据
+//
+// 示例值：gx1:opaque_source
+func (builder *GraphRangeNodeBuilder) NextSource(nextSource string) *GraphRangeNodeBuilder {
+	builder.nextSource = nextSource
+	builder.nextSourceSet = true
+	return builder
+}
+
+// 业务资源反向转换状态
+//
+// 示例值：resolved
+func (builder *GraphRangeNodeBuilder) ResourceRefStatus(resourceRefStatus string) *GraphRangeNodeBuilder {
+	builder.resourceRefStatus = resourceRefStatus
+	builder.resourceRefStatusSet = true
+	return builder
+}
+
+// 业务资源反向转换未成功的原因
+//
+// 示例值：chat_not_found
+func (builder *GraphRangeNodeBuilder) ResourceRefReason(resourceRefReason string) *GraphRangeNodeBuilder {
+	builder.resourceRefReason = resourceRefReason
+	builder.resourceRefReasonSet = true
+	return builder
+}
+
+func (builder *GraphRangeNodeBuilder) Build() *GraphRangeNode {
+	req := &GraphRangeNode{}
+	if builder.nodeIdSet {
+		req.NodeId = &builder.nodeId
+
+	}
+	if builder.nodeTypeSet {
+		req.NodeType = &builder.nodeType
+
+	}
+	if builder.sourceIdSet {
+		req.SourceId = &builder.sourceId
+
+	}
+	if builder.rootIdSet {
+		req.RootId = &builder.rootId
+
+	}
+	if builder.graphDateSet {
+		req.GraphDate = &builder.graphDate
+
+	}
+	if builder.eventTimeSecSet {
+		req.EventTimeSec = &builder.eventTimeSec
+
+	}
+	if builder.detailSet {
+		req.Detail = builder.detail
+	}
+	if builder.resourceRefSet {
+		req.ResourceRef = builder.resourceRef
+	}
+	if builder.nextSourceSet {
+		req.NextSource = &builder.nextSource
+
+	}
+	if builder.resourceRefStatusSet {
+		req.ResourceRefStatus = &builder.resourceRefStatus
+
+	}
+	if builder.resourceRefReasonSet {
+		req.ResourceRefReason = &builder.resourceRefReason
+
+	}
+	return req
+}
+
 type HelpdeskPassageParam struct {
 	Searchable *bool `json:"searchable,omitempty"` // 是否要搜索服务台
 
@@ -4039,6 +6447,56 @@ func (builder *ImageConfigBuilder) Build() *ImageConfig {
 	}
 	if builder.compressionSizeSet {
 		req.CompressionSize = &builder.compressionSize
+
+	}
+	return req
+}
+
+type IsoTimeRange struct {
+	StartTime *string `json:"start_time,omitempty"` // 开始时间(iso8601)
+
+	EndTime *string `json:"end_time,omitempty"` // 结束时间(iso8601)
+}
+
+type IsoTimeRangeBuilder struct {
+	startTime    string // 开始时间(iso8601)
+	startTimeSet bool
+
+	endTime    string // 结束时间(iso8601)
+	endTimeSet bool
+}
+
+func NewIsoTimeRangeBuilder() *IsoTimeRangeBuilder {
+	builder := &IsoTimeRangeBuilder{}
+	return builder
+}
+
+// 开始时间(iso8601)
+//
+// 示例值：2026-03-21T16:15:30+08:00
+func (builder *IsoTimeRangeBuilder) StartTime(startTime string) *IsoTimeRangeBuilder {
+	builder.startTime = startTime
+	builder.startTimeSet = true
+	return builder
+}
+
+// 结束时间(iso8601)
+//
+// 示例值：2026-03-21T17:15:30+08:00
+func (builder *IsoTimeRangeBuilder) EndTime(endTime string) *IsoTimeRangeBuilder {
+	builder.endTime = endTime
+	builder.endTimeSet = true
+	return builder
+}
+
+func (builder *IsoTimeRangeBuilder) Build() *IsoTimeRange {
+	req := &IsoTimeRange{}
+	if builder.startTimeSet {
+		req.StartTime = &builder.startTime
+
+	}
+	if builder.endTimeSet {
+		req.EndTime = &builder.endTime
 
 	}
 	return req
@@ -5513,6 +7971,643 @@ func (builder *LingoPassageParamBuilder) Build() *LingoPassageParam {
 	return req
 }
 
+type LiveGraphDetailData struct {
+	Items []*LiveGraphDetailItem `json:"items,omitempty"` // 节点详情列表
+}
+
+type LiveGraphDetailDataBuilder struct {
+	items    []*LiveGraphDetailItem // 节点详情列表
+	itemsSet bool
+}
+
+func NewLiveGraphDetailDataBuilder() *LiveGraphDetailDataBuilder {
+	builder := &LiveGraphDetailDataBuilder{}
+	return builder
+}
+
+// 节点详情列表
+//
+// 示例值：
+func (builder *LiveGraphDetailDataBuilder) Items(items []*LiveGraphDetailItem) *LiveGraphDetailDataBuilder {
+	builder.items = items
+	builder.itemsSet = true
+	return builder
+}
+
+func (builder *LiveGraphDetailDataBuilder) Build() *LiveGraphDetailData {
+	req := &LiveGraphDetailData{}
+	if builder.itemsSet {
+		req.Items = builder.items
+	}
+	return req
+}
+
+type LiveGraphDetailItem struct {
+	Id *string `json:"id,omitempty"` // Scan 返回的节点查询 ID
+
+	Kind *string `json:"kind,omitempty"` // 节点类型
+
+	DataJson *string `json:"data_json,omitempty"` // 节点详情的 JSON 字符串
+}
+
+type LiveGraphDetailItemBuilder struct {
+	id    string // Scan 返回的节点查询 ID
+	idSet bool
+
+	kind    string // 节点类型
+	kindSet bool
+
+	dataJson    string // 节点详情的 JSON 字符串
+	dataJsonSet bool
+}
+
+func NewLiveGraphDetailItemBuilder() *LiveGraphDetailItemBuilder {
+	builder := &LiveGraphDetailItemBuilder{}
+	return builder
+}
+
+// Scan 返回的节点查询 ID
+//
+// 示例值：liveq:example
+func (builder *LiveGraphDetailItemBuilder) Id(id string) *LiveGraphDetailItemBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 节点类型
+//
+// 示例值：im_day
+func (builder *LiveGraphDetailItemBuilder) Kind(kind string) *LiveGraphDetailItemBuilder {
+	builder.kind = kind
+	builder.kindSet = true
+	return builder
+}
+
+// 节点详情的 JSON 字符串
+//
+// 示例值：{}
+func (builder *LiveGraphDetailItemBuilder) DataJson(dataJson string) *LiveGraphDetailItemBuilder {
+	builder.dataJson = dataJson
+	builder.dataJsonSet = true
+	return builder
+}
+
+func (builder *LiveGraphDetailItemBuilder) Build() *LiveGraphDetailItem {
+	req := &LiveGraphDetailItem{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.kindSet {
+		req.Kind = &builder.kind
+
+	}
+	if builder.dataJsonSet {
+		req.DataJson = &builder.dataJson
+
+	}
+	return req
+}
+
+type LiveGraphEdge struct {
+	EdgeId *string `json:"edge_id,omitempty"` // 边的唯一标识
+
+	RelationType *string `json:"relation_type,omitempty"` // 两端节点的关系类型
+
+	FromNodeId *string `json:"from_node_id,omitempty"` // 起点节点 ID
+
+	ToNodeId *string `json:"to_node_id,omitempty"` // 终点节点 ID
+
+	EventTimeMs *int `json:"event_time_ms,omitempty"` // 事件发生时间，Unix 毫秒时间戳
+
+	GraphDate *string `json:"graph_date,omitempty"` // 图数据对应的日期
+
+	ProducerType *string `json:"producer_type,omitempty"` // 生成该关系的数据源类型
+}
+
+type LiveGraphEdgeBuilder struct {
+	edgeId    string // 边的唯一标识
+	edgeIdSet bool
+
+	relationType    string // 两端节点的关系类型
+	relationTypeSet bool
+
+	fromNodeId    string // 起点节点 ID
+	fromNodeIdSet bool
+
+	toNodeId    string // 终点节点 ID
+	toNodeIdSet bool
+
+	eventTimeMs    int // 事件发生时间，Unix 毫秒时间戳
+	eventTimeMsSet bool
+
+	graphDate    string // 图数据对应的日期
+	graphDateSet bool
+
+	producerType    string // 生成该关系的数据源类型
+	producerTypeSet bool
+}
+
+func NewLiveGraphEdgeBuilder() *LiveGraphEdgeBuilder {
+	builder := &LiveGraphEdgeBuilder{}
+	return builder
+}
+
+// 边的唯一标识
+//
+// 示例值：example
+func (builder *LiveGraphEdgeBuilder) EdgeId(edgeId string) *LiveGraphEdgeBuilder {
+	builder.edgeId = edgeId
+	builder.edgeIdSet = true
+	return builder
+}
+
+// 两端节点的关系类型
+//
+// 示例值：contains
+func (builder *LiveGraphEdgeBuilder) RelationType(relationType string) *LiveGraphEdgeBuilder {
+	builder.relationType = relationType
+	builder.relationTypeSet = true
+	return builder
+}
+
+// 起点节点 ID
+//
+// 示例值：liveq:from
+func (builder *LiveGraphEdgeBuilder) FromNodeId(fromNodeId string) *LiveGraphEdgeBuilder {
+	builder.fromNodeId = fromNodeId
+	builder.fromNodeIdSet = true
+	return builder
+}
+
+// 终点节点 ID
+//
+// 示例值：liveq:to
+func (builder *LiveGraphEdgeBuilder) ToNodeId(toNodeId string) *LiveGraphEdgeBuilder {
+	builder.toNodeId = toNodeId
+	builder.toNodeIdSet = true
+	return builder
+}
+
+// 事件发生时间，Unix 毫秒时间戳
+//
+// 示例值：1795968000000
+func (builder *LiveGraphEdgeBuilder) EventTimeMs(eventTimeMs int) *LiveGraphEdgeBuilder {
+	builder.eventTimeMs = eventTimeMs
+	builder.eventTimeMsSet = true
+	return builder
+}
+
+// 图数据对应的日期
+//
+// 示例值：2026-12-01
+func (builder *LiveGraphEdgeBuilder) GraphDate(graphDate string) *LiveGraphEdgeBuilder {
+	builder.graphDate = graphDate
+	builder.graphDateSet = true
+	return builder
+}
+
+// 生成该关系的数据源类型
+//
+// 示例值：im
+func (builder *LiveGraphEdgeBuilder) ProducerType(producerType string) *LiveGraphEdgeBuilder {
+	builder.producerType = producerType
+	builder.producerTypeSet = true
+	return builder
+}
+
+func (builder *LiveGraphEdgeBuilder) Build() *LiveGraphEdge {
+	req := &LiveGraphEdge{}
+	if builder.edgeIdSet {
+		req.EdgeId = &builder.edgeId
+
+	}
+	if builder.relationTypeSet {
+		req.RelationType = &builder.relationType
+
+	}
+	if builder.fromNodeIdSet {
+		req.FromNodeId = &builder.fromNodeId
+
+	}
+	if builder.toNodeIdSet {
+		req.ToNodeId = &builder.toNodeId
+
+	}
+	if builder.eventTimeMsSet {
+		req.EventTimeMs = &builder.eventTimeMs
+
+	}
+	if builder.graphDateSet {
+		req.GraphDate = &builder.graphDate
+
+	}
+	if builder.producerTypeSet {
+		req.ProducerType = &builder.producerType
+
+	}
+	return req
+}
+
+type LiveGraphNode struct {
+	NodeId *string `json:"node_id,omitempty"` // 节点查询 ID，可用于查询详情或邻居
+
+	Kind *string `json:"kind,omitempty"` // 节点类型
+
+	SourceId *string `json:"source_id,omitempty"` // 数据源内的业务键
+
+	EventTimeMs *int `json:"event_time_ms,omitempty"` // 事件发生时间，Unix 毫秒时间戳
+
+	MetadataJson *string `json:"metadata_json,omitempty"` // 节点元数据的 JSON 字符串
+}
+
+type LiveGraphNodeBuilder struct {
+	nodeId    string // 节点查询 ID，可用于查询详情或邻居
+	nodeIdSet bool
+
+	kind    string // 节点类型
+	kindSet bool
+
+	sourceId    string // 数据源内的业务键
+	sourceIdSet bool
+
+	eventTimeMs    int // 事件发生时间，Unix 毫秒时间戳
+	eventTimeMsSet bool
+
+	metadataJson    string // 节点元数据的 JSON 字符串
+	metadataJsonSet bool
+}
+
+func NewLiveGraphNodeBuilder() *LiveGraphNodeBuilder {
+	builder := &LiveGraphNodeBuilder{}
+	return builder
+}
+
+// 节点查询 ID，可用于查询详情或邻居
+//
+// 示例值：liveq:example
+func (builder *LiveGraphNodeBuilder) NodeId(nodeId string) *LiveGraphNodeBuilder {
+	builder.nodeId = nodeId
+	builder.nodeIdSet = true
+	return builder
+}
+
+// 节点类型
+//
+// 示例值：im_day
+func (builder *LiveGraphNodeBuilder) Kind(kind string) *LiveGraphNodeBuilder {
+	builder.kind = kind
+	builder.kindSet = true
+	return builder
+}
+
+// 数据源内的业务键
+//
+// 示例值：example_key
+func (builder *LiveGraphNodeBuilder) SourceId(sourceId string) *LiveGraphNodeBuilder {
+	builder.sourceId = sourceId
+	builder.sourceIdSet = true
+	return builder
+}
+
+// 事件发生时间，Unix 毫秒时间戳
+//
+// 示例值：1795968000000
+func (builder *LiveGraphNodeBuilder) EventTimeMs(eventTimeMs int) *LiveGraphNodeBuilder {
+	builder.eventTimeMs = eventTimeMs
+	builder.eventTimeMsSet = true
+	return builder
+}
+
+// 节点元数据的 JSON 字符串
+//
+// 示例值：{}
+func (builder *LiveGraphNodeBuilder) MetadataJson(metadataJson string) *LiveGraphNodeBuilder {
+	builder.metadataJson = metadataJson
+	builder.metadataJsonSet = true
+	return builder
+}
+
+func (builder *LiveGraphNodeBuilder) Build() *LiveGraphNode {
+	req := &LiveGraphNode{}
+	if builder.nodeIdSet {
+		req.NodeId = &builder.nodeId
+
+	}
+	if builder.kindSet {
+		req.Kind = &builder.kind
+
+	}
+	if builder.sourceIdSet {
+		req.SourceId = &builder.sourceId
+
+	}
+	if builder.eventTimeMsSet {
+		req.EventTimeMs = &builder.eventTimeMs
+
+	}
+	if builder.metadataJsonSet {
+		req.MetadataJson = &builder.metadataJson
+
+	}
+	return req
+}
+
+type LiveGraphPage struct {
+	Nodes []*LiveGraphNode `json:"nodes,omitempty"` // 当前页节点列表
+
+	Edges []*LiveGraphEdge `json:"edges,omitempty"` // 当前页关系列表
+
+	HasMore *bool `json:"has_more,omitempty"` // 是否还有下一页
+
+	Cursor *string `json:"cursor,omitempty"` // 续页游标，由上一页返回
+
+	SourceStatus map[string]*LiveGraphSourceStatus `json:"source_status,omitempty"` // 按来源索引的查询状态
+}
+
+type LiveGraphPageBuilder struct {
+	nodes    []*LiveGraphNode // 当前页节点列表
+	nodesSet bool
+
+	edges    []*LiveGraphEdge // 当前页关系列表
+	edgesSet bool
+
+	hasMore    bool // 是否还有下一页
+	hasMoreSet bool
+
+	cursor    string // 续页游标，由上一页返回
+	cursorSet bool
+
+	sourceStatus    map[string]*LiveGraphSourceStatus // 按来源索引的查询状态
+	sourceStatusSet bool
+}
+
+func NewLiveGraphPageBuilder() *LiveGraphPageBuilder {
+	builder := &LiveGraphPageBuilder{}
+	return builder
+}
+
+// 当前页节点列表
+//
+// 示例值：
+func (builder *LiveGraphPageBuilder) Nodes(nodes []*LiveGraphNode) *LiveGraphPageBuilder {
+	builder.nodes = nodes
+	builder.nodesSet = true
+	return builder
+}
+
+// 当前页关系列表
+//
+// 示例值：
+func (builder *LiveGraphPageBuilder) Edges(edges []*LiveGraphEdge) *LiveGraphPageBuilder {
+	builder.edges = edges
+	builder.edgesSet = true
+	return builder
+}
+
+// 是否还有下一页
+//
+// 示例值：true
+func (builder *LiveGraphPageBuilder) HasMore(hasMore bool) *LiveGraphPageBuilder {
+	builder.hasMore = hasMore
+	builder.hasMoreSet = true
+	return builder
+}
+
+// 续页游标，由上一页返回
+//
+// 示例值：cursor_example
+func (builder *LiveGraphPageBuilder) Cursor(cursor string) *LiveGraphPageBuilder {
+	builder.cursor = cursor
+	builder.cursorSet = true
+	return builder
+}
+
+// 按来源索引的查询状态
+//
+// 示例值：
+func (builder *LiveGraphPageBuilder) SourceStatus(sourceStatus map[string]*LiveGraphSourceStatus) *LiveGraphPageBuilder {
+	builder.sourceStatus = sourceStatus
+	builder.sourceStatusSet = true
+	return builder
+}
+
+func (builder *LiveGraphPageBuilder) Build() *LiveGraphPage {
+	req := &LiveGraphPage{}
+	if builder.nodesSet {
+		req.Nodes = builder.nodes
+	}
+	if builder.edgesSet {
+		req.Edges = builder.edges
+	}
+	if builder.hasMoreSet {
+		req.HasMore = &builder.hasMore
+
+	}
+	if builder.cursorSet {
+		req.Cursor = &builder.cursor
+
+	}
+	if builder.sourceStatusSet {
+		req.SourceStatus = builder.sourceStatus
+	}
+	return req
+}
+
+type LiveGraphSourceStatus struct {
+	Evaluated *int `json:"evaluated,omitempty"` // 该来源已检查的条数
+
+	Returned *int `json:"returned,omitempty"` // 该来源返回的条数
+
+	Transport *string `json:"transport,omitempty"` // 查询使用的传输方式
+
+	TimeBasis *string `json:"time_basis,omitempty"` // 该来源筛选时间的依据
+
+	Discovery *string `json:"discovery,omitempty"` // 该来源定位记录的方式
+
+	ThirdPartySkipped *int `json:"third_party_skipped,omitempty"` // 已跳过的第三方记录数
+
+	Notes []string `json:"notes,omitempty"` // 该来源的查询说明
+
+	Status *string `json:"status,omitempty"` // 单源执行状态（ok / failed / skipped）
+
+	ErrorCode *string `json:"error_code,omitempty"` // 单源失败错误码
+
+	ErrorMessage *string `json:"error_message,omitempty"` // 单源失败诊断信息
+}
+
+type LiveGraphSourceStatusBuilder struct {
+	evaluated    int // 该来源已检查的条数
+	evaluatedSet bool
+
+	returned    int // 该来源返回的条数
+	returnedSet bool
+
+	transport    string // 查询使用的传输方式
+	transportSet bool
+
+	timeBasis    string // 该来源筛选时间的依据
+	timeBasisSet bool
+
+	discovery    string // 该来源定位记录的方式
+	discoverySet bool
+
+	thirdPartySkipped    int // 已跳过的第三方记录数
+	thirdPartySkippedSet bool
+
+	notes    []string // 该来源的查询说明
+	notesSet bool
+
+	status    string // 单源执行状态（ok / failed / skipped）
+	statusSet bool
+
+	errorCode    string // 单源失败错误码
+	errorCodeSet bool
+
+	errorMessage    string // 单源失败诊断信息
+	errorMessageSet bool
+}
+
+func NewLiveGraphSourceStatusBuilder() *LiveGraphSourceStatusBuilder {
+	builder := &LiveGraphSourceStatusBuilder{}
+	return builder
+}
+
+// 该来源已检查的条数
+//
+// 示例值：1
+func (builder *LiveGraphSourceStatusBuilder) Evaluated(evaluated int) *LiveGraphSourceStatusBuilder {
+	builder.evaluated = evaluated
+	builder.evaluatedSet = true
+	return builder
+}
+
+// 该来源返回的条数
+//
+// 示例值：1
+func (builder *LiveGraphSourceStatusBuilder) Returned(returned int) *LiveGraphSourceStatusBuilder {
+	builder.returned = returned
+	builder.returnedSet = true
+	return builder
+}
+
+// 查询使用的传输方式
+//
+// 示例值：rpc
+func (builder *LiveGraphSourceStatusBuilder) Transport(transport string) *LiveGraphSourceStatusBuilder {
+	builder.transport = transport
+	builder.transportSet = true
+	return builder
+}
+
+// 该来源筛选时间的依据
+//
+// 示例值：event_time
+func (builder *LiveGraphSourceStatusBuilder) TimeBasis(timeBasis string) *LiveGraphSourceStatusBuilder {
+	builder.timeBasis = timeBasis
+	builder.timeBasisSet = true
+	return builder
+}
+
+// 该来源定位记录的方式
+//
+// 示例值：recent
+func (builder *LiveGraphSourceStatusBuilder) Discovery(discovery string) *LiveGraphSourceStatusBuilder {
+	builder.discovery = discovery
+	builder.discoverySet = true
+	return builder
+}
+
+// 已跳过的第三方记录数
+//
+// 示例值：1
+func (builder *LiveGraphSourceStatusBuilder) ThirdPartySkipped(thirdPartySkipped int) *LiveGraphSourceStatusBuilder {
+	builder.thirdPartySkipped = thirdPartySkipped
+	builder.thirdPartySkippedSet = true
+	return builder
+}
+
+// 该来源的查询说明
+//
+// 示例值：
+func (builder *LiveGraphSourceStatusBuilder) Notes(notes []string) *LiveGraphSourceStatusBuilder {
+	builder.notes = notes
+	builder.notesSet = true
+	return builder
+}
+
+// 单源执行状态（ok / failed / skipped）
+//
+// 示例值：ok
+func (builder *LiveGraphSourceStatusBuilder) Status(status string) *LiveGraphSourceStatusBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 单源失败错误码
+//
+// 示例值：AUTH_EXPIRED
+func (builder *LiveGraphSourceStatusBuilder) ErrorCode(errorCode string) *LiveGraphSourceStatusBuilder {
+	builder.errorCode = errorCode
+	builder.errorCodeSet = true
+	return builder
+}
+
+// 单源失败诊断信息
+//
+// 示例值：user access token expired
+func (builder *LiveGraphSourceStatusBuilder) ErrorMessage(errorMessage string) *LiveGraphSourceStatusBuilder {
+	builder.errorMessage = errorMessage
+	builder.errorMessageSet = true
+	return builder
+}
+
+func (builder *LiveGraphSourceStatusBuilder) Build() *LiveGraphSourceStatus {
+	req := &LiveGraphSourceStatus{}
+	if builder.evaluatedSet {
+		req.Evaluated = &builder.evaluated
+
+	}
+	if builder.returnedSet {
+		req.Returned = &builder.returned
+
+	}
+	if builder.transportSet {
+		req.Transport = &builder.transport
+
+	}
+	if builder.timeBasisSet {
+		req.TimeBasis = &builder.timeBasis
+
+	}
+	if builder.discoverySet {
+		req.Discovery = &builder.discovery
+
+	}
+	if builder.thirdPartySkippedSet {
+		req.ThirdPartySkipped = &builder.thirdPartySkipped
+
+	}
+	if builder.notesSet {
+		req.Notes = builder.notes
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.errorCodeSet {
+		req.ErrorCode = &builder.errorCode
+
+	}
+	if builder.errorMessageSet {
+		req.ErrorMessage = &builder.errorMessage
+
+	}
+	return req
+}
+
 type LlmModelConfig struct {
 	ModelName *string `json:"model_name,omitempty"` // 模型名称
 
@@ -5599,6 +8694,56 @@ func (builder *LlmModelConfigBuilder) Build() *LlmModelConfig {
 	return req
 }
 
+type MemoryHubError struct {
+	Code *string `json:"code,omitempty"` // 错误码
+
+	Message *string `json:"message,omitempty"` // 错误说明
+}
+
+type MemoryHubErrorBuilder struct {
+	code    string // 错误码
+	codeSet bool
+
+	message    string // 错误说明
+	messageSet bool
+}
+
+func NewMemoryHubErrorBuilder() *MemoryHubErrorBuilder {
+	builder := &MemoryHubErrorBuilder{}
+	return builder
+}
+
+// 错误码
+//
+// 示例值：provider_not_implemented
+func (builder *MemoryHubErrorBuilder) Code(code string) *MemoryHubErrorBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// 错误说明
+//
+// 示例值：provider is not implemented
+func (builder *MemoryHubErrorBuilder) Message(message string) *MemoryHubErrorBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+func (builder *MemoryHubErrorBuilder) Build() *MemoryHubError {
+	req := &MemoryHubError{}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.messageSet {
+		req.Message = &builder.message
+
+	}
+	return req
+}
+
 type MemoryHubGetData struct {
 	MemoryKey *string `json:"memory_key,omitempty"` // 记忆标识
 
@@ -5613,6 +8758,12 @@ type MemoryHubGetData struct {
 	PayloadType *string `json:"payload_type,omitempty"` // payload 类型
 
 	Payload *string `json:"payload,omitempty"` // 记忆内容 JSON 字符串，具体结构由 payload_type 决定
+
+	Error *MemoryHubError `json:"error,omitempty"` // Memory Hub 结构化业务错误
+
+	Page *MemoryHubPage `json:"page,omitempty"` // Memory Hub provider 分页信息
+
+	Items []*MemoryHubGetItem `json:"items,omitempty"` // 按请求顺序返回的子图结果
 }
 
 type MemoryHubGetDataBuilder struct {
@@ -5636,6 +8787,15 @@ type MemoryHubGetDataBuilder struct {
 
 	payload    string // 记忆内容 JSON 字符串，具体结构由 payload_type 决定
 	payloadSet bool
+
+	error    *MemoryHubError // Memory Hub 结构化业务错误
+	errorSet bool
+
+	page    *MemoryHubPage // Memory Hub provider 分页信息
+	pageSet bool
+
+	items    []*MemoryHubGetItem // 按请求顺序返回的子图结果
+	itemsSet bool
 }
 
 func NewMemoryHubGetDataBuilder() *MemoryHubGetDataBuilder {
@@ -5706,6 +8866,33 @@ func (builder *MemoryHubGetDataBuilder) Payload(payload string) *MemoryHubGetDat
 	return builder
 }
 
+// Memory Hub 结构化业务错误
+//
+// 示例值：
+func (builder *MemoryHubGetDataBuilder) Error(error *MemoryHubError) *MemoryHubGetDataBuilder {
+	builder.error = error
+	builder.errorSet = true
+	return builder
+}
+
+// Memory Hub provider 分页信息
+//
+// 示例值：
+func (builder *MemoryHubGetDataBuilder) Page(page *MemoryHubPage) *MemoryHubGetDataBuilder {
+	builder.page = page
+	builder.pageSet = true
+	return builder
+}
+
+// 按请求顺序返回的子图结果
+//
+// 示例值：
+func (builder *MemoryHubGetDataBuilder) Items(items []*MemoryHubGetItem) *MemoryHubGetDataBuilder {
+	builder.items = items
+	builder.itemsSet = true
+	return builder
+}
+
 func (builder *MemoryHubGetDataBuilder) Build() *MemoryHubGetData {
 	req := &MemoryHubGetData{}
 	if builder.memoryKeySet {
@@ -5734,6 +8921,100 @@ func (builder *MemoryHubGetDataBuilder) Build() *MemoryHubGetData {
 	if builder.payloadSet {
 		req.Payload = &builder.payload
 
+	}
+	if builder.errorSet {
+		req.Error = builder.error
+	}
+	if builder.pageSet {
+		req.Page = builder.page
+	}
+	if builder.itemsSet {
+		req.Items = builder.items
+	}
+	return req
+}
+
+type MemoryHubGetItem struct {
+	SubKey *string `json:"sub_key,omitempty"` // 子图键
+
+	Ok *bool `json:"ok,omitempty"` // 是否成功读取子图
+
+	Payload *string `json:"payload,omitempty"` // 读取成功时的 Markdown 正文
+
+	Error *MemoryHubError `json:"error,omitempty"` // Memory Hub 结构化业务错误
+}
+
+type MemoryHubGetItemBuilder struct {
+	subKey    string // 子图键
+	subKeySet bool
+
+	ok    bool // 是否成功读取子图
+	okSet bool
+
+	payload    string // 读取成功时的 Markdown 正文
+	payloadSet bool
+
+	error    *MemoryHubError // Memory Hub 结构化业务错误
+	errorSet bool
+}
+
+func NewMemoryHubGetItemBuilder() *MemoryHubGetItemBuilder {
+	builder := &MemoryHubGetItemBuilder{}
+	return builder
+}
+
+// 子图键
+//
+// 示例值：project/demo
+func (builder *MemoryHubGetItemBuilder) SubKey(subKey string) *MemoryHubGetItemBuilder {
+	builder.subKey = subKey
+	builder.subKeySet = true
+	return builder
+}
+
+// 是否成功读取子图
+//
+// 示例值：
+func (builder *MemoryHubGetItemBuilder) Ok(ok bool) *MemoryHubGetItemBuilder {
+	builder.ok = ok
+	builder.okSet = true
+	return builder
+}
+
+// 读取成功时的 Markdown 正文
+//
+// 示例值：## 项目示例
+func (builder *MemoryHubGetItemBuilder) Payload(payload string) *MemoryHubGetItemBuilder {
+	builder.payload = payload
+	builder.payloadSet = true
+	return builder
+}
+
+// Memory Hub 结构化业务错误
+//
+// 示例值：
+func (builder *MemoryHubGetItemBuilder) Error(error *MemoryHubError) *MemoryHubGetItemBuilder {
+	builder.error = error
+	builder.errorSet = true
+	return builder
+}
+
+func (builder *MemoryHubGetItemBuilder) Build() *MemoryHubGetItem {
+	req := &MemoryHubGetItem{}
+	if builder.subKeySet {
+		req.SubKey = &builder.subKey
+
+	}
+	if builder.okSet {
+		req.Ok = &builder.ok
+
+	}
+	if builder.payloadSet {
+		req.Payload = &builder.payload
+
+	}
+	if builder.errorSet {
+		req.Error = builder.error
 	}
 	return req
 }
@@ -5921,6 +9202,92 @@ func (builder *MemoryHubListItemBuilder) Build() *MemoryHubListItem {
 	}
 	if builder.detailEntrySet {
 		req.DetailEntry = &builder.detailEntry
+
+	}
+	return req
+}
+
+type MemoryHubPage struct {
+	Total *int `json:"total,omitempty"` // 总数
+
+	HasMore *bool `json:"has_more,omitempty"` // 是否还有更多数据
+
+	NextCursor *string `json:"next_cursor,omitempty"` // 下一页游标
+
+	NextOffset *int `json:"next_offset,omitempty"` // 下一页偏移
+}
+
+type MemoryHubPageBuilder struct {
+	total    int // 总数
+	totalSet bool
+
+	hasMore    bool // 是否还有更多数据
+	hasMoreSet bool
+
+	nextCursor    string // 下一页游标
+	nextCursorSet bool
+
+	nextOffset    int // 下一页偏移
+	nextOffsetSet bool
+}
+
+func NewMemoryHubPageBuilder() *MemoryHubPageBuilder {
+	builder := &MemoryHubPageBuilder{}
+	return builder
+}
+
+// 总数
+//
+// 示例值：100
+func (builder *MemoryHubPageBuilder) Total(total int) *MemoryHubPageBuilder {
+	builder.total = total
+	builder.totalSet = true
+	return builder
+}
+
+// 是否还有更多数据
+//
+// 示例值：
+func (builder *MemoryHubPageBuilder) HasMore(hasMore bool) *MemoryHubPageBuilder {
+	builder.hasMore = hasMore
+	builder.hasMoreSet = true
+	return builder
+}
+
+// 下一页游标
+//
+// 示例值：cursor_example
+func (builder *MemoryHubPageBuilder) NextCursor(nextCursor string) *MemoryHubPageBuilder {
+	builder.nextCursor = nextCursor
+	builder.nextCursorSet = true
+	return builder
+}
+
+// 下一页偏移
+//
+// 示例值：20
+func (builder *MemoryHubPageBuilder) NextOffset(nextOffset int) *MemoryHubPageBuilder {
+	builder.nextOffset = nextOffset
+	builder.nextOffsetSet = true
+	return builder
+}
+
+func (builder *MemoryHubPageBuilder) Build() *MemoryHubPage {
+	req := &MemoryHubPage{}
+	if builder.totalSet {
+		req.Total = &builder.total
+
+	}
+	if builder.hasMoreSet {
+		req.HasMore = &builder.hasMore
+
+	}
+	if builder.nextCursorSet {
+		req.NextCursor = &builder.nextCursor
+
+	}
+	if builder.nextOffsetSet {
+		req.NextOffset = &builder.nextOffset
 
 	}
 	return req
@@ -6326,6 +9693,420 @@ func (builder *NlsModelConfigBuilder) Build() *NlsModelConfig {
 	if builder.modelNameSet {
 		req.ModelName = &builder.modelName
 
+	}
+	return req
+}
+
+type OneHopData struct {
+	Nodes []*GraphNode `json:"nodes,omitempty"` // 一跳查询节点列表
+
+	Edges []*GraphEdge `json:"edges,omitempty"` // 一跳查询边列表
+}
+
+type OneHopDataBuilder struct {
+	nodes    []*GraphNode // 一跳查询节点列表
+	nodesSet bool
+
+	edges    []*GraphEdge // 一跳查询边列表
+	edgesSet bool
+}
+
+func NewOneHopDataBuilder() *OneHopDataBuilder {
+	builder := &OneHopDataBuilder{}
+	return builder
+}
+
+// 一跳查询节点列表
+//
+// 示例值：
+func (builder *OneHopDataBuilder) Nodes(nodes []*GraphNode) *OneHopDataBuilder {
+	builder.nodes = nodes
+	builder.nodesSet = true
+	return builder
+}
+
+// 一跳查询边列表
+//
+// 示例值：
+func (builder *OneHopDataBuilder) Edges(edges []*GraphEdge) *OneHopDataBuilder {
+	builder.edges = edges
+	builder.edgesSet = true
+	return builder
+}
+
+func (builder *OneHopDataBuilder) Build() *OneHopData {
+	req := &OneHopData{}
+	if builder.nodesSet {
+		req.Nodes = builder.nodes
+	}
+	if builder.edgesSet {
+		req.Edges = builder.edges
+	}
+	return req
+}
+
+type OneHopFilters struct {
+	NodeTypes []int `json:"node_types,omitempty"` // 节点类型过滤列表
+
+	RelationTypes []string `json:"relation_types,omitempty"` // 关系类型过滤列表
+}
+
+type OneHopFiltersBuilder struct {
+	nodeTypes    []int // 节点类型过滤列表
+	nodeTypesSet bool
+
+	relationTypes    []string // 关系类型过滤列表
+	relationTypesSet bool
+}
+
+func NewOneHopFiltersBuilder() *OneHopFiltersBuilder {
+	builder := &OneHopFiltersBuilder{}
+	return builder
+}
+
+// 节点类型过滤列表
+//
+// 示例值：
+func (builder *OneHopFiltersBuilder) NodeTypes(nodeTypes []int) *OneHopFiltersBuilder {
+	builder.nodeTypes = nodeTypes
+	builder.nodeTypesSet = true
+	return builder
+}
+
+// 关系类型过滤列表
+//
+// 示例值：
+func (builder *OneHopFiltersBuilder) RelationTypes(relationTypes []string) *OneHopFiltersBuilder {
+	builder.relationTypes = relationTypes
+	builder.relationTypesSet = true
+	return builder
+}
+
+func (builder *OneHopFiltersBuilder) Build() *OneHopFilters {
+	req := &OneHopFilters{}
+	if builder.nodeTypesSet {
+		req.NodeTypes = builder.nodeTypes
+	}
+	if builder.relationTypesSet {
+		req.RelationTypes = builder.relationTypes
+	}
+	return req
+}
+
+type OneHopRoot struct {
+	NodeType *int `json:"node_type,omitempty"` // 根节点类型
+
+	RootId *string `json:"root_id,omitempty"` // 根节点标识
+}
+
+type OneHopRootBuilder struct {
+	nodeType    int // 根节点类型
+	nodeTypeSet bool
+
+	rootId    string // 根节点标识
+	rootIdSet bool
+}
+
+func NewOneHopRootBuilder() *OneHopRootBuilder {
+	builder := &OneHopRootBuilder{}
+	return builder
+}
+
+// 根节点类型
+//
+// 示例值：1
+func (builder *OneHopRootBuilder) NodeType(nodeType int) *OneHopRootBuilder {
+	builder.nodeType = nodeType
+	builder.nodeTypeSet = true
+	return builder
+}
+
+// 根节点标识
+//
+// 示例值：sample_root
+func (builder *OneHopRootBuilder) RootId(rootId string) *OneHopRootBuilder {
+	builder.rootId = rootId
+	builder.rootIdSet = true
+	return builder
+}
+
+func (builder *OneHopRootBuilder) Build() *OneHopRoot {
+	req := &OneHopRoot{}
+	if builder.nodeTypeSet {
+		req.NodeType = &builder.nodeType
+
+	}
+	if builder.rootIdSet {
+		req.RootId = &builder.rootId
+
+	}
+	return req
+}
+
+type OneHopTimeRange struct {
+	StartTimeSec *int `json:"start_time_sec,omitempty"` // 查询起始时间，Unix 秒级时间戳
+
+	EndTimeSec *int `json:"end_time_sec,omitempty"` // 查询结束时间，Unix 秒级时间戳
+}
+
+type OneHopTimeRangeBuilder struct {
+	startTimeSec    int // 查询起始时间，Unix 秒级时间戳
+	startTimeSecSet bool
+
+	endTimeSec    int // 查询结束时间，Unix 秒级时间戳
+	endTimeSecSet bool
+}
+
+func NewOneHopTimeRangeBuilder() *OneHopTimeRangeBuilder {
+	builder := &OneHopTimeRangeBuilder{}
+	return builder
+}
+
+// 查询起始时间，Unix 秒级时间戳
+//
+// 示例值：1717286400
+func (builder *OneHopTimeRangeBuilder) StartTimeSec(startTimeSec int) *OneHopTimeRangeBuilder {
+	builder.startTimeSec = startTimeSec
+	builder.startTimeSecSet = true
+	return builder
+}
+
+// 查询结束时间，Unix 秒级时间戳
+//
+// 示例值：1717290000
+func (builder *OneHopTimeRangeBuilder) EndTimeSec(endTimeSec int) *OneHopTimeRangeBuilder {
+	builder.endTimeSec = endTimeSec
+	builder.endTimeSecSet = true
+	return builder
+}
+
+func (builder *OneHopTimeRangeBuilder) Build() *OneHopTimeRange {
+	req := &OneHopTimeRange{}
+	if builder.startTimeSecSet {
+		req.StartTimeSec = &builder.startTimeSec
+
+	}
+	if builder.endTimeSecSet {
+		req.EndTimeSec = &builder.endTimeSec
+
+	}
+	return req
+}
+
+type OpenMessageSearchMetaFilter struct {
+	ChatIds []string `json:"chat_ids,omitempty"` // 限定会话，填写 open_chat_id。
+
+	FromIds []string `json:"from_ids,omitempty"` // 限定发送者，填写 open_id；省略时不默认补本人。
+
+	TimeRange *IsoTimeRange `json:"time_range,omitempty"` // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+
+	ChatType *string `json:"chat_type,omitempty"` // 限定群聊或单聊。
+
+	IncludeAttachmentTypes []string `json:"include_attachment_types,omitempty"` // 限定消息包含的附件类型。
+
+	FromTypes []string `json:"from_types,omitempty"` // 限定发送者类型；KEYWORD 支持 user / bot；SEMANTIC 仅支持 user，省略时按 [user] 处理，显式空列表及其他值报错。
+
+	ExcludeFromTypes []string `json:"exclude_from_types,omitempty"` // 排除发送者类型；SEMANTIC 可排除 bot，不可排除 user；包含与排除条件不能冲突。
+
+	IsAtMe *bool `json:"is_at_me,omitempty"` // 是否仅搜索 @ 当前用户的消息。
+
+	AtChatterIds []string `json:"at_chatter_ids,omitempty"` // 限定消息 @ 的人员，填写 open_id。
+}
+
+type OpenMessageSearchMetaFilterBuilder struct {
+	chatIds    []string // 限定会话，填写 open_chat_id。
+	chatIdsSet bool
+
+	fromIds    []string // 限定发送者，填写 open_id；省略时不默认补本人。
+	fromIdsSet bool
+
+	timeRange    *IsoTimeRange // 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+	timeRangeSet bool
+
+	chatType    string // 限定群聊或单聊。
+	chatTypeSet bool
+
+	includeAttachmentTypes    []string // 限定消息包含的附件类型。
+	includeAttachmentTypesSet bool
+
+	fromTypes    []string // 限定发送者类型；KEYWORD 支持 user / bot；SEMANTIC 仅支持 user，省略时按 [user] 处理，显式空列表及其他值报错。
+	fromTypesSet bool
+
+	excludeFromTypes    []string // 排除发送者类型；SEMANTIC 可排除 bot，不可排除 user；包含与排除条件不能冲突。
+	excludeFromTypesSet bool
+
+	isAtMe    bool // 是否仅搜索 @ 当前用户的消息。
+	isAtMeSet bool
+
+	atChatterIds    []string // 限定消息 @ 的人员，填写 open_id。
+	atChatterIdsSet bool
+}
+
+func NewOpenMessageSearchMetaFilterBuilder() *OpenMessageSearchMetaFilterBuilder {
+	builder := &OpenMessageSearchMetaFilterBuilder{}
+	return builder
+}
+
+// 限定会话，填写 open_chat_id。
+//
+// 示例值：["oc_example_chat"]
+func (builder *OpenMessageSearchMetaFilterBuilder) ChatIds(chatIds []string) *OpenMessageSearchMetaFilterBuilder {
+	builder.chatIds = chatIds
+	builder.chatIdsSet = true
+	return builder
+}
+
+// 限定发送者，填写 open_id；省略时不默认补本人。
+//
+// 示例值：["ou_example_user"]
+func (builder *OpenMessageSearchMetaFilterBuilder) FromIds(fromIds []string) *OpenMessageSearchMetaFilterBuilder {
+	builder.fromIds = fromIds
+	builder.fromIdsSet = true
+	return builder
+}
+
+// 公共 ISO 8601 时间范围，精确到秒并带时区。是否允许单端、默认范围和最大跨度由使用该模型的接口约定。
+//
+// 示例值：{"start_time":"2026-03-21T16:15:30+08:00","end_time":"2026-03-21T17:15:30+08:00"}
+func (builder *OpenMessageSearchMetaFilterBuilder) TimeRange(timeRange *IsoTimeRange) *OpenMessageSearchMetaFilterBuilder {
+	builder.timeRange = timeRange
+	builder.timeRangeSet = true
+	return builder
+}
+
+// 限定群聊或单聊。
+//
+// 示例值：group
+func (builder *OpenMessageSearchMetaFilterBuilder) ChatType(chatType string) *OpenMessageSearchMetaFilterBuilder {
+	builder.chatType = chatType
+	builder.chatTypeSet = true
+	return builder
+}
+
+// 限定消息包含的附件类型。
+//
+// 示例值：["file"]
+func (builder *OpenMessageSearchMetaFilterBuilder) IncludeAttachmentTypes(includeAttachmentTypes []string) *OpenMessageSearchMetaFilterBuilder {
+	builder.includeAttachmentTypes = includeAttachmentTypes
+	builder.includeAttachmentTypesSet = true
+	return builder
+}
+
+// 限定发送者类型；KEYWORD 支持 user / bot；SEMANTIC 仅支持 user，省略时按 [user] 处理，显式空列表及其他值报错。
+//
+// 示例值：["user"]
+func (builder *OpenMessageSearchMetaFilterBuilder) FromTypes(fromTypes []string) *OpenMessageSearchMetaFilterBuilder {
+	builder.fromTypes = fromTypes
+	builder.fromTypesSet = true
+	return builder
+}
+
+// 排除发送者类型；SEMANTIC 可排除 bot，不可排除 user；包含与排除条件不能冲突。
+//
+// 示例值：["bot"]
+func (builder *OpenMessageSearchMetaFilterBuilder) ExcludeFromTypes(excludeFromTypes []string) *OpenMessageSearchMetaFilterBuilder {
+	builder.excludeFromTypes = excludeFromTypes
+	builder.excludeFromTypesSet = true
+	return builder
+}
+
+// 是否仅搜索 @ 当前用户的消息。
+//
+// 示例值：true
+func (builder *OpenMessageSearchMetaFilterBuilder) IsAtMe(isAtMe bool) *OpenMessageSearchMetaFilterBuilder {
+	builder.isAtMe = isAtMe
+	builder.isAtMeSet = true
+	return builder
+}
+
+// 限定消息 @ 的人员，填写 open_id。
+//
+// 示例值：["ou_example_user"]
+func (builder *OpenMessageSearchMetaFilterBuilder) AtChatterIds(atChatterIds []string) *OpenMessageSearchMetaFilterBuilder {
+	builder.atChatterIds = atChatterIds
+	builder.atChatterIdsSet = true
+	return builder
+}
+
+func (builder *OpenMessageSearchMetaFilterBuilder) Build() *OpenMessageSearchMetaFilter {
+	req := &OpenMessageSearchMetaFilter{}
+	if builder.chatIdsSet {
+		req.ChatIds = builder.chatIds
+	}
+	if builder.fromIdsSet {
+		req.FromIds = builder.fromIds
+	}
+	if builder.timeRangeSet {
+		req.TimeRange = builder.timeRange
+	}
+	if builder.chatTypeSet {
+		req.ChatType = &builder.chatType
+
+	}
+	if builder.includeAttachmentTypesSet {
+		req.IncludeAttachmentTypes = builder.includeAttachmentTypes
+	}
+	if builder.fromTypesSet {
+		req.FromTypes = builder.fromTypes
+	}
+	if builder.excludeFromTypesSet {
+		req.ExcludeFromTypes = builder.excludeFromTypes
+	}
+	if builder.isAtMeSet {
+		req.IsAtMe = &builder.isAtMe
+
+	}
+	if builder.atChatterIdsSet {
+		req.AtChatterIds = builder.atChatterIds
+	}
+	return req
+}
+
+type OpenMessageSearchResult struct {
+	MessageId *string `json:"message_id,omitempty"` // 主消息的开放消息 ID。
+
+	ContextMessages []string `json:"context_messages,omitempty"` // 同组上下文消息的开放 ID，不重复包含主消息；无上下文时返回空数组。
+}
+
+type OpenMessageSearchResultBuilder struct {
+	messageId    string // 主消息的开放消息 ID。
+	messageIdSet bool
+
+	contextMessages    []string // 同组上下文消息的开放 ID，不重复包含主消息；无上下文时返回空数组。
+	contextMessagesSet bool
+}
+
+func NewOpenMessageSearchResultBuilder() *OpenMessageSearchResultBuilder {
+	builder := &OpenMessageSearchResultBuilder{}
+	return builder
+}
+
+// 主消息的开放消息 ID。
+//
+// 示例值：om_example_main
+func (builder *OpenMessageSearchResultBuilder) MessageId(messageId string) *OpenMessageSearchResultBuilder {
+	builder.messageId = messageId
+	builder.messageIdSet = true
+	return builder
+}
+
+// 同组上下文消息的开放 ID，不重复包含主消息；无上下文时返回空数组。
+//
+// 示例值：["om_example_context"]
+func (builder *OpenMessageSearchResultBuilder) ContextMessages(contextMessages []string) *OpenMessageSearchResultBuilder {
+	builder.contextMessages = contextMessages
+	builder.contextMessagesSet = true
+	return builder
+}
+
+func (builder *OpenMessageSearchResultBuilder) Build() *OpenMessageSearchResult {
+	req := &OpenMessageSearchResult{}
+	if builder.messageIdSet {
+		req.MessageId = &builder.messageId
+
+	}
+	if builder.contextMessagesSet {
+		req.ContextMessages = builder.contextMessages
 	}
 	return req
 }
@@ -9751,6 +13532,8 @@ type WikiFilter struct {
 	MyCommentTime *TimeRange `json:"my_comment_time,omitempty"` // 【我评论的文档】的时间范围（秒级时间戳，包含start和end字段）
 
 	OriginalCreatorIds []string `json:"original_creator_ids,omitempty"` // 文档创建者者OpenID，注意和creator_ids区分开
+
+	SecureLabelIds []string `json:"secure_label_ids,omitempty"` // 文档密级ID列表
 }
 
 type WikiFilterBuilder struct {
@@ -9792,6 +13575,9 @@ type WikiFilterBuilder struct {
 
 	originalCreatorIds    []string // 文档创建者者OpenID，注意和creator_ids区分开
 	originalCreatorIdsSet bool
+
+	secureLabelIds    []string // 文档密级ID列表
+	secureLabelIdsSet bool
 }
 
 func NewWikiFilterBuilder() *WikiFilterBuilder {
@@ -9916,6 +13702,15 @@ func (builder *WikiFilterBuilder) OriginalCreatorIds(originalCreatorIds []string
 	return builder
 }
 
+// 文档密级ID列表
+//
+// 示例值：
+func (builder *WikiFilterBuilder) SecureLabelIds(secureLabelIds []string) *WikiFilterBuilder {
+	builder.secureLabelIds = secureLabelIds
+	builder.secureLabelIdsSet = true
+	return builder
+}
+
 func (builder *WikiFilterBuilder) Build() *WikiFilter {
 	req := &WikiFilter{}
 	if builder.creatorIdsSet {
@@ -9959,6 +13754,9 @@ func (builder *WikiFilterBuilder) Build() *WikiFilter {
 	}
 	if builder.originalCreatorIdsSet {
 		req.OriginalCreatorIds = builder.originalCreatorIds
+	}
+	if builder.secureLabelIdsSet {
+		req.SecureLabelIds = builder.secureLabelIds
 	}
 	return req
 }

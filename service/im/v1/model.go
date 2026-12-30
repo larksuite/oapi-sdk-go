@@ -214,7 +214,7 @@ const (
 	ForwardMessageV1ReceiveIDTypeUnionId  = "union_id"  // 标识一个用户在某个应用开发商下的身份。同一用户在同一开发商下的应用中的 Union ID 是相同的，在不同开发商下的应用中的 Union ID 是不同的。通过 Union ID，应用开发商可以把同个用户在多个应用中的身份关联起来。[了解更多：如何获取 Union ID？](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-obtain-union-id)
 	ForwardMessageV1ReceiveIDTypeEmail    = "email"     // 以用户的真实邮箱来标识用户。
 	ForwardMessageV1ReceiveIDTypeChatId   = "chat_id"   // 以群 ID 来标识群聊。[了解更多：如何获取群 ID ](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat-id-description)
-	ForwardMessageV1ReceiveIDTypeThreadId = "thread_id" // 以话题 ID 来标识话题。了解更多：[话题介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/thread-introduction);</md-enum-item>;;**当值为 `user_id`，字段权限要求**：;;<md-perm name="contact:user.employee_id:readonly" desc="获取用户 user ID" support_app_types="custom" tags="">获取用户 user ID</md-perm>
+	ForwardMessageV1ReceiveIDTypeThreadId = "thread_id" // 以话题 ID 来标识话题。了解更多：[话题介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/thread-introduction);
 )
 
 const (
@@ -2806,6 +2806,8 @@ type EventMessage struct {
 	UserAgent *string `json:"user_agent,omitempty"` // 用户代理数据，仅在接收事件的机器人具备==获取客户端用户代理信息（im:user_agent:read）==权限时返回
 
 	LarkAgentContext *LarkAgentContext `json:"lark_agent_context,omitempty"` // 智能体上下文信息
+
+	SyncToChatInfo *SyncToChatInfo `json:"sync_to_chat_info,omitempty"` // 话题回复消息同步到群相关信息
 }
 
 type EventMessageBuilder struct {
@@ -2847,6 +2849,9 @@ type EventMessageBuilder struct {
 
 	larkAgentContext    *LarkAgentContext // 智能体上下文信息
 	larkAgentContextSet bool
+
+	syncToChatInfo    *SyncToChatInfo // 话题回复消息同步到群相关信息
+	syncToChatInfoSet bool
 }
 
 func NewEventMessageBuilder() *EventMessageBuilder {
@@ -2971,6 +2976,15 @@ func (builder *EventMessageBuilder) LarkAgentContext(larkAgentContext *LarkAgent
 	return builder
 }
 
+// 话题回复消息同步到群相关信息
+//
+// 示例值：
+func (builder *EventMessageBuilder) SyncToChatInfo(syncToChatInfo *SyncToChatInfo) *EventMessageBuilder {
+	builder.syncToChatInfo = syncToChatInfo
+	builder.syncToChatInfoSet = true
+	return builder
+}
+
 func (builder *EventMessageBuilder) Build() *EventMessage {
 	req := &EventMessage{}
 	if builder.messageIdSet {
@@ -3022,6 +3036,9 @@ func (builder *EventMessageBuilder) Build() *EventMessage {
 	}
 	if builder.larkAgentContextSet {
 		req.LarkAgentContext = builder.larkAgentContext
+	}
+	if builder.syncToChatInfoSet {
+		req.SyncToChatInfo = builder.syncToChatInfo
 	}
 	return req
 }
@@ -3099,6 +3116,8 @@ type EventSender struct {
 	SenderType *string `json:"sender_type,omitempty"` // 消息发送者类型。"user"（用户）或"bot"（机器人）
 
 	TenantKey *string `json:"tenant_key,omitempty"` // tenant key，为租户在飞书上的唯一标识，用来换取对应的tenant_access_token，也可以用作租户在应用里面的唯一标识
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 发送者是否为agent employee
 }
 
 type EventSenderBuilder struct {
@@ -3110,6 +3129,9 @@ type EventSenderBuilder struct {
 
 	tenantKey    string // tenant key，为租户在飞书上的唯一标识，用来换取对应的tenant_access_token，也可以用作租户在应用里面的唯一标识
 	tenantKeySet bool
+
+	isAgent    bool // 发送者是否为agent employee
+	isAgentSet bool
 }
 
 func NewEventSenderBuilder() *EventSenderBuilder {
@@ -3144,6 +3166,15 @@ func (builder *EventSenderBuilder) TenantKey(tenantKey string) *EventSenderBuild
 	return builder
 }
 
+// 发送者是否为agent employee
+//
+// 示例值：
+func (builder *EventSenderBuilder) IsAgent(isAgent bool) *EventSenderBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
 func (builder *EventSenderBuilder) Build() *EventSender {
 	req := &EventSender{}
 	if builder.senderIdSet {
@@ -3155,6 +3186,10 @@ func (builder *EventSenderBuilder) Build() *EventSender {
 	}
 	if builder.tenantKeySet {
 		req.TenantKey = &builder.tenantKey
+
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
 
 	}
 	return req
@@ -3868,6 +3903,106 @@ func (builder *FollowUpBuilder) Build() *FollowUp {
 	}
 	if builder.i18nContentsSet {
 		req.I18nContents = builder.i18nContents
+	}
+	return req
+}
+
+type GetRestrictedModeWhiteListBot struct {
+	BotIdType *string `json:"bot_id_type,omitempty"` // 机器人 ID 类型，固定为 app_id
+
+	BotId *string `json:"bot_id,omitempty"` // 机器人的应用 ID
+}
+
+type GetRestrictedModeWhiteListBotBuilder struct {
+	botIdType    string // 机器人 ID 类型，固定为 app_id
+	botIdTypeSet bool
+
+	botId    string // 机器人的应用 ID
+	botIdSet bool
+}
+
+func NewGetRestrictedModeWhiteListBotBuilder() *GetRestrictedModeWhiteListBotBuilder {
+	builder := &GetRestrictedModeWhiteListBotBuilder{}
+	return builder
+}
+
+// 机器人 ID 类型，固定为 app_id
+//
+// 示例值：app_id
+func (builder *GetRestrictedModeWhiteListBotBuilder) BotIdType(botIdType string) *GetRestrictedModeWhiteListBotBuilder {
+	builder.botIdType = botIdType
+	builder.botIdTypeSet = true
+	return builder
+}
+
+// 机器人的应用 ID
+//
+// 示例值：cli_***
+func (builder *GetRestrictedModeWhiteListBotBuilder) BotId(botId string) *GetRestrictedModeWhiteListBotBuilder {
+	builder.botId = botId
+	builder.botIdSet = true
+	return builder
+}
+
+func (builder *GetRestrictedModeWhiteListBotBuilder) Build() *GetRestrictedModeWhiteListBot {
+	req := &GetRestrictedModeWhiteListBot{}
+	if builder.botIdTypeSet {
+		req.BotIdType = &builder.botIdType
+
+	}
+	if builder.botIdSet {
+		req.BotId = &builder.botId
+
+	}
+	return req
+}
+
+type GetRestrictedModeWhiteListUser struct {
+	UserIdType *string `json:"user_id_type,omitempty"` // 用户 ID 类型，与接口 user_id_type 一致
+
+	UserId *string `json:"user_id,omitempty"` // 用户 ID。user_id_type 为 user_id 且用户属于其他租户时不返回此字段。
+}
+
+type GetRestrictedModeWhiteListUserBuilder struct {
+	userIdType    string // 用户 ID 类型，与接口 user_id_type 一致
+	userIdTypeSet bool
+
+	userId    string // 用户 ID。user_id_type 为 user_id 且用户属于其他租户时不返回此字段。
+	userIdSet bool
+}
+
+func NewGetRestrictedModeWhiteListUserBuilder() *GetRestrictedModeWhiteListUserBuilder {
+	builder := &GetRestrictedModeWhiteListUserBuilder{}
+	return builder
+}
+
+// 用户 ID 类型，与接口 user_id_type 一致
+//
+// 示例值：user_id
+func (builder *GetRestrictedModeWhiteListUserBuilder) UserIdType(userIdType string) *GetRestrictedModeWhiteListUserBuilder {
+	builder.userIdType = userIdType
+	builder.userIdTypeSet = true
+	return builder
+}
+
+// 用户 ID。user_id_type 为 user_id 且用户属于其他租户时不返回此字段。
+//
+// 示例值：4d7a3c6g
+func (builder *GetRestrictedModeWhiteListUserBuilder) UserId(userId string) *GetRestrictedModeWhiteListUserBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+func (builder *GetRestrictedModeWhiteListUserBuilder) Build() *GetRestrictedModeWhiteListUser {
+	req := &GetRestrictedModeWhiteListUser{}
+	if builder.userIdTypeSet {
+		req.UserIdType = &builder.userIdType
+
+	}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
 	}
 	return req
 }
@@ -5039,6 +5174,8 @@ type ListMember struct {
 	Name *string `json:"name,omitempty"` // 名字
 
 	TenantKey *string `json:"tenant_key,omitempty"` // 租户Key，为租户在飞书上的唯一标识，用来换取对应的tenant_access_token，也可以用作租户在应用中的唯一标识
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 是否为数字员工（Agent Employee）
 }
 
 type ListMemberBuilder struct {
@@ -5053,6 +5190,9 @@ type ListMemberBuilder struct {
 
 	tenantKey    string // 租户Key，为租户在飞书上的唯一标识，用来换取对应的tenant_access_token，也可以用作租户在应用中的唯一标识
 	tenantKeySet bool
+
+	isAgent    bool // 是否为数字员工（Agent Employee）
+	isAgentSet bool
 }
 
 func NewListMemberBuilder() *ListMemberBuilder {
@@ -5096,6 +5236,15 @@ func (builder *ListMemberBuilder) TenantKey(tenantKey string) *ListMemberBuilder
 	return builder
 }
 
+// 是否为数字员工（Agent Employee）
+//
+// 示例值：true
+func (builder *ListMemberBuilder) IsAgent(isAgent bool) *ListMemberBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
 func (builder *ListMemberBuilder) Build() *ListMember {
 	req := &ListMember{}
 	if builder.memberIdTypeSet {
@@ -5112,6 +5261,10 @@ func (builder *ListMemberBuilder) Build() *ListMember {
 	}
 	if builder.tenantKeySet {
 		req.TenantKey = &builder.tenantKey
+
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
 
 	}
 	return req
@@ -5586,6 +5739,8 @@ type MentionEvent struct {
 	Name *string `json:"name,omitempty"` // 被提及用户姓名
 
 	TenantKey *string `json:"tenant_key,omitempty"` // tenant key，为租户在飞书上的唯一标识，用来换取对应的tenant_access_token，也可以用作租户在应用里面的唯一标识
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 被at者是否为agent employee
 }
 
 type MentionEventBuilder struct {
@@ -5603,6 +5758,9 @@ type MentionEventBuilder struct {
 
 	tenantKey    string // tenant key，为租户在飞书上的唯一标识，用来换取对应的tenant_access_token，也可以用作租户在应用里面的唯一标识
 	tenantKeySet bool
+
+	isAgent    bool // 被at者是否为agent employee
+	isAgentSet bool
 }
 
 func NewMentionEventBuilder() *MentionEventBuilder {
@@ -5655,6 +5813,15 @@ func (builder *MentionEventBuilder) TenantKey(tenantKey string) *MentionEventBui
 	return builder
 }
 
+// 被at者是否为agent employee
+//
+// 示例值：
+func (builder *MentionEventBuilder) IsAgent(isAgent bool) *MentionEventBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
 func (builder *MentionEventBuilder) Build() *MentionEvent {
 	req := &MentionEvent{}
 	if builder.keySet {
@@ -5674,6 +5841,10 @@ func (builder *MentionEventBuilder) Build() *MentionEvent {
 	}
 	if builder.tenantKeySet {
 		req.TenantKey = &builder.tenantKey
+
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
 
 	}
 	return req
@@ -5713,6 +5884,12 @@ type Message struct {
 	MessagePosition *string `json:"message_position,omitempty"` // 消息在普通群里面的位置信息，仅普通群可用
 
 	ThreadMessagePosition *string `json:"thread_message_position,omitempty"` // 话题回复消息在话题回复里面的位置信息，仅话题回复生效
+
+	SyncToChatInfo *SyncToChatInfo `json:"sync_to_chat_info,omitempty"` // 话题回复的时候，选择了同步发送到群时相关的信息
+
+	ChatType *string `json:"chat_type,omitempty"` // 群类型
+
+	ChatDefaultName *string `json:"chat_default_name,omitempty"` // 群默认名称
 }
 
 type MessageBuilder struct {
@@ -5766,6 +5943,15 @@ type MessageBuilder struct {
 
 	threadMessagePosition    string // 话题回复消息在话题回复里面的位置信息，仅话题回复生效
 	threadMessagePositionSet bool
+
+	syncToChatInfo    *SyncToChatInfo // 话题回复的时候，选择了同步发送到群时相关的信息
+	syncToChatInfoSet bool
+
+	chatType    string // 群类型
+	chatTypeSet bool
+
+	chatDefaultName    string // 群默认名称
+	chatDefaultNameSet bool
 }
 
 func NewMessageBuilder() *MessageBuilder {
@@ -5926,6 +6112,33 @@ func (builder *MessageBuilder) ThreadMessagePosition(threadMessagePosition strin
 	return builder
 }
 
+// 话题回复的时候，选择了同步发送到群时相关的信息
+//
+// 示例值：
+func (builder *MessageBuilder) SyncToChatInfo(syncToChatInfo *SyncToChatInfo) *MessageBuilder {
+	builder.syncToChatInfo = syncToChatInfo
+	builder.syncToChatInfoSet = true
+	return builder
+}
+
+// 群类型
+//
+// 示例值：p2p
+func (builder *MessageBuilder) ChatType(chatType string) *MessageBuilder {
+	builder.chatType = chatType
+	builder.chatTypeSet = true
+	return builder
+}
+
+// 群默认名称
+//
+// 示例值：群聊名
+func (builder *MessageBuilder) ChatDefaultName(chatDefaultName string) *MessageBuilder {
+	builder.chatDefaultName = chatDefaultName
+	builder.chatDefaultNameSet = true
+	return builder
+}
+
 func (builder *MessageBuilder) Build() *Message {
 	req := &Message{}
 	if builder.messageIdSet {
@@ -5991,6 +6204,17 @@ func (builder *MessageBuilder) Build() *Message {
 	}
 	if builder.threadMessagePositionSet {
 		req.ThreadMessagePosition = &builder.threadMessagePosition
+
+	}
+	if builder.syncToChatInfoSet {
+		req.SyncToChatInfo = builder.syncToChatInfo
+	}
+	if builder.chatTypeSet {
+		req.ChatType = &builder.chatType
+
+	}
+	if builder.chatDefaultNameSet {
+		req.ChatDefaultName = &builder.chatDefaultName
 
 	}
 	return req
@@ -6113,7 +6337,7 @@ func (builder *MessageBodyBuilder) Build() *MessageBody {
 }
 
 type MessageCot struct {
-	EventType *string `json:"event_type,omitempty"` // agent AG2UI事件类型，eg. TOOL_CALL_START ，event_type的取值直接参考[COT消息概述](https://lark-oapi-tools-console.bytedance.net/document-mod/index?fullPath=%2FuAjLw4CM%2FukTMukTMukTM%2Freference%2Fim-v1%2Fmessage_cot%2Fcot-message-brief)
+	EventType *string `json:"event_type,omitempty"` // agent AG2UI事件类型，eg. TOOL_CALL_START，event_type 的取值直接参考 [COT消息概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message_cot/cot-message-brief)
 
 	Content *string `json:"content,omitempty"` // agent AG2UI事件详情，json串，单条event最长不能超过4096字符
 
@@ -6121,7 +6345,7 @@ type MessageCot struct {
 }
 
 type MessageCotBuilder struct {
-	eventType    string // agent AG2UI事件类型，eg. TOOL_CALL_START ，event_type的取值直接参考[COT消息概述](https://lark-oapi-tools-console.bytedance.net/document-mod/index?fullPath=%2FuAjLw4CM%2FukTMukTMukTM%2Freference%2Fim-v1%2Fmessage_cot%2Fcot-message-brief)
+	eventType    string // agent AG2UI事件类型，eg. TOOL_CALL_START，event_type 的取值直接参考 [COT消息概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message_cot/cot-message-brief)
 	eventTypeSet bool
 
 	content    string // agent AG2UI事件详情，json串，单条event最长不能超过4096字符
@@ -6136,7 +6360,7 @@ func NewMessageCotBuilder() *MessageCotBuilder {
 	return builder
 }
 
-// agent AG2UI事件类型，eg. TOOL_CALL_START ，event_type的取值直接参考[COT消息概述](https://lark-oapi-tools-console.bytedance.net/document-mod/index?fullPath=%2FuAjLw4CM%2FukTMukTMukTM%2Freference%2Fim-v1%2Fmessage_cot%2Fcot-message-brief)
+// agent AG2UI事件类型，eg. TOOL_CALL_START，event_type 的取值直接参考 [COT消息概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message_cot/cot-message-brief)
 //
 // 示例值：TOOL_CALL_START
 func (builder *MessageCotBuilder) EventType(eventType string) *MessageCotBuilder {
@@ -6176,6 +6400,153 @@ func (builder *MessageCotBuilder) Build() *MessageCot {
 	if builder.timestampSet {
 		req.Timestamp = &builder.timestamp
 
+	}
+	return req
+}
+
+type MessageLink struct {
+	Messages []*MessageLinkMessage `json:"messages,omitempty"` // 消息链接中的有序消息快照
+
+	ChatInfo *MessageLinkChatInfo `json:"chat_info,omitempty"` // 来源会话信息
+}
+
+type MessageLinkBuilder struct {
+	messages    []*MessageLinkMessage // 消息链接中的有序消息快照
+	messagesSet bool
+
+	chatInfo    *MessageLinkChatInfo // 来源会话信息
+	chatInfoSet bool
+}
+
+func NewMessageLinkBuilder() *MessageLinkBuilder {
+	builder := &MessageLinkBuilder{}
+	return builder
+}
+
+// 消息链接中的有序消息快照
+//
+// 示例值：
+func (builder *MessageLinkBuilder) Messages(messages []*MessageLinkMessage) *MessageLinkBuilder {
+	builder.messages = messages
+	builder.messagesSet = true
+	return builder
+}
+
+// 来源会话信息
+//
+// 示例值：
+func (builder *MessageLinkBuilder) ChatInfo(chatInfo *MessageLinkChatInfo) *MessageLinkBuilder {
+	builder.chatInfo = chatInfo
+	builder.chatInfoSet = true
+	return builder
+}
+
+func (builder *MessageLinkBuilder) Build() *MessageLink {
+	req := &MessageLink{}
+	if builder.messagesSet {
+		req.Messages = builder.messages
+	}
+	if builder.chatInfoSet {
+		req.ChatInfo = builder.chatInfo
+	}
+	return req
+}
+
+type MessageLinkChatInfo struct {
+	IsAuthorized *bool `json:"is_authorized,omitempty"` // 调用身份是否有权读取来源会话信息
+
+	Name *string `json:"name,omitempty"` // 无权限时不返回
+
+	ChatId *string `json:"chat_id,omitempty"` // 来源会话的 open_chat_id，无权读取会话详情时仍返回
+}
+
+type MessageLinkChatInfoBuilder struct {
+	isAuthorized    bool // 调用身份是否有权读取来源会话信息
+	isAuthorizedSet bool
+
+	name    string // 无权限时不返回
+	nameSet bool
+
+	chatId    string // 来源会话的 open_chat_id，无权读取会话详情时仍返回
+	chatIdSet bool
+}
+
+func NewMessageLinkChatInfoBuilder() *MessageLinkChatInfoBuilder {
+	builder := &MessageLinkChatInfoBuilder{}
+	return builder
+}
+
+// 调用身份是否有权读取来源会话信息
+//
+// 示例值：
+func (builder *MessageLinkChatInfoBuilder) IsAuthorized(isAuthorized bool) *MessageLinkChatInfoBuilder {
+	builder.isAuthorized = isAuthorized
+	builder.isAuthorizedSet = true
+	return builder
+}
+
+// 无权限时不返回
+//
+// 示例值：测试群聊
+func (builder *MessageLinkChatInfoBuilder) Name(name string) *MessageLinkChatInfoBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 来源会话的 open_chat_id，无权读取会话详情时仍返回
+//
+// 示例值：oc_a0553eda9014c201e6969b478895c230
+func (builder *MessageLinkChatInfoBuilder) ChatId(chatId string) *MessageLinkChatInfoBuilder {
+	builder.chatId = chatId
+	builder.chatIdSet = true
+	return builder
+}
+
+func (builder *MessageLinkChatInfoBuilder) Build() *MessageLinkChatInfo {
+	req := &MessageLinkChatInfo{}
+	if builder.isAuthorizedSet {
+		req.IsAuthorized = &builder.isAuthorized
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.chatIdSet {
+		req.ChatId = &builder.chatId
+
+	}
+	return req
+}
+
+type MessageLinkMessage struct {
+	Message *Message `json:"message,omitempty"` // 消息实体，这里是复制消息链接时的数据快照，如果源消息发生了变化，这里是不变的
+}
+
+type MessageLinkMessageBuilder struct {
+	message    *Message // 消息实体，这里是复制消息链接时的数据快照，如果源消息发生了变化，这里是不变的
+	messageSet bool
+}
+
+func NewMessageLinkMessageBuilder() *MessageLinkMessageBuilder {
+	builder := &MessageLinkMessageBuilder{}
+	return builder
+}
+
+// 消息实体，这里是复制消息链接时的数据快照，如果源消息发生了变化，这里是不变的
+//
+// 示例值：
+func (builder *MessageLinkMessageBuilder) Message(message *Message) *MessageLinkMessageBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+func (builder *MessageLinkMessageBuilder) Build() *MessageLinkMessage {
+	req := &MessageLinkMessage{}
+	if builder.messageSet {
+		req.Message = builder.message
 	}
 	return req
 }
@@ -6276,6 +6647,147 @@ func (builder *MessageReadStatusBuilder) Build() *MessageReadStatus {
 	if builder.isReadSet {
 		req.IsRead = &builder.isRead
 
+	}
+	return req
+}
+
+type MessageResourceFileItem struct {
+	FileKey *string `json:"file_key,omitempty"` //
+
+	Name *string `json:"name,omitempty"` //
+
+	IsFolder *bool `json:"is_folder,omitempty"` //
+
+	Size *string `json:"size,omitempty"` //
+
+	Mimetype *string `json:"mimetype,omitempty"` //
+
+	ParentFolderKey *string `json:"parent_folder_key,omitempty"` //
+
+	ChildrenCount *string `json:"children_count,omitempty"` //
+
+	Children []*MessageResourceFileItem `json:"children,omitempty"` //
+}
+
+type MessageResourceFileItemBuilder struct {
+	fileKey    string //
+	fileKeySet bool
+
+	name    string //
+	nameSet bool
+
+	isFolder    bool //
+	isFolderSet bool
+
+	size    string //
+	sizeSet bool
+
+	mimetype    string //
+	mimetypeSet bool
+
+	parentFolderKey    string //
+	parentFolderKeySet bool
+
+	childrenCount    string //
+	childrenCountSet bool
+
+	children    []*MessageResourceFileItem //
+	childrenSet bool
+}
+
+func NewMessageResourceFileItemBuilder() *MessageResourceFileItemBuilder {
+	builder := &MessageResourceFileItemBuilder{}
+	return builder
+}
+
+// 示例值：
+func (builder *MessageResourceFileItemBuilder) FileKey(fileKey string) *MessageResourceFileItemBuilder {
+	builder.fileKey = fileKey
+	builder.fileKeySet = true
+	return builder
+}
+
+// 示例值：
+func (builder *MessageResourceFileItemBuilder) Name(name string) *MessageResourceFileItemBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *MessageResourceFileItemBuilder) IsFolder(isFolder bool) *MessageResourceFileItemBuilder {
+	builder.isFolder = isFolder
+	builder.isFolderSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *MessageResourceFileItemBuilder) Size(size string) *MessageResourceFileItemBuilder {
+	builder.size = size
+	builder.sizeSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *MessageResourceFileItemBuilder) Mimetype(mimetype string) *MessageResourceFileItemBuilder {
+	builder.mimetype = mimetype
+	builder.mimetypeSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *MessageResourceFileItemBuilder) ParentFolderKey(parentFolderKey string) *MessageResourceFileItemBuilder {
+	builder.parentFolderKey = parentFolderKey
+	builder.parentFolderKeySet = true
+	return builder
+}
+
+// 示例值：
+func (builder *MessageResourceFileItemBuilder) ChildrenCount(childrenCount string) *MessageResourceFileItemBuilder {
+	builder.childrenCount = childrenCount
+	builder.childrenCountSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *MessageResourceFileItemBuilder) Children(children []*MessageResourceFileItem) *MessageResourceFileItemBuilder {
+	builder.children = children
+	builder.childrenSet = true
+	return builder
+}
+
+func (builder *MessageResourceFileItemBuilder) Build() *MessageResourceFileItem {
+	req := &MessageResourceFileItem{}
+	if builder.fileKeySet {
+		req.FileKey = &builder.fileKey
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.isFolderSet {
+		req.IsFolder = &builder.isFolder
+
+	}
+	if builder.sizeSet {
+		req.Size = &builder.size
+
+	}
+	if builder.mimetypeSet {
+		req.Mimetype = &builder.mimetype
+
+	}
+	if builder.parentFolderKeySet {
+		req.ParentFolderKey = &builder.parentFolderKey
+
+	}
+	if builder.childrenCountSet {
+		req.ChildrenCount = &builder.childrenCount
+
+	}
+	if builder.childrenSet {
+		req.Children = builder.children
 	}
 	return req
 }
@@ -7605,28 +8117,65 @@ func (builder *ReadUserBuilder) Build() *ReadUser {
 	return req
 }
 
+type Resource struct {
+	FileKey *string `json:"file_key,omitempty"` // fileKey
+}
+
+type ResourceBuilder struct {
+	fileKey    string // fileKey
+	fileKeySet bool
+}
+
+func NewResourceBuilder() *ResourceBuilder {
+	builder := &ResourceBuilder{}
+	return builder
+}
+
+// fileKey
+//
+// 示例值：eeeeee
+func (builder *ResourceBuilder) FileKey(fileKey string) *ResourceBuilder {
+	builder.fileKey = fileKey
+	builder.fileKeySet = true
+	return builder
+}
+
+func (builder *ResourceBuilder) Build() *Resource {
+	req := &Resource{}
+	if builder.fileKeySet {
+		req.FileKey = &builder.fileKey
+
+	}
+	return req
+}
+
 type RestrictedModeSetting struct {
-	Status *bool `json:"status,omitempty"` // 防泄密模式是否开启
+	Status *bool `json:"status,omitempty"` // 保密模式是否开启;;**可选值有**：;;- true：开启。设置为 ture 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting` 不能全为 `all_members`。;- false：不开启。设置为 false 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting` 不能存在 `not_anyone`。
 
-	ScreenshotHasPermissionSetting *string `json:"screenshot_has_permission_setting,omitempty"` // 允许截屏录屏
+	ScreenshotHasPermissionSetting *string `json:"screenshot_has_permission_setting,omitempty"` // 允许截屏录屏;;**默认值**：all_members
 
-	DownloadHasPermissionSetting *string `json:"download_has_permission_setting,omitempty"` // 允许下载消息中图片、视频和文件
+	DownloadHasPermissionSetting *string `json:"download_has_permission_setting,omitempty"` // 允许下载消息中图片、视频和文件;;**默认值**：all_members
 
-	MessageHasPermissionSetting *string `json:"message_has_permission_setting,omitempty"` // 允许复制和转发消息
+	MessageHasPermissionSetting *string `json:"message_has_permission_setting,omitempty"` // 允许复制和转发消息;;**默认值**：all_members
+
+	WhiteListSetting *RestrictedModeWhiteListSetting `json:"white_list_setting,omitempty"` // 防泄密豁免白名单设置
 }
 
 type RestrictedModeSettingBuilder struct {
-	status    bool // 防泄密模式是否开启
+	status    bool // 保密模式是否开启;;**可选值有**：;;- true：开启。设置为 ture 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting` 不能全为 `all_members`。;- false：不开启。设置为 false 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting` 不能存在 `not_anyone`。
 	statusSet bool
 
-	screenshotHasPermissionSetting    string // 允许截屏录屏
+	screenshotHasPermissionSetting    string // 允许截屏录屏;;**默认值**：all_members
 	screenshotHasPermissionSettingSet bool
 
-	downloadHasPermissionSetting    string // 允许下载消息中图片、视频和文件
+	downloadHasPermissionSetting    string // 允许下载消息中图片、视频和文件;;**默认值**：all_members
 	downloadHasPermissionSettingSet bool
 
-	messageHasPermissionSetting    string // 允许复制和转发消息
+	messageHasPermissionSetting    string // 允许复制和转发消息;;**默认值**：all_members
 	messageHasPermissionSettingSet bool
+
+	whiteListSetting    *RestrictedModeWhiteListSetting // 防泄密豁免白名单设置
+	whiteListSettingSet bool
 }
 
 func NewRestrictedModeSettingBuilder() *RestrictedModeSettingBuilder {
@@ -7634,7 +8183,7 @@ func NewRestrictedModeSettingBuilder() *RestrictedModeSettingBuilder {
 	return builder
 }
 
-// 防泄密模式是否开启
+// 保密模式是否开启;;**可选值有**：;;- true：开启。设置为 ture 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting` 不能全为 `all_members`。;- false：不开启。设置为 false 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting` 不能存在 `not_anyone`。
 //
 // 示例值：false
 func (builder *RestrictedModeSettingBuilder) Status(status bool) *RestrictedModeSettingBuilder {
@@ -7643,7 +8192,7 @@ func (builder *RestrictedModeSettingBuilder) Status(status bool) *RestrictedMode
 	return builder
 }
 
-// 允许截屏录屏
+// 允许截屏录屏;;**默认值**：all_members
 //
 // 示例值：all_members
 func (builder *RestrictedModeSettingBuilder) ScreenshotHasPermissionSetting(screenshotHasPermissionSetting string) *RestrictedModeSettingBuilder {
@@ -7652,7 +8201,7 @@ func (builder *RestrictedModeSettingBuilder) ScreenshotHasPermissionSetting(scre
 	return builder
 }
 
-// 允许下载消息中图片、视频和文件
+// 允许下载消息中图片、视频和文件;;**默认值**：all_members
 //
 // 示例值：all_members
 func (builder *RestrictedModeSettingBuilder) DownloadHasPermissionSetting(downloadHasPermissionSetting string) *RestrictedModeSettingBuilder {
@@ -7661,12 +8210,21 @@ func (builder *RestrictedModeSettingBuilder) DownloadHasPermissionSetting(downlo
 	return builder
 }
 
-// 允许复制和转发消息
+// 允许复制和转发消息;;**默认值**：all_members
 //
 // 示例值：all_members
 func (builder *RestrictedModeSettingBuilder) MessageHasPermissionSetting(messageHasPermissionSetting string) *RestrictedModeSettingBuilder {
 	builder.messageHasPermissionSetting = messageHasPermissionSetting
 	builder.messageHasPermissionSettingSet = true
+	return builder
+}
+
+// 防泄密豁免白名单设置
+//
+// 示例值：
+func (builder *RestrictedModeSettingBuilder) WhiteListSetting(whiteListSetting *RestrictedModeWhiteListSetting) *RestrictedModeSettingBuilder {
+	builder.whiteListSetting = whiteListSetting
+	builder.whiteListSettingSet = true
 	return builder
 }
 
@@ -7688,6 +8246,161 @@ func (builder *RestrictedModeSettingBuilder) Build() *RestrictedModeSetting {
 		req.MessageHasPermissionSetting = &builder.messageHasPermissionSetting
 
 	}
+	if builder.whiteListSettingSet {
+		req.WhiteListSetting = builder.whiteListSetting
+	}
+	return req
+}
+
+type RestrictedModeWhiteListSetting struct {
+	Level *string `json:"level,omitempty"` // 防泄密豁免白名单级别
+
+	AddUserIds []string `json:"add_user_ids,omitempty"` // 添加到白名单的用户 ID，类型由接口 user_id_type 指定。重复 ID 会去重。
+
+	DelUserIds []string `json:"del_user_ids,omitempty"` // 从白名单移除的用户 ID，类型由接口 user_id_type 指定。重复 ID 会去重。
+
+	AddBotIds []string `json:"add_bot_ids,omitempty"` // 添加到白名单的机器人应用 ID。重复 ID 会去重。
+
+	DelBotIds []string `json:"del_bot_ids,omitempty"` // 从白名单移除的机器人应用 ID。重复 ID 会去重。
+
+	Users []*GetRestrictedModeWhiteListUser `json:"users,omitempty"` // 白名单用户项，仅对有权查看完整白名单的调用者返回。user_id_type 为 user_id 时，跨租户用户保留用户项和类型，但不返回 user_id。
+
+	Bots []*GetRestrictedModeWhiteListBot `json:"bots,omitempty"` // 白名单机器人项，仅对有权查看完整白名单的调用者返回。
+
+	HitWhitelist *bool `json:"hit_whitelist,omitempty"` // 当前操作者是否命中防泄密豁免白名单
+}
+
+type RestrictedModeWhiteListSettingBuilder struct {
+	level    string // 防泄密豁免白名单级别
+	levelSet bool
+
+	addUserIds    []string // 添加到白名单的用户 ID，类型由接口 user_id_type 指定。重复 ID 会去重。
+	addUserIdsSet bool
+
+	delUserIds    []string // 从白名单移除的用户 ID，类型由接口 user_id_type 指定。重复 ID 会去重。
+	delUserIdsSet bool
+
+	addBotIds    []string // 添加到白名单的机器人应用 ID。重复 ID 会去重。
+	addBotIdsSet bool
+
+	delBotIds    []string // 从白名单移除的机器人应用 ID。重复 ID 会去重。
+	delBotIdsSet bool
+
+	users    []*GetRestrictedModeWhiteListUser // 白名单用户项，仅对有权查看完整白名单的调用者返回。user_id_type 为 user_id 时，跨租户用户保留用户项和类型，但不返回 user_id。
+	usersSet bool
+
+	bots    []*GetRestrictedModeWhiteListBot // 白名单机器人项，仅对有权查看完整白名单的调用者返回。
+	botsSet bool
+
+	hitWhitelist    bool // 当前操作者是否命中防泄密豁免白名单
+	hitWhitelistSet bool
+}
+
+func NewRestrictedModeWhiteListSettingBuilder() *RestrictedModeWhiteListSettingBuilder {
+	builder := &RestrictedModeWhiteListSettingBuilder{}
+	return builder
+}
+
+// 防泄密豁免白名单级别
+//
+// 示例值：member_list
+func (builder *RestrictedModeWhiteListSettingBuilder) Level(level string) *RestrictedModeWhiteListSettingBuilder {
+	builder.level = level
+	builder.levelSet = true
+	return builder
+}
+
+// 添加到白名单的用户 ID，类型由接口 user_id_type 指定。重复 ID 会去重。
+//
+// 示例值：
+func (builder *RestrictedModeWhiteListSettingBuilder) AddUserIds(addUserIds []string) *RestrictedModeWhiteListSettingBuilder {
+	builder.addUserIds = addUserIds
+	builder.addUserIdsSet = true
+	return builder
+}
+
+// 从白名单移除的用户 ID，类型由接口 user_id_type 指定。重复 ID 会去重。
+//
+// 示例值：
+func (builder *RestrictedModeWhiteListSettingBuilder) DelUserIds(delUserIds []string) *RestrictedModeWhiteListSettingBuilder {
+	builder.delUserIds = delUserIds
+	builder.delUserIdsSet = true
+	return builder
+}
+
+// 添加到白名单的机器人应用 ID。重复 ID 会去重。
+//
+// 示例值：
+func (builder *RestrictedModeWhiteListSettingBuilder) AddBotIds(addBotIds []string) *RestrictedModeWhiteListSettingBuilder {
+	builder.addBotIds = addBotIds
+	builder.addBotIdsSet = true
+	return builder
+}
+
+// 从白名单移除的机器人应用 ID。重复 ID 会去重。
+//
+// 示例值：
+func (builder *RestrictedModeWhiteListSettingBuilder) DelBotIds(delBotIds []string) *RestrictedModeWhiteListSettingBuilder {
+	builder.delBotIds = delBotIds
+	builder.delBotIdsSet = true
+	return builder
+}
+
+// 白名单用户项，仅对有权查看完整白名单的调用者返回。user_id_type 为 user_id 时，跨租户用户保留用户项和类型，但不返回 user_id。
+//
+// 示例值：
+func (builder *RestrictedModeWhiteListSettingBuilder) Users(users []*GetRestrictedModeWhiteListUser) *RestrictedModeWhiteListSettingBuilder {
+	builder.users = users
+	builder.usersSet = true
+	return builder
+}
+
+// 白名单机器人项，仅对有权查看完整白名单的调用者返回。
+//
+// 示例值：
+func (builder *RestrictedModeWhiteListSettingBuilder) Bots(bots []*GetRestrictedModeWhiteListBot) *RestrictedModeWhiteListSettingBuilder {
+	builder.bots = bots
+	builder.botsSet = true
+	return builder
+}
+
+// 当前操作者是否命中防泄密豁免白名单
+//
+// 示例值：true
+func (builder *RestrictedModeWhiteListSettingBuilder) HitWhitelist(hitWhitelist bool) *RestrictedModeWhiteListSettingBuilder {
+	builder.hitWhitelist = hitWhitelist
+	builder.hitWhitelistSet = true
+	return builder
+}
+
+func (builder *RestrictedModeWhiteListSettingBuilder) Build() *RestrictedModeWhiteListSetting {
+	req := &RestrictedModeWhiteListSetting{}
+	if builder.levelSet {
+		req.Level = &builder.level
+
+	}
+	if builder.addUserIdsSet {
+		req.AddUserIds = builder.addUserIds
+	}
+	if builder.delUserIdsSet {
+		req.DelUserIds = builder.delUserIds
+	}
+	if builder.addBotIdsSet {
+		req.AddBotIds = builder.addBotIds
+	}
+	if builder.delBotIdsSet {
+		req.DelBotIds = builder.delBotIds
+	}
+	if builder.usersSet {
+		req.Users = builder.users
+	}
+	if builder.botsSet {
+		req.Bots = builder.bots
+	}
+	if builder.hitWhitelistSet {
+		req.HitWhitelist = &builder.hitWhitelist
+
+	}
 	return req
 }
 
@@ -7705,6 +8418,8 @@ type Sender struct {
 	OpenBotId *string `json:"open_bot_id,omitempty"` // 该字段表示bot发送者的openid
 
 	SenderI18nNames *I18nNames `json:"sender_i18n_names,omitempty"` // 群国际化名称
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 发送者是否为agent employee
 }
 
 type SenderBuilder struct {
@@ -7728,6 +8443,9 @@ type SenderBuilder struct {
 
 	senderI18nNames    *I18nNames // 群国际化名称
 	senderI18nNamesSet bool
+
+	isAgent    bool // 发送者是否为agent employee
+	isAgentSet bool
 }
 
 func NewSenderBuilder() *SenderBuilder {
@@ -7798,6 +8516,15 @@ func (builder *SenderBuilder) SenderI18nNames(senderI18nNames *I18nNames) *Sende
 	return builder
 }
 
+// 发送者是否为agent employee
+//
+// 示例值：
+func (builder *SenderBuilder) IsAgent(isAgent bool) *SenderBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
 func (builder *SenderBuilder) Build() *Sender {
 	req := &Sender{}
 	if builder.idSet {
@@ -7826,6 +8553,10 @@ func (builder *SenderBuilder) Build() *Sender {
 	}
 	if builder.senderI18nNamesSet {
 		req.SenderI18nNames = builder.senderI18nNames
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
+
 	}
 	return req
 }
@@ -8078,6 +8809,74 @@ func (builder *SuccessMsgReactionDetailsBuilder) Build() *SuccessMsgReactionDeta
 	}
 	if builder.messageReactionItemsSet {
 		req.MessageReactionItems = builder.messageReactionItems
+	}
+	return req
+}
+
+type SyncToChatInfo struct {
+	Type *int `json:"type,omitempty"` // 同步群消息对应的类型，分话题回复消息和同步的群消息
+
+	ThreadId *string `json:"thread_id,omitempty"` // 话题回复消息对应的根话题
+
+	RelatedMessageId *string `json:"related_message_id,omitempty"` // 关联的消息id
+}
+
+type SyncToChatInfoBuilder struct {
+	type_    int // 同步群消息对应的类型，分话题回复消息和同步的群消息
+	type_Set bool
+
+	threadId    string // 话题回复消息对应的根话题
+	threadIdSet bool
+
+	relatedMessageId    string // 关联的消息id
+	relatedMessageIdSet bool
+}
+
+func NewSyncToChatInfoBuilder() *SyncToChatInfoBuilder {
+	builder := &SyncToChatInfoBuilder{}
+	return builder
+}
+
+// 同步群消息对应的类型，分话题回复消息和同步的群消息
+//
+// 示例值：
+func (builder *SyncToChatInfoBuilder) Type(type_ int) *SyncToChatInfoBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 话题回复消息对应的根话题
+//
+// 示例值：omt_d4be107c616a
+func (builder *SyncToChatInfoBuilder) ThreadId(threadId string) *SyncToChatInfoBuilder {
+	builder.threadId = threadId
+	builder.threadIdSet = true
+	return builder
+}
+
+// 关联的消息id
+//
+// 示例值：om_d4be107c616aed9c1da8ed8068570a9f
+func (builder *SyncToChatInfoBuilder) RelatedMessageId(relatedMessageId string) *SyncToChatInfoBuilder {
+	builder.relatedMessageId = relatedMessageId
+	builder.relatedMessageIdSet = true
+	return builder
+}
+
+func (builder *SyncToChatInfoBuilder) Build() *SyncToChatInfo {
+	req := &SyncToChatInfo{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.threadIdSet {
+		req.ThreadId = &builder.threadId
+
+	}
+	if builder.relatedMessageIdSet {
+		req.RelatedMessageId = &builder.relatedMessageId
+
 	}
 	return req
 }
@@ -9848,6 +10647,8 @@ type GetChatRespData struct {
 
 	BotCount *string `json:"bot_count,omitempty"` // 群内机器人的数量
 
+	AgentCount *string `json:"agent_count,omitempty"` // 群内数字员工（Agent Employee）数量，计入 user_count；人数不可见时为 "-1"，仅返回最小信息时为 "0"
+
 	Labels []string `json:"labels,omitempty"` // 群标签
 
 	ToolkitIds []string `json:"toolkit_ids,omitempty"` // 群快捷组件列表
@@ -10036,7 +10837,7 @@ func (builder *ListChatReqBuilder) PageToken(pageToken string) *ListChatReqBuild
 	return builder
 }
 
-// 分页大小，用来限制一次请求返回的数据条目数。
+// 分页大小，用于指定单次请求最多返回的数据条目数。受查询耗时限制等因素影响，实际返回数量可能少于该值。是否遍历完成应以响应体中的 has_more 为准；当其为 true 时，可使用返回的 page_token 继续查询。
 //
 // 示例值：10
 func (builder *ListChatReqBuilder) PageSize(pageSize int) *ListChatReqBuilder {
@@ -13645,6 +14446,9 @@ type CreateMessageReqBodyBuilder struct {
 
 	uuid    string // 自定义设置的唯一字符串序列，用于在发送消息时请求去重。持有相同 uuid 的请求，在 1 小时内至多成功发送一条消息。;;**注意**：你可以参考示例值自定义参数值。当发送不同的消息内容时，如果传入了该参数，则需要在每次请求时都更换该参数的取值。
 	uuidSet bool
+
+	sendMode    string // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+	sendModeSet bool
 }
 
 func NewCreateMessageReqBodyBuilder() *CreateMessageReqBodyBuilder {
@@ -13714,6 +14518,8 @@ type CreateMessagePathReqBodyBuilder struct {
 	contentSet   bool
 	uuid         string
 	uuidSet      bool
+	sendMode     string
+	sendModeSet  bool
 }
 
 func NewCreateMessagePathReqBodyBuilder() *CreateMessagePathReqBodyBuilder {
@@ -13818,6 +14624,8 @@ type CreateMessageReqBody struct {
 	Content *string `json:"content,omitempty"` // 消息内容，JSON 结构序列化后的字符串。该参数的取值与 `msg_type` 对应，例如 `msg_type` 取值为 `text`，则该参数需要传入文本类型的内容。;;**注意：**;- JSON 字符串需进行转义。例如，换行符 `\n` 转义后为 `\\n`。;- 文本消息请求体最大不能超过 150 KB。;- 卡片消息、富文本消息请求体最大不能超过 30 KB。; - 如果使用卡片模板（template_id）发送消息，实际大小也包含模板对应的卡片数据大小。; - 如果消息中包含样式标签，会使实际消息体长度大于您输入的请求体长度。;- 图片需要先[上传图片](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/image/create)，然后使用图片的 Key 发消息。;- 音频、视频、文件需要先[上传文件](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/file/create)，然后使用文件的 Key 发消息。注意不能使用云文档[上传素材](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/drive-v1/media/upload_all)接口返回的 file_token。;;了解不同类型的消息内容格式、使用限制，可参见[发送消息内容](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/im-v1/message/create_json)。
 
 	Uuid *string `json:"uuid,omitempty"` // 自定义设置的唯一字符串序列，用于在发送消息时请求去重。持有相同 uuid 的请求，在 1 小时内至多成功发送一条消息。;;**注意**：你可以参考示例值自定义参数值。当发送不同的消息内容时，如果传入了该参数，则需要在每次请求时都更换该参数的取值。
+
+	SendMode *string `json:"send_mode,omitempty"` // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
 }
 
 type CreateMessageReq struct {
@@ -13859,6 +14667,12 @@ type CreateMessageRespData struct {
 	MessagePosition *string `json:"message_position,omitempty"` // 消息在普通群里面的位置信息，仅普通群可用
 
 	ThreadMessagePosition *string `json:"thread_message_position,omitempty"` // 话题回复消息在话题回复里面的位置信息，仅话题回复生效
+
+	SyncToChatInfo *SyncToChatInfo `json:"sync_to_chat_info,omitempty"` // 话题回复的时候，选择了同步发送到群时相关的信息
+
+	ChatType *string `json:"chat_type,omitempty"` // 群类型
+
+	ChatDefaultName *string `json:"chat_default_name,omitempty"` // 群默认名称
 }
 
 type CreateMessageResp struct {
@@ -13915,6 +14729,9 @@ func (resp *DeleteMessageResp) Success() bool {
 type ForwardMessageReqBodyBuilder struct {
 	receiveId    string // 消息接收者 ID，ID 类型与 `receive_id_type` 的值一致。
 	receiveIdSet bool
+
+	sendMode    string // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+	sendModeSet bool
 }
 
 func NewForwardMessageReqBodyBuilder() *ForwardMessageReqBodyBuilder {
@@ -13942,6 +14759,8 @@ func (builder *ForwardMessageReqBodyBuilder) Build() *ForwardMessageReqBody {
 type ForwardMessagePathReqBodyBuilder struct {
 	receiveId    string
 	receiveIdSet bool
+	sendMode     string
+	sendModeSet  bool
 }
 
 func NewForwardMessagePathReqBodyBuilder() *ForwardMessagePathReqBodyBuilder {
@@ -14021,6 +14840,8 @@ func (builder *ForwardMessageReqBuilder) Build() *ForwardMessageReq {
 
 type ForwardMessageReqBody struct {
 	ReceiveId *string `json:"receive_id,omitempty"` // 消息接收者 ID，ID 类型与 `receive_id_type` 的值一致。
+
+	SendMode *string `json:"send_mode,omitempty"` // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
 }
 
 type ForwardMessageReq struct {
@@ -14062,6 +14883,12 @@ type ForwardMessageRespData struct {
 	MessagePosition *string `json:"message_position,omitempty"` // 消息在普通群里面的位置信息，仅普通群可用
 
 	ThreadMessagePosition *string `json:"thread_message_position,omitempty"` // 话题回复消息在话题回复里面的位置信息，仅话题回复生效
+
+	SyncToChatInfo *SyncToChatInfo `json:"sync_to_chat_info,omitempty"` // 话题回复的时候，选择了同步发送到群时相关的信息
+
+	ChatType *string `json:"chat_type,omitempty"` // 群类型
+
+	ChatDefaultName *string `json:"chat_default_name,omitempty"` // 群默认名称
 }
 
 type ForwardMessageResp struct {
@@ -14283,6 +15110,9 @@ type MergeForwardMessageReqBodyBuilder struct {
 
 	messageIdList    []string // 待转发的消息 ID 列表，列表内的消息必须来自同一个会话。ID 获取方式：; ;- 调用[发送消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/create)接口后，从响应结果的 `message_id` 参数获取。;- 监听[接收消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/events/receive)事件，当触发该事件后可以从事件体内获取消息的 `message_id`。;- 调用[获取会话历史消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/list)接口，从响应结果的 `message_id` 参数获取。
 	messageIdListSet bool
+
+	sendMode    string // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+	sendModeSet bool
 }
 
 func NewMergeForwardMessageReqBodyBuilder() *MergeForwardMessageReqBodyBuilder {
@@ -14324,6 +15154,8 @@ type MergeForwardMessagePathReqBodyBuilder struct {
 	receiveIdSet     bool
 	messageIdList    []string
 	messageIdListSet bool
+	sendMode         string
+	sendModeSet      bool
 }
 
 func NewMergeForwardMessagePathReqBodyBuilder() *MergeForwardMessagePathReqBodyBuilder {
@@ -14408,6 +15240,8 @@ type MergeForwardMessageReqBody struct {
 	ReceiveId *string `json:"receive_id,omitempty"` // 消息接收者 ID，ID 类型与 `receive_id_type` 的值一致。
 
 	MessageIdList []string `json:"message_id_list,omitempty"` // 待转发的消息 ID 列表，列表内的消息必须来自同一个会话。ID 获取方式：; ;- 调用[发送消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/create)接口后，从响应结果的 `message_id` 参数获取。;- 监听[接收消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/events/receive)事件，当触发该事件后可以从事件体内获取消息的 `message_id`。;- 调用[获取会话历史消息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/list)接口，从响应结果的 `message_id` 参数获取。
+
+	SendMode *string `json:"send_mode,omitempty"` // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
 }
 
 type MergeForwardMessageReq struct {
@@ -14734,6 +15568,9 @@ type ReplyMessageReqBodyBuilder struct {
 
 	uuid    string // 自定义设置的唯一字符串序列，用于在回复消息时请求去重。不填则表示不去重。持有相同 uuid 的请求，在 1 小时内至多成功回复一条消息。;;**注意**：你可以参考示例值自定义参数值。当回复的内容不同时，如果传入了该参数，则需要在每次请求时都更换该参数的取值。
 	uuidSet bool
+
+	sendMode    string // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+	sendModeSet bool
 }
 
 func NewReplyMessageReqBodyBuilder() *ReplyMessageReqBodyBuilder {
@@ -14803,6 +15640,8 @@ type ReplyMessagePathReqBodyBuilder struct {
 	replyInThreadSet bool
 	uuid             string
 	uuidSet          bool
+	sendMode         string
+	sendModeSet      bool
 }
 
 func NewReplyMessagePathReqBodyBuilder() *ReplyMessagePathReqBodyBuilder {
@@ -14907,6 +15746,8 @@ type ReplyMessageReqBody struct {
 	ReplyInThread *bool `json:"reply_in_thread,omitempty"` // 是否以话题形式回复。取值为 true 时将以话题形式回复。;;**注意**：如果要回复的消息已经是话题形式的消息，则默认以话题形式进行回复。
 
 	Uuid *string `json:"uuid,omitempty"` // 自定义设置的唯一字符串序列，用于在回复消息时请求去重。不填则表示不去重。持有相同 uuid 的请求，在 1 小时内至多成功回复一条消息。;;**注意**：你可以参考示例值自定义参数值。当回复的内容不同时，如果传入了该参数，则需要在每次请求时都更换该参数的取值。
+
+	SendMode *string `json:"send_mode,omitempty"` // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
 }
 
 type ReplyMessageReq struct {
@@ -14948,6 +15789,12 @@ type ReplyMessageRespData struct {
 	MessagePosition *string `json:"message_position,omitempty"` // 消息在普通群里面的位置信息，仅普通群可用
 
 	ThreadMessagePosition *string `json:"thread_message_position,omitempty"` // 话题回复消息在话题回复里面的位置信息，仅话题回复生效
+
+	SyncToChatInfo *SyncToChatInfo `json:"sync_to_chat_info,omitempty"` // 话题回复的时候，选择了同步发送到群时相关的信息
+
+	ChatType *string `json:"chat_type,omitempty"` // 群类型
+
+	ChatDefaultName *string `json:"chat_default_name,omitempty"` // 群默认名称
 }
 
 type ReplyMessageResp struct {
@@ -15298,6 +16145,12 @@ type UpdateMessageRespData struct {
 	MessagePosition *string `json:"message_position,omitempty"` // 消息在普通群里面的位置信息，仅普通群可用
 
 	ThreadMessagePosition *string `json:"thread_message_position,omitempty"` // 话题回复消息在话题回复里面的位置信息，仅话题回复生效
+
+	SyncToChatInfo *SyncToChatInfo `json:"sync_to_chat_info,omitempty"` // 话题回复的时候，选择了同步发送到群时相关的信息
+
+	ChatType *string `json:"chat_type,omitempty"` // 群类型
+
+	ChatDefaultName *string `json:"chat_default_name,omitempty"` // 群默认名称
 }
 
 type UpdateMessageResp struct {
@@ -16266,6 +17119,9 @@ func (resp *ListPinResp) Success() bool {
 type ForwardThreadReqBodyBuilder struct {
 	receiveId    string // 消息接收者 ID，ID 类型与 `receive_id_type` 的值一致。
 	receiveIdSet bool
+
+	sendMode    string // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+	sendModeSet bool
 }
 
 func NewForwardThreadReqBodyBuilder() *ForwardThreadReqBodyBuilder {
@@ -16293,6 +17149,8 @@ func (builder *ForwardThreadReqBodyBuilder) Build() *ForwardThreadReqBody {
 type ForwardThreadPathReqBodyBuilder struct {
 	receiveId    string
 	receiveIdSet bool
+	sendMode     string
+	sendModeSet  bool
 }
 
 func NewForwardThreadPathReqBodyBuilder() *ForwardThreadPathReqBodyBuilder {
@@ -16372,6 +17230,8 @@ func (builder *ForwardThreadReqBuilder) Build() *ForwardThreadReq {
 
 type ForwardThreadReqBody struct {
 	ReceiveId *string `json:"receive_id,omitempty"` // 消息接收者 ID，ID 类型与 `receive_id_type` 的值一致。
+
+	SendMode *string `json:"send_mode,omitempty"` // UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
 }
 
 type ForwardThreadReq struct {
@@ -16413,6 +17273,12 @@ type ForwardThreadRespData struct {
 	MessagePosition *string `json:"message_position,omitempty"` // 消息在普通群里面的位置信息，仅普通群可用
 
 	ThreadMessagePosition *string `json:"thread_message_position,omitempty"` // 话题回复消息在话题回复里面的位置信息，仅话题回复生效
+
+	SyncToChatInfo *SyncToChatInfo `json:"sync_to_chat_info,omitempty"` // 话题回复的时候，选择了同步发送到群时相关的信息
+
+	ChatType *string `json:"chat_type,omitempty"` // 群类型
+
+	ChatDefaultName *string `json:"chat_default_name,omitempty"` // 群默认名称
 }
 
 type ForwardThreadResp struct {
@@ -16685,6 +17551,8 @@ type P2MessageReactionCreatedV1Data struct {
 	AppId *string `json:"app_id,omitempty"` // 应用 ID。调用[获取应用信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/application-v6/application/get)接口，可通过 app_id 获取应用信息。
 
 	ActionTime *string `json:"action_time,omitempty"` // 添加表情回复的时间戳。单位：ms
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 操作者是否为agent employee
 }
 
 type P2MessageReactionCreatedV1 struct {
@@ -16709,6 +17577,8 @@ type P2MessageReactionDeletedV1Data struct {
 	AppId *string `json:"app_id,omitempty"` // 应用 ID。调用[获取应用信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/application-v6/application/get)接口，可通过 app_id 获取应用信息。
 
 	ActionTime *string `json:"action_time,omitempty"` // 删除表情回复的时间戳。单位：ms
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 操作者是否为agent employee
 }
 
 type P2MessageReactionDeletedV1 struct {

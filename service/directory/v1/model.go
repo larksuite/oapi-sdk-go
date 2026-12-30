@@ -122,6 +122,11 @@ const (
 )
 
 const (
+	UserAuthTypeUser      = "user"       // 普通员工身份，按管理后台“安全合规 > 成员权限”中的成员字段可见范围、搜索权限等规则校验返回字段与候选范围。详见[管理员设置成员字段可见范围](https://www.feishu.cn/hc/zh-CN/articles/360049067481-%E7%AE%A1%E7%90%86%E5%91%98%E8%AE%BE%E7%BD%AE%E6%88%90%E5%91%98%E5%AD%97%E6%AE%B5%E5%8F%AF%E8%A7%81%E8%8C%83%E5%9B%B4)、[管理员设置搜索权限](https://www.feishu.cn/hc/zh-CN/articles/405946781714-%E7%AE%A1%E7%90%86%E5%91%98%E8%AE%BE%E7%BD%AE%E6%90%9C%E7%B4%A2%E6%9D%83%E9%99%90)
+	UserAuthTypeAdminUser = "admin_user" // 管理员身份，按管理范围、分级分权和字段权限校验；拥有多个管理员身份时取最大管理范围。详见[管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90)
+)
+
+const (
 	EmployeeIdTypeMgetEmployeeOpenId     = "open_id"     // 标识一个用户在某个应用中的身份
 	EmployeeIdTypeMgetEmployeeEmployeeId = "employee_id" // 标识一个用户在某个租户内的身份
 	EmployeeIdTypeMgetEmployeeUnionId    = "union_id"    // 标识一个用户在某个应用开发商下的身份
@@ -133,6 +138,11 @@ const (
 )
 
 const (
+	UserAuthTypeMgetEmployeeUser      = "user"       // 普通员工身份，按管理后台“安全合规 > 成员权限”中的成员字段可见范围。参考[管理员设置成员字段可见范围](https://www.feishu.cn/hc/zh-CN/articles/360049067481-%E7%AE%A1%E7%90%86%E5%91%98%E8%AE%BE%E7%BD%AE%E6%88%90%E5%91%98%E5%AD%97%E6%AE%B5%E5%8F%AF%E8%A7%81%E8%8C%83%E5%9B%B4)
+	UserAuthTypeMgetEmployeeAdminUser = "admin_user" // 管理员身份，按管理范围、分级分权和字段权限校验；拥有多个管理员身份时取最大管理范围。详见[管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90)
+)
+
+const (
 	EmployeeIdTypePatchEmployeeOpenId     = "open_id"     // 标识一个用户在某个应用中的身份
 	EmployeeIdTypePatchEmployeeUnionId    = "union_id"    // 标识一个用户在某个应用开发商下的身份
 	EmployeeIdTypePatchEmployeeEmployeeId = "employee_id" // 标识一个用户在某个租户内的身份
@@ -141,6 +151,11 @@ const (
 const (
 	DepartmentIdTypePatchEmployeeDepartmentId     = "department_id"      // department_id
 	DepartmentIdTypePatchEmployeeOpenDepartmentId = "open_department_id" // open_department_id
+)
+
+const (
+	UserAuthTypePatchEmployeeUser      = "user"       // 普通员工身份，按照成员可自行修改的字段权限鉴权
+	UserAuthTypePatchEmployeeAdminUser = "admin_user" // 管理员身份，按当前管理员的管理范围、分级分权及字段权限校验；拥有多个可查看该成员的管理员身份时，管理范围取最大集。配置参考[管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90)
 )
 
 const (
@@ -174,6 +189,11 @@ const (
 const (
 	DepartmentIdTypeSearchEmployeeOpenDepartmentId = "open_department_id" // 用来在具体某个应用中标识一个部门，同一个部门 在不同应用中的 open_department_id 不相同。
 	DepartmentIdTypeSearchEmployeeDepartmentId     = "department_id"      // 用来标识租户内一个唯一的部门
+)
+
+const (
+	UserAuthTypeSearchEmployeeUser      = "user"       // 普通员工身份，按管理后台“安全合规 > 成员权限”中的搜索权限鉴权。详见[管理员设置搜索权限](https://www.feishu.cn/hc/zh-CN/articles/405946781714-%E7%AE%A1%E7%90%86%E5%91%98%E8%AE%BE%E7%BD%AE%E6%90%9C%E7%B4%A2%E6%9D%83%E9%99%90)
+	UserAuthTypeSearchEmployeeAdminUser = "admin_user" // 管理员身份，按管理范围、分级分权和字段权限校验；拥有多个管理员身份时取最大管理范围。详见[管理员创建管理员角色及分配权限](https://www.feishu.cn/hc/zh-CN/articles/360043495213-%E7%AE%A1%E7%90%86%E5%91%98%E5%88%9B%E5%BB%BA%E7%AE%A1%E7%90%86%E5%91%98%E8%A7%92%E8%89%B2%E5%8F%8A%E5%88%86%E9%85%8D%E6%9D%83%E9%99%90) ;
 )
 
 const (
@@ -4243,7 +4263,7 @@ type CreateEmployeeOptions struct {
 
 	DataSource *int `json:"data_source,omitempty"` // 数据来源
 
-	SubscriptionIds []string `json:"subscription_ids,omitempty"` // 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。当在混合license模式下，此字段为必填。;<br>需要申请以下权限才能写入：;<br><md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息" support_app_types="custom" tags="">写入员工席位信息</md-perm>
+	SubscriptionIds []string `json:"subscription_ids,omitempty"` // 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。;<br>需要申请以下权限才能写入：;<br><md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息" support_app_types="custom" tags="">写入员工席位信息</md-perm>
 
 	NeedSendNotification *SendNotification `json:"need_send_notification,omitempty"` // 发送通知
 }
@@ -4264,7 +4284,7 @@ type CreateEmployeeOptionsBuilder struct {
 	dataSource    int // 数据来源
 	dataSourceSet bool
 
-	subscriptionIds    []string // 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。当在混合license模式下，此字段为必填。;<br>需要申请以下权限才能写入：;<br><md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息" support_app_types="custom" tags="">写入员工席位信息</md-perm>
+	subscriptionIds    []string // 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。;<br>需要申请以下权限才能写入：;<br><md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息" support_app_types="custom" tags="">写入员工席位信息</md-perm>
 	subscriptionIdsSet bool
 
 	needSendNotification    *SendNotification // 发送通知
@@ -4321,7 +4341,7 @@ func (builder *CreateEmployeeOptionsBuilder) DataSource(dataSource int) *CreateE
 	return builder
 }
 
-// 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。当在混合license模式下，此字段为必填。;<br>需要申请以下权限才能写入：;<br><md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息" support_app_types="custom" tags="">写入员工席位信息</md-perm>
+// 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。;<br>需要申请以下权限才能写入：;<br><md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息" support_app_types="custom" tags="">写入员工席位信息</md-perm>
 //
 // 示例值：
 func (builder *CreateEmployeeOptionsBuilder) SubscriptionIds(subscriptionIds []string) *CreateEmployeeOptionsBuilder {
@@ -8953,6 +8973,8 @@ type EmployeeBaseEntity struct {
 	VirtualOrgInfos []*UserVirtualOrgInfo `json:"virtual_org_infos,omitempty"` // 虚拟组织信息
 
 	IsForbiddenDeleteEmployee *bool `json:"is_forbidden_delete_employee,omitempty"` // 拦截离职
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 是否智能体员工
 }
 
 type EmployeeBaseEntityBuilder struct {
@@ -9099,6 +9121,9 @@ type EmployeeBaseEntityBuilder struct {
 
 	isForbiddenDeleteEmployee    bool // 拦截离职
 	isForbiddenDeleteEmployeeSet bool
+
+	isAgent    bool // 是否智能体员工
+	isAgentSet bool
 }
 
 func NewEmployeeBaseEntityBuilder() *EmployeeBaseEntityBuilder {
@@ -9538,6 +9563,15 @@ func (builder *EmployeeBaseEntityBuilder) IsForbiddenDeleteEmployee(isForbiddenD
 	return builder
 }
 
+// 是否智能体员工
+//
+// 示例值：false
+func (builder *EmployeeBaseEntityBuilder) IsAgent(isAgent bool) *EmployeeBaseEntityBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
 func (builder *EmployeeBaseEntityBuilder) Build() *EmployeeBaseEntity {
 	req := &EmployeeBaseEntity{}
 	if builder.employeeIdSet {
@@ -9711,6 +9745,10 @@ func (builder *EmployeeBaseEntityBuilder) Build() *EmployeeBaseEntity {
 	}
 	if builder.isForbiddenDeleteEmployeeSet {
 		req.IsForbiddenDeleteEmployee = &builder.isForbiddenDeleteEmployee
+
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
 
 	}
 	return req
@@ -14350,6 +14388,12 @@ type OpenapiOptions struct {
 	GroupIdType *string `json:"group_id_type,omitempty"` // 用户组ID类型
 
 	GroupSetIdType *string `json:"group_set_id_type,omitempty"` // 用户组分组ID类型
+
+	UserAuthType *string `json:"user_auth_type,omitempty"` // UAT鉴权身份，默认管理员
+
+	WithAgent *bool `json:"with_agent,omitempty"` // 查询结果是否包含agent员工
+
+	WithAgentDepartment *bool `json:"with_agent_department,omitempty"` // 查询结果是否包含智能体员工部门
 }
 
 type OpenapiOptionsBuilder struct {
@@ -14373,6 +14417,15 @@ type OpenapiOptionsBuilder struct {
 
 	groupSetIdType    string // 用户组分组ID类型
 	groupSetIdTypeSet bool
+
+	userAuthType    string // UAT鉴权身份，默认管理员
+	userAuthTypeSet bool
+
+	withAgent    bool // 查询结果是否包含agent员工
+	withAgentSet bool
+
+	withAgentDepartment    bool // 查询结果是否包含智能体员工部门
+	withAgentDepartmentSet bool
 }
 
 func NewOpenapiOptionsBuilder() *OpenapiOptionsBuilder {
@@ -14443,6 +14496,33 @@ func (builder *OpenapiOptionsBuilder) GroupSetIdType(groupSetIdType string) *Ope
 	return builder
 }
 
+// UAT鉴权身份，默认管理员
+//
+// 示例值：
+func (builder *OpenapiOptionsBuilder) UserAuthType(userAuthType string) *OpenapiOptionsBuilder {
+	builder.userAuthType = userAuthType
+	builder.userAuthTypeSet = true
+	return builder
+}
+
+// 查询结果是否包含agent员工
+//
+// 示例值：false
+func (builder *OpenapiOptionsBuilder) WithAgent(withAgent bool) *OpenapiOptionsBuilder {
+	builder.withAgent = withAgent
+	builder.withAgentSet = true
+	return builder
+}
+
+// 查询结果是否包含智能体员工部门
+//
+// 示例值：false
+func (builder *OpenapiOptionsBuilder) WithAgentDepartment(withAgentDepartment bool) *OpenapiOptionsBuilder {
+	builder.withAgentDepartment = withAgentDepartment
+	builder.withAgentDepartmentSet = true
+	return builder
+}
+
 func (builder *OpenapiOptionsBuilder) Build() *OpenapiOptions {
 	req := &OpenapiOptions{}
 	if builder.employeeIdTypeSet {
@@ -14471,6 +14551,18 @@ func (builder *OpenapiOptionsBuilder) Build() *OpenapiOptions {
 	}
 	if builder.groupSetIdTypeSet {
 		req.GroupSetIdType = &builder.groupSetIdType
+
+	}
+	if builder.userAuthTypeSet {
+		req.UserAuthType = &builder.userAuthType
+
+	}
+	if builder.withAgentSet {
+		req.WithAgent = &builder.withAgent
+
+	}
+	if builder.withAgentDepartmentSet {
+		req.WithAgentDepartment = &builder.withAgentDepartment
 
 	}
 	return req
@@ -16093,6 +16185,8 @@ type ResignedUserResouceReceiver struct {
 	SurveyAcceptorEmployeeId *string `json:"survey_acceptor_employee_id,omitempty"` // 飞书问卷接收者。ID值与查询参数中的employee_id_type 对应。;用户被删除时，其拥有的飞书问卷资源转让给接收者，不指定接收者则直接删除飞书问卷资源。
 
 	AnycrossAcceptorEmployeeId *string `json:"anycross_acceptor_employee_id,omitempty"` // 集成平台资源Owner
+
+	AgentEmployeeAcceptorEmployeeId *string `json:"agent_employee_acceptor_employee_id,omitempty"` // 智能体资源Owner
 }
 
 type ResignedUserResouceReceiverBuilder struct {
@@ -16131,6 +16225,9 @@ type ResignedUserResouceReceiverBuilder struct {
 
 	anycrossAcceptorEmployeeId    string // 集成平台资源Owner
 	anycrossAcceptorEmployeeIdSet bool
+
+	agentEmployeeAcceptorEmployeeId    string // 智能体资源Owner
+	agentEmployeeAcceptorEmployeeIdSet bool
 }
 
 func NewResignedUserResouceReceiverBuilder() *ResignedUserResouceReceiverBuilder {
@@ -16246,6 +16343,15 @@ func (builder *ResignedUserResouceReceiverBuilder) AnycrossAcceptorEmployeeId(an
 	return builder
 }
 
+// 智能体资源Owner
+//
+// 示例值：eehsdna
+func (builder *ResignedUserResouceReceiverBuilder) AgentEmployeeAcceptorEmployeeId(agentEmployeeAcceptorEmployeeId string) *ResignedUserResouceReceiverBuilder {
+	builder.agentEmployeeAcceptorEmployeeId = agentEmployeeAcceptorEmployeeId
+	builder.agentEmployeeAcceptorEmployeeIdSet = true
+	return builder
+}
+
 func (builder *ResignedUserResouceReceiverBuilder) Build() *ResignedUserResouceReceiver {
 	req := &ResignedUserResouceReceiver{}
 	if builder.departmentChatAcceptorEmployeeIdSet {
@@ -16294,6 +16400,10 @@ func (builder *ResignedUserResouceReceiverBuilder) Build() *ResignedUserResouceR
 	}
 	if builder.anycrossAcceptorEmployeeIdSet {
 		req.AnycrossAcceptorEmployeeId = &builder.anycrossAcceptorEmployeeId
+
+	}
+	if builder.agentEmployeeAcceptorEmployeeIdSet {
+		req.AgentEmployeeAcceptorEmployeeId = &builder.agentEmployeeAcceptorEmployeeId
 
 	}
 	return req
@@ -24133,6 +24243,14 @@ func (builder *FilterDepartmentReqBuilder) TenantId(tenantId string) *FilterDepa
 	return builder
 }
 
+// 查询结果是否包含智能体员工部门
+//
+// 示例值：false
+func (builder *FilterDepartmentReqBuilder) WithAgentDepartment(withAgentDepartment bool) *FilterDepartmentReqBuilder {
+	builder.apiReq.QueryParams.Set("with_agent_department", fmt.Sprint(withAgentDepartment))
+	return builder
+}
+
 // 本接口用于依据指定条件，批量获取符合条件的部门详情列表。
 func (builder *FilterDepartmentReqBuilder) Body(body *FilterDepartmentReqBody) *FilterDepartmentReqBuilder {
 	builder.body = body
@@ -25142,6 +25260,22 @@ func (builder *FilterEmployeeReqBuilder) TenantId(tenantId string) *FilterEmploy
 	return builder
 }
 
+// 查询结果是否包含agent员工
+//
+// 示例值：false
+func (builder *FilterEmployeeReqBuilder) WithAgent(withAgent bool) *FilterEmployeeReqBuilder {
+	builder.apiReq.QueryParams.Set("with_agent", fmt.Sprint(withAgent))
+	return builder
+}
+
+// 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user
+//
+// 示例值：
+func (builder *FilterEmployeeReqBuilder) UserAuthType(userAuthType string) *FilterEmployeeReqBuilder {
+	builder.apiReq.QueryParams.Set("user_auth_type", fmt.Sprint(userAuthType))
+	return builder
+}
+
 // 本接口用于依据指定条件，批量获取符合条件的员工详情列表。;员工指飞书企业内身份为「Employee」的成员，等同于通讯录OpenAPI中的「User」
 func (builder *FilterEmployeeReqBuilder) Body(body *FilterEmployeeReqBody) *FilterEmployeeReqBuilder {
 	builder.body = body
@@ -25308,6 +25442,14 @@ func (builder *MgetEmployeeReqBuilder) DepartmentIdType(departmentIdType string)
 	return builder
 }
 
+// 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user
+//
+// 示例值：
+func (builder *MgetEmployeeReqBuilder) UserAuthType(userAuthType string) *MgetEmployeeReqBuilder {
+	builder.apiReq.QueryParams.Set("user_auth_type", fmt.Sprint(userAuthType))
+	return builder
+}
+
 // 本接口用于批量根据员工的ID查询员工的详情，比如员工姓名，手机号，邮箱，部门等信息。;员工指飞书企业内身份为「Employee」的成员，等同于通讯录OpenAPI中的「User」
 func (builder *MgetEmployeeReqBuilder) Body(body *MgetEmployeeReqBody) *MgetEmployeeReqBuilder {
 	builder.body = body
@@ -25446,6 +25588,14 @@ func (builder *PatchEmployeeReqBuilder) IsAdminRole(isAdminRole bool) *PatchEmpl
 // 示例值：open_department_id
 func (builder *PatchEmployeeReqBuilder) DepartmentIdType(departmentIdType string) *PatchEmployeeReqBuilder {
 	builder.apiReq.QueryParams.Set("department_id_type", fmt.Sprint(departmentIdType))
+	return builder
+}
+
+// 仅在使用 user_access_token 时生效，指定本次按管理员还是普通员工身份鉴权；缺省或传空值默认 admin_user
+//
+// 示例值：admin_user
+func (builder *PatchEmployeeReqBuilder) UserAuthType(userAuthType string) *PatchEmployeeReqBuilder {
+	builder.apiReq.QueryParams.Set("user_auth_type", fmt.Sprint(userAuthType))
 	return builder
 }
 
@@ -25911,6 +26061,14 @@ func (builder *SearchEmployeeReqBuilder) IsAdminRole(isAdminRole bool) *SearchEm
 // 示例值：1
 func (builder *SearchEmployeeReqBuilder) TenantId(tenantId string) *SearchEmployeeReqBuilder {
 	builder.apiReq.QueryParams.Set("tenant_id", fmt.Sprint(tenantId))
+	return builder
+}
+
+// 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user;
+//
+// 示例值：
+func (builder *SearchEmployeeReqBuilder) UserAuthType(userAuthType string) *SearchEmployeeReqBuilder {
+	builder.apiReq.QueryParams.Set("user_auth_type", fmt.Sprint(userAuthType))
 	return builder
 }
 

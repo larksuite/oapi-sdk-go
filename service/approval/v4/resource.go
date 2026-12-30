@@ -109,6 +109,32 @@ func (a *approval) Get(ctx context.Context, req *GetApprovalReq, options ...lark
 	return resp, err
 }
 
+// SearchLaunchable 搜索可发起的审批定义
+//
+// - 搜索当前用户身份可发起的审批定义。该接口适合在用户只提供审批关键词、还没有 approval_code 时调用，用于定位可发起的原生审批定义或三方审批发起链接。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search_launchable&project=approval&resource=approval&version=v4
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/approvalv4/searchLaunchable_approval.go
+func (a *approval) SearchLaunchable(ctx context.Context, req *SearchLaunchableApprovalReq, options ...larkcore.RequestOptionFunc) (*SearchLaunchableApprovalResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/approval/v4/approvals/search_launchable"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &SearchLaunchableApprovalResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
 // Subscribe 订阅审批事件
 //
 // - 当应用[订阅审批事件](https://open.feishu.cn/document/ukTMukTMukTM/uUTNz4SN1MjL1UzM)后，需要调用该接口指定审批定义 Code（approval_code）开启订阅，开启后应用才可以接收该审批定义对应的事件。
@@ -917,6 +943,14 @@ func (i *instanceComment) List(ctx context.Context, req *ListInstanceCommentReq,
 		return nil, err
 	}
 	return resp, err
+}
+func (i *instanceComment) ListByIterator(ctx context.Context, req *ListInstanceCommentReq, options ...larkcore.RequestOptionFunc) (*ListInstanceCommentIterator, error) {
+	return &ListInstanceCommentIterator{
+		ctx:      ctx,
+		req:      req,
+		listFunc: i.List,
+		options:  options,
+		limit:    req.Limit}, nil
 }
 
 // Remove 清空评论

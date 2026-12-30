@@ -47,6 +47,7 @@ type V2 struct {
 	Location                           *location                           // location
 	LocationAddress                    *locationAddress                    // location.address
 	Offboarding                        *offboarding                        // offboarding
+	OnboardingFlow                     *onboardingFlow                     // onboarding_flow
 	Pathway                            *pathway                            // pathway
 	Person                             *person                             // person
 	Position                           *position                           // position
@@ -67,6 +68,7 @@ type V2 struct {
 	ProcessStart                       *processStart                       // process_start
 	ProcessWithdraw                    *processWithdraw                    // process_withdraw
 	ReportDetailRow                    *reportDetailRow                    // report_detail_row
+	SeverancePay                       *severancePay                       // severance_pay
 	SignatureFile                      *signatureFile                      // signature_file
 	SignatureNode                      *signatureNode                      // signature_node
 	SignatureTemplate                  *signatureTemplate                  // signature_template
@@ -115,6 +117,7 @@ func New(config *larkcore.Config) *V2 {
 		Location:                           &location{config: config},
 		LocationAddress:                    &locationAddress{config: config},
 		Offboarding:                        &offboarding{config: config},
+		OnboardingFlow:                     &onboardingFlow{config: config},
 		Pathway:                            &pathway{config: config},
 		Person:                             &person{config: config},
 		Position:                           &position{config: config},
@@ -135,6 +138,7 @@ func New(config *larkcore.Config) *V2 {
 		ProcessStart:                       &processStart{config: config},
 		ProcessWithdraw:                    &processWithdraw{config: config},
 		ReportDetailRow:                    &reportDetailRow{config: config},
+		SeverancePay:                       &severancePay{config: config},
 		SignatureFile:                      &signatureFile{config: config},
 		SignatureNode:                      &signatureNode{config: config},
 		SignatureTemplate:                  &signatureTemplate{config: config},
@@ -256,6 +260,9 @@ type locationAddress struct {
 type offboarding struct {
 	config *larkcore.Config
 }
+type onboardingFlow struct {
+	config *larkcore.Config
+}
 type pathway struct {
 	config *larkcore.Config
 }
@@ -314,6 +321,9 @@ type processWithdraw struct {
 	config *larkcore.Config
 }
 type reportDetailRow struct {
+	config *larkcore.Config
+}
+type severancePay struct {
 	config *larkcore.Config
 }
 type signatureFile struct {
@@ -1034,6 +1044,8 @@ func (c *contract) SearchByIterator(ctx context.Context, req *SearchContractReq,
 //
 // - 查询成本分摊
 //
+// - 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
+//
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=cost_allocation&version=v2
 //
 // - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/batchQuery_costAllocation.go
@@ -1059,6 +1071,8 @@ func (c *costAllocation) BatchQuery(ctx context.Context, req *BatchQueryCostAllo
 // CreateVersion 创建成本分摊
 //
 // - 创建成本分摊
+//
+// - 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=cost_allocation&version=v2
 //
@@ -1086,6 +1100,8 @@ func (c *costAllocation) CreateVersion(ctx context.Context, req *CreateVersionCo
 //
 // - 删除成本分摊
 //
+// - 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
+//
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=cost_allocation&version=v2
 //
 // - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/removeVersion_costAllocation.go
@@ -1111,6 +1127,8 @@ func (c *costAllocation) RemoveVersion(ctx context.Context, req *RemoveVersionCo
 // UpdateVersion 更新成本分摊
 //
 // - 更新成本分摊
+//
+// - 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=cost_allocation&version=v2
 //
@@ -1606,6 +1624,8 @@ func (c *customOrg) UpdateRule(ctx context.Context, req *UpdateRuleCustomOrgReq,
 //
 // - 查询默认成本中心
 //
+// - 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
+//
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=default_cost_center&version=v2
 //
 // - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/batchQuery_defaultCostCenter.go
@@ -1631,6 +1651,8 @@ func (d *defaultCostCenter) BatchQuery(ctx context.Context, req *BatchQueryDefau
 // CreateVersion 添加默认成本中心
 //
 // - 添加默认成本中心
+//
+// - 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=default_cost_center&version=v2
 //
@@ -1658,6 +1680,8 @@ func (d *defaultCostCenter) CreateVersion(ctx context.Context, req *CreateVersio
 //
 // - 删除默认成本中心
 //
+// - 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
+//
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=default_cost_center&version=v2
 //
 // - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/removeVersion_defaultCostCenter.go
@@ -1683,6 +1707,8 @@ func (d *defaultCostCenter) RemoveVersion(ctx context.Context, req *RemoveVersio
 // UpdateVersion 更新默认成本中心
 //
 // - 更新默认成本中心
+//
+// - 新版成本中心灰度功能，如需申请请联系客户服务的同学申请
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=default_cost_center&version=v2
 //
@@ -3372,6 +3398,32 @@ func (o *offboarding) SubmitV2(ctx context.Context, req *SubmitV2OffboardingReq,
 	return resp, err
 }
 
+// List 获取入职流程列表
+//
+// - 入职系统配置好流程后，通过此接口获取所有流程列表
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=corehr&resource=onboarding_flow&version=v2
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/list_onboardingFlow.go
+func (o *onboardingFlow) List(ctx context.Context, req *ListOnboardingFlowReq, options ...larkcore.RequestOptionFunc) (*ListOnboardingFlowResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/corehr/v2/onboarding_flows"
+	apiReq.HttpMethod = http.MethodGet
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, o.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &ListOnboardingFlowResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, o.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
 // Active 启停用通道
 //
 // - 对通道进行 启用 或 停用 操作
@@ -3513,6 +3565,8 @@ func (p *pathway) Patch(ctx context.Context, req *PatchPathwayReq, options ...la
 // Create 创建个人信息
 //
 // - 创建员工的个人信息，包括姓名、个人电话、邮箱、联系地址、政治面貌、户口信息等
+//
+// - - 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;- 非必填字段，不传时默认为空
 //
 // - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=person&version=v2
 //
@@ -3728,6 +3782,32 @@ func (p *position) QueryRecentChange(ctx context.Context, req *QueryRecentChange
 	return resp, err
 }
 
+// AddOrRemoveApprover 加签/减签审批人
+//
+// - 在员工入职流程的审批流转环节中，支持对当前审批节点执行添加审批人、移除已有审批人操作。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=add_or_remove_approver&project=corehr&resource=pre_hire&version=v2
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/addOrRemoveApprover_preHire.go
+func (p *preHire) AddOrRemoveApprover(ctx context.Context, req *AddOrRemoveApproverPreHireReq, options ...larkcore.RequestOptionFunc) (*AddOrRemoveApproverPreHireResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/corehr/v2/pre_hires/:pre_hire_id/add_or_remove_approver"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, p.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &AddOrRemoveApproverPreHireResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, p.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
 // Complete 操作员工完成入职
 //
 // - 操作待入职员工完成入职，正式入职建立员工和公司/组织的雇佣关系
@@ -3834,7 +3914,7 @@ func (p *preHire) Patch(ctx context.Context, req *PatchPreHireReq, options ...la
 	return resp, err
 }
 
-// Query 查询待入职
+// Query 查询待入职信息
 //
 // - 该接口用于根据待入职人员 ID(支持批量)查询待入职人员信息，信息包含姓名、手机号等个人信息和任职信息。;- 延迟说明：数据库主从延迟 2s 以内，即：直接创建待入职后2s内调用此接口可能查询不到数据。;- 性能说明：本接口返回数据量较多，查询时请控制每批次数量（<10）和适当减少查询字段数(<50)
 //
@@ -4078,7 +4158,7 @@ func (p *probation) Search(ctx context.Context, req *SearchProbationReq, options
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/corehr/v2/probation/search"
 	apiReq.HttpMethod = http.MethodPost
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
 	apiResp, err := larkcore.Request(ctx, apiReq, p.config, options...)
 	if err != nil {
 		return nil, err
@@ -4580,6 +4660,118 @@ func (r *reportDetailRow) BatchSave(ctx context.Context, req *BatchSaveReportDet
 	// 反序列响应结果
 	resp := &BatchSaveReportDetailRowResp{ApiResp: apiResp}
 	err = apiResp.JSONUnmarshalBody(resp, r.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// Edit 编辑被动解除补偿金信息
+//
+// - 该接口用于编辑已创建的被动解除补偿金记录。调用方需要传入补偿金记录 ID 和待更新字段列表，字段名使用补偿金对象字段 APIName。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=edit&project=corehr&resource=severance_pay&version=v2
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/edit_severancePay.go
+func (s *severancePay) Edit(ctx context.Context, req *EditSeverancePayReq, options ...larkcore.RequestOptionFunc) (*EditSeverancePayResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/corehr/v2/severance_pays/edit"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &EditSeverancePayResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, s.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// Query 搜索被动解除补偿金信息
+//
+// - 该接口用于按员工、补偿金记录 ID、状态、测算状态、时间范围和返回字段搜索被动解除补偿金记录。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query&project=corehr&resource=severance_pay&version=v2
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/query_severancePay.go
+func (s *severancePay) Query(ctx context.Context, req *QuerySeverancePayReq, options ...larkcore.RequestOptionFunc) (*QuerySeverancePayResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/corehr/v2/severance_pays/query"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &QuerySeverancePayResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, s.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+func (s *severancePay) QueryByIterator(ctx context.Context, req *QuerySeverancePayReq, options ...larkcore.RequestOptionFunc) (*QuerySeverancePayIterator, error) {
+	return &QuerySeverancePayIterator{
+		ctx:      ctx,
+		req:      req,
+		listFunc: s.Query,
+		options:  options,
+		limit:    req.Limit}, nil
+}
+
+// Revoke 撤销被动解除补偿金业务单
+//
+// - 撤销指定的被动解除补偿金业务单，将单据状态更新为已撤销（`withdrawn`）。每次调用处理一张单据。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=revoke&project=corehr&resource=severance_pay&version=v2
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/revoke_severancePay.go
+func (s *severancePay) Revoke(ctx context.Context, req *RevokeSeverancePayReq, options ...larkcore.RequestOptionFunc) (*RevokeSeverancePayResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/corehr/v2/severance_pays/revoke"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &RevokeSeverancePayResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, s.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// Submit 发起被动解除补偿金流程
+//
+// - 该接口用于为指定员工发起被动解除补偿金流程，并返回补偿金记录 ID、流程实例 ID 和当前状态。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=submit&project=corehr&resource=severance_pay&version=v2
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/corehrv2/submit_severancePay.go
+func (s *severancePay) Submit(ctx context.Context, req *SubmitSeverancePayReq, options ...larkcore.RequestOptionFunc) (*SubmitSeverancePayResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/corehr/v2/severance_pays/submit"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, s.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &SubmitSeverancePayResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, s.config)
 	if err != nil {
 		return nil, err
 	}

@@ -143,7 +143,7 @@ func (c *changeReason) List(ctx context.Context, req *ListChangeReasonReq, optio
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/compensation/v1/change_reasons"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, c.config, options...)
 	if err != nil {
 		return nil, err
@@ -177,7 +177,7 @@ func (i *indicator) List(ctx context.Context, req *ListIndicatorReq, options ...
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/compensation/v1/indicators"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, i.config, options...)
 	if err != nil {
 		return nil, err
@@ -211,7 +211,7 @@ func (i *item) List(ctx context.Context, req *ListItemReq, options ...larkcore.R
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/compensation/v1/items"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, i.config, options...)
 	if err != nil {
 		return nil, err
@@ -433,7 +433,7 @@ func (p *plan) List(ctx context.Context, req *ListPlanReq, options ...larkcore.R
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/compensation/v1/plans"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant, larkcore.AccessTokenTypeUser}
 	apiResp, err := larkcore.Request(ctx, apiReq, p.config, options...)
 	if err != nil {
 		return nil, err

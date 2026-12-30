@@ -11,6 +11,7 @@ import (
 type V1 struct {
 	AdminDeptStat *adminDeptStat // admin_dept_stat
 	AdminUserStat *adminUserStat // admin_user_stat
+	AiUsageLog    *aiUsageLog    // ai_usage_log
 	AuditInfo     *auditInfo     // audit_info
 	Badge         *badge         // badge
 	BadgeGrant    *badgeGrant    // badge.grant
@@ -22,6 +23,7 @@ func New(config *larkcore.Config) *V1 {
 	return &V1{
 		AdminDeptStat: &adminDeptStat{config: config},
 		AdminUserStat: &adminUserStat{config: config},
+		AiUsageLog:    &aiUsageLog{config: config},
 		AuditInfo:     &auditInfo{config: config},
 		Badge:         &badge{config: config},
 		BadgeGrant:    &badgeGrant{config: config},
@@ -34,6 +36,9 @@ type adminDeptStat struct {
 	config *larkcore.Config
 }
 type adminUserStat struct {
+	config *larkcore.Config
+}
+type aiUsageLog struct {
 	config *larkcore.Config
 }
 type auditInfo struct {
@@ -101,6 +106,32 @@ func (a *adminUserStat) List(ctx context.Context, req *ListAdminUserStatReq, opt
 	}
 	// 反序列响应结果
 	resp := &ListAdminUserStatResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// QueryList 查询 AI 用量日志
+//
+// - 该接口用于按指定时间范围，分页查询当前租户的 AI 用量日志，帮助你了解 AI 用量的发生时间、使用主体、使用场景、消耗的额度类型及使用量等信息。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query_list&project=admin&resource=ai_usage_log&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/adminv1/queryList_aiUsageLog.go
+func (a *aiUsageLog) QueryList(ctx context.Context, req *QueryListAiUsageLogReq, options ...larkcore.RequestOptionFunc) (*QueryListAiUsageLogResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/admin/v1/ai_usage_log/query_list"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &QueryListAiUsageLogResp{ApiResp: apiResp}
 	err = apiResp.JSONUnmarshalBody(resp, a.config)
 	if err != nil {
 		return nil, err

@@ -32,17 +32,46 @@ const (
 )
 
 const (
+	UserIdTypeListAppUserId  = "user_id"  // 以user_id来识别用户
+	UserIdTypeListAppUnionId = "union_id" // 以union_id来识别用户
+	UserIdTypeListAppOpenId  = "open_id"  // 以open_id来识别用户
+)
+
+const (
+	TimeAggregationUnitDay   = "DAY"   // 天
+	TimeAggregationUnitWeek  = "WEEK"  // 周
+	TimeAggregationUnitMonth = "MONTH" // 月
+)
+
+const (
+	ShareScopeTypeAccessible  = 0 // 可访问的用户
+	ShareScopeTypeDevelopable = 1 // 可开发的用户
+	ShareScopeTypeManageable  = 2 // 可管理的用户
+
+)
+
+const (
 	UserIdTypeUpdateAppVisibilityAppUserId  = "user_id"  // 以user_id来识别用户
 	UserIdTypeUpdateAppVisibilityAppUnionId = "union_id" // 以union_id来识别用户
 	UserIdTypeUpdateAppVisibilityAppOpenId  = "open_id"  // 以open_id来识别用户
 )
 
 const (
-	IdConvertTypeForceUserID2FeishuOpenID  = 10 // 妙搭用户 ID 转飞书开放平台 Open ID
-	IdConvertTypeForceUserID2FeishuUnionID = 11 // 妙搭用户 ID 转飞书开放平台 Union ID
-	IdConvertTypeFeishuOpenID2ForceUserID  = 20 // 飞书开放平台 Open ID 转妙搭用户 ID
-	IdConvertTypeFeishuUnionID2ForceUserID = 21 // 飞书开放平台 Union ID 转妙搭用户 ID
-	IdConvertTypeForceUserID2LarkUserID    = 40 // 妙搭用户 ID 转飞书用户 ID
+	AvailableScopeAllowAll  = "ALLOW_ALL"  // 全部允许
+	AvailableScopeDenyAll   = "DENY_ALL"   // 全部拒绝
+	AvailableScopeAllowPart = "ALLOW_PART" // 部分允许（仅 department_ids / user_ids 中指定的范围）
+	AvailableScopeDenyPart  = "DENY_PART"  // 部分拒绝（仅 department_ids / user_ids 中指定的范围）
+)
+
+const (
+	IdConvertTypeForceUserID2FeishuOpenID   = 10 // 妙搭用户 ID 转飞书开放平台 Open ID
+	IdConvertTypeForceUserID2FeishuUnionID  = 11 // 妙搭用户 ID 转飞书开放平台 Union ID
+	IdConvertTypeFeishuOpenID2ForceUserID   = 20 // 飞书开放平台 Open ID 转妙搭用户 ID
+	IdConvertTypeFeishuUnionID2ForceUserID  = 21 // 飞书开放平台 Union ID 转妙搭用户 ID
+	IdConvertTypeForceUserID2LarkExternalID = 30 // 妙搭用户 ID 转飞书 Employee ID
+	IdConvertTypeLarkExternalID2ForceUserID = 31 // 飞书 Employee ID 转妙搭用户ID
+	IdConvertTypeForceUserID2LarkUserID     = 40 // 妙搭用户 ID 转飞书用户 ID
+	IdConvertTypeLarkUserID2ForceUserID     = 41 // 飞书用户 ID 转妙搭用户 ID
 
 )
 
@@ -66,6 +95,20 @@ type App struct {
 	OnlineUrl *string `json:"online_url,omitempty"` // 应用发布后的访问地址
 
 	MetaToken *string `json:"meta_token,omitempty"` // 应用对应的文档 token
+
+	Status *string `json:"status,omitempty"` // 应用启用状态：启用(enabled) / 停用(disabled)
+
+	OwnerId *string `json:"owner_id,omitempty"` // 应用所有者 UserID
+
+	CreatorId *string `json:"creator_id,omitempty"` // 应用创建者 UserID
+
+	AdminIds []string `json:"admin_ids,omitempty"` // 应用管理员 UserID 列表
+
+	DeveloperIds []string `json:"developer_ids,omitempty"` // 应用开发者 UserID 列表
+
+	MetaDocType *string `json:"meta_doc_type,omitempty"` // CCM 文档类型：apps 表示创意设计（含豆包 Web 应用，对应 CCM 113），miaoda_apps 表示应用开发（对应 CCM 114）。仅查询详情和列表返回；未绑定文档、未知类型或补充信息读取失败时省略。
+
+	BadgeStatus *string `json:"badge_status,omitempty"` // 应用运行页品牌标识状态：open=展示妙搭品牌标识，close=隐藏。存量应用未显式存储时回显 open；免费版应用不允许关闭
 }
 
 type AppBuilder struct {
@@ -98,6 +141,27 @@ type AppBuilder struct {
 
 	metaToken    string // 应用对应的文档 token
 	metaTokenSet bool
+
+	status    string // 应用启用状态：启用(enabled) / 停用(disabled)
+	statusSet bool
+
+	ownerId    string // 应用所有者 UserID
+	ownerIdSet bool
+
+	creatorId    string // 应用创建者 UserID
+	creatorIdSet bool
+
+	adminIds    []string // 应用管理员 UserID 列表
+	adminIdsSet bool
+
+	developerIds    []string // 应用开发者 UserID 列表
+	developerIdsSet bool
+
+	metaDocType    string // CCM 文档类型：apps 表示创意设计（含豆包 Web 应用，对应 CCM 113），miaoda_apps 表示应用开发（对应 CCM 114）。仅查询详情和列表返回；未绑定文档、未知类型或补充信息读取失败时省略。
+	metaDocTypeSet bool
+
+	badgeStatus    string // 应用运行页品牌标识状态：open=展示妙搭品牌标识，close=隐藏。存量应用未显式存储时回显 open；免费版应用不允许关闭
+	badgeStatusSet bool
 }
 
 func NewAppBuilder() *AppBuilder {
@@ -195,6 +259,69 @@ func (builder *AppBuilder) MetaToken(metaToken string) *AppBuilder {
 	return builder
 }
 
+// 应用启用状态：启用(enabled) / 停用(disabled)
+//
+// 示例值：enabled
+func (builder *AppBuilder) Status(status string) *AppBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 应用所有者 UserID
+//
+// 示例值：7615135553960283664
+func (builder *AppBuilder) OwnerId(ownerId string) *AppBuilder {
+	builder.ownerId = ownerId
+	builder.ownerIdSet = true
+	return builder
+}
+
+// 应用创建者 UserID
+//
+// 示例值：7615135553960283664
+func (builder *AppBuilder) CreatorId(creatorId string) *AppBuilder {
+	builder.creatorId = creatorId
+	builder.creatorIdSet = true
+	return builder
+}
+
+// 应用管理员 UserID 列表
+//
+// 示例值：["7615135553960283664"]
+func (builder *AppBuilder) AdminIds(adminIds []string) *AppBuilder {
+	builder.adminIds = adminIds
+	builder.adminIdsSet = true
+	return builder
+}
+
+// 应用开发者 UserID 列表
+//
+// 示例值：["7615135553960283664"]
+func (builder *AppBuilder) DeveloperIds(developerIds []string) *AppBuilder {
+	builder.developerIds = developerIds
+	builder.developerIdsSet = true
+	return builder
+}
+
+// CCM 文档类型：apps 表示创意设计（含豆包 Web 应用，对应 CCM 113），miaoda_apps 表示应用开发（对应 CCM 114）。仅查询详情和列表返回；未绑定文档、未知类型或补充信息读取失败时省略。
+//
+// 示例值：apps
+func (builder *AppBuilder) MetaDocType(metaDocType string) *AppBuilder {
+	builder.metaDocType = metaDocType
+	builder.metaDocTypeSet = true
+	return builder
+}
+
+// 应用运行页品牌标识状态：open=展示妙搭品牌标识，close=隐藏。存量应用未显式存储时回显 open；免费版应用不允许关闭
+//
+// 示例值：open
+func (builder *AppBuilder) BadgeStatus(badgeStatus string) *AppBuilder {
+	builder.badgeStatus = badgeStatus
+	builder.badgeStatusSet = true
+	return builder
+}
+
 func (builder *AppBuilder) Build() *App {
 	req := &App{}
 	if builder.appIdSet {
@@ -235,6 +362,842 @@ func (builder *AppBuilder) Build() *App {
 	}
 	if builder.metaTokenSet {
 		req.MetaToken = &builder.metaToken
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.ownerIdSet {
+		req.OwnerId = &builder.ownerId
+
+	}
+	if builder.creatorIdSet {
+		req.CreatorId = &builder.creatorId
+
+	}
+	if builder.adminIdsSet {
+		req.AdminIds = builder.adminIds
+	}
+	if builder.developerIdsSet {
+		req.DeveloperIds = builder.developerIds
+	}
+	if builder.metaDocTypeSet {
+		req.MetaDocType = &builder.metaDocType
+
+	}
+	if builder.badgeStatusSet {
+		req.BadgeStatus = &builder.badgeStatus
+
+	}
+	return req
+}
+
+type AppCheckpoint struct {
+	Id *int `json:"id,omitempty"` // 检查点 ID
+
+	Version *int `json:"version,omitempty"` // 检查点版本号
+
+	Name *string `json:"name,omitempty"` // 检查点名称
+
+	Label *string `json:"label,omitempty"` // 检查点标签
+
+	CreatedAt *int `json:"created_at,omitempty"` // 创建时间，Unix 时间戳（秒）
+
+	CreatedBy *string `json:"created_by,omitempty"` // 创建人姓名
+
+	ConversationId *string `json:"conversation_id,omitempty"` // 检查点所属会话 ID
+
+	BizType *string `json:"biz_type,omitempty"` // 业务类型
+
+	Description *string `json:"description,omitempty"` // 检查点描述
+}
+
+type AppCheckpointBuilder struct {
+	id    int // 检查点 ID
+	idSet bool
+
+	version    int // 检查点版本号
+	versionSet bool
+
+	name    string // 检查点名称
+	nameSet bool
+
+	label    string // 检查点标签
+	labelSet bool
+
+	createdAt    int // 创建时间，Unix 时间戳（秒）
+	createdAtSet bool
+
+	createdBy    string // 创建人姓名
+	createdBySet bool
+
+	conversationId    string // 检查点所属会话 ID
+	conversationIdSet bool
+
+	bizType    string // 业务类型
+	bizTypeSet bool
+
+	description    string // 检查点描述
+	descriptionSet bool
+}
+
+func NewAppCheckpointBuilder() *AppCheckpointBuilder {
+	builder := &AppCheckpointBuilder{}
+	return builder
+}
+
+// 检查点 ID
+//
+// 示例值：1024
+func (builder *AppCheckpointBuilder) Id(id int) *AppCheckpointBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 检查点版本号
+//
+// 示例值：12
+func (builder *AppCheckpointBuilder) Version(version int) *AppCheckpointBuilder {
+	builder.version = version
+	builder.versionSet = true
+	return builder
+}
+
+// 检查点名称
+//
+// 示例值：初始版本
+func (builder *AppCheckpointBuilder) Name(name string) *AppCheckpointBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 检查点标签
+//
+// 示例值：v0.1
+func (builder *AppCheckpointBuilder) Label(label string) *AppCheckpointBuilder {
+	builder.label = label
+	builder.labelSet = true
+	return builder
+}
+
+// 创建时间，Unix 时间戳（秒）
+//
+// 示例值：1794210000
+func (builder *AppCheckpointBuilder) CreatedAt(createdAt int) *AppCheckpointBuilder {
+	builder.createdAt = createdAt
+	builder.createdAtSet = true
+	return builder
+}
+
+// 创建人姓名
+//
+// 示例值：吕新胜
+func (builder *AppCheckpointBuilder) CreatedBy(createdBy string) *AppCheckpointBuilder {
+	builder.createdBy = createdBy
+	builder.createdBySet = true
+	return builder
+}
+
+// 检查点所属会话 ID
+//
+// 示例值：799301029896088
+func (builder *AppCheckpointBuilder) ConversationId(conversationId string) *AppCheckpointBuilder {
+	builder.conversationId = conversationId
+	builder.conversationIdSet = true
+	return builder
+}
+
+// 业务类型
+//
+// 示例值：expert
+func (builder *AppCheckpointBuilder) BizType(bizType string) *AppCheckpointBuilder {
+	builder.bizType = bizType
+	builder.bizTypeSet = true
+	return builder
+}
+
+// 检查点描述
+//
+// 示例值：修复登录问题后的版本
+func (builder *AppCheckpointBuilder) Description(description string) *AppCheckpointBuilder {
+	builder.description = description
+	builder.descriptionSet = true
+	return builder
+}
+
+func (builder *AppCheckpointBuilder) Build() *AppCheckpoint {
+	req := &AppCheckpoint{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.versionSet {
+		req.Version = &builder.version
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.labelSet {
+		req.Label = &builder.label
+
+	}
+	if builder.createdAtSet {
+		req.CreatedAt = &builder.createdAt
+
+	}
+	if builder.createdBySet {
+		req.CreatedBy = &builder.createdBy
+
+	}
+	if builder.conversationIdSet {
+		req.ConversationId = &builder.conversationId
+
+	}
+	if builder.bizTypeSet {
+		req.BizType = &builder.bizType
+
+	}
+	if builder.descriptionSet {
+		req.Description = &builder.description
+
+	}
+	return req
+}
+
+type AppCopy struct {
+	SourceAppId *string `json:"source_app_id,omitempty"` // 源应用标识，复制其提交时的最新发布版本
+
+	Target *AppCopyTarget `json:"target,omitempty"` // 复制目标，由服务端校验归属，不代表操作者身份
+}
+
+type AppCopyBuilder struct {
+	sourceAppId    string // 源应用标识，复制其提交时的最新发布版本
+	sourceAppIdSet bool
+
+	target    *AppCopyTarget // 复制目标，由服务端校验归属，不代表操作者身份
+	targetSet bool
+}
+
+func NewAppCopyBuilder() *AppCopyBuilder {
+	builder := &AppCopyBuilder{}
+	return builder
+}
+
+// 源应用标识，复制其提交时的最新发布版本
+//
+// 示例值：app_demo
+func (builder *AppCopyBuilder) SourceAppId(sourceAppId string) *AppCopyBuilder {
+	builder.sourceAppId = sourceAppId
+	builder.sourceAppIdSet = true
+	return builder
+}
+
+// 复制目标，由服务端校验归属，不代表操作者身份
+//
+// 示例值：
+func (builder *AppCopyBuilder) Target(target *AppCopyTarget) *AppCopyBuilder {
+	builder.target = target
+	builder.targetSet = true
+	return builder
+}
+
+func (builder *AppCopyBuilder) Build() *AppCopy {
+	req := &AppCopy{}
+	if builder.sourceAppIdSet {
+		req.SourceAppId = &builder.sourceAppId
+
+	}
+	if builder.targetSet {
+		req.Target = builder.target
+	}
+	return req
+}
+
+type AppCopyBaseMapping struct {
+	SourceBaseToken *string `json:"source_base_token,omitempty"` // 源多维表格 Token
+
+	Status *string `json:"status,omitempty"` // 该多维表格复制状态：succeeded 或 failed
+
+	TargetBaseToken *string `json:"target_base_token,omitempty"` // 目标多维表格 Token；单表复制失败时可能为空
+
+	TableMappings []*AppCopyTableMapping `json:"table_mappings,omitempty"` // 该多维表格下的数据表与字段映射列表
+
+	ErrorCode *string `json:"error_code,omitempty"` // 该多维表格复制失败时的错误码
+
+	ErrorMessage *string `json:"error_message,omitempty"` // 该多维表格复制失败时的错误说明
+}
+
+type AppCopyBaseMappingBuilder struct {
+	sourceBaseToken    string // 源多维表格 Token
+	sourceBaseTokenSet bool
+
+	status    string // 该多维表格复制状态：succeeded 或 failed
+	statusSet bool
+
+	targetBaseToken    string // 目标多维表格 Token；单表复制失败时可能为空
+	targetBaseTokenSet bool
+
+	tableMappings    []*AppCopyTableMapping // 该多维表格下的数据表与字段映射列表
+	tableMappingsSet bool
+
+	errorCode    string // 该多维表格复制失败时的错误码
+	errorCodeSet bool
+
+	errorMessage    string // 该多维表格复制失败时的错误说明
+	errorMessageSet bool
+}
+
+func NewAppCopyBaseMappingBuilder() *AppCopyBaseMappingBuilder {
+	builder := &AppCopyBaseMappingBuilder{}
+	return builder
+}
+
+// 源多维表格 Token
+//
+// 示例值：basSourceDemo001
+func (builder *AppCopyBaseMappingBuilder) SourceBaseToken(sourceBaseToken string) *AppCopyBaseMappingBuilder {
+	builder.sourceBaseToken = sourceBaseToken
+	builder.sourceBaseTokenSet = true
+	return builder
+}
+
+// 该多维表格复制状态：succeeded 或 failed
+//
+// 示例值：succeeded
+func (builder *AppCopyBaseMappingBuilder) Status(status string) *AppCopyBaseMappingBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 目标多维表格 Token；单表复制失败时可能为空
+//
+// 示例值：basTargetDemo001
+func (builder *AppCopyBaseMappingBuilder) TargetBaseToken(targetBaseToken string) *AppCopyBaseMappingBuilder {
+	builder.targetBaseToken = targetBaseToken
+	builder.targetBaseTokenSet = true
+	return builder
+}
+
+// 该多维表格下的数据表与字段映射列表
+//
+// 示例值：
+func (builder *AppCopyBaseMappingBuilder) TableMappings(tableMappings []*AppCopyTableMapping) *AppCopyBaseMappingBuilder {
+	builder.tableMappings = tableMappings
+	builder.tableMappingsSet = true
+	return builder
+}
+
+// 该多维表格复制失败时的错误码
+//
+// 示例值：BASE_COPY_FAILED
+func (builder *AppCopyBaseMappingBuilder) ErrorCode(errorCode string) *AppCopyBaseMappingBuilder {
+	builder.errorCode = errorCode
+	builder.errorCodeSet = true
+	return builder
+}
+
+// 该多维表格复制失败时的错误说明
+//
+// 示例值：failed to copy base
+func (builder *AppCopyBaseMappingBuilder) ErrorMessage(errorMessage string) *AppCopyBaseMappingBuilder {
+	builder.errorMessage = errorMessage
+	builder.errorMessageSet = true
+	return builder
+}
+
+func (builder *AppCopyBaseMappingBuilder) Build() *AppCopyBaseMapping {
+	req := &AppCopyBaseMapping{}
+	if builder.sourceBaseTokenSet {
+		req.SourceBaseToken = &builder.sourceBaseToken
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.targetBaseTokenSet {
+		req.TargetBaseToken = &builder.targetBaseToken
+
+	}
+	if builder.tableMappingsSet {
+		req.TableMappings = builder.tableMappings
+	}
+	if builder.errorCodeSet {
+		req.ErrorCode = &builder.errorCode
+
+	}
+	if builder.errorMessageSet {
+		req.ErrorMessage = &builder.errorMessage
+
+	}
+	return req
+}
+
+type AppCopyOption struct {
+	Key *string `json:"key,omitempty"` // 复制选项标识
+
+	State *int `json:"state,omitempty"` // 选项状态：1 必选，2 可选，3 不支持
+
+	DefaultEnabled *bool `json:"default_enabled,omitempty"` // 默认是否启用
+
+	Dependencies []string `json:"dependencies,omitempty"` // 开启该选项所需的其他选项
+
+	DisabledReason *string `json:"disabled_reason,omitempty"` // 不可用原因
+}
+
+type AppCopyOptionBuilder struct {
+	key    string // 复制选项标识
+	keySet bool
+
+	state    int // 选项状态：1 必选，2 可选，3 不支持
+	stateSet bool
+
+	defaultEnabled    bool // 默认是否启用
+	defaultEnabledSet bool
+
+	dependencies    []string // 开启该选项所需的其他选项
+	dependenciesSet bool
+
+	disabledReason    string // 不可用原因
+	disabledReasonSet bool
+}
+
+func NewAppCopyOptionBuilder() *AppCopyOptionBuilder {
+	builder := &AppCopyOptionBuilder{}
+	return builder
+}
+
+// 复制选项标识
+//
+// 示例值：external_integrations
+func (builder *AppCopyOptionBuilder) Key(key string) *AppCopyOptionBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 选项状态：1 必选，2 可选，3 不支持
+//
+// 示例值：2
+func (builder *AppCopyOptionBuilder) State(state int) *AppCopyOptionBuilder {
+	builder.state = state
+	builder.stateSet = true
+	return builder
+}
+
+// 默认是否启用
+//
+// 示例值：false
+func (builder *AppCopyOptionBuilder) DefaultEnabled(defaultEnabled bool) *AppCopyOptionBuilder {
+	builder.defaultEnabled = defaultEnabled
+	builder.defaultEnabledSet = true
+	return builder
+}
+
+// 开启该选项所需的其他选项
+//
+// 示例值：
+func (builder *AppCopyOptionBuilder) Dependencies(dependencies []string) *AppCopyOptionBuilder {
+	builder.dependencies = dependencies
+	builder.dependenciesSet = true
+	return builder
+}
+
+// 不可用原因
+//
+// 示例值：当前源应用不可复制
+func (builder *AppCopyOptionBuilder) DisabledReason(disabledReason string) *AppCopyOptionBuilder {
+	builder.disabledReason = disabledReason
+	builder.disabledReasonSet = true
+	return builder
+}
+
+func (builder *AppCopyOptionBuilder) Build() *AppCopyOption {
+	req := &AppCopyOption{}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.stateSet {
+		req.State = &builder.state
+
+	}
+	if builder.defaultEnabledSet {
+		req.DefaultEnabled = &builder.defaultEnabled
+
+	}
+	if builder.dependenciesSet {
+		req.Dependencies = builder.dependencies
+	}
+	if builder.disabledReasonSet {
+		req.DisabledReason = &builder.disabledReason
+
+	}
+	return req
+}
+
+type AppCopyOptionSelection struct {
+	Key *string `json:"key,omitempty"` // 复制选项标识
+
+	Enabled *bool `json:"enabled,omitempty"` // 是否启用，false 必须保留
+
+	Mode *string `json:"mode,omitempty"` // 复制选项模式，按共享业务规则校验
+}
+
+type AppCopyOptionSelectionBuilder struct {
+	key    string // 复制选项标识
+	keySet bool
+
+	enabled    bool // 是否启用，false 必须保留
+	enabledSet bool
+
+	mode    string // 复制选项模式，按共享业务规则校验
+	modeSet bool
+}
+
+func NewAppCopyOptionSelectionBuilder() *AppCopyOptionSelectionBuilder {
+	builder := &AppCopyOptionSelectionBuilder{}
+	return builder
+}
+
+// 复制选项标识
+//
+// 示例值：external_integrations
+func (builder *AppCopyOptionSelectionBuilder) Key(key string) *AppCopyOptionSelectionBuilder {
+	builder.key = key
+	builder.keySet = true
+	return builder
+}
+
+// 是否启用，false 必须保留
+//
+// 示例值：false
+func (builder *AppCopyOptionSelectionBuilder) Enabled(enabled bool) *AppCopyOptionSelectionBuilder {
+	builder.enabled = enabled
+	builder.enabledSet = true
+	return builder
+}
+
+// 复制选项模式，按共享业务规则校验
+//
+// 示例值：schema_only
+func (builder *AppCopyOptionSelectionBuilder) Mode(mode string) *AppCopyOptionSelectionBuilder {
+	builder.mode = mode
+	builder.modeSet = true
+	return builder
+}
+
+func (builder *AppCopyOptionSelectionBuilder) Build() *AppCopyOptionSelection {
+	req := &AppCopyOptionSelection{}
+	if builder.keySet {
+		req.Key = &builder.key
+
+	}
+	if builder.enabledSet {
+		req.Enabled = &builder.enabled
+
+	}
+	if builder.modeSet {
+		req.Mode = &builder.mode
+
+	}
+	return req
+}
+
+type AppCopyTableMapping struct {
+	SourceTableId *string `json:"source_table_id,omitempty"` // 源多维表格的数据表标识
+
+	TargetTableId *string `json:"target_table_id,omitempty"` // 目标副本多维表格的数据表标识
+
+	FieldMapping map[string]string `json:"field_mapping,omitempty"` // 源字段 ID 到目标字段 ID 的映射关系
+}
+
+type AppCopyTableMappingBuilder struct {
+	sourceTableId    string // 源多维表格的数据表标识
+	sourceTableIdSet bool
+
+	targetTableId    string // 目标副本多维表格的数据表标识
+	targetTableIdSet bool
+
+	fieldMapping    map[string]string // 源字段 ID 到目标字段 ID 的映射关系
+	fieldMappingSet bool
+}
+
+func NewAppCopyTableMappingBuilder() *AppCopyTableMappingBuilder {
+	builder := &AppCopyTableMappingBuilder{}
+	return builder
+}
+
+// 源多维表格的数据表标识
+//
+// 示例值：tblSourceDemo001
+func (builder *AppCopyTableMappingBuilder) SourceTableId(sourceTableId string) *AppCopyTableMappingBuilder {
+	builder.sourceTableId = sourceTableId
+	builder.sourceTableIdSet = true
+	return builder
+}
+
+// 目标副本多维表格的数据表标识
+//
+// 示例值：tblTargetDemo001
+func (builder *AppCopyTableMappingBuilder) TargetTableId(targetTableId string) *AppCopyTableMappingBuilder {
+	builder.targetTableId = targetTableId
+	builder.targetTableIdSet = true
+	return builder
+}
+
+// 源字段 ID 到目标字段 ID 的映射关系
+//
+// 示例值：{"fldDemo001":"fldDemo001"}
+func (builder *AppCopyTableMappingBuilder) FieldMapping(fieldMapping map[string]string) *AppCopyTableMappingBuilder {
+	builder.fieldMapping = fieldMapping
+	builder.fieldMappingSet = true
+	return builder
+}
+
+func (builder *AppCopyTableMappingBuilder) Build() *AppCopyTableMapping {
+	req := &AppCopyTableMapping{}
+	if builder.sourceTableIdSet {
+		req.SourceTableId = &builder.sourceTableId
+
+	}
+	if builder.targetTableIdSet {
+		req.TargetTableId = &builder.targetTableId
+
+	}
+	if builder.fieldMappingSet {
+		req.FieldMapping = builder.fieldMapping
+	}
+	return req
+}
+
+type AppCopyTarget struct {
+	Type *int `json:"type,omitempty"` // 复制目标类型：1 当前用户，2 同租户，3 跨租户；当前服务仅支持 1
+
+	TargetTenantId *string `json:"target_tenant_id,omitempty"` // 目标租户 ID，正十进制字符串；SELF 必须等于调用者租户
+
+	TargetOwnerId *string `json:"target_owner_id,omitempty"` // 目标所有者 ID，正十进制字符串；SELF 必须等于调用者用户
+}
+
+type AppCopyTargetBuilder struct {
+	type_    int // 复制目标类型：1 当前用户，2 同租户，3 跨租户；当前服务仅支持 1
+	type_Set bool
+
+	targetTenantId    string // 目标租户 ID，正十进制字符串；SELF 必须等于调用者租户
+	targetTenantIdSet bool
+
+	targetOwnerId    string // 目标所有者 ID，正十进制字符串；SELF 必须等于调用者用户
+	targetOwnerIdSet bool
+}
+
+func NewAppCopyTargetBuilder() *AppCopyTargetBuilder {
+	builder := &AppCopyTargetBuilder{}
+	return builder
+}
+
+// 复制目标类型：1 当前用户，2 同租户，3 跨租户；当前服务仅支持 1
+//
+// 示例值：1
+func (builder *AppCopyTargetBuilder) Type(type_ int) *AppCopyTargetBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 目标租户 ID，正十进制字符串；SELF 必须等于调用者租户
+//
+// 示例值：9007199254740993
+func (builder *AppCopyTargetBuilder) TargetTenantId(targetTenantId string) *AppCopyTargetBuilder {
+	builder.targetTenantId = targetTenantId
+	builder.targetTenantIdSet = true
+	return builder
+}
+
+// 目标所有者 ID，正十进制字符串；SELF 必须等于调用者用户
+//
+// 示例值：9007199254740995
+func (builder *AppCopyTargetBuilder) TargetOwnerId(targetOwnerId string) *AppCopyTargetBuilder {
+	builder.targetOwnerId = targetOwnerId
+	builder.targetOwnerIdSet = true
+	return builder
+}
+
+func (builder *AppCopyTargetBuilder) Build() *AppCopyTarget {
+	req := &AppCopyTarget{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.targetTenantIdSet {
+		req.TargetTenantId = &builder.targetTenantId
+
+	}
+	if builder.targetOwnerIdSet {
+		req.TargetOwnerId = &builder.targetOwnerId
+
+	}
+	return req
+}
+
+type AppCopyTask struct {
+	TaskId *string `json:"task_id,omitempty"` // 复制任务标识
+
+	CurrentStep *string `json:"current_step,omitempty"` // 当前执行步骤
+
+	ErrorCode *string `json:"error_code,omitempty"` // 服务端失败代码
+
+	ErrorMessage *string `json:"error_message,omitempty"` // 服务端失败原因
+
+	Finished *bool `json:"finished,omitempty"` // 任务是否已结束；未结束时继续查询同一任务
+
+	Result *int `json:"result,omitempty"` // 终态结果：1 成功，2 失败
+
+	TargetAppId *string `json:"target_app_id,omitempty"` // 预留的目标应用标识；仅 finished=true 且 result=1 时可用
+
+	Retryable *bool `json:"retryable,omitempty"` // 服务端是否允许显式重试此失败任务；网络查询失败不能触发任务重试
+}
+
+type AppCopyTaskBuilder struct {
+	taskId    string // 复制任务标识
+	taskIdSet bool
+
+	currentStep    string // 当前执行步骤
+	currentStepSet bool
+
+	errorCode    string // 服务端失败代码
+	errorCodeSet bool
+
+	errorMessage    string // 服务端失败原因
+	errorMessageSet bool
+
+	finished    bool // 任务是否已结束；未结束时继续查询同一任务
+	finishedSet bool
+
+	result    int // 终态结果：1 成功，2 失败
+	resultSet bool
+
+	targetAppId    string // 预留的目标应用标识；仅 finished=true 且 result=1 时可用
+	targetAppIdSet bool
+
+	retryable    bool // 服务端是否允许显式重试此失败任务；网络查询失败不能触发任务重试
+	retryableSet bool
+}
+
+func NewAppCopyTaskBuilder() *AppCopyTaskBuilder {
+	builder := &AppCopyTaskBuilder{}
+	return builder
+}
+
+// 复制任务标识
+//
+// 示例值：copy-00000000-0000-4000-8000-000000000001
+func (builder *AppCopyTaskBuilder) TaskId(taskId string) *AppCopyTaskBuilder {
+	builder.taskId = taskId
+	builder.taskIdSet = true
+	return builder
+}
+
+// 当前执行步骤
+//
+// 示例值：copy_code
+func (builder *AppCopyTaskBuilder) CurrentStep(currentStep string) *AppCopyTaskBuilder {
+	builder.currentStep = currentStep
+	builder.currentStepSet = true
+	return builder
+}
+
+// 服务端失败代码
+//
+// 示例值：SOURCE_NOT_FOUND
+func (builder *AppCopyTaskBuilder) ErrorCode(errorCode string) *AppCopyTaskBuilder {
+	builder.errorCode = errorCode
+	builder.errorCodeSet = true
+	return builder
+}
+
+// 服务端失败原因
+//
+// 示例值：源应用不存在
+func (builder *AppCopyTaskBuilder) ErrorMessage(errorMessage string) *AppCopyTaskBuilder {
+	builder.errorMessage = errorMessage
+	builder.errorMessageSet = true
+	return builder
+}
+
+// 任务是否已结束；未结束时继续查询同一任务
+//
+// 示例值：false
+func (builder *AppCopyTaskBuilder) Finished(finished bool) *AppCopyTaskBuilder {
+	builder.finished = finished
+	builder.finishedSet = true
+	return builder
+}
+
+// 终态结果：1 成功，2 失败
+//
+// 示例值：1
+func (builder *AppCopyTaskBuilder) Result(result int) *AppCopyTaskBuilder {
+	builder.result = result
+	builder.resultSet = true
+	return builder
+}
+
+// 预留的目标应用标识；仅 finished=true 且 result=1 时可用
+//
+// 示例值：app_copy_demo
+func (builder *AppCopyTaskBuilder) TargetAppId(targetAppId string) *AppCopyTaskBuilder {
+	builder.targetAppId = targetAppId
+	builder.targetAppIdSet = true
+	return builder
+}
+
+// 服务端是否允许显式重试此失败任务；网络查询失败不能触发任务重试
+//
+// 示例值：false
+func (builder *AppCopyTaskBuilder) Retryable(retryable bool) *AppCopyTaskBuilder {
+	builder.retryable = retryable
+	builder.retryableSet = true
+	return builder
+}
+
+func (builder *AppCopyTaskBuilder) Build() *AppCopyTask {
+	req := &AppCopyTask{}
+	if builder.taskIdSet {
+		req.TaskId = &builder.taskId
+
+	}
+	if builder.currentStepSet {
+		req.CurrentStep = &builder.currentStep
+
+	}
+	if builder.errorCodeSet {
+		req.ErrorCode = &builder.errorCode
+
+	}
+	if builder.errorMessageSet {
+		req.ErrorMessage = &builder.errorMessage
+
+	}
+	if builder.finishedSet {
+		req.Finished = &builder.finished
+
+	}
+	if builder.resultSet {
+		req.Result = &builder.result
+
+	}
+	if builder.targetAppIdSet {
+		req.TargetAppId = &builder.targetAppId
+
+	}
+	if builder.retryableSet {
+		req.Retryable = &builder.retryable
 
 	}
 	return req
@@ -479,6 +1442,443 @@ func (builder *AppDbAuditStatusBuilder) Build() *AppDbAuditStatus {
 	}
 	if builder.retentionSet {
 		req.Retention = &builder.retention
+
+	}
+	return req
+}
+
+type AppDbBaseBinding struct {
+	BaseToken *string `json:"base_token,omitempty"` // 应用数据库基础绑定令牌，用于标识当前绑定的数据库实例身份，需保证唯一性。
+
+	BaseName *string `json:"base_name,omitempty"` // 应用数据库基础名称，用于标识当前绑定数据库的业务名称，便于业务识别。
+
+	Tables []*AppDbBaseTable `json:"tables,omitempty"` // 绑定的数据库表列表，包含该应用下关联的所有数据库表的详细信息，可通过关联的app_db_base_table类型获取表的具体内容。
+}
+
+type AppDbBaseBindingBuilder struct {
+	baseToken    string // 应用数据库基础绑定令牌，用于标识当前绑定的数据库实例身份，需保证唯一性。
+	baseTokenSet bool
+
+	baseName    string // 应用数据库基础名称，用于标识当前绑定数据库的业务名称，便于业务识别。
+	baseNameSet bool
+
+	tables    []*AppDbBaseTable // 绑定的数据库表列表，包含该应用下关联的所有数据库表的详细信息，可通过关联的app_db_base_table类型获取表的具体内容。
+	tablesSet bool
+}
+
+func NewAppDbBaseBindingBuilder() *AppDbBaseBindingBuilder {
+	builder := &AppDbBaseBindingBuilder{}
+	return builder
+}
+
+// 应用数据库基础绑定令牌，用于标识当前绑定的数据库实例身份，需保证唯一性。
+//
+// 示例值：base_token_20240512_abc123xyz
+func (builder *AppDbBaseBindingBuilder) BaseToken(baseToken string) *AppDbBaseBindingBuilder {
+	builder.baseToken = baseToken
+	builder.baseTokenSet = true
+	return builder
+}
+
+// 应用数据库基础名称，用于标识当前绑定数据库的业务名称，便于业务识别。
+//
+// 示例值：customer_order_db
+func (builder *AppDbBaseBindingBuilder) BaseName(baseName string) *AppDbBaseBindingBuilder {
+	builder.baseName = baseName
+	builder.baseNameSet = true
+	return builder
+}
+
+// 绑定的数据库表列表，包含该应用下关联的所有数据库表的详细信息，可通过关联的app_db_base_table类型获取表的具体内容。
+//
+// 示例值：
+func (builder *AppDbBaseBindingBuilder) Tables(tables []*AppDbBaseTable) *AppDbBaseBindingBuilder {
+	builder.tables = tables
+	builder.tablesSet = true
+	return builder
+}
+
+func (builder *AppDbBaseBindingBuilder) Build() *AppDbBaseBinding {
+	req := &AppDbBaseBinding{}
+	if builder.baseTokenSet {
+		req.BaseToken = &builder.baseToken
+
+	}
+	if builder.baseNameSet {
+		req.BaseName = &builder.baseName
+
+	}
+	if builder.tablesSet {
+		req.Tables = builder.tables
+	}
+	return req
+}
+
+type AppDbBaseBindingError struct {
+	Code *string `json:"code,omitempty"` // Base 绑定/解绑过程中产生的错误编码，用于标识错误类型，可通过错误编码快速定位问题根因。
+
+	Message *string `json:"message,omitempty"` // Base 绑定/解绑过程中产生的错误描述信息，包含错误的具体原因及建议处理方向。
+}
+
+type AppDbBaseBindingErrorBuilder struct {
+	code    string // Base 绑定/解绑过程中产生的错误编码，用于标识错误类型，可通过错误编码快速定位问题根因。
+	codeSet bool
+
+	message    string // Base 绑定/解绑过程中产生的错误描述信息，包含错误的具体原因及建议处理方向。
+	messageSet bool
+}
+
+func NewAppDbBaseBindingErrorBuilder() *AppDbBaseBindingErrorBuilder {
+	builder := &AppDbBaseBindingErrorBuilder{}
+	return builder
+}
+
+// Base 绑定/解绑过程中产生的错误编码，用于标识错误类型，可通过错误编码快速定位问题根因。
+//
+// 示例值：APP_DB_BIND_INVALID_PARAM
+func (builder *AppDbBaseBindingErrorBuilder) Code(code string) *AppDbBaseBindingErrorBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// Base 绑定/解绑过程中产生的错误描述信息，包含错误的具体原因及建议处理方向。
+//
+// 示例值：绑定参数不符合 Base 数据库要求，请检查参数格式及取值范围
+func (builder *AppDbBaseBindingErrorBuilder) Message(message string) *AppDbBaseBindingErrorBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+func (builder *AppDbBaseBindingErrorBuilder) Build() *AppDbBaseBindingError {
+	req := &AppDbBaseBindingError{}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.messageSet {
+		req.Message = &builder.message
+
+	}
+	return req
+}
+
+type AppDbBaseBindingResult struct {
+	Changed *bool `json:"changed,omitempty"` // Base 绑定关系是否发生变更。为 true 表示绑定关系已发生变化，该变更事实需保留，避免 CLI 盲目重试。
+
+	Error *AppDbBaseBindingError `json:"error,omitempty"` // ==================== BaseDB 接入（lark-cli）====================\nAppDbBaseBindingError 表示 Base 绑定或解绑过程中需要展示给 CLI 的稳定错误。
+}
+
+type AppDbBaseBindingResultBuilder struct {
+	changed    bool // Base 绑定关系是否发生变更。为 true 表示绑定关系已发生变化，该变更事实需保留，避免 CLI 盲目重试。
+	changedSet bool
+
+	error    *AppDbBaseBindingError // ==================== BaseDB 接入（lark-cli）====================\nAppDbBaseBindingError 表示 Base 绑定或解绑过程中需要展示给 CLI 的稳定错误。
+	errorSet bool
+}
+
+func NewAppDbBaseBindingResultBuilder() *AppDbBaseBindingResultBuilder {
+	builder := &AppDbBaseBindingResultBuilder{}
+	return builder
+}
+
+// Base 绑定关系是否发生变更。为 true 表示绑定关系已发生变化，该变更事实需保留，避免 CLI 盲目重试。
+//
+// 示例值：true
+func (builder *AppDbBaseBindingResultBuilder) Changed(changed bool) *AppDbBaseBindingResultBuilder {
+	builder.changed = changed
+	builder.changedSet = true
+	return builder
+}
+
+// ==================== BaseDB 接入（lark-cli）====================\nAppDbBaseBindingError 表示 Base 绑定或解绑过程中需要展示给 CLI 的稳定错误。
+//
+// 示例值：
+func (builder *AppDbBaseBindingResultBuilder) Error(error *AppDbBaseBindingError) *AppDbBaseBindingResultBuilder {
+	builder.error = error
+	builder.errorSet = true
+	return builder
+}
+
+func (builder *AppDbBaseBindingResultBuilder) Build() *AppDbBaseBindingResult {
+	req := &AppDbBaseBindingResult{}
+	if builder.changedSet {
+		req.Changed = &builder.changed
+
+	}
+	if builder.errorSet {
+		req.Error = builder.error
+	}
+	return req
+}
+
+type AppDbBaseSqlExecuteError struct {
+	Code *string `json:"code,omitempty"` // SQL执行错误的错误码，用于标识错误的具体类型，可通过错误码快速定位问题所属的错误分类。
+
+	Message *string `json:"message,omitempty"` // SQL执行错误的详细错误信息，包含错误的具体原因、位置及相关上下文内容，便于排查问题。
+}
+
+type AppDbBaseSqlExecuteErrorBuilder struct {
+	code    string // SQL执行错误的错误码，用于标识错误的具体类型，可通过错误码快速定位问题所属的错误分类。
+	codeSet bool
+
+	message    string // SQL执行错误的详细错误信息，包含错误的具体原因、位置及相关上下文内容，便于排查问题。
+	messageSet bool
+}
+
+func NewAppDbBaseSqlExecuteErrorBuilder() *AppDbBaseSqlExecuteErrorBuilder {
+	builder := &AppDbBaseSqlExecuteErrorBuilder{}
+	return builder
+}
+
+// SQL执行错误的错误码，用于标识错误的具体类型，可通过错误码快速定位问题所属的错误分类。
+//
+// 示例值：APP_DB_SQL_SYNTAX_ERROR
+func (builder *AppDbBaseSqlExecuteErrorBuilder) Code(code string) *AppDbBaseSqlExecuteErrorBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// SQL执行错误的详细错误信息，包含错误的具体原因、位置及相关上下文内容，便于排查问题。
+//
+// 示例值：SQL语法错误，第3行第12列存在未定义的字段名"user_name"，请检查SQL语句的字段拼写是否正确。
+func (builder *AppDbBaseSqlExecuteErrorBuilder) Message(message string) *AppDbBaseSqlExecuteErrorBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+func (builder *AppDbBaseSqlExecuteErrorBuilder) Build() *AppDbBaseSqlExecuteError {
+	req := &AppDbBaseSqlExecuteError{}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.messageSet {
+		req.Message = &builder.message
+
+	}
+	return req
+}
+
+type AppDbBaseSqlExecuteResult struct {
+	StatementType *string `json:"statement_type,omitempty"` // SQL语句的类型，用于标识当前执行的SQL所属的操作类别，如查询、插入、更新、删除等。
+
+	Data *string `json:"data,omitempty"` // SQL执行返回的结果数据，格式与SQL语句类型匹配：查询语句返回结构化数据，非查询语句返回操作影响的相关数据标识。
+
+	AffectedRows *string `json:"affected_rows,omitempty"` // SQL执行后受影响的数据库行数，仅针对插入、更新、删除等非查询类SQL返回有效数值。
+
+	RecordCount *string `json:"record_count,omitempty"` // SQL查询语句返回的记录总条数，仅针对查询类SQL返回有效数值。
+
+	Error *AppDbBaseSqlExecuteError `json:"error,omitempty"` // 语句已经提交、但结果解码或容量处理失败时返回；不同于响应顶层的 statement 执行错误。
+}
+
+type AppDbBaseSqlExecuteResultBuilder struct {
+	statementType    string // SQL语句的类型，用于标识当前执行的SQL所属的操作类别，如查询、插入、更新、删除等。
+	statementTypeSet bool
+
+	data    string // SQL执行返回的结果数据，格式与SQL语句类型匹配：查询语句返回结构化数据，非查询语句返回操作影响的相关数据标识。
+	dataSet bool
+
+	affectedRows    string // SQL执行后受影响的数据库行数，仅针对插入、更新、删除等非查询类SQL返回有效数值。
+	affectedRowsSet bool
+
+	recordCount    string // SQL查询语句返回的记录总条数，仅针对查询类SQL返回有效数值。
+	recordCountSet bool
+
+	error    *AppDbBaseSqlExecuteError // 语句已经提交、但结果解码或容量处理失败时返回；不同于响应顶层的 statement 执行错误。
+	errorSet bool
+}
+
+func NewAppDbBaseSqlExecuteResultBuilder() *AppDbBaseSqlExecuteResultBuilder {
+	builder := &AppDbBaseSqlExecuteResultBuilder{}
+	return builder
+}
+
+// SQL语句的类型，用于标识当前执行的SQL所属的操作类别，如查询、插入、更新、删除等。
+//
+// 示例值：SELECT
+func (builder *AppDbBaseSqlExecuteResultBuilder) StatementType(statementType string) *AppDbBaseSqlExecuteResultBuilder {
+	builder.statementType = statementType
+	builder.statementTypeSet = true
+	return builder
+}
+
+// SQL执行返回的结果数据，格式与SQL语句类型匹配：查询语句返回结构化数据，非查询语句返回操作影响的相关数据标识。
+//
+// 示例值：[{"id":1001,"name":"测试用户","create_time":"2024-05-20T14:30:00Z"}]
+func (builder *AppDbBaseSqlExecuteResultBuilder) Data(data string) *AppDbBaseSqlExecuteResultBuilder {
+	builder.data = data
+	builder.dataSet = true
+	return builder
+}
+
+// SQL执行后受影响的数据库行数，仅针对插入、更新、删除等非查询类SQL返回有效数值。
+//
+// 示例值：15
+func (builder *AppDbBaseSqlExecuteResultBuilder) AffectedRows(affectedRows string) *AppDbBaseSqlExecuteResultBuilder {
+	builder.affectedRows = affectedRows
+	builder.affectedRowsSet = true
+	return builder
+}
+
+// SQL查询语句返回的记录总条数，仅针对查询类SQL返回有效数值。
+//
+// 示例值：150
+func (builder *AppDbBaseSqlExecuteResultBuilder) RecordCount(recordCount string) *AppDbBaseSqlExecuteResultBuilder {
+	builder.recordCount = recordCount
+	builder.recordCountSet = true
+	return builder
+}
+
+// 语句已经提交、但结果解码或容量处理失败时返回；不同于响应顶层的 statement 执行错误。
+//
+// 示例值：
+func (builder *AppDbBaseSqlExecuteResultBuilder) Error(error *AppDbBaseSqlExecuteError) *AppDbBaseSqlExecuteResultBuilder {
+	builder.error = error
+	builder.errorSet = true
+	return builder
+}
+
+func (builder *AppDbBaseSqlExecuteResultBuilder) Build() *AppDbBaseSqlExecuteResult {
+	req := &AppDbBaseSqlExecuteResult{}
+	if builder.statementTypeSet {
+		req.StatementType = &builder.statementType
+
+	}
+	if builder.dataSet {
+		req.Data = &builder.data
+
+	}
+	if builder.affectedRowsSet {
+		req.AffectedRows = &builder.affectedRows
+
+	}
+	if builder.recordCountSet {
+		req.RecordCount = &builder.recordCount
+
+	}
+	if builder.errorSet {
+		req.Error = builder.error
+	}
+	return req
+}
+
+type AppDbBaseTable struct {
+	TableId *string `json:"table_id,omitempty"` // 应用数据库表的唯一标识，可通过数据库表创建或查询接口获取。
+
+	TableName *string `json:"table_name,omitempty"` // 应用数据库表的名称，需在所属数据库内保持唯一。
+}
+
+type AppDbBaseTableBuilder struct {
+	tableId    string // 应用数据库表的唯一标识，可通过数据库表创建或查询接口获取。
+	tableIdSet bool
+
+	tableName    string // 应用数据库表的名称，需在所属数据库内保持唯一。
+	tableNameSet bool
+}
+
+func NewAppDbBaseTableBuilder() *AppDbBaseTableBuilder {
+	builder := &AppDbBaseTableBuilder{}
+	return builder
+}
+
+// 应用数据库表的唯一标识，可通过数据库表创建或查询接口获取。
+//
+// 示例值：tbl_20240515_001
+func (builder *AppDbBaseTableBuilder) TableId(tableId string) *AppDbBaseTableBuilder {
+	builder.tableId = tableId
+	builder.tableIdSet = true
+	return builder
+}
+
+// 应用数据库表的名称，需在所属数据库内保持唯一。
+//
+// 示例值：user_order_info
+func (builder *AppDbBaseTableBuilder) TableName(tableName string) *AppDbBaseTableBuilder {
+	builder.tableName = tableName
+	builder.tableNameSet = true
+	return builder
+}
+
+func (builder *AppDbBaseTableBuilder) Build() *AppDbBaseTable {
+	req := &AppDbBaseTable{}
+	if builder.tableIdSet {
+		req.TableId = &builder.tableId
+
+	}
+	if builder.tableNameSet {
+		req.TableName = &builder.tableName
+
+	}
+	return req
+}
+
+type AppDbBaseTableDdl struct {
+	TableId *string `json:"table_id,omitempty"` // 应用内数据库表的唯一标识，用于定位具体的数据库表资源
+
+	TableName *string `json:"table_name,omitempty"` // 数据库表的名称，对应实际存储的表名
+
+	Ddl *string `json:"ddl,omitempty"` // 数据库表的 DDL（数据定义语言）语句，包含表结构的创建、修改等定义内容
+}
+
+type AppDbBaseTableDdlBuilder struct {
+	tableId    string // 应用内数据库表的唯一标识，用于定位具体的数据库表资源
+	tableIdSet bool
+
+	tableName    string // 数据库表的名称，对应实际存储的表名
+	tableNameSet bool
+
+	ddl    string // 数据库表的 DDL（数据定义语言）语句，包含表结构的创建、修改等定义内容
+	ddlSet bool
+}
+
+func NewAppDbBaseTableDdlBuilder() *AppDbBaseTableDdlBuilder {
+	builder := &AppDbBaseTableDdlBuilder{}
+	return builder
+}
+
+// 应用内数据库表的唯一标识，用于定位具体的数据库表资源
+//
+// 示例值：tbl_20240510_001
+func (builder *AppDbBaseTableDdlBuilder) TableId(tableId string) *AppDbBaseTableDdlBuilder {
+	builder.tableId = tableId
+	builder.tableIdSet = true
+	return builder
+}
+
+// 数据库表的名称，对应实际存储的表名
+//
+// 示例值：user_order_info
+func (builder *AppDbBaseTableDdlBuilder) TableName(tableName string) *AppDbBaseTableDdlBuilder {
+	builder.tableName = tableName
+	builder.tableNameSet = true
+	return builder
+}
+
+// 数据库表的 DDL（数据定义语言）语句，包含表结构的创建、修改等定义内容
+//
+// 示例值：CREATE TABLE user_order_info (order_id STRING, user_id STRING, amount DECIMAL(10,2), create_time TIMESTAMP) COMMENT '用户订单信息表';
+func (builder *AppDbBaseTableDdlBuilder) Ddl(ddl string) *AppDbBaseTableDdlBuilder {
+	builder.ddl = ddl
+	builder.ddlSet = true
+	return builder
+}
+
+func (builder *AppDbBaseTableDdlBuilder) Build() *AppDbBaseTableDdl {
+	req := &AppDbBaseTableDdl{}
+	if builder.tableIdSet {
+		req.TableId = &builder.tableId
+
+	}
+	if builder.tableNameSet {
+		req.TableName = &builder.tableName
+
+	}
+	if builder.ddlSet {
+		req.Ddl = &builder.ddl
 
 	}
 	return req
@@ -899,6 +2299,142 @@ func (builder *AppEnumBuilder) Build() *AppEnum {
 	return req
 }
 
+type AppFeatureOperation struct {
+	Ref *string `json:"ref,omitempty"` // 操作引用，等于发起启用时的 idempotent_key
+
+	State *string `json:"state,omitempty"` // 操作状态，可选值为 running、succeeded、failed、unknown、conflicted
+
+	ErrorReason *string `json:"error_reason,omitempty"` // 失败或冲突时的错误分类；成功时不返回
+
+	Retryable *bool `json:"retryable,omitempty"` // 使用原 idempotent_key 重试是否可能继续推进；结果未知（unknown）时为 false
+}
+
+type AppFeatureOperationBuilder struct {
+	ref    string // 操作引用，等于发起启用时的 idempotent_key
+	refSet bool
+
+	state    string // 操作状态，可选值为 running、succeeded、failed、unknown、conflicted
+	stateSet bool
+
+	errorReason    string // 失败或冲突时的错误分类；成功时不返回
+	errorReasonSet bool
+
+	retryable    bool // 使用原 idempotent_key 重试是否可能继续推进；结果未知（unknown）时为 false
+	retryableSet bool
+}
+
+func NewAppFeatureOperationBuilder() *AppFeatureOperationBuilder {
+	builder := &AppFeatureOperationBuilder{}
+	return builder
+}
+
+// 操作引用，等于发起启用时的 idempotent_key
+//
+// 示例值：0f8fad5b-d9cb-469f-a165-70867728950e
+func (builder *AppFeatureOperationBuilder) Ref(ref string) *AppFeatureOperationBuilder {
+	builder.ref = ref
+	builder.refSet = true
+	return builder
+}
+
+// 操作状态，可选值为 running、succeeded、failed、unknown、conflicted
+//
+// 示例值：succeeded
+func (builder *AppFeatureOperationBuilder) State(state string) *AppFeatureOperationBuilder {
+	builder.state = state
+	builder.stateSet = true
+	return builder
+}
+
+// 失败或冲突时的错误分类；成功时不返回
+//
+// 示例值：workspace_bind_failed
+func (builder *AppFeatureOperationBuilder) ErrorReason(errorReason string) *AppFeatureOperationBuilder {
+	builder.errorReason = errorReason
+	builder.errorReasonSet = true
+	return builder
+}
+
+// 使用原 idempotent_key 重试是否可能继续推进；结果未知（unknown）时为 false
+//
+// 示例值：true
+func (builder *AppFeatureOperationBuilder) Retryable(retryable bool) *AppFeatureOperationBuilder {
+	builder.retryable = retryable
+	builder.retryableSet = true
+	return builder
+}
+
+func (builder *AppFeatureOperationBuilder) Build() *AppFeatureOperation {
+	req := &AppFeatureOperation{}
+	if builder.refSet {
+		req.Ref = &builder.ref
+
+	}
+	if builder.stateSet {
+		req.State = &builder.state
+
+	}
+	if builder.errorReasonSet {
+		req.ErrorReason = &builder.errorReason
+
+	}
+	if builder.retryableSet {
+		req.Retryable = &builder.retryable
+
+	}
+	return req
+}
+
+type AppFeatureStatus struct {
+	Name *string `json:"name,omitempty"` // 能力名称，当前仅支持 pg（PostgreSQL 数据库）
+
+	Enabled *bool `json:"enabled,omitempty"` // 该能力当前是否已开启
+}
+
+type AppFeatureStatusBuilder struct {
+	name    string // 能力名称，当前仅支持 pg（PostgreSQL 数据库）
+	nameSet bool
+
+	enabled    bool // 该能力当前是否已开启
+	enabledSet bool
+}
+
+func NewAppFeatureStatusBuilder() *AppFeatureStatusBuilder {
+	builder := &AppFeatureStatusBuilder{}
+	return builder
+}
+
+// 能力名称，当前仅支持 pg（PostgreSQL 数据库）
+//
+// 示例值：pg
+func (builder *AppFeatureStatusBuilder) Name(name string) *AppFeatureStatusBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 该能力当前是否已开启
+//
+// 示例值：true
+func (builder *AppFeatureStatusBuilder) Enabled(enabled bool) *AppFeatureStatusBuilder {
+	builder.enabled = enabled
+	builder.enabledSet = true
+	return builder
+}
+
+func (builder *AppFeatureStatusBuilder) Build() *AppFeatureStatus {
+	req := &AppFeatureStatus{}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.enabledSet {
+		req.Enabled = &builder.enabled
+
+	}
+	return req
+}
+
 type AppFile struct {
 	FileName *string `json:"file_name,omitempty"` // 文件的原始名称，包含扩展名，用于标识文件的业务用途。
 
@@ -1303,11 +2839,13 @@ type AppMemberSettings struct {
 
 	LinkShare *string `json:"link_share,omitempty"` // 链接分享策略，可选值为 closed、tenant-readable、tenant-editable、anyone-readable
 
-	ManageCollaboratorsBy *string `json:"manage_collaborators_by,omitempty"` // 可管理协作者的角色范围，可选值为 anyone、same-tenant、full-access
+	ManageCollaboratorsBy *string `json:"manage_collaborators_by,omitempty"` // 谁可以查看、添加、移除协作者。可选值为 same-tenant（可编辑的用户）、full-access（可管理的用户），与妙搭 Web 权限设置一致。
 
 	CommentBy *string `json:"comment_by,omitempty"` // 可评论的角色范围，可选值为 viewer、editor
 
 	CopyDownloadBy *string `json:"copy_download_by,omitempty"` // 可复制、打印或下载的角色范围，可选值为 viewer、editor、full-access
+
+	CreateCopyBy *string `json:"create_copy_by,omitempty"` // 谁可以创建副本。可选值为 editor（可编辑的用户）、full-access（可管理的用户），与妙搭 Web 权限设置一致。
 }
 
 type AppMemberSettingsBuilder struct {
@@ -1320,7 +2858,7 @@ type AppMemberSettingsBuilder struct {
 	linkShare    string // 链接分享策略，可选值为 closed、tenant-readable、tenant-editable、anyone-readable
 	linkShareSet bool
 
-	manageCollaboratorsBy    string // 可管理协作者的角色范围，可选值为 anyone、same-tenant、full-access
+	manageCollaboratorsBy    string // 谁可以查看、添加、移除协作者。可选值为 same-tenant（可编辑的用户）、full-access（可管理的用户），与妙搭 Web 权限设置一致。
 	manageCollaboratorsBySet bool
 
 	commentBy    string // 可评论的角色范围，可选值为 viewer、editor
@@ -1328,6 +2866,9 @@ type AppMemberSettingsBuilder struct {
 
 	copyDownloadBy    string // 可复制、打印或下载的角色范围，可选值为 viewer、editor、full-access
 	copyDownloadBySet bool
+
+	createCopyBy    string // 谁可以创建副本。可选值为 editor（可编辑的用户）、full-access（可管理的用户），与妙搭 Web 权限设置一致。
+	createCopyBySet bool
 }
 
 func NewAppMemberSettingsBuilder() *AppMemberSettingsBuilder {
@@ -1362,7 +2903,7 @@ func (builder *AppMemberSettingsBuilder) LinkShare(linkShare string) *AppMemberS
 	return builder
 }
 
-// 可管理协作者的角色范围，可选值为 anyone、same-tenant、full-access
+// 谁可以查看、添加、移除协作者。可选值为 same-tenant（可编辑的用户）、full-access（可管理的用户），与妙搭 Web 权限设置一致。
 //
 // 示例值：full-access
 func (builder *AppMemberSettingsBuilder) ManageCollaboratorsBy(manageCollaboratorsBy string) *AppMemberSettingsBuilder {
@@ -1386,6 +2927,15 @@ func (builder *AppMemberSettingsBuilder) CommentBy(commentBy string) *AppMemberS
 func (builder *AppMemberSettingsBuilder) CopyDownloadBy(copyDownloadBy string) *AppMemberSettingsBuilder {
 	builder.copyDownloadBy = copyDownloadBy
 	builder.copyDownloadBySet = true
+	return builder
+}
+
+// 谁可以创建副本。可选值为 editor（可编辑的用户）、full-access（可管理的用户），与妙搭 Web 权限设置一致。
+//
+// 示例值：full-access
+func (builder *AppMemberSettingsBuilder) CreateCopyBy(createCopyBy string) *AppMemberSettingsBuilder {
+	builder.createCopyBy = createCopyBy
+	builder.createCopyBySet = true
 	return builder
 }
 
@@ -1413,6 +2963,10 @@ func (builder *AppMemberSettingsBuilder) Build() *AppMemberSettings {
 	}
 	if builder.copyDownloadBySet {
 		req.CopyDownloadBy = &builder.copyDownloadBy
+
+	}
+	if builder.createCopyBySet {
+		req.CreateCopyBy = &builder.createCopyBy
 
 	}
 	return req
@@ -1565,6 +3119,56 @@ func (builder *AppOpenApiKeyInfoBuilder) Build() *AppOpenApiKeyInfo {
 	}
 	if builder.statusSet {
 		req.Status = &builder.status
+
+	}
+	return req
+}
+
+type AppPermissionApprovalTarget struct {
+	SecureLabelId *string `json:"secure_label_id,omitempty"` // 目标密级标签 ID。operation 为 secure_label 时必填。
+
+	ExternalAccess *string `json:"external_access,omitempty"` // 目标外部访问策略。operation 为 external_access 时必填。
+}
+
+type AppPermissionApprovalTargetBuilder struct {
+	secureLabelId    string // 目标密级标签 ID。operation 为 secure_label 时必填。
+	secureLabelIdSet bool
+
+	externalAccess    string // 目标外部访问策略。operation 为 external_access 时必填。
+	externalAccessSet bool
+}
+
+func NewAppPermissionApprovalTargetBuilder() *AppPermissionApprovalTargetBuilder {
+	builder := &AppPermissionApprovalTargetBuilder{}
+	return builder
+}
+
+// 目标密级标签 ID。operation 为 secure_label 时必填。
+//
+// 示例值：demo-label
+func (builder *AppPermissionApprovalTargetBuilder) SecureLabelId(secureLabelId string) *AppPermissionApprovalTargetBuilder {
+	builder.secureLabelId = secureLabelId
+	builder.secureLabelIdSet = true
+	return builder
+}
+
+// 目标外部访问策略。operation 为 external_access 时必填。
+//
+// 示例值：enabled
+func (builder *AppPermissionApprovalTargetBuilder) ExternalAccess(externalAccess string) *AppPermissionApprovalTargetBuilder {
+	builder.externalAccess = externalAccess
+	builder.externalAccessSet = true
+	return builder
+}
+
+func (builder *AppPermissionApprovalTargetBuilder) Build() *AppPermissionApprovalTarget {
+	req := &AppPermissionApprovalTarget{}
+	if builder.secureLabelIdSet {
+		req.SecureLabelId = &builder.secureLabelId
+
+	}
+	if builder.externalAccessSet {
+		req.ExternalAccess = &builder.externalAccess
 
 	}
 	return req
@@ -2071,16 +3675,16 @@ func (builder *AppTableIndexBuilder) Build() *AppTableIndex {
 }
 
 type ApplyConfig struct {
-	Enabled *bool `json:"enabled,omitempty"` // 控制审批流程是否启用。设为true时，提交申请后将触发配置的审批流程；设为false时，申请将直接通过无需审批。
+	Enabled *bool `json:"enabled,omitempty"` // 是否允许范围外用户申请访问；true 允许申请，false 禁止申请。未提供时保留现有开关，不表示免审批通过。
 
-	Approvers []string `json:"approvers,omitempty"` // 仅支持配置一个用户 open_id
+	Approvers []string `json:"approvers,omitempty"` // 仅支持一个内部管理员；未提供时保留已有审批人。有效开启申请时必须有审批人。
 }
 
 type ApplyConfigBuilder struct {
-	enabled    bool // 控制审批流程是否启用。设为true时，提交申请后将触发配置的审批流程；设为false时，申请将直接通过无需审批。
+	enabled    bool // 是否允许范围外用户申请访问；true 允许申请，false 禁止申请。未提供时保留现有开关，不表示免审批通过。
 	enabledSet bool
 
-	approvers    []string // 仅支持配置一个用户 open_id
+	approvers    []string // 仅支持一个内部管理员；未提供时保留已有审批人。有效开启申请时必须有审批人。
 	approversSet bool
 }
 
@@ -2089,7 +3693,7 @@ func NewApplyConfigBuilder() *ApplyConfigBuilder {
 	return builder
 }
 
-// 控制审批流程是否启用。设为true时，提交申请后将触发配置的审批流程；设为false时，申请将直接通过无需审批。
+// 是否允许范围外用户申请访问；true 允许申请，false 禁止申请。未提供时保留现有开关，不表示免审批通过。
 //
 // 示例值：true
 func (builder *ApplyConfigBuilder) Enabled(enabled bool) *ApplyConfigBuilder {
@@ -2098,7 +3702,7 @@ func (builder *ApplyConfigBuilder) Enabled(enabled bool) *ApplyConfigBuilder {
 	return builder
 }
 
-// 仅支持配置一个用户 open_id
+// 仅支持一个内部管理员；未提供时保留已有审批人。有效开启申请时必须有审批人。
 //
 // 示例值：
 func (builder *ApplyConfigBuilder) Approvers(approvers []string) *ApplyConfigBuilder {
@@ -2447,6 +4051,74 @@ func (builder *AttachmentBuilder) Build() *Attachment {
 	}
 	if builder.tosTypeSet {
 		req.TosType = &builder.tosType
+
+	}
+	return req
+}
+
+type CreateAppAccessScopeResult struct {
+	Applied *bool `json:"applied,omitempty"` // 分享范围是否设置成功
+
+	ReasonCode *string `json:"reason_code,omitempty"` // 未设置成功的原因，Applied 为 true 时不返回。\npolicy_denied：组织的分享策略或文档密级不允许；downstream_error：服务异常；unsupported_app_type：当前应用类型不支持
+
+	Message *string `json:"message,omitempty"` // 未设置成功时的提示文案，可直接展示给用户；Applied 为 true 时不返回
+}
+
+type CreateAppAccessScopeResultBuilder struct {
+	applied    bool // 分享范围是否设置成功
+	appliedSet bool
+
+	reasonCode    string // 未设置成功的原因，Applied 为 true 时不返回。\npolicy_denied：组织的分享策略或文档密级不允许；downstream_error：服务异常；unsupported_app_type：当前应用类型不支持
+	reasonCodeSet bool
+
+	message    string // 未设置成功时的提示文案，可直接展示给用户；Applied 为 true 时不返回
+	messageSet bool
+}
+
+func NewCreateAppAccessScopeResultBuilder() *CreateAppAccessScopeResultBuilder {
+	builder := &CreateAppAccessScopeResultBuilder{}
+	return builder
+}
+
+// 分享范围是否设置成功
+//
+// 示例值：true
+func (builder *CreateAppAccessScopeResultBuilder) Applied(applied bool) *CreateAppAccessScopeResultBuilder {
+	builder.applied = applied
+	builder.appliedSet = true
+	return builder
+}
+
+// 未设置成功的原因，Applied 为 true 时不返回。\npolicy_denied：组织的分享策略或文档密级不允许；downstream_error：服务异常；unsupported_app_type：当前应用类型不支持
+//
+// 示例值：downstream_error
+func (builder *CreateAppAccessScopeResultBuilder) ReasonCode(reasonCode string) *CreateAppAccessScopeResultBuilder {
+	builder.reasonCode = reasonCode
+	builder.reasonCodeSet = true
+	return builder
+}
+
+// 未设置成功时的提示文案，可直接展示给用户；Applied 为 true 时不返回
+//
+// 示例值：密级管控限制
+func (builder *CreateAppAccessScopeResultBuilder) Message(message string) *CreateAppAccessScopeResultBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+func (builder *CreateAppAccessScopeResultBuilder) Build() *CreateAppAccessScopeResult {
+	req := &CreateAppAccessScopeResult{}
+	if builder.appliedSet {
+		req.Applied = &builder.applied
+
+	}
+	if builder.reasonCodeSet {
+		req.ReasonCode = &builder.reasonCode
+
+	}
+	if builder.messageSet {
+		req.Message = &builder.message
 
 	}
 	return req
@@ -3720,6 +5392,92 @@ func (builder *MetricFilterBuilder) Build() *MetricFilter {
 	return req
 }
 
+type MiaodaAppFileEntry struct {
+	Name *string `json:"name,omitempty"` // 文件或子目录名称。
+
+	Path *string `json:"path,omitempty"` // 工程根下的规范化相对路径，使用正斜杠分隔。
+
+	Type *string `json:"type,omitempty"` // 条目类型，仅允许 file（文件）或 dir（目录）。
+
+	Size *int `json:"size,omitempty"` // 字节大小；目录固定为 0。
+}
+
+type MiaodaAppFileEntryBuilder struct {
+	name    string // 文件或子目录名称。
+	nameSet bool
+
+	path    string // 工程根下的规范化相对路径，使用正斜杠分隔。
+	pathSet bool
+
+	type_    string // 条目类型，仅允许 file（文件）或 dir（目录）。
+	type_Set bool
+
+	size    int // 字节大小；目录固定为 0。
+	sizeSet bool
+}
+
+func NewMiaodaAppFileEntryBuilder() *MiaodaAppFileEntryBuilder {
+	builder := &MiaodaAppFileEntryBuilder{}
+	return builder
+}
+
+// 文件或子目录名称。
+//
+// 示例值：index.html
+func (builder *MiaodaAppFileEntryBuilder) Name(name string) *MiaodaAppFileEntryBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 工程根下的规范化相对路径，使用正斜杠分隔。
+//
+// 示例值：src/index.html
+func (builder *MiaodaAppFileEntryBuilder) Path(path string) *MiaodaAppFileEntryBuilder {
+	builder.path = path
+	builder.pathSet = true
+	return builder
+}
+
+// 条目类型，仅允许 file（文件）或 dir（目录）。
+//
+// 示例值：file
+func (builder *MiaodaAppFileEntryBuilder) Type(type_ string) *MiaodaAppFileEntryBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 字节大小；目录固定为 0。
+//
+// 示例值：2048
+func (builder *MiaodaAppFileEntryBuilder) Size(size int) *MiaodaAppFileEntryBuilder {
+	builder.size = size
+	builder.sizeSet = true
+	return builder
+}
+
+func (builder *MiaodaAppFileEntryBuilder) Build() *MiaodaAppFileEntry {
+	req := &MiaodaAppFileEntry{}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.pathSet {
+		req.Path = &builder.path
+
+	}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.sizeSet {
+		req.Size = &builder.size
+
+	}
+	return req
+}
+
 type OpenApiAnalyticsData struct {
 	TimestampNs *string `json:"timestamp_ns,omitempty"` // 数据点的时间戳，单位：纳秒
 
@@ -3808,7 +5566,7 @@ func NewOpenApiAnalyticsDataSeriesBuilder() *OpenApiAnalyticsDataSeriesBuilder {
 
 // 指标类型
 //
-// 示例值：
+// 示例值：TOTAL_USER , ACTIVE_USER, NEW_USER, PAGE_VIEW
 func (builder *OpenApiAnalyticsDataSeriesBuilder) MetricType(metricType string) *OpenApiAnalyticsDataSeriesBuilder {
 	builder.metricType = metricType
 	builder.metricTypeSet = true
@@ -3881,6 +5639,1013 @@ func (builder *OpenApiAnalyticsFilterBuilder) Build() *OpenApiAnalyticsFilter {
 	}
 	if builder.deviceTypesSet {
 		req.DeviceTypes = builder.deviceTypes
+	}
+	return req
+}
+
+type OpenApiAnalyticsMetric struct {
+	Value *string `json:"value,omitempty"` // 本区间指标值
+
+	PrevValue *string `json:"prev_value,omitempty"` // 上一等长区间的指标值（环比基准）
+
+	Diff *string `json:"diff,omitempty"` // 环比绝对变化 = value - prev_value
+
+	Ratio *float64 `json:"ratio,omitempty"` // 环比变化率（小数，如 -0.714 表示下降 71.4%）；prev_value 为 0 时为 0
+}
+
+type OpenApiAnalyticsMetricBuilder struct {
+	value    string // 本区间指标值
+	valueSet bool
+
+	prevValue    string // 上一等长区间的指标值（环比基准）
+	prevValueSet bool
+
+	diff    string // 环比绝对变化 = value - prev_value
+	diffSet bool
+
+	ratio    float64 // 环比变化率（小数，如 -0.714 表示下降 71.4%）；prev_value 为 0 时为 0
+	ratioSet bool
+}
+
+func NewOpenApiAnalyticsMetricBuilder() *OpenApiAnalyticsMetricBuilder {
+	builder := &OpenApiAnalyticsMetricBuilder{}
+	return builder
+}
+
+// 本区间指标值
+//
+// 示例值：12500
+func (builder *OpenApiAnalyticsMetricBuilder) Value(value string) *OpenApiAnalyticsMetricBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+// 上一等长区间的指标值（环比基准）
+//
+// 示例值：15000
+func (builder *OpenApiAnalyticsMetricBuilder) PrevValue(prevValue string) *OpenApiAnalyticsMetricBuilder {
+	builder.prevValue = prevValue
+	builder.prevValueSet = true
+	return builder
+}
+
+// 环比绝对变化 = value - prev_value
+//
+// 示例值：-2500
+func (builder *OpenApiAnalyticsMetricBuilder) Diff(diff string) *OpenApiAnalyticsMetricBuilder {
+	builder.diff = diff
+	builder.diffSet = true
+	return builder
+}
+
+// 环比变化率（小数，如 -0.714 表示下降 71.4%）；prev_value 为 0 时为 0
+//
+// 示例值：-0.1667
+func (builder *OpenApiAnalyticsMetricBuilder) Ratio(ratio float64) *OpenApiAnalyticsMetricBuilder {
+	builder.ratio = ratio
+	builder.ratioSet = true
+	return builder
+}
+
+func (builder *OpenApiAnalyticsMetricBuilder) Build() *OpenApiAnalyticsMetric {
+	req := &OpenApiAnalyticsMetric{}
+	if builder.valueSet {
+		req.Value = &builder.value
+
+	}
+	if builder.prevValueSet {
+		req.PrevValue = &builder.prevValue
+
+	}
+	if builder.diffSet {
+		req.Diff = &builder.diff
+
+	}
+	if builder.ratioSet {
+		req.Ratio = &builder.ratio
+
+	}
+	return req
+}
+
+type OpenApiContainerConfig struct {
+	Cpu *string `json:"cpu,omitempty"` // CPU 配置，单位 C。
+
+	Memory *string `json:"memory,omitempty"` // 内存配置，单位 G。
+
+	IpType *string `json:"ip_type,omitempty"` // 出口类型：dynamic 或 fixed_scoped。
+
+	Ips []string `json:"ips,omitempty"` // 固定出口地址池，不保证只有一个地址。
+
+	MinInstances *int `json:"min_instances,omitempty"` // 最小实例数量。
+
+	MaxInstances *int `json:"max_instances,omitempty"` // 最大实例数量。
+
+	MaxConcurrency *int `json:"max_concurrency,omitempty"` // 单实例最大并发数。
+}
+
+type OpenApiContainerConfigBuilder struct {
+	cpu    string // CPU 配置，单位 C。
+	cpuSet bool
+
+	memory    string // 内存配置，单位 G。
+	memorySet bool
+
+	ipType    string // 出口类型：dynamic 或 fixed_scoped。
+	ipTypeSet bool
+
+	ips    []string // 固定出口地址池，不保证只有一个地址。
+	ipsSet bool
+
+	minInstances    int // 最小实例数量。
+	minInstancesSet bool
+
+	maxInstances    int // 最大实例数量。
+	maxInstancesSet bool
+
+	maxConcurrency    int // 单实例最大并发数。
+	maxConcurrencySet bool
+}
+
+func NewOpenApiContainerConfigBuilder() *OpenApiContainerConfigBuilder {
+	builder := &OpenApiContainerConfigBuilder{}
+	return builder
+}
+
+// CPU 配置，单位 C。
+//
+// 示例值：1C
+func (builder *OpenApiContainerConfigBuilder) Cpu(cpu string) *OpenApiContainerConfigBuilder {
+	builder.cpu = cpu
+	builder.cpuSet = true
+	return builder
+}
+
+// 内存配置，单位 G。
+//
+// 示例值：2G
+func (builder *OpenApiContainerConfigBuilder) Memory(memory string) *OpenApiContainerConfigBuilder {
+	builder.memory = memory
+	builder.memorySet = true
+	return builder
+}
+
+// 出口类型：dynamic 或 fixed_scoped。
+//
+// 示例值：dynamic
+func (builder *OpenApiContainerConfigBuilder) IpType(ipType string) *OpenApiContainerConfigBuilder {
+	builder.ipType = ipType
+	builder.ipTypeSet = true
+	return builder
+}
+
+// 固定出口地址池，不保证只有一个地址。
+//
+// 示例值：["192.0.2.1"]
+func (builder *OpenApiContainerConfigBuilder) Ips(ips []string) *OpenApiContainerConfigBuilder {
+	builder.ips = ips
+	builder.ipsSet = true
+	return builder
+}
+
+// 最小实例数量。
+//
+// 示例值：0
+func (builder *OpenApiContainerConfigBuilder) MinInstances(minInstances int) *OpenApiContainerConfigBuilder {
+	builder.minInstances = minInstances
+	builder.minInstancesSet = true
+	return builder
+}
+
+// 最大实例数量。
+//
+// 示例值：5
+func (builder *OpenApiContainerConfigBuilder) MaxInstances(maxInstances int) *OpenApiContainerConfigBuilder {
+	builder.maxInstances = maxInstances
+	builder.maxInstancesSet = true
+	return builder
+}
+
+// 单实例最大并发数。
+//
+// 示例值：100
+func (builder *OpenApiContainerConfigBuilder) MaxConcurrency(maxConcurrency int) *OpenApiContainerConfigBuilder {
+	builder.maxConcurrency = maxConcurrency
+	builder.maxConcurrencySet = true
+	return builder
+}
+
+func (builder *OpenApiContainerConfigBuilder) Build() *OpenApiContainerConfig {
+	req := &OpenApiContainerConfig{}
+	if builder.cpuSet {
+		req.Cpu = &builder.cpu
+
+	}
+	if builder.memorySet {
+		req.Memory = &builder.memory
+
+	}
+	if builder.ipTypeSet {
+		req.IpType = &builder.ipType
+
+	}
+	if builder.ipsSet {
+		req.Ips = builder.ips
+	}
+	if builder.minInstancesSet {
+		req.MinInstances = &builder.minInstances
+
+	}
+	if builder.maxInstancesSet {
+		req.MaxInstances = &builder.maxInstances
+
+	}
+	if builder.maxConcurrencySet {
+		req.MaxConcurrency = &builder.maxConcurrency
+
+	}
+	return req
+}
+
+type OpenApiContainerDeployment struct {
+	Status *string `json:"status,omitempty"` // 发布状态：in_progress、succeeded、failed、unknown 或 superseded。
+
+	Correlated *bool `json:"correlated,omitempty"` // 是否有证据将状态关联到本次请求的发布。
+
+	TargetRevisionNumber *int `json:"target_revision_number,omitempty"` // 请求确认的目标发布版本号。
+
+	StableRevisionNumber *int `json:"stable_revision_number,omitempty"` // 当前稳定运行版本号。
+
+	NewRevisionNumber *int `json:"new_revision_number,omitempty"` // 当前最新发布版本号。
+
+	OldRevisionNumber *int `json:"old_revision_number,omitempty"` // 当前发布的旧版本号。
+
+	Message *string `json:"message,omitempty"` // 发布状态说明。
+
+	ReleaseRecordId *string `json:"release_record_id,omitempty"` // 火山发布记录 ID。
+
+	RecordStatus *string `json:"record_status,omitempty"` // 火山发布记录原始状态：rolling、rollbacking、finished、failed 或 rollbacked。
+
+	CurrentTrafficWeight *int `json:"current_traffic_weight,omitempty"` // 该发布当前承接流量的比例，不代表部署完成百分比。
+
+	TargetTrafficWeight *int `json:"target_traffic_weight,omitempty"` // 该发布的目标流量比例。
+
+	ErrorCode *string `json:"error_code,omitempty"` // 火山发布失败原因码。
+
+	RecordTargetRevisionNumber *int `json:"record_target_revision_number,omitempty"` // 选中发布记录的实际目标版本号。
+}
+
+type OpenApiContainerDeploymentBuilder struct {
+	status    string // 发布状态：in_progress、succeeded、failed、unknown 或 superseded。
+	statusSet bool
+
+	correlated    bool // 是否有证据将状态关联到本次请求的发布。
+	correlatedSet bool
+
+	targetRevisionNumber    int // 请求确认的目标发布版本号。
+	targetRevisionNumberSet bool
+
+	stableRevisionNumber    int // 当前稳定运行版本号。
+	stableRevisionNumberSet bool
+
+	newRevisionNumber    int // 当前最新发布版本号。
+	newRevisionNumberSet bool
+
+	oldRevisionNumber    int // 当前发布的旧版本号。
+	oldRevisionNumberSet bool
+
+	message    string // 发布状态说明。
+	messageSet bool
+
+	releaseRecordId    string // 火山发布记录 ID。
+	releaseRecordIdSet bool
+
+	recordStatus    string // 火山发布记录原始状态：rolling、rollbacking、finished、failed 或 rollbacked。
+	recordStatusSet bool
+
+	currentTrafficWeight    int // 该发布当前承接流量的比例，不代表部署完成百分比。
+	currentTrafficWeightSet bool
+
+	targetTrafficWeight    int // 该发布的目标流量比例。
+	targetTrafficWeightSet bool
+
+	errorCode    string // 火山发布失败原因码。
+	errorCodeSet bool
+
+	recordTargetRevisionNumber    int // 选中发布记录的实际目标版本号。
+	recordTargetRevisionNumberSet bool
+}
+
+func NewOpenApiContainerDeploymentBuilder() *OpenApiContainerDeploymentBuilder {
+	builder := &OpenApiContainerDeploymentBuilder{}
+	return builder
+}
+
+// 发布状态：in_progress、succeeded、failed、unknown 或 superseded。
+//
+// 示例值：in_progress
+func (builder *OpenApiContainerDeploymentBuilder) Status(status string) *OpenApiContainerDeploymentBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 是否有证据将状态关联到本次请求的发布。
+//
+// 示例值：true
+func (builder *OpenApiContainerDeploymentBuilder) Correlated(correlated bool) *OpenApiContainerDeploymentBuilder {
+	builder.correlated = correlated
+	builder.correlatedSet = true
+	return builder
+}
+
+// 请求确认的目标发布版本号。
+//
+// 示例值：12
+func (builder *OpenApiContainerDeploymentBuilder) TargetRevisionNumber(targetRevisionNumber int) *OpenApiContainerDeploymentBuilder {
+	builder.targetRevisionNumber = targetRevisionNumber
+	builder.targetRevisionNumberSet = true
+	return builder
+}
+
+// 当前稳定运行版本号。
+//
+// 示例值：11
+func (builder *OpenApiContainerDeploymentBuilder) StableRevisionNumber(stableRevisionNumber int) *OpenApiContainerDeploymentBuilder {
+	builder.stableRevisionNumber = stableRevisionNumber
+	builder.stableRevisionNumberSet = true
+	return builder
+}
+
+// 当前最新发布版本号。
+//
+// 示例值：12
+func (builder *OpenApiContainerDeploymentBuilder) NewRevisionNumber(newRevisionNumber int) *OpenApiContainerDeploymentBuilder {
+	builder.newRevisionNumber = newRevisionNumber
+	builder.newRevisionNumberSet = true
+	return builder
+}
+
+// 当前发布的旧版本号。
+//
+// 示例值：11
+func (builder *OpenApiContainerDeploymentBuilder) OldRevisionNumber(oldRevisionNumber int) *OpenApiContainerDeploymentBuilder {
+	builder.oldRevisionNumber = oldRevisionNumber
+	builder.oldRevisionNumberSet = true
+	return builder
+}
+
+// 发布状态说明。
+//
+// 示例值：发布请求已提交
+func (builder *OpenApiContainerDeploymentBuilder) Message(message string) *OpenApiContainerDeploymentBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+// 火山发布记录 ID。
+//
+// 示例值：release_example
+func (builder *OpenApiContainerDeploymentBuilder) ReleaseRecordId(releaseRecordId string) *OpenApiContainerDeploymentBuilder {
+	builder.releaseRecordId = releaseRecordId
+	builder.releaseRecordIdSet = true
+	return builder
+}
+
+// 火山发布记录原始状态：rolling、rollbacking、finished、failed 或 rollbacked。
+//
+// 示例值：rolling
+func (builder *OpenApiContainerDeploymentBuilder) RecordStatus(recordStatus string) *OpenApiContainerDeploymentBuilder {
+	builder.recordStatus = recordStatus
+	builder.recordStatusSet = true
+	return builder
+}
+
+// 该发布当前承接流量的比例，不代表部署完成百分比。
+//
+// 示例值：20
+func (builder *OpenApiContainerDeploymentBuilder) CurrentTrafficWeight(currentTrafficWeight int) *OpenApiContainerDeploymentBuilder {
+	builder.currentTrafficWeight = currentTrafficWeight
+	builder.currentTrafficWeightSet = true
+	return builder
+}
+
+// 该发布的目标流量比例。
+//
+// 示例值：100
+func (builder *OpenApiContainerDeploymentBuilder) TargetTrafficWeight(targetTrafficWeight int) *OpenApiContainerDeploymentBuilder {
+	builder.targetTrafficWeight = targetTrafficWeight
+	builder.targetTrafficWeightSet = true
+	return builder
+}
+
+// 火山发布失败原因码。
+//
+// 示例值：example_error
+func (builder *OpenApiContainerDeploymentBuilder) ErrorCode(errorCode string) *OpenApiContainerDeploymentBuilder {
+	builder.errorCode = errorCode
+	builder.errorCodeSet = true
+	return builder
+}
+
+// 选中发布记录的实际目标版本号。
+//
+// 示例值：12
+func (builder *OpenApiContainerDeploymentBuilder) RecordTargetRevisionNumber(recordTargetRevisionNumber int) *OpenApiContainerDeploymentBuilder {
+	builder.recordTargetRevisionNumber = recordTargetRevisionNumber
+	builder.recordTargetRevisionNumberSet = true
+	return builder
+}
+
+func (builder *OpenApiContainerDeploymentBuilder) Build() *OpenApiContainerDeployment {
+	req := &OpenApiContainerDeployment{}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.correlatedSet {
+		req.Correlated = &builder.correlated
+
+	}
+	if builder.targetRevisionNumberSet {
+		req.TargetRevisionNumber = &builder.targetRevisionNumber
+
+	}
+	if builder.stableRevisionNumberSet {
+		req.StableRevisionNumber = &builder.stableRevisionNumber
+
+	}
+	if builder.newRevisionNumberSet {
+		req.NewRevisionNumber = &builder.newRevisionNumber
+
+	}
+	if builder.oldRevisionNumberSet {
+		req.OldRevisionNumber = &builder.oldRevisionNumber
+
+	}
+	if builder.messageSet {
+		req.Message = &builder.message
+
+	}
+	if builder.releaseRecordIdSet {
+		req.ReleaseRecordId = &builder.releaseRecordId
+
+	}
+	if builder.recordStatusSet {
+		req.RecordStatus = &builder.recordStatus
+
+	}
+	if builder.currentTrafficWeightSet {
+		req.CurrentTrafficWeight = &builder.currentTrafficWeight
+
+	}
+	if builder.targetTrafficWeightSet {
+		req.TargetTrafficWeight = &builder.targetTrafficWeight
+
+	}
+	if builder.errorCodeSet {
+		req.ErrorCode = &builder.errorCode
+
+	}
+	if builder.recordTargetRevisionNumberSet {
+		req.RecordTargetRevisionNumber = &builder.recordTargetRevisionNumber
+
+	}
+	return req
+}
+
+type OpenApiContainerLimits struct {
+	Cpu *OpenApiUnitLimit `json:"cpu,omitempty"` // CPU 配置，单位 C。
+
+	Memory *OpenApiUnitLimit `json:"memory,omitempty"` // 内存配置，单位 G。
+
+	MinInstances *OpenApiIntegerLimit `json:"min_instances,omitempty"` // 最小实例数量。
+
+	MaxInstances *OpenApiIntegerLimit `json:"max_instances,omitempty"` // 最大实例数量。
+
+	FixedScopedEnabled *bool `json:"fixed_scoped_enabled,omitempty"` // 当前权益是否允许固定出口。
+}
+
+type OpenApiContainerLimitsBuilder struct {
+	cpu    *OpenApiUnitLimit // CPU 配置，单位 C。
+	cpuSet bool
+
+	memory    *OpenApiUnitLimit // 内存配置，单位 G。
+	memorySet bool
+
+	minInstances    *OpenApiIntegerLimit // 最小实例数量。
+	minInstancesSet bool
+
+	maxInstances    *OpenApiIntegerLimit // 最大实例数量。
+	maxInstancesSet bool
+
+	fixedScopedEnabled    bool // 当前权益是否允许固定出口。
+	fixedScopedEnabledSet bool
+}
+
+func NewOpenApiContainerLimitsBuilder() *OpenApiContainerLimitsBuilder {
+	builder := &OpenApiContainerLimitsBuilder{}
+	return builder
+}
+
+// CPU 配置，单位 C。
+//
+// 示例值：{"limit_mode": "limited", "max": "4C"}
+func (builder *OpenApiContainerLimitsBuilder) Cpu(cpu *OpenApiUnitLimit) *OpenApiContainerLimitsBuilder {
+	builder.cpu = cpu
+	builder.cpuSet = true
+	return builder
+}
+
+// 内存配置，单位 G。
+//
+// 示例值：{"limit_mode": "limited", "max": "16G"}
+func (builder *OpenApiContainerLimitsBuilder) Memory(memory *OpenApiUnitLimit) *OpenApiContainerLimitsBuilder {
+	builder.memory = memory
+	builder.memorySet = true
+	return builder
+}
+
+// 最小实例数量。
+//
+// 示例值：{"limit_mode": "limited", "max": 5}
+func (builder *OpenApiContainerLimitsBuilder) MinInstances(minInstances *OpenApiIntegerLimit) *OpenApiContainerLimitsBuilder {
+	builder.minInstances = minInstances
+	builder.minInstancesSet = true
+	return builder
+}
+
+// 最大实例数量。
+//
+// 示例值：{"limit_mode": "limited", "max": 20}
+func (builder *OpenApiContainerLimitsBuilder) MaxInstances(maxInstances *OpenApiIntegerLimit) *OpenApiContainerLimitsBuilder {
+	builder.maxInstances = maxInstances
+	builder.maxInstancesSet = true
+	return builder
+}
+
+// 当前权益是否允许固定出口。
+//
+// 示例值：true
+func (builder *OpenApiContainerLimitsBuilder) FixedScopedEnabled(fixedScopedEnabled bool) *OpenApiContainerLimitsBuilder {
+	builder.fixedScopedEnabled = fixedScopedEnabled
+	builder.fixedScopedEnabledSet = true
+	return builder
+}
+
+func (builder *OpenApiContainerLimitsBuilder) Build() *OpenApiContainerLimits {
+	req := &OpenApiContainerLimits{}
+	if builder.cpuSet {
+		req.Cpu = builder.cpu
+	}
+	if builder.memorySet {
+		req.Memory = builder.memory
+	}
+	if builder.minInstancesSet {
+		req.MinInstances = builder.minInstances
+	}
+	if builder.maxInstancesSet {
+		req.MaxInstances = builder.maxInstances
+	}
+	if builder.fixedScopedEnabledSet {
+		req.FixedScopedEnabled = &builder.fixedScopedEnabled
+
+	}
+	return req
+}
+
+type OpenApiCreditUsagePoint struct {
+	Timestamp *string `json:"timestamp,omitempty"` // 数据点所在自然日的起始时间戳（该自然日 0 点），单位：秒
+
+	CreditUsage *float64 `json:"credit_usage,omitempty"` // 当日 AI 消耗量（总额度，含企业 + 个人）
+
+	CreditUsageEnterprise *float64 `json:"credit_usage_enterprise,omitempty"` // 当日企业额度消耗
+
+	CreditUsagePersonal *float64 `json:"credit_usage_personal,omitempty"` // 当日个人额度消耗
+}
+
+type OpenApiCreditUsagePointBuilder struct {
+	timestamp    string // 数据点所在自然日的起始时间戳（该自然日 0 点），单位：秒
+	timestampSet bool
+
+	creditUsage    float64 // 当日 AI 消耗量（总额度，含企业 + 个人）
+	creditUsageSet bool
+
+	creditUsageEnterprise    float64 // 当日企业额度消耗
+	creditUsageEnterpriseSet bool
+
+	creditUsagePersonal    float64 // 当日个人额度消耗
+	creditUsagePersonalSet bool
+}
+
+func NewOpenApiCreditUsagePointBuilder() *OpenApiCreditUsagePointBuilder {
+	builder := &OpenApiCreditUsagePointBuilder{}
+	return builder
+}
+
+// 数据点所在自然日的起始时间戳（该自然日 0 点），单位：秒
+//
+// 示例值：1690848000
+func (builder *OpenApiCreditUsagePointBuilder) Timestamp(timestamp string) *OpenApiCreditUsagePointBuilder {
+	builder.timestamp = timestamp
+	builder.timestampSet = true
+	return builder
+}
+
+// 当日 AI 消耗量（总额度，含企业 + 个人）
+//
+// 示例值：1250.5
+func (builder *OpenApiCreditUsagePointBuilder) CreditUsage(creditUsage float64) *OpenApiCreditUsagePointBuilder {
+	builder.creditUsage = creditUsage
+	builder.creditUsageSet = true
+	return builder
+}
+
+// 当日企业额度消耗
+//
+// 示例值：820.3
+func (builder *OpenApiCreditUsagePointBuilder) CreditUsageEnterprise(creditUsageEnterprise float64) *OpenApiCreditUsagePointBuilder {
+	builder.creditUsageEnterprise = creditUsageEnterprise
+	builder.creditUsageEnterpriseSet = true
+	return builder
+}
+
+// 当日个人额度消耗
+//
+// 示例值：430.2
+func (builder *OpenApiCreditUsagePointBuilder) CreditUsagePersonal(creditUsagePersonal float64) *OpenApiCreditUsagePointBuilder {
+	builder.creditUsagePersonal = creditUsagePersonal
+	builder.creditUsagePersonalSet = true
+	return builder
+}
+
+func (builder *OpenApiCreditUsagePointBuilder) Build() *OpenApiCreditUsagePoint {
+	req := &OpenApiCreditUsagePoint{}
+	if builder.timestampSet {
+		req.Timestamp = &builder.timestamp
+
+	}
+	if builder.creditUsageSet {
+		req.CreditUsage = &builder.creditUsage
+
+	}
+	if builder.creditUsageEnterpriseSet {
+		req.CreditUsageEnterprise = &builder.creditUsageEnterprise
+
+	}
+	if builder.creditUsagePersonalSet {
+		req.CreditUsagePersonal = &builder.creditUsagePersonal
+
+	}
+	return req
+}
+
+type OpenApiFeishuAppInfo struct {
+	LarkAppId *string `json:"lark_app_id,omitempty"` // 飞书应用 ID
+
+	Name *string `json:"name,omitempty"` // 飞书应用名称
+
+	AvatarUrl *string `json:"avatar_url,omitempty"` // 飞书应用头像链接
+
+	AppStatus *string `json:"app_status,omitempty"` // 飞书应用状态：enabled（已启用）、pending（待启用）、disabled（已停用）、deleted（已删除）
+
+	ConsoleUrl *string `json:"console_url,omitempty"` // 飞书应用控制台链接
+}
+
+type OpenApiFeishuAppInfoBuilder struct {
+	larkAppId    string // 飞书应用 ID
+	larkAppIdSet bool
+
+	name    string // 飞书应用名称
+	nameSet bool
+
+	avatarUrl    string // 飞书应用头像链接
+	avatarUrlSet bool
+
+	appStatus    string // 飞书应用状态：enabled（已启用）、pending（待启用）、disabled（已停用）、deleted（已删除）
+	appStatusSet bool
+
+	consoleUrl    string // 飞书应用控制台链接
+	consoleUrlSet bool
+}
+
+func NewOpenApiFeishuAppInfoBuilder() *OpenApiFeishuAppInfoBuilder {
+	builder := &OpenApiFeishuAppInfoBuilder{}
+	return builder
+}
+
+// 飞书应用 ID
+//
+// 示例值：cli_sample
+func (builder *OpenApiFeishuAppInfoBuilder) LarkAppId(larkAppId string) *OpenApiFeishuAppInfoBuilder {
+	builder.larkAppId = larkAppId
+	builder.larkAppIdSet = true
+	return builder
+}
+
+// 飞书应用名称
+//
+// 示例值：示例飞书应用
+func (builder *OpenApiFeishuAppInfoBuilder) Name(name string) *OpenApiFeishuAppInfoBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 飞书应用头像链接
+//
+// 示例值：https://example.com/avatar.png
+func (builder *OpenApiFeishuAppInfoBuilder) AvatarUrl(avatarUrl string) *OpenApiFeishuAppInfoBuilder {
+	builder.avatarUrl = avatarUrl
+	builder.avatarUrlSet = true
+	return builder
+}
+
+// 飞书应用状态：enabled（已启用）、pending（待启用）、disabled（已停用）、deleted（已删除）
+//
+// 示例值：
+func (builder *OpenApiFeishuAppInfoBuilder) AppStatus(appStatus string) *OpenApiFeishuAppInfoBuilder {
+	builder.appStatus = appStatus
+	builder.appStatusSet = true
+	return builder
+}
+
+// 飞书应用控制台链接
+//
+// 示例值：https://example.com/console
+func (builder *OpenApiFeishuAppInfoBuilder) ConsoleUrl(consoleUrl string) *OpenApiFeishuAppInfoBuilder {
+	builder.consoleUrl = consoleUrl
+	builder.consoleUrlSet = true
+	return builder
+}
+
+func (builder *OpenApiFeishuAppInfoBuilder) Build() *OpenApiFeishuAppInfo {
+	req := &OpenApiFeishuAppInfo{}
+	if builder.larkAppIdSet {
+		req.LarkAppId = &builder.larkAppId
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.avatarUrlSet {
+		req.AvatarUrl = &builder.avatarUrl
+
+	}
+	if builder.appStatusSet {
+		req.AppStatus = &builder.appStatus
+
+	}
+	if builder.consoleUrlSet {
+		req.ConsoleUrl = &builder.consoleUrl
+
+	}
+	return req
+}
+
+type OpenApiFeishuBindingInfo struct {
+	LarkAppId *string `json:"lark_app_id,omitempty"` // 飞书应用 ID
+
+	Name *string `json:"name,omitempty"` // 使用当前请求用户身份读取的飞书应用名称；读取成功时返回实时名称，被飞书平台明确拒读时返回本环境已保存名称。
+
+	AppStatus *string `json:"app_status,omitempty"` // 当前请求用户可读取时返回的飞书应用状态：enabled（已启用）、pending（待启用）、disabled（已停用）、deleted（已删除）。未知或被明确拒读时缺省；仅有明确删除证据时返回deleted，不能由缺省或权限false推断应用已删除。
+
+	SecretValid *bool `json:"secret_valid,omitempty"` // 应用凭据是否有效；非绑定人、开平明确拒读或结果未知时不返回。
+
+	BoundBy *string `json:"bound_by,omitempty"` // 绑定操作人的 ID，以字符串返回，避免 int64 精度丢失
+
+	BoundAt *string `json:"bound_at,omitempty"` // 绑定时间，以字符串返回，避免 int64 精度丢失
+
+	AvatarUrl *string `json:"avatar_url,omitempty"` // 使用当前请求用户身份读取的飞书应用头像链接；读取成功时返回实时头像，被飞书平台明确拒读时返回本环境已保存头像。
+
+	LatestVersionStatus *string `json:"latest_version_status,omitempty"` // 已废弃。应用审核状态由 audit_status 返回。
+
+	HasLarkAppPermission *bool `json:"has_lark_app_permission,omitempty"` // 当前请求用户是否可读取该飞书应用。每个成功返回的已绑定详情始终明确返回此字段：true表示读取成功，false表示被飞书平台明确拒读；其他查询故障返回接口错误。不能仅凭false认定应用已删除。
+
+	AuditStatus *string `json:"audit_status,omitempty"` // 当前绑定人可读取的飞书应用审核状态。auditing 为审核中，audit_passed 为已通过，audit_rejected 为已驳回，audit_canceled 为已撤销。无状态返回空字符串，未返回、未知或无权读取时省略。
+}
+
+type OpenApiFeishuBindingInfoBuilder struct {
+	larkAppId    string // 飞书应用 ID
+	larkAppIdSet bool
+
+	name    string // 使用当前请求用户身份读取的飞书应用名称；读取成功时返回实时名称，被飞书平台明确拒读时返回本环境已保存名称。
+	nameSet bool
+
+	appStatus    string // 当前请求用户可读取时返回的飞书应用状态：enabled（已启用）、pending（待启用）、disabled（已停用）、deleted（已删除）。未知或被明确拒读时缺省；仅有明确删除证据时返回deleted，不能由缺省或权限false推断应用已删除。
+	appStatusSet bool
+
+	secretValid    bool // 应用凭据是否有效；非绑定人、开平明确拒读或结果未知时不返回。
+	secretValidSet bool
+
+	boundBy    string // 绑定操作人的 ID，以字符串返回，避免 int64 精度丢失
+	boundBySet bool
+
+	boundAt    string // 绑定时间，以字符串返回，避免 int64 精度丢失
+	boundAtSet bool
+
+	avatarUrl    string // 使用当前请求用户身份读取的飞书应用头像链接；读取成功时返回实时头像，被飞书平台明确拒读时返回本环境已保存头像。
+	avatarUrlSet bool
+
+	latestVersionStatus    string // 已废弃。应用审核状态由 audit_status 返回。
+	latestVersionStatusSet bool
+
+	hasLarkAppPermission    bool // 当前请求用户是否可读取该飞书应用。每个成功返回的已绑定详情始终明确返回此字段：true表示读取成功，false表示被飞书平台明确拒读；其他查询故障返回接口错误。不能仅凭false认定应用已删除。
+	hasLarkAppPermissionSet bool
+
+	auditStatus    string // 当前绑定人可读取的飞书应用审核状态。auditing 为审核中，audit_passed 为已通过，audit_rejected 为已驳回，audit_canceled 为已撤销。无状态返回空字符串，未返回、未知或无权读取时省略。
+	auditStatusSet bool
+}
+
+func NewOpenApiFeishuBindingInfoBuilder() *OpenApiFeishuBindingInfoBuilder {
+	builder := &OpenApiFeishuBindingInfoBuilder{}
+	return builder
+}
+
+// 飞书应用 ID
+//
+// 示例值：cli_sample
+func (builder *OpenApiFeishuBindingInfoBuilder) LarkAppId(larkAppId string) *OpenApiFeishuBindingInfoBuilder {
+	builder.larkAppId = larkAppId
+	builder.larkAppIdSet = true
+	return builder
+}
+
+// 使用当前请求用户身份读取的飞书应用名称；读取成功时返回实时名称，被飞书平台明确拒读时返回本环境已保存名称。
+//
+// 示例值：示例飞书应用
+func (builder *OpenApiFeishuBindingInfoBuilder) Name(name string) *OpenApiFeishuBindingInfoBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 当前请求用户可读取时返回的飞书应用状态：enabled（已启用）、pending（待启用）、disabled（已停用）、deleted（已删除）。未知或被明确拒读时缺省；仅有明确删除证据时返回deleted，不能由缺省或权限false推断应用已删除。
+//
+// 示例值：
+func (builder *OpenApiFeishuBindingInfoBuilder) AppStatus(appStatus string) *OpenApiFeishuBindingInfoBuilder {
+	builder.appStatus = appStatus
+	builder.appStatusSet = true
+	return builder
+}
+
+// 应用凭据是否有效；非绑定人、开平明确拒读或结果未知时不返回。
+//
+// 示例值：
+func (builder *OpenApiFeishuBindingInfoBuilder) SecretValid(secretValid bool) *OpenApiFeishuBindingInfoBuilder {
+	builder.secretValid = secretValid
+	builder.secretValidSet = true
+	return builder
+}
+
+// 绑定操作人的 ID，以字符串返回，避免 int64 精度丢失
+//
+// 示例值：1000000000000000001
+func (builder *OpenApiFeishuBindingInfoBuilder) BoundBy(boundBy string) *OpenApiFeishuBindingInfoBuilder {
+	builder.boundBy = boundBy
+	builder.boundBySet = true
+	return builder
+}
+
+// 绑定时间，以字符串返回，避免 int64 精度丢失
+//
+// 示例值：1700000000
+func (builder *OpenApiFeishuBindingInfoBuilder) BoundAt(boundAt string) *OpenApiFeishuBindingInfoBuilder {
+	builder.boundAt = boundAt
+	builder.boundAtSet = true
+	return builder
+}
+
+// 使用当前请求用户身份读取的飞书应用头像链接；读取成功时返回实时头像，被飞书平台明确拒读时返回本环境已保存头像。
+//
+// 示例值：https://example.com/avatar.png
+func (builder *OpenApiFeishuBindingInfoBuilder) AvatarUrl(avatarUrl string) *OpenApiFeishuBindingInfoBuilder {
+	builder.avatarUrl = avatarUrl
+	builder.avatarUrlSet = true
+	return builder
+}
+
+// 已废弃。应用审核状态由 audit_status 返回。
+//
+// 示例值：sample_status
+func (builder *OpenApiFeishuBindingInfoBuilder) LatestVersionStatus(latestVersionStatus string) *OpenApiFeishuBindingInfoBuilder {
+	builder.latestVersionStatus = latestVersionStatus
+	builder.latestVersionStatusSet = true
+	return builder
+}
+
+// 当前请求用户是否可读取该飞书应用。每个成功返回的已绑定详情始终明确返回此字段：true表示读取成功，false表示被飞书平台明确拒读；其他查询故障返回接口错误。不能仅凭false认定应用已删除。
+//
+// 示例值：
+func (builder *OpenApiFeishuBindingInfoBuilder) HasLarkAppPermission(hasLarkAppPermission bool) *OpenApiFeishuBindingInfoBuilder {
+	builder.hasLarkAppPermission = hasLarkAppPermission
+	builder.hasLarkAppPermissionSet = true
+	return builder
+}
+
+// 当前绑定人可读取的飞书应用审核状态。auditing 为审核中，audit_passed 为已通过，audit_rejected 为已驳回，audit_canceled 为已撤销。无状态返回空字符串，未返回、未知或无权读取时省略。
+//
+// 示例值：auditing
+func (builder *OpenApiFeishuBindingInfoBuilder) AuditStatus(auditStatus string) *OpenApiFeishuBindingInfoBuilder {
+	builder.auditStatus = auditStatus
+	builder.auditStatusSet = true
+	return builder
+}
+
+func (builder *OpenApiFeishuBindingInfoBuilder) Build() *OpenApiFeishuBindingInfo {
+	req := &OpenApiFeishuBindingInfo{}
+	if builder.larkAppIdSet {
+		req.LarkAppId = &builder.larkAppId
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.appStatusSet {
+		req.AppStatus = &builder.appStatus
+
+	}
+	if builder.secretValidSet {
+		req.SecretValid = &builder.secretValid
+
+	}
+	if builder.boundBySet {
+		req.BoundBy = &builder.boundBy
+
+	}
+	if builder.boundAtSet {
+		req.BoundAt = &builder.boundAt
+
+	}
+	if builder.avatarUrlSet {
+		req.AvatarUrl = &builder.avatarUrl
+
+	}
+	if builder.latestVersionStatusSet {
+		req.LatestVersionStatus = &builder.latestVersionStatus
+
+	}
+	if builder.hasLarkAppPermissionSet {
+		req.HasLarkAppPermission = &builder.hasLarkAppPermission
+
+	}
+	if builder.auditStatusSet {
+		req.AuditStatus = &builder.auditStatus
+
+	}
+	return req
+}
+
+type OpenApiIntegerLimit struct {
+	LimitMode *string `json:"limit_mode,omitempty"` // limited、unlimited 或 unknown。
+
+	Max *int `json:"max,omitempty"` // 权益允许的配置上限；未知或无限时省略。
+}
+
+type OpenApiIntegerLimitBuilder struct {
+	limitMode    string // limited、unlimited 或 unknown。
+	limitModeSet bool
+
+	max    int // 权益允许的配置上限；未知或无限时省略。
+	maxSet bool
+}
+
+func NewOpenApiIntegerLimitBuilder() *OpenApiIntegerLimitBuilder {
+	builder := &OpenApiIntegerLimitBuilder{}
+	return builder
+}
+
+// limited、unlimited 或 unknown。
+//
+// 示例值：limited
+func (builder *OpenApiIntegerLimitBuilder) LimitMode(limitMode string) *OpenApiIntegerLimitBuilder {
+	builder.limitMode = limitMode
+	builder.limitModeSet = true
+	return builder
+}
+
+// 权益允许的配置上限；未知或无限时省略。
+//
+// 示例值：5
+func (builder *OpenApiIntegerLimitBuilder) Max(max int) *OpenApiIntegerLimitBuilder {
+	builder.max = max
+	builder.maxSet = true
+	return builder
+}
+
+func (builder *OpenApiIntegerLimitBuilder) Build() *OpenApiIntegerLimit {
+	req := &OpenApiIntegerLimit{}
+	if builder.limitModeSet {
+		req.LimitMode = &builder.limitMode
+
+	}
+	if builder.maxSet {
+		req.Max = &builder.max
+
 	}
 	return req
 }
@@ -4329,6 +7094,176 @@ func (builder *OpenApiReleaseErrorLogBuilder) Build() *OpenApiReleaseErrorLog {
 	return req
 }
 
+type OpenApiReleaseNodeInfo struct {
+	CurrentNode *string `json:"current_node,omitempty"` // 当前节点名，build / db_check / deploy
+
+	CurrentStatus *string `json:"current_status,omitempty"` // 当前节点状态，见 ReleaseNodeStatus
+
+	Result *OpenApiReleaseNodeResult `json:"result,omitempty"` // 回写结果，可与 `action` 同时传入，也可单独传入。多次调用以最后一次为准，覆盖已有值。
+
+	SubmittedBy *OpenApiUserMeta `json:"submitted_by,omitempty"` // 本次发布的提交人（撤回权限归属者）
+
+	CreatedAt *string `json:"created_at,omitempty"` // 进入当前状态的时间（秒级时间戳），CLI / GUI 据此展示已等待耗时
+}
+
+type OpenApiReleaseNodeInfoBuilder struct {
+	currentNode    string // 当前节点名，build / db_check / deploy
+	currentNodeSet bool
+
+	currentStatus    string // 当前节点状态，见 ReleaseNodeStatus
+	currentStatusSet bool
+
+	result    *OpenApiReleaseNodeResult // 回写结果，可与 `action` 同时传入，也可单独传入。多次调用以最后一次为准，覆盖已有值。
+	resultSet bool
+
+	submittedBy    *OpenApiUserMeta // 本次发布的提交人（撤回权限归属者）
+	submittedBySet bool
+
+	createdAt    string // 进入当前状态的时间（秒级时间戳），CLI / GUI 据此展示已等待耗时
+	createdAtSet bool
+}
+
+func NewOpenApiReleaseNodeInfoBuilder() *OpenApiReleaseNodeInfoBuilder {
+	builder := &OpenApiReleaseNodeInfoBuilder{}
+	return builder
+}
+
+// 当前节点名，build / db_check / deploy
+//
+// 示例值：build
+func (builder *OpenApiReleaseNodeInfoBuilder) CurrentNode(currentNode string) *OpenApiReleaseNodeInfoBuilder {
+	builder.currentNode = currentNode
+	builder.currentNodeSet = true
+	return builder
+}
+
+// 当前节点状态，见 ReleaseNodeStatus
+//
+// 示例值：PENDING
+func (builder *OpenApiReleaseNodeInfoBuilder) CurrentStatus(currentStatus string) *OpenApiReleaseNodeInfoBuilder {
+	builder.currentStatus = currentStatus
+	builder.currentStatusSet = true
+	return builder
+}
+
+// 回写结果，可与 `action` 同时传入，也可单独传入。多次调用以最后一次为准，覆盖已有值。
+//
+// 示例值：
+func (builder *OpenApiReleaseNodeInfoBuilder) Result(result *OpenApiReleaseNodeResult) *OpenApiReleaseNodeInfoBuilder {
+	builder.result = result
+	builder.resultSet = true
+	return builder
+}
+
+// 本次发布的提交人（撤回权限归属者）
+//
+// 示例值：
+func (builder *OpenApiReleaseNodeInfoBuilder) SubmittedBy(submittedBy *OpenApiUserMeta) *OpenApiReleaseNodeInfoBuilder {
+	builder.submittedBy = submittedBy
+	builder.submittedBySet = true
+	return builder
+}
+
+// 进入当前状态的时间（秒级时间戳），CLI / GUI 据此展示已等待耗时
+//
+// 示例值：1788749602
+func (builder *OpenApiReleaseNodeInfoBuilder) CreatedAt(createdAt string) *OpenApiReleaseNodeInfoBuilder {
+	builder.createdAt = createdAt
+	builder.createdAtSet = true
+	return builder
+}
+
+func (builder *OpenApiReleaseNodeInfoBuilder) Build() *OpenApiReleaseNodeInfo {
+	req := &OpenApiReleaseNodeInfo{}
+	if builder.currentNodeSet {
+		req.CurrentNode = &builder.currentNode
+
+	}
+	if builder.currentStatusSet {
+		req.CurrentStatus = &builder.currentStatus
+
+	}
+	if builder.resultSet {
+		req.Result = builder.result
+	}
+	if builder.submittedBySet {
+		req.SubmittedBy = builder.submittedBy
+	}
+	if builder.createdAtSet {
+		req.CreatedAt = &builder.createdAt
+
+	}
+	return req
+}
+
+type OpenApiReleaseNodeResult struct {
+	ApprovalUrl *string `json:"approval_url,omitempty"` // 外部审核系统中的审核单详情页链接，妙搭会在发布详情页展示给开发者查看审核进度。必须是合法的 HTTP/HTTPS URL，最大长度 2048 字符。
+
+	Operator *string `json:"operator,omitempty"` // 做出本次裁决的操作人标识（open_id、工号、邮箱均可），妙搭原样留痕，不做解析。最大长度 128 字符。不传时记录为调用应用。
+
+	Message *string `json:"message,omitempty"` // 审批意见、拒绝原因或审核中说明，妙搭原样留痕并在发布详情页展示。最大长度 1024 字符。
+}
+
+type OpenApiReleaseNodeResultBuilder struct {
+	approvalUrl    string // 外部审核系统中的审核单详情页链接，妙搭会在发布详情页展示给开发者查看审核进度。必须是合法的 HTTP/HTTPS URL，最大长度 2048 字符。
+	approvalUrlSet bool
+
+	operator    string // 做出本次裁决的操作人标识（open_id、工号、邮箱均可），妙搭原样留痕，不做解析。最大长度 128 字符。不传时记录为调用应用。
+	operatorSet bool
+
+	message    string // 审批意见、拒绝原因或审核中说明，妙搭原样留痕并在发布详情页展示。最大长度 1024 字符。
+	messageSet bool
+}
+
+func NewOpenApiReleaseNodeResultBuilder() *OpenApiReleaseNodeResultBuilder {
+	builder := &OpenApiReleaseNodeResultBuilder{}
+	return builder
+}
+
+// 外部审核系统中的审核单详情页链接，妙搭会在发布详情页展示给开发者查看审核进度。必须是合法的 HTTP/HTTPS URL，最大长度 2048 字符。
+//
+// 示例值：https://audit.example.com/tickets/10086
+func (builder *OpenApiReleaseNodeResultBuilder) ApprovalUrl(approvalUrl string) *OpenApiReleaseNodeResultBuilder {
+	builder.approvalUrl = approvalUrl
+	builder.approvalUrlSet = true
+	return builder
+}
+
+// 做出本次裁决的操作人标识（open_id、工号、邮箱均可），妙搭原样留痕，不做解析。最大长度 128 字符。不传时记录为调用应用。
+//
+// 示例值：ou_7d8a6e6df7621556ce0d21922b676706ccs
+func (builder *OpenApiReleaseNodeResultBuilder) Operator(operator string) *OpenApiReleaseNodeResultBuilder {
+	builder.operator = operator
+	builder.operatorSet = true
+	return builder
+}
+
+// 审批意见、拒绝原因或审核中说明，妙搭原样留痕并在发布详情页展示。最大长度 1024 字符。
+//
+// 示例值：安全扫描通过，同意发布
+func (builder *OpenApiReleaseNodeResultBuilder) Message(message string) *OpenApiReleaseNodeResultBuilder {
+	builder.message = message
+	builder.messageSet = true
+	return builder
+}
+
+func (builder *OpenApiReleaseNodeResultBuilder) Build() *OpenApiReleaseNodeResult {
+	req := &OpenApiReleaseNodeResult{}
+	if builder.approvalUrlSet {
+		req.ApprovalUrl = &builder.approvalUrl
+
+	}
+	if builder.operatorSet {
+		req.Operator = &builder.operator
+
+	}
+	if builder.messageSet {
+		req.Message = &builder.message
+
+	}
+	return req
+}
+
 type OpenApiSpan struct {
 	TraceId *string `json:"trace_id,omitempty"` // 链路ID
 
@@ -4464,6 +7399,56 @@ func (builder *OpenApiSpanBuilder) Build() *OpenApiSpan {
 	}
 	if builder.attributesSet {
 		req.Attributes = builder.attributes
+	}
+	return req
+}
+
+type OpenApiUnitLimit struct {
+	LimitMode *string `json:"limit_mode,omitempty"` // limited、unlimited 或 unknown。
+
+	Max *string `json:"max,omitempty"` // 权益允许的配置上限；未知或无限时省略。
+}
+
+type OpenApiUnitLimitBuilder struct {
+	limitMode    string // limited、unlimited 或 unknown。
+	limitModeSet bool
+
+	max    string // 权益允许的配置上限；未知或无限时省略。
+	maxSet bool
+}
+
+func NewOpenApiUnitLimitBuilder() *OpenApiUnitLimitBuilder {
+	builder := &OpenApiUnitLimitBuilder{}
+	return builder
+}
+
+// limited、unlimited 或 unknown。
+//
+// 示例值：limited
+func (builder *OpenApiUnitLimitBuilder) LimitMode(limitMode string) *OpenApiUnitLimitBuilder {
+	builder.limitMode = limitMode
+	builder.limitModeSet = true
+	return builder
+}
+
+// 权益允许的配置上限；未知或无限时省略。
+//
+// 示例值：4C
+func (builder *OpenApiUnitLimitBuilder) Max(max string) *OpenApiUnitLimitBuilder {
+	builder.max = max
+	builder.maxSet = true
+	return builder
+}
+
+func (builder *OpenApiUnitLimitBuilder) Build() *OpenApiUnitLimit {
+	req := &OpenApiUnitLimit{}
+	if builder.limitModeSet {
+		req.LimitMode = &builder.limitMode
+
+	}
+	if builder.maxSet {
+		req.Max = &builder.max
+
 	}
 	return req
 }
@@ -7008,6 +9993,12 @@ type CreateAppReqBodyBuilder struct {
 
 	sourceAgent    string // 应用创建来源
 	sourceAgentSet bool
+
+	idempotentKey    string // 应用创建幂等键
+	idempotentKeySet bool
+
+	accessScope    string // 应用可见范围
+	accessScopeSet bool
 }
 
 func NewCreateAppReqBodyBuilder() *CreateAppReqBodyBuilder {
@@ -7060,6 +10051,24 @@ func (builder *CreateAppReqBodyBuilder) SourceAgent(sourceAgent string) *CreateA
 	return builder
 }
 
+// 应用创建幂等键
+//
+// 示例值：a/b/c/index.html
+func (builder *CreateAppReqBodyBuilder) IdempotentKey(idempotentKey string) *CreateAppReqBodyBuilder {
+	builder.idempotentKey = idempotentKey
+	builder.idempotentKeySet = true
+	return builder
+}
+
+// 应用可见范围
+//
+// 示例值：self
+func (builder *CreateAppReqBodyBuilder) AccessScope(accessScope string) *CreateAppReqBodyBuilder {
+	builder.accessScope = accessScope
+	builder.accessScopeSet = true
+	return builder
+}
+
 func (builder *CreateAppReqBodyBuilder) Build() *CreateAppReqBody {
 	req := &CreateAppReqBody{}
 	if builder.nameSet {
@@ -7077,20 +10086,30 @@ func (builder *CreateAppReqBodyBuilder) Build() *CreateAppReqBody {
 	if builder.sourceAgentSet {
 		req.SourceAgent = &builder.sourceAgent
 	}
+	if builder.idempotentKeySet {
+		req.IdempotentKey = &builder.idempotentKey
+	}
+	if builder.accessScopeSet {
+		req.AccessScope = &builder.accessScope
+	}
 	return req
 }
 
 type CreateAppPathReqBodyBuilder struct {
-	name           string
-	nameSet        bool
-	appType        string
-	appTypeSet     bool
-	description    string
-	descriptionSet bool
-	iconUrl        string
-	iconUrlSet     bool
-	sourceAgent    string
-	sourceAgentSet bool
+	name             string
+	nameSet          bool
+	appType          string
+	appTypeSet       bool
+	description      string
+	descriptionSet   bool
+	iconUrl          string
+	iconUrlSet       bool
+	sourceAgent      string
+	sourceAgentSet   bool
+	idempotentKey    string
+	idempotentKeySet bool
+	accessScope      string
+	accessScopeSet   bool
 }
 
 func NewCreateAppPathReqBodyBuilder() *CreateAppPathReqBodyBuilder {
@@ -7143,6 +10162,24 @@ func (builder *CreateAppPathReqBodyBuilder) SourceAgent(sourceAgent string) *Cre
 	return builder
 }
 
+// 应用创建幂等键
+//
+// 示例值：a/b/c/index.html
+func (builder *CreateAppPathReqBodyBuilder) IdempotentKey(idempotentKey string) *CreateAppPathReqBodyBuilder {
+	builder.idempotentKey = idempotentKey
+	builder.idempotentKeySet = true
+	return builder
+}
+
+// 应用可见范围
+//
+// 示例值：self
+func (builder *CreateAppPathReqBodyBuilder) AccessScope(accessScope string) *CreateAppPathReqBodyBuilder {
+	builder.accessScope = accessScope
+	builder.accessScopeSet = true
+	return builder
+}
+
 func (builder *CreateAppPathReqBodyBuilder) Build() (*CreateAppReqBody, error) {
 	req := &CreateAppReqBody{}
 	if builder.nameSet {
@@ -7159,6 +10196,12 @@ func (builder *CreateAppPathReqBodyBuilder) Build() (*CreateAppReqBody, error) {
 	}
 	if builder.sourceAgentSet {
 		req.SourceAgent = &builder.sourceAgent
+	}
+	if builder.idempotentKeySet {
+		req.IdempotentKey = &builder.idempotentKey
+	}
+	if builder.accessScopeSet {
+		req.AccessScope = &builder.accessScope
 	}
 	return req, nil
 }
@@ -7200,6 +10243,10 @@ type CreateAppReqBody struct {
 	IconUrl *string `json:"icon_url,omitempty"` // 应用图标地址
 
 	SourceAgent *string `json:"source_agent,omitempty"` // 应用创建来源
+
+	IdempotentKey *string `json:"idempotent_key,omitempty"` // 应用创建幂等键
+
+	AccessScope *string `json:"access_scope,omitempty"` // 应用可见范围
 }
 
 type CreateAppReq struct {
@@ -7209,6 +10256,8 @@ type CreateAppReq struct {
 
 type CreateAppRespData struct {
 	App *App `json:"app,omitempty"` // 妙搭应用
+
+	AccessScopeResult *CreateAppAccessScopeResult `json:"access_scope_result,omitempty"` // 本次创建对分享范围的设置结果。分享范围设置失败不影响应用创建，创建接口仍返回成功。
 }
 
 type CreateAppResp struct {
@@ -7219,6 +10268,217 @@ type CreateAppResp struct {
 
 func (resp *CreateAppResp) Success() bool {
 	return resp.Code == 0
+}
+
+type ExportAppReqBodyBuilder struct {
+	appId    string // 妙搭应用的唯一标识（`app_` 前缀），可在妙搭应用详情页获取，或调用[批量获取妙搭应用](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/spark-v1/app/list)接口获取。与 `meta_token` 必须且只能传一个，同时传入或均不传时返回 HTTP 400。
+	appIdSet bool
+
+	metaToken    string // 创意应用分享链接 `/page/<token>` 中的 token，适用于只持有分享链接、没有 `app_id` 的场景。与 `app_id` 必须且只能传一个，同时传入或均不传时返回 HTTP 400。服务端会反查对应的应用并按调用身份校验权限，持有 token 并不代表有权导出。
+	metaTokenSet bool
+
+	checkpointId    string // 要导出的检查点 ID，可在妙搭应用详情页的对话历史列表中获取，取值需大于等于 0。不传或传 0 时导出默认分支的最后一次提交。与 `release_id` 不能同时传入，同时传入时返回 HTTP 400。仅托管构建产物的应用会忽略该参数。
+	checkpointIdSet bool
+
+	releaseId    string // 要导出的发布记录 ID，取值需大于 0，导出该次发布对应的代码提交，可从应用的发布记录中获取。与 `checkpoint_id` 不能同时传入，同时传入时返回 HTTP 400。仅托管构建产物的应用会忽略该参数。
+	releaseIdSet bool
+}
+
+func NewExportAppReqBodyBuilder() *ExportAppReqBodyBuilder {
+	builder := &ExportAppReqBodyBuilder{}
+	return builder
+}
+
+// 妙搭应用的唯一标识（`app_` 前缀），可在妙搭应用详情页获取，或调用[批量获取妙搭应用](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/spark-v1/app/list)接口获取。与 `meta_token` 必须且只能传一个，同时传入或均不传时返回 HTTP 400。
+//
+// 示例值：app_4k6af8utt2s0n
+func (builder *ExportAppReqBodyBuilder) AppId(appId string) *ExportAppReqBodyBuilder {
+	builder.appId = appId
+	builder.appIdSet = true
+	return builder
+}
+
+// 创意应用分享链接 `/page/<token>` 中的 token，适用于只持有分享链接、没有 `app_id` 的场景。与 `app_id` 必须且只能传一个，同时传入或均不传时返回 HTTP 400。服务端会反查对应的应用并按调用身份校验权限，持有 token 并不代表有权导出。
+//
+// 示例值：Mhztd0abc123
+func (builder *ExportAppReqBodyBuilder) MetaToken(metaToken string) *ExportAppReqBodyBuilder {
+	builder.metaToken = metaToken
+	builder.metaTokenSet = true
+	return builder
+}
+
+// 要导出的检查点 ID，可在妙搭应用详情页的对话历史列表中获取，取值需大于等于 0。不传或传 0 时导出默认分支的最后一次提交。与 `release_id` 不能同时传入，同时传入时返回 HTTP 400。仅托管构建产物的应用会忽略该参数。
+//
+// 示例值：7501234567890123456
+func (builder *ExportAppReqBodyBuilder) CheckpointId(checkpointId string) *ExportAppReqBodyBuilder {
+	builder.checkpointId = checkpointId
+	builder.checkpointIdSet = true
+	return builder
+}
+
+// 要导出的发布记录 ID，取值需大于 0，导出该次发布对应的代码提交，可从应用的发布记录中获取。与 `checkpoint_id` 不能同时传入，同时传入时返回 HTTP 400。仅托管构建产物的应用会忽略该参数。
+//
+// 示例值：7687553819701775556
+func (builder *ExportAppReqBodyBuilder) ReleaseId(releaseId string) *ExportAppReqBodyBuilder {
+	builder.releaseId = releaseId
+	builder.releaseIdSet = true
+	return builder
+}
+
+func (builder *ExportAppReqBodyBuilder) Build() *ExportAppReqBody {
+	req := &ExportAppReqBody{}
+	if builder.appIdSet {
+		req.AppId = &builder.appId
+	}
+	if builder.metaTokenSet {
+		req.MetaToken = &builder.metaToken
+	}
+	if builder.checkpointIdSet {
+		req.CheckpointId = &builder.checkpointId
+	}
+	if builder.releaseIdSet {
+		req.ReleaseId = &builder.releaseId
+	}
+	return req
+}
+
+type ExportAppPathReqBodyBuilder struct {
+	appId           string
+	appIdSet        bool
+	metaToken       string
+	metaTokenSet    bool
+	checkpointId    string
+	checkpointIdSet bool
+	releaseId       string
+	releaseIdSet    bool
+}
+
+func NewExportAppPathReqBodyBuilder() *ExportAppPathReqBodyBuilder {
+	builder := &ExportAppPathReqBodyBuilder{}
+	return builder
+}
+
+// 妙搭应用的唯一标识（`app_` 前缀），可在妙搭应用详情页获取，或调用[批量获取妙搭应用](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/spark-v1/app/list)接口获取。与 `meta_token` 必须且只能传一个，同时传入或均不传时返回 HTTP 400。
+//
+// 示例值：app_4k6af8utt2s0n
+func (builder *ExportAppPathReqBodyBuilder) AppId(appId string) *ExportAppPathReqBodyBuilder {
+	builder.appId = appId
+	builder.appIdSet = true
+	return builder
+}
+
+// 创意应用分享链接 `/page/<token>` 中的 token，适用于只持有分享链接、没有 `app_id` 的场景。与 `app_id` 必须且只能传一个，同时传入或均不传时返回 HTTP 400。服务端会反查对应的应用并按调用身份校验权限，持有 token 并不代表有权导出。
+//
+// 示例值：Mhztd0abc123
+func (builder *ExportAppPathReqBodyBuilder) MetaToken(metaToken string) *ExportAppPathReqBodyBuilder {
+	builder.metaToken = metaToken
+	builder.metaTokenSet = true
+	return builder
+}
+
+// 要导出的检查点 ID，可在妙搭应用详情页的对话历史列表中获取，取值需大于等于 0。不传或传 0 时导出默认分支的最后一次提交。与 `release_id` 不能同时传入，同时传入时返回 HTTP 400。仅托管构建产物的应用会忽略该参数。
+//
+// 示例值：7501234567890123456
+func (builder *ExportAppPathReqBodyBuilder) CheckpointId(checkpointId string) *ExportAppPathReqBodyBuilder {
+	builder.checkpointId = checkpointId
+	builder.checkpointIdSet = true
+	return builder
+}
+
+// 要导出的发布记录 ID，取值需大于 0，导出该次发布对应的代码提交，可从应用的发布记录中获取。与 `checkpoint_id` 不能同时传入，同时传入时返回 HTTP 400。仅托管构建产物的应用会忽略该参数。
+//
+// 示例值：7687553819701775556
+func (builder *ExportAppPathReqBodyBuilder) ReleaseId(releaseId string) *ExportAppPathReqBodyBuilder {
+	builder.releaseId = releaseId
+	builder.releaseIdSet = true
+	return builder
+}
+
+func (builder *ExportAppPathReqBodyBuilder) Build() (*ExportAppReqBody, error) {
+	req := &ExportAppReqBody{}
+	if builder.appIdSet {
+		req.AppId = &builder.appId
+	}
+	if builder.metaTokenSet {
+		req.MetaToken = &builder.metaToken
+	}
+	if builder.checkpointIdSet {
+		req.CheckpointId = &builder.checkpointId
+	}
+	if builder.releaseIdSet {
+		req.ReleaseId = &builder.releaseId
+	}
+	return req, nil
+}
+
+type ExportAppReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *ExportAppReqBody
+}
+
+func NewExportAppReqBuilder() *ExportAppReqBuilder {
+	builder := &ExportAppReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 导出妙搭应用的代码快照，以 zip 压缩包的二进制流形式直接返回，调用方可直接落盘为 `.zip` 文件。;;按应用类型，导出内容有所不同：;;| 应用类型 | 导出内容 |;| --- | --- |;| 全栈应用、前端应用等（代码托管在妙搭代码仓库） | 代码仓库中某次提交的快照。定位优先级：`release_id` > `checkpoint_id` > 默认分支最新提交。**不包含**沙箱中尚未保存为检查点的改动 |;| 静态 HTML 应用、豆包网页应用（仅托管构建产物） | 最近一次发布成功版本的构建产物（非原始源码），忽略 `checkpoint_id` 与 `release_id`。应用从未发布成功时无法导出 |
+func (builder *ExportAppReqBuilder) Body(body *ExportAppReqBody) *ExportAppReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *ExportAppReqBuilder) Build() *ExportAppReq {
+	req := &ExportAppReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type ExportAppReqBody struct {
+	AppId *string `json:"app_id,omitempty"` // 妙搭应用的唯一标识（`app_` 前缀），可在妙搭应用详情页获取，或调用[批量获取妙搭应用](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/spark-v1/app/list)接口获取。与 `meta_token` 必须且只能传一个，同时传入或均不传时返回 HTTP 400。
+
+	MetaToken *string `json:"meta_token,omitempty"` // 创意应用分享链接 `/page/<token>` 中的 token，适用于只持有分享链接、没有 `app_id` 的场景。与 `app_id` 必须且只能传一个，同时传入或均不传时返回 HTTP 400。服务端会反查对应的应用并按调用身份校验权限，持有 token 并不代表有权导出。
+
+	CheckpointId *string `json:"checkpoint_id,omitempty"` // 要导出的检查点 ID，可在妙搭应用详情页的对话历史列表中获取，取值需大于等于 0。不传或传 0 时导出默认分支的最后一次提交。与 `release_id` 不能同时传入，同时传入时返回 HTTP 400。仅托管构建产物的应用会忽略该参数。
+
+	ReleaseId *string `json:"release_id,omitempty"` // 要导出的发布记录 ID，取值需大于 0，导出该次发布对应的代码提交，可从应用的发布记录中获取。与 `checkpoint_id` 不能同时传入，同时传入时返回 HTTP 400。仅托管构建产物的应用会忽略该参数。
+}
+
+type ExportAppReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *ExportAppReqBody `body:""`
+}
+
+type ExportAppRespData struct {
+	ContentType *string `json:"content_type,omitempty"` // 该字段不出现在响应体中，对应响应头 `Content-Type`：成功时为 `application/octet-stream`，失败时为 `text/plain; charset=utf-8`。
+}
+
+type ExportAppResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	File     io.Reader `json:"-"`
+	FileName string    `json:"-"`
+}
+
+func (resp *ExportAppResp) Success() bool {
+	return resp.Code == 0
+}
+
+func (resp *ExportAppResp) WriteFile(fileName string) error {
+	bs, err := ioutil.ReadAll(resp.File)
+	if err != nil {
+		return err
+	}
+
+	err = ioutil.WriteFile(fileName, bs, 0666)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 type GetAppVisibilityAppReqBuilder struct {
@@ -7273,7 +10533,9 @@ type GetAppVisibilityAppRespData struct {
 
 	ApplyConfig *ApplyConfig `json:"apply_config,omitempty"` // 申请访问配置（含审批人，仅支持单个用户 open_id）
 
-	RequireLogin *bool `json:"require_login,omitempty"` //
+	RequireLogin *bool `json:"require_login,omitempty"` // 控制访问应用是否需要用户登录
+
+	ShareScopeType *int `json:"share_scope_type,omitempty"` // 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。
 }
 
 type GetAppVisibilityAppResp struct {
@@ -7409,7 +10671,7 @@ func NewListAppReqBuilder() *ListAppReqBuilder {
 
 // 每页返回的应用数量，取值范围为1-100，默认值为20
 //
-// 示例值：20
+// 示例值：
 func (builder *ListAppReqBuilder) PageSize(pageSize int) *ListAppReqBuilder {
 	builder.apiReq.QueryParams.Set("page_size", fmt.Sprint(pageSize))
 	return builder
@@ -7423,15 +10685,15 @@ func (builder *ListAppReqBuilder) PageToken(pageToken string) *ListAppReqBuilder
 	return builder
 }
 
-// 筛选应用类型，仅返回指定类型的应用。;;可选值：;- `html`：轻量网页应用，基于前端技术栈开发，适用于展示类场景;- `full_stack`：全栈应用，包含前后端逻辑，支持复杂业务功能
+// 筛选应用类型，仅返回指定类型的应用。;;可选值例如：;- `frontend`：纯前端应用；;- `full_stack`：全栈应用；
 //
-// 示例值：html
+// 示例值：full_stack
 func (builder *ListAppReqBuilder) AppType(appType string) *ListAppReqBuilder {
 	builder.apiReq.QueryParams.Set("app_type", fmt.Sprint(appType))
 	return builder
 }
 
-// 用于模糊匹配应用名称或描述，支持中英文关键词。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
+// 用于模糊匹配应用名称或描述。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
 //
 // 示例值：我的应用
 func (builder *ListAppReqBuilder) Keyword(keyword string) *ListAppReqBuilder {
@@ -7447,11 +10709,27 @@ func (builder *ListAppReqBuilder) Scope(scope string) *ListAppReqBuilder {
 	return builder
 }
 
-// Ownership 应用归属过滤，允许值：all / mine（我创建的） / shared（共享给我的）；默认 all（不传等同 all）。
+// Ownership 应用归属过滤。;可选值：;- `all `：所有；;- `mine`：我创建的；;- `shared`：共享给我的；;;默认 all（不传等同 all）。
 //
 // 示例值：all
 func (builder *ListAppReqBuilder) Ownership(ownership string) *ListAppReqBuilder {
 	builder.apiReq.QueryParams.Set("ownership", fmt.Sprint(ownership))
+	return builder
+}
+
+// 按应用 owner 过滤，传入目标用户的 open_id（ou_ 前缀）。仅在调用方本来有权限查看的应用范围内收窄结果，不授予任何新可见性；服务端过滤后再分页。与 ownership、keyword、app_type 同时传入时取交集。不传则不按 owner 过滤，行为与现状一致。网关按 open_id 转换为内部用户 ID（与成员管理 user_open_id 同一套 open:x_user_id 转换），非法或不存在的 open_id 返回参数错误。
+//
+// 示例值：ou_75e71dde59ef1cbbaf25875b20cc54ef
+func (builder *ListAppReqBuilder) OwnerId(ownerId string) *ListAppReqBuilder {
+	builder.apiReq.QueryParams.Set("owner_id", fmt.Sprint(ownerId))
+	return builder
+}
+
+// 此次调用中使用的用户ID的类型
+//
+// 示例值：
+func (builder *ListAppReqBuilder) UserIdType(userIdType string) *ListAppReqBuilder {
+	builder.apiReq.QueryParams.Set("user_id_type", fmt.Sprint(userIdType))
 	return builder
 }
 
@@ -7484,6 +10762,142 @@ func (resp *ListAppResp) Success() bool {
 	return resp.Code == 0
 }
 
+type OpenApiAnalyticsOverviewAppReqBuilder struct {
+	apiReq *larkcore.ApiReq
+}
+
+func NewOpenApiAnalyticsOverviewAppReqBuilder() *OpenApiAnalyticsOverviewAppReqBuilder {
+	builder := &OpenApiAnalyticsOverviewAppReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 应用 ID
+//
+// 示例值：app_4jbp6bx8fwjgm
+func (builder *OpenApiAnalyticsOverviewAppReqBuilder) AppId(appId string) *OpenApiAnalyticsOverviewAppReqBuilder {
+	builder.apiReq.PathParams.Set("app_id", fmt.Sprint(appId))
+	return builder
+}
+
+// 运营分析区间起始时间戳，单位：秒（Unix 时间戳）
+//
+// 示例值：1690000000
+func (builder *OpenApiAnalyticsOverviewAppReqBuilder) StartTime(startTime string) *OpenApiAnalyticsOverviewAppReqBuilder {
+	builder.apiReq.QueryParams.Set("start_time", fmt.Sprint(startTime))
+	return builder
+}
+
+// 运营分析区间结束时间戳，单位：秒（Unix 时间戳）。须满足 end_time >= start_time
+//
+// 示例值：1690086400
+func (builder *OpenApiAnalyticsOverviewAppReqBuilder) EndTime(endTime string) *OpenApiAnalyticsOverviewAppReqBuilder {
+	builder.apiReq.QueryParams.Set("end_time", fmt.Sprint(endTime))
+	return builder
+}
+
+func (builder *OpenApiAnalyticsOverviewAppReqBuilder) Build() *OpenApiAnalyticsOverviewAppReq {
+	req := &OpenApiAnalyticsOverviewAppReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	return req
+}
+
+type OpenApiAnalyticsOverviewAppReq struct {
+	apiReq *larkcore.ApiReq
+}
+
+type OpenApiAnalyticsOverviewAppRespData struct {
+	ActiveUsers *OpenApiAnalyticsMetric `json:"active_users,omitempty"` // 单个运营指标对象（含本区间值、上一等长区间值与环比）。
+
+	Signups *OpenApiAnalyticsMetric `json:"signups,omitempty"` // 单个运营指标对象（含本区间值、上一等长区间值与环比）。
+
+	PageViews *OpenApiAnalyticsMetric `json:"page_views,omitempty"` // 单个运营指标对象（含本区间值、上一等长区间值与环比）。
+}
+
+type OpenApiAnalyticsOverviewAppResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *OpenApiAnalyticsOverviewAppRespData `json:"data"` // 业务数据
+}
+
+func (resp *OpenApiAnalyticsOverviewAppResp) Success() bool {
+	return resp.Code == 0
+}
+
+type OpenApiCreditUsageAppReqBuilder struct {
+	apiReq *larkcore.ApiReq
+}
+
+func NewOpenApiCreditUsageAppReqBuilder() *OpenApiCreditUsageAppReqBuilder {
+	builder := &OpenApiCreditUsageAppReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 应用 ID
+//
+// 示例值：app_4jbp6bx8fwjgm
+func (builder *OpenApiCreditUsageAppReqBuilder) AppId(appId string) *OpenApiCreditUsageAppReqBuilder {
+	builder.apiReq.PathParams.Set("app_id", fmt.Sprint(appId))
+	return builder
+}
+
+// 时间范围起始时间戳，单位：秒（Unix 时间戳）
+//
+// 示例值：1717286400
+func (builder *OpenApiCreditUsageAppReqBuilder) StartTime(startTime string) *OpenApiCreditUsageAppReqBuilder {
+	builder.apiReq.QueryParams.Set("start_time", fmt.Sprint(startTime))
+	return builder
+}
+
+// 时间范围结束时间戳，单位：秒（Unix 时间戳）。须满足 end_time >= start_time
+//
+// 示例值：1717372800
+func (builder *OpenApiCreditUsageAppReqBuilder) EndTime(endTime string) *OpenApiCreditUsageAppReqBuilder {
+	builder.apiReq.QueryParams.Set("end_time", fmt.Sprint(endTime))
+	return builder
+}
+
+func (builder *OpenApiCreditUsageAppReqBuilder) Build() *OpenApiCreditUsageAppReq {
+	req := &OpenApiCreditUsageAppReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
+	return req
+}
+
+type OpenApiCreditUsageAppReq struct {
+	apiReq *larkcore.ApiReq
+}
+
+type OpenApiCreditUsageAppRespData struct {
+	Total *float64 `json:"total,omitempty"` // 区间内 by day 数据点的总额度消耗总和
+
+	Points []*OpenApiCreditUsagePoint `json:"points,omitempty"` // 按天的 AI 消耗量数据点列表，按 timestamp 升序
+
+	TotalEnterprise *float64 `json:"total_enterprise,omitempty"` // 区间内 by day 数据点的企业额度消耗总和
+
+	TotalPersonal *float64 `json:"total_personal,omitempty"` // 区间内 by day 数据点的个人额度消耗总和
+}
+
+type OpenApiCreditUsageAppResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *OpenApiCreditUsageAppRespData `json:"data"` // 业务数据
+}
+
+func (resp *OpenApiCreditUsageAppResp) Success() bool {
+	return resp.Code == 0
+}
+
 type PatchAppReqBodyBuilder struct {
 	name    string // 应用名称，用于在管理后台和前端展示，支持中英文，长度不超过64字符
 	nameSet bool
@@ -7493,6 +10907,9 @@ type PatchAppReqBodyBuilder struct {
 
 	iconUrl    string // 应用图标访问地址，支持PNG/JPG格式，建议尺寸为128×128像素
 	iconUrlSet bool
+
+	badgeStatus    string // 应用运行页品牌标识状态，只允许 open（展示妙搭品牌标识）或 close（隐藏）。免费版应用关闭时请求被拒绝
+	badgeStatusSet bool
 }
 
 func NewPatchAppReqBodyBuilder() *PatchAppReqBodyBuilder {
@@ -7527,6 +10944,15 @@ func (builder *PatchAppReqBodyBuilder) IconUrl(iconUrl string) *PatchAppReqBodyB
 	return builder
 }
 
+// 应用运行页品牌标识状态，只允许 open（展示妙搭品牌标识）或 close（隐藏）。免费版应用关闭时请求被拒绝
+//
+// 示例值：close
+func (builder *PatchAppReqBodyBuilder) BadgeStatus(badgeStatus string) *PatchAppReqBodyBuilder {
+	builder.badgeStatus = badgeStatus
+	builder.badgeStatusSet = true
+	return builder
+}
+
 func (builder *PatchAppReqBodyBuilder) Build() *PatchAppReqBody {
 	req := &PatchAppReqBody{}
 	if builder.nameSet {
@@ -7538,6 +10964,9 @@ func (builder *PatchAppReqBodyBuilder) Build() *PatchAppReqBody {
 	if builder.iconUrlSet {
 		req.IconUrl = &builder.iconUrl
 	}
+	if builder.badgeStatusSet {
+		req.BadgeStatus = &builder.badgeStatus
+	}
 	return req
 }
 
@@ -7548,6 +10977,8 @@ type PatchAppPathReqBodyBuilder struct {
 	descriptionSet bool
 	iconUrl        string
 	iconUrlSet     bool
+	badgeStatus    string
+	badgeStatusSet bool
 }
 
 func NewPatchAppPathReqBodyBuilder() *PatchAppPathReqBodyBuilder {
@@ -7582,6 +11013,15 @@ func (builder *PatchAppPathReqBodyBuilder) IconUrl(iconUrl string) *PatchAppPath
 	return builder
 }
 
+// 应用运行页品牌标识状态，只允许 open（展示妙搭品牌标识）或 close（隐藏）。免费版应用关闭时请求被拒绝
+//
+// 示例值：close
+func (builder *PatchAppPathReqBodyBuilder) BadgeStatus(badgeStatus string) *PatchAppPathReqBodyBuilder {
+	builder.badgeStatus = badgeStatus
+	builder.badgeStatusSet = true
+	return builder
+}
+
 func (builder *PatchAppPathReqBodyBuilder) Build() (*PatchAppReqBody, error) {
 	req := &PatchAppReqBody{}
 	if builder.nameSet {
@@ -7592,6 +11032,9 @@ func (builder *PatchAppPathReqBodyBuilder) Build() (*PatchAppReqBody, error) {
 	}
 	if builder.iconUrlSet {
 		req.IconUrl = &builder.iconUrl
+	}
+	if builder.badgeStatusSet {
+		req.BadgeStatus = &builder.badgeStatus
 	}
 	return req, nil
 }
@@ -7638,6 +11081,8 @@ type PatchAppReqBody struct {
 	Description *string `json:"description,omitempty"` // 应用功能说明，用于向用户介绍应用核心能力，长度不超过200字符
 
 	IconUrl *string `json:"icon_url,omitempty"` // 应用图标访问地址，支持PNG/JPG格式，建议尺寸为128×128像素
+
+	BadgeStatus *string `json:"badge_status,omitempty"` // 应用运行页品牌标识状态，只允许 open（展示妙搭品牌标识）或 close（隐藏）。免费版应用关闭时请求被拒绝
 }
 
 type PatchAppReq struct {
@@ -7656,6 +11101,604 @@ type PatchAppResp struct {
 }
 
 func (resp *PatchAppResp) Success() bool {
+	return resp.Code == 0
+}
+
+type QueryAnalyticsDataAppReqBodyBuilder struct {
+	metricTypes    []string // 指标名列表
+	metricTypesSet bool
+
+	startTimestampNs    string // 起始时间戳，单位：纳秒
+	startTimestampNsSet bool
+
+	endTimestampNs    string // 结束时间戳，单位：纳秒
+	endTimestampNsSet bool
+
+	timeAggregationUnit    string // 时间聚合单元: DAY、WEEK、MONTH
+	timeAggregationUnitSet bool
+
+	filter    *OpenApiAnalyticsFilter // 其他过滤条件，key: 匹配字段名称（所有指标共享）
+	filterSet bool
+
+	needPackLackPoint    bool // 是否需要补点：;- true 时对缺失的时间点补 0；;- false 时只返回原始数据点。
+	needPackLackPointSet bool
+
+	groupBy    string // 按字段聚合，当前只支持 device_ytpe
+	groupBySet bool
+}
+
+func NewQueryAnalyticsDataAppReqBodyBuilder() *QueryAnalyticsDataAppReqBodyBuilder {
+	builder := &QueryAnalyticsDataAppReqBodyBuilder{}
+	return builder
+}
+
+// 指标名列表
+//
+// 示例值：
+func (builder *QueryAnalyticsDataAppReqBodyBuilder) MetricTypes(metricTypes []string) *QueryAnalyticsDataAppReqBodyBuilder {
+	builder.metricTypes = metricTypes
+	builder.metricTypesSet = true
+	return builder
+}
+
+// 起始时间戳，单位：纳秒
+//
+// 示例值：1782132931498000000
+func (builder *QueryAnalyticsDataAppReqBodyBuilder) StartTimestampNs(startTimestampNs string) *QueryAnalyticsDataAppReqBodyBuilder {
+	builder.startTimestampNs = startTimestampNs
+	builder.startTimestampNsSet = true
+	return builder
+}
+
+// 结束时间戳，单位：纳秒
+//
+// 示例值：1782132931498000000
+func (builder *QueryAnalyticsDataAppReqBodyBuilder) EndTimestampNs(endTimestampNs string) *QueryAnalyticsDataAppReqBodyBuilder {
+	builder.endTimestampNs = endTimestampNs
+	builder.endTimestampNsSet = true
+	return builder
+}
+
+// 时间聚合单元: DAY、WEEK、MONTH
+//
+// 示例值：DAY
+func (builder *QueryAnalyticsDataAppReqBodyBuilder) TimeAggregationUnit(timeAggregationUnit string) *QueryAnalyticsDataAppReqBodyBuilder {
+	builder.timeAggregationUnit = timeAggregationUnit
+	builder.timeAggregationUnitSet = true
+	return builder
+}
+
+// 其他过滤条件，key: 匹配字段名称（所有指标共享）
+//
+// 示例值：
+func (builder *QueryAnalyticsDataAppReqBodyBuilder) Filter(filter *OpenApiAnalyticsFilter) *QueryAnalyticsDataAppReqBodyBuilder {
+	builder.filter = filter
+	builder.filterSet = true
+	return builder
+}
+
+// 是否需要补点：;- true 时对缺失的时间点补 0；;- false 时只返回原始数据点。
+//
+// 示例值：
+func (builder *QueryAnalyticsDataAppReqBodyBuilder) NeedPackLackPoint(needPackLackPoint bool) *QueryAnalyticsDataAppReqBodyBuilder {
+	builder.needPackLackPoint = needPackLackPoint
+	builder.needPackLackPointSet = true
+	return builder
+}
+
+// 按字段聚合，当前只支持 device_ytpe
+//
+// 示例值：device_type
+func (builder *QueryAnalyticsDataAppReqBodyBuilder) GroupBy(groupBy string) *QueryAnalyticsDataAppReqBodyBuilder {
+	builder.groupBy = groupBy
+	builder.groupBySet = true
+	return builder
+}
+
+func (builder *QueryAnalyticsDataAppReqBodyBuilder) Build() *QueryAnalyticsDataAppReqBody {
+	req := &QueryAnalyticsDataAppReqBody{}
+	if builder.metricTypesSet {
+		req.MetricTypes = builder.metricTypes
+	}
+	if builder.startTimestampNsSet {
+		req.StartTimestampNs = &builder.startTimestampNs
+	}
+	if builder.endTimestampNsSet {
+		req.EndTimestampNs = &builder.endTimestampNs
+	}
+	if builder.timeAggregationUnitSet {
+		req.TimeAggregationUnit = &builder.timeAggregationUnit
+	}
+	if builder.filterSet {
+		req.Filter = builder.filter
+	}
+	if builder.needPackLackPointSet {
+		req.NeedPackLackPoint = &builder.needPackLackPoint
+	}
+	if builder.groupBySet {
+		req.GroupBy = &builder.groupBy
+	}
+	return req
+}
+
+type QueryAnalyticsDataAppPathReqBodyBuilder struct {
+	metricTypes            []string
+	metricTypesSet         bool
+	startTimestampNs       string
+	startTimestampNsSet    bool
+	endTimestampNs         string
+	endTimestampNsSet      bool
+	timeAggregationUnit    string
+	timeAggregationUnitSet bool
+	filter                 *OpenApiAnalyticsFilter
+	filterSet              bool
+	needPackLackPoint      bool
+	needPackLackPointSet   bool
+	groupBy                string
+	groupBySet             bool
+}
+
+func NewQueryAnalyticsDataAppPathReqBodyBuilder() *QueryAnalyticsDataAppPathReqBodyBuilder {
+	builder := &QueryAnalyticsDataAppPathReqBodyBuilder{}
+	return builder
+}
+
+// 指标名列表
+//
+// 示例值：
+func (builder *QueryAnalyticsDataAppPathReqBodyBuilder) MetricTypes(metricTypes []string) *QueryAnalyticsDataAppPathReqBodyBuilder {
+	builder.metricTypes = metricTypes
+	builder.metricTypesSet = true
+	return builder
+}
+
+// 起始时间戳，单位：纳秒
+//
+// 示例值：1782132931498000000
+func (builder *QueryAnalyticsDataAppPathReqBodyBuilder) StartTimestampNs(startTimestampNs string) *QueryAnalyticsDataAppPathReqBodyBuilder {
+	builder.startTimestampNs = startTimestampNs
+	builder.startTimestampNsSet = true
+	return builder
+}
+
+// 结束时间戳，单位：纳秒
+//
+// 示例值：1782132931498000000
+func (builder *QueryAnalyticsDataAppPathReqBodyBuilder) EndTimestampNs(endTimestampNs string) *QueryAnalyticsDataAppPathReqBodyBuilder {
+	builder.endTimestampNs = endTimestampNs
+	builder.endTimestampNsSet = true
+	return builder
+}
+
+// 时间聚合单元: DAY、WEEK、MONTH
+//
+// 示例值：DAY
+func (builder *QueryAnalyticsDataAppPathReqBodyBuilder) TimeAggregationUnit(timeAggregationUnit string) *QueryAnalyticsDataAppPathReqBodyBuilder {
+	builder.timeAggregationUnit = timeAggregationUnit
+	builder.timeAggregationUnitSet = true
+	return builder
+}
+
+// 其他过滤条件，key: 匹配字段名称（所有指标共享）
+//
+// 示例值：
+func (builder *QueryAnalyticsDataAppPathReqBodyBuilder) Filter(filter *OpenApiAnalyticsFilter) *QueryAnalyticsDataAppPathReqBodyBuilder {
+	builder.filter = filter
+	builder.filterSet = true
+	return builder
+}
+
+// 是否需要补点：;- true 时对缺失的时间点补 0；;- false 时只返回原始数据点。
+//
+// 示例值：
+func (builder *QueryAnalyticsDataAppPathReqBodyBuilder) NeedPackLackPoint(needPackLackPoint bool) *QueryAnalyticsDataAppPathReqBodyBuilder {
+	builder.needPackLackPoint = needPackLackPoint
+	builder.needPackLackPointSet = true
+	return builder
+}
+
+// 按字段聚合，当前只支持 device_ytpe
+//
+// 示例值：device_type
+func (builder *QueryAnalyticsDataAppPathReqBodyBuilder) GroupBy(groupBy string) *QueryAnalyticsDataAppPathReqBodyBuilder {
+	builder.groupBy = groupBy
+	builder.groupBySet = true
+	return builder
+}
+
+func (builder *QueryAnalyticsDataAppPathReqBodyBuilder) Build() (*QueryAnalyticsDataAppReqBody, error) {
+	req := &QueryAnalyticsDataAppReqBody{}
+	if builder.metricTypesSet {
+		req.MetricTypes = builder.metricTypes
+	}
+	if builder.startTimestampNsSet {
+		req.StartTimestampNs = &builder.startTimestampNs
+	}
+	if builder.endTimestampNsSet {
+		req.EndTimestampNs = &builder.endTimestampNs
+	}
+	if builder.timeAggregationUnitSet {
+		req.TimeAggregationUnit = &builder.timeAggregationUnit
+	}
+	if builder.filterSet {
+		req.Filter = builder.filter
+	}
+	if builder.needPackLackPointSet {
+		req.NeedPackLackPoint = &builder.needPackLackPoint
+	}
+	if builder.groupBySet {
+		req.GroupBy = &builder.groupBy
+	}
+	return req, nil
+}
+
+type QueryAnalyticsDataAppReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *QueryAnalyticsDataAppReqBody
+}
+
+func NewQueryAnalyticsDataAppReqBuilder() *QueryAnalyticsDataAppReqBuilder {
+	builder := &QueryAnalyticsDataAppReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 应用ID
+//
+// 示例值：app_4jbp6bx8fwjgm
+func (builder *QueryAnalyticsDataAppReqBuilder) AppId(appId string) *QueryAnalyticsDataAppReqBuilder {
+	builder.apiReq.PathParams.Set("app_id", fmt.Sprint(appId))
+	return builder
+}
+
+// 获取妙搭应用运营数据趋势;
+func (builder *QueryAnalyticsDataAppReqBuilder) Body(body *QueryAnalyticsDataAppReqBody) *QueryAnalyticsDataAppReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *QueryAnalyticsDataAppReqBuilder) Build() *QueryAnalyticsDataAppReq {
+	req := &QueryAnalyticsDataAppReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type QueryAnalyticsDataAppReqBody struct {
+	MetricTypes []string `json:"metric_types,omitempty"` // 指标名列表
+
+	StartTimestampNs *string `json:"start_timestamp_ns,omitempty"` // 起始时间戳，单位：纳秒
+
+	EndTimestampNs *string `json:"end_timestamp_ns,omitempty"` // 结束时间戳，单位：纳秒
+
+	TimeAggregationUnit *string `json:"time_aggregation_unit,omitempty"` // 时间聚合单元: DAY、WEEK、MONTH
+
+	Filter *OpenApiAnalyticsFilter `json:"filter,omitempty"` // 其他过滤条件，key: 匹配字段名称（所有指标共享）
+
+	NeedPackLackPoint *bool `json:"need_pack_lack_point,omitempty"` // 是否需要补点：;- true 时对缺失的时间点补 0；;- false 时只返回原始数据点。
+
+	GroupBy *string `json:"group_by,omitempty"` // 按字段聚合，当前只支持 device_ytpe
+}
+
+type QueryAnalyticsDataAppReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *QueryAnalyticsDataAppReqBody `body:""`
+}
+
+type QueryAnalyticsDataAppRespData struct {
+	Series []*OpenApiAnalyticsDataSeries `json:"series,omitempty"` // 序列
+}
+
+type QueryAnalyticsDataAppResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *QueryAnalyticsDataAppRespData `json:"data"` // 业务数据
+}
+
+func (resp *QueryAnalyticsDataAppResp) Success() bool {
+	return resp.Code == 0
+}
+
+type SearchLogsAppReqBodyBuilder struct {
+	appEnv    string // 环境。目前只支持线上：runtime
+	appEnvSet bool
+
+	startTimestampNs    string // 搜索开始时间戳（纳秒）
+	startTimestampNsSet bool
+
+	endTimestampNs    string // 搜索结束时间戳（纳秒）
+	endTimestampNsSet bool
+
+	limit    string // 一页大小
+	limitSet bool
+
+	pageToken    string // 分页token
+	pageTokenSet bool
+
+	filter    *LogFilter //
+	filterSet bool
+
+	fetchFields    []string // 只返回指定字段，不指定默认返回所有字段
+	fetchFieldsSet bool
+}
+
+func NewSearchLogsAppReqBodyBuilder() *SearchLogsAppReqBodyBuilder {
+	builder := &SearchLogsAppReqBodyBuilder{}
+	return builder
+}
+
+// 环境。目前只支持线上：runtime
+//
+// 示例值：runtime
+func (builder *SearchLogsAppReqBodyBuilder) AppEnv(appEnv string) *SearchLogsAppReqBodyBuilder {
+	builder.appEnv = appEnv
+	builder.appEnvSet = true
+	return builder
+}
+
+// 搜索开始时间戳（纳秒）
+//
+// 示例值：1781233409265000000
+func (builder *SearchLogsAppReqBodyBuilder) StartTimestampNs(startTimestampNs string) *SearchLogsAppReqBodyBuilder {
+	builder.startTimestampNs = startTimestampNs
+	builder.startTimestampNsSet = true
+	return builder
+}
+
+// 搜索结束时间戳（纳秒）
+//
+// 示例值：1781233409265000000
+func (builder *SearchLogsAppReqBodyBuilder) EndTimestampNs(endTimestampNs string) *SearchLogsAppReqBodyBuilder {
+	builder.endTimestampNs = endTimestampNs
+	builder.endTimestampNsSet = true
+	return builder
+}
+
+// 一页大小
+//
+// 示例值：20
+func (builder *SearchLogsAppReqBodyBuilder) Limit(limit string) *SearchLogsAppReqBodyBuilder {
+	builder.limit = limit
+	builder.limitSet = true
+	return builder
+}
+
+// 分页token
+//
+// 示例值：
+func (builder *SearchLogsAppReqBodyBuilder) PageToken(pageToken string) *SearchLogsAppReqBodyBuilder {
+	builder.pageToken = pageToken
+	builder.pageTokenSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *SearchLogsAppReqBodyBuilder) Filter(filter *LogFilter) *SearchLogsAppReqBodyBuilder {
+	builder.filter = filter
+	builder.filterSet = true
+	return builder
+}
+
+// 只返回指定字段，不指定默认返回所有字段
+//
+// 示例值：
+func (builder *SearchLogsAppReqBodyBuilder) FetchFields(fetchFields []string) *SearchLogsAppReqBodyBuilder {
+	builder.fetchFields = fetchFields
+	builder.fetchFieldsSet = true
+	return builder
+}
+
+func (builder *SearchLogsAppReqBodyBuilder) Build() *SearchLogsAppReqBody {
+	req := &SearchLogsAppReqBody{}
+	if builder.appEnvSet {
+		req.AppEnv = &builder.appEnv
+	}
+	if builder.startTimestampNsSet {
+		req.StartTimestampNs = &builder.startTimestampNs
+	}
+	if builder.endTimestampNsSet {
+		req.EndTimestampNs = &builder.endTimestampNs
+	}
+	if builder.limitSet {
+		req.Limit = &builder.limit
+	}
+	if builder.pageTokenSet {
+		req.PageToken = &builder.pageToken
+	}
+	if builder.filterSet {
+		req.Filter = builder.filter
+	}
+	if builder.fetchFieldsSet {
+		req.FetchFields = builder.fetchFields
+	}
+	return req
+}
+
+type SearchLogsAppPathReqBodyBuilder struct {
+	appEnv              string
+	appEnvSet           bool
+	startTimestampNs    string
+	startTimestampNsSet bool
+	endTimestampNs      string
+	endTimestampNsSet   bool
+	limit               string
+	limitSet            bool
+	pageToken           string
+	pageTokenSet        bool
+	filter              *LogFilter
+	filterSet           bool
+	fetchFields         []string
+	fetchFieldsSet      bool
+}
+
+func NewSearchLogsAppPathReqBodyBuilder() *SearchLogsAppPathReqBodyBuilder {
+	builder := &SearchLogsAppPathReqBodyBuilder{}
+	return builder
+}
+
+// 环境。目前只支持线上：runtime
+//
+// 示例值：runtime
+func (builder *SearchLogsAppPathReqBodyBuilder) AppEnv(appEnv string) *SearchLogsAppPathReqBodyBuilder {
+	builder.appEnv = appEnv
+	builder.appEnvSet = true
+	return builder
+}
+
+// 搜索开始时间戳（纳秒）
+//
+// 示例值：1781233409265000000
+func (builder *SearchLogsAppPathReqBodyBuilder) StartTimestampNs(startTimestampNs string) *SearchLogsAppPathReqBodyBuilder {
+	builder.startTimestampNs = startTimestampNs
+	builder.startTimestampNsSet = true
+	return builder
+}
+
+// 搜索结束时间戳（纳秒）
+//
+// 示例值：1781233409265000000
+func (builder *SearchLogsAppPathReqBodyBuilder) EndTimestampNs(endTimestampNs string) *SearchLogsAppPathReqBodyBuilder {
+	builder.endTimestampNs = endTimestampNs
+	builder.endTimestampNsSet = true
+	return builder
+}
+
+// 一页大小
+//
+// 示例值：20
+func (builder *SearchLogsAppPathReqBodyBuilder) Limit(limit string) *SearchLogsAppPathReqBodyBuilder {
+	builder.limit = limit
+	builder.limitSet = true
+	return builder
+}
+
+// 分页token
+//
+// 示例值：
+func (builder *SearchLogsAppPathReqBodyBuilder) PageToken(pageToken string) *SearchLogsAppPathReqBodyBuilder {
+	builder.pageToken = pageToken
+	builder.pageTokenSet = true
+	return builder
+}
+
+// 示例值：
+func (builder *SearchLogsAppPathReqBodyBuilder) Filter(filter *LogFilter) *SearchLogsAppPathReqBodyBuilder {
+	builder.filter = filter
+	builder.filterSet = true
+	return builder
+}
+
+// 只返回指定字段，不指定默认返回所有字段
+//
+// 示例值：
+func (builder *SearchLogsAppPathReqBodyBuilder) FetchFields(fetchFields []string) *SearchLogsAppPathReqBodyBuilder {
+	builder.fetchFields = fetchFields
+	builder.fetchFieldsSet = true
+	return builder
+}
+
+func (builder *SearchLogsAppPathReqBodyBuilder) Build() (*SearchLogsAppReqBody, error) {
+	req := &SearchLogsAppReqBody{}
+	if builder.appEnvSet {
+		req.AppEnv = &builder.appEnv
+	}
+	if builder.startTimestampNsSet {
+		req.StartTimestampNs = &builder.startTimestampNs
+	}
+	if builder.endTimestampNsSet {
+		req.EndTimestampNs = &builder.endTimestampNs
+	}
+	if builder.limitSet {
+		req.Limit = &builder.limit
+	}
+	if builder.pageTokenSet {
+		req.PageToken = &builder.pageToken
+	}
+	if builder.filterSet {
+		req.Filter = builder.filter
+	}
+	if builder.fetchFieldsSet {
+		req.FetchFields = builder.fetchFields
+	}
+	return req, nil
+}
+
+type SearchLogsAppReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *SearchLogsAppReqBody
+}
+
+func NewSearchLogsAppReqBuilder() *SearchLogsAppReqBuilder {
+	builder := &SearchLogsAppReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 应用唯一标识，系统自动生成，用于在接口中定位具体应用。可通过应用创建接口或开发者后台获取
+//
+// 示例值：app_4k3mhr4z8x3g9
+func (builder *SearchLogsAppReqBuilder) AppId(appId string) *SearchLogsAppReqBuilder {
+	builder.apiReq.PathParams.Set("app_id", fmt.Sprint(appId))
+	return builder
+}
+
+// 查询指定应用的日志，支持按环境、时间范围、日志级别和关键词筛选。
+func (builder *SearchLogsAppReqBuilder) Body(body *SearchLogsAppReqBody) *SearchLogsAppReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *SearchLogsAppReqBuilder) Build() *SearchLogsAppReq {
+	req := &SearchLogsAppReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type SearchLogsAppReqBody struct {
+	AppEnv *string `json:"app_env,omitempty"` // 环境。目前只支持线上：runtime
+
+	StartTimestampNs *string `json:"start_timestamp_ns,omitempty"` // 搜索开始时间戳（纳秒）
+
+	EndTimestampNs *string `json:"end_timestamp_ns,omitempty"` // 搜索结束时间戳（纳秒）
+
+	Limit *string `json:"limit,omitempty"` // 一页大小
+
+	PageToken *string `json:"page_token,omitempty"` // 分页token
+
+	Filter *LogFilter `json:"filter,omitempty"` //
+
+	FetchFields []string `json:"fetch_fields,omitempty"` // 只返回指定字段，不指定默认返回所有字段
+}
+
+type SearchLogsAppReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *SearchLogsAppReqBody `body:""`
+}
+
+type SearchLogsAppRespData struct {
+	LogItems []*OpenApiLogItem `json:"log_items,omitempty"` // 日志
+
+	NextPageToken *string `json:"next_page_token,omitempty"` // 下一页的token;
+
+	HasMore *bool `json:"has_more,omitempty"` //
+}
+
+type SearchLogsAppResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *SearchLogsAppRespData `json:"data"` // 业务数据
+}
+
+func (resp *SearchLogsAppResp) Success() bool {
 	return resp.Code == 0
 }
 
@@ -7807,6 +11850,9 @@ type UpdateAppVisibilityAppReqBodyBuilder struct {
 
 	scope    string // 可见范围类型：Public / Tenant / Range;;Public: 互联网公开可见;;Tenant: 组织内可见;;Range: 部分人员/部门/租户可见
 	scopeSet bool
+
+	shareScopeType    int // 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。未传保留原值。
+	shareScopeTypeSet bool
 }
 
 func NewUpdateAppVisibilityAppReqBodyBuilder() *UpdateAppVisibilityAppReqBodyBuilder {
@@ -7868,6 +11914,15 @@ func (builder *UpdateAppVisibilityAppReqBodyBuilder) Scope(scope string) *Update
 	return builder
 }
 
+// 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。未传保留原值。
+//
+// 示例值：0
+func (builder *UpdateAppVisibilityAppReqBodyBuilder) ShareScopeType(shareScopeType int) *UpdateAppVisibilityAppReqBodyBuilder {
+	builder.shareScopeType = shareScopeType
+	builder.shareScopeTypeSet = true
+	return builder
+}
+
 func (builder *UpdateAppVisibilityAppReqBodyBuilder) Build() *UpdateAppVisibilityAppReqBody {
 	req := &UpdateAppVisibilityAppReqBody{}
 	if builder.usersSet {
@@ -7888,22 +11943,27 @@ func (builder *UpdateAppVisibilityAppReqBodyBuilder) Build() *UpdateAppVisibilit
 	if builder.scopeSet {
 		req.Scope = &builder.scope
 	}
+	if builder.shareScopeTypeSet {
+		req.ShareScopeType = &builder.shareScopeType
+	}
 	return req
 }
 
 type UpdateAppVisibilityAppPathReqBodyBuilder struct {
-	users           []string
-	usersSet        bool
-	departments     []string
-	departmentsSet  bool
-	chats           []string
-	chatsSet        bool
-	applyConfig     *ApplyConfig
-	applyConfigSet  bool
-	requireLogin    bool
-	requireLoginSet bool
-	scope           string
-	scopeSet        bool
+	users             []string
+	usersSet          bool
+	departments       []string
+	departmentsSet    bool
+	chats             []string
+	chatsSet          bool
+	applyConfig       *ApplyConfig
+	applyConfigSet    bool
+	requireLogin      bool
+	requireLoginSet   bool
+	scope             string
+	scopeSet          bool
+	shareScopeType    int
+	shareScopeTypeSet bool
 }
 
 func NewUpdateAppVisibilityAppPathReqBodyBuilder() *UpdateAppVisibilityAppPathReqBodyBuilder {
@@ -7965,6 +12025,15 @@ func (builder *UpdateAppVisibilityAppPathReqBodyBuilder) Scope(scope string) *Up
 	return builder
 }
 
+// 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。未传保留原值。
+//
+// 示例值：0
+func (builder *UpdateAppVisibilityAppPathReqBodyBuilder) ShareScopeType(shareScopeType int) *UpdateAppVisibilityAppPathReqBodyBuilder {
+	builder.shareScopeType = shareScopeType
+	builder.shareScopeTypeSet = true
+	return builder
+}
+
 func (builder *UpdateAppVisibilityAppPathReqBodyBuilder) Build() (*UpdateAppVisibilityAppReqBody, error) {
 	req := &UpdateAppVisibilityAppReqBody{}
 	if builder.usersSet {
@@ -7984,6 +12053,9 @@ func (builder *UpdateAppVisibilityAppPathReqBodyBuilder) Build() (*UpdateAppVisi
 	}
 	if builder.scopeSet {
 		req.Scope = &builder.scope
+	}
+	if builder.shareScopeTypeSet {
+		req.ShareScopeType = &builder.shareScopeType
 	}
 	return req, nil
 }
@@ -8045,6 +12117,8 @@ type UpdateAppVisibilityAppReqBody struct {
 	RequireLogin *bool `json:"require_login,omitempty"` // 访问 Share URL 是否需要登录
 
 	Scope *string `json:"scope,omitempty"` // 可见范围类型：Public / Tenant / Range;;Public: 互联网公开可见;;Tenant: 组织内可见;;Range: 部分人员/部门/租户可见
+
+	ShareScopeType *int `json:"share_scope_type,omitempty"` // 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。未传保留原值。
 }
 
 type UpdateAppVisibilityAppReq struct {
@@ -8175,6 +12249,185 @@ type UploadHtmlCodeAndReleaseAppResp struct {
 }
 
 func (resp *UploadHtmlCodeAndReleaseAppResp) Success() bool {
+	return resp.Code == 0
+}
+
+type OpenApiGetMiaodaAvailableScopeAppAvailableScopeRespData struct {
+	AvailableScope *string `json:"available_scope,omitempty"` // 使用权限范围类型
+
+	DepartmentIds []string `json:"department_ids,omitempty"` // 部门 ID 列表（仅 ALLOW_PART / DENY_PART 时有效）
+
+	UserIds []string `json:"user_ids,omitempty"` // 用户 ID 列表（仅 ALLOW_PART / DENY_PART 时有效）
+}
+
+type OpenApiGetMiaodaAvailableScopeAppAvailableScopeResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *OpenApiGetMiaodaAvailableScopeAppAvailableScopeRespData `json:"data"` // 业务数据
+}
+
+func (resp *OpenApiGetMiaodaAvailableScopeAppAvailableScopeResp) Success() bool {
+	return resp.Code == 0
+}
+
+type OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder struct {
+	availableScope    string // 使用权限范围类型
+	availableScopeSet bool
+
+	departmentIds    []string // 部门 ID 列表（仅 ALLOW_PART / DENY_PART 时生效）
+	departmentIdsSet bool
+
+	userIds    []string // 用户 ID 列表（仅 ALLOW_PART / DENY_PART 时生效）
+	userIdsSet bool
+}
+
+func NewOpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder() *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder {
+	builder := &OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder{}
+	return builder
+}
+
+// 使用权限范围类型
+//
+// 示例值：ALLOW_PART
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder) AvailableScope(availableScope string) *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder {
+	builder.availableScope = availableScope
+	builder.availableScopeSet = true
+	return builder
+}
+
+// 部门 ID 列表（仅 ALLOW_PART / DENY_PART 时生效）
+//
+// 示例值：
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder) DepartmentIds(departmentIds []string) *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder {
+	builder.departmentIds = departmentIds
+	builder.departmentIdsSet = true
+	return builder
+}
+
+// 用户 ID 列表（仅 ALLOW_PART / DENY_PART 时生效）
+//
+// 示例值：
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder) UserIds(userIds []string) *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder {
+	builder.userIds = userIds
+	builder.userIdsSet = true
+	return builder
+}
+
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBodyBuilder) Build() *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBody {
+	req := &OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBody{}
+	if builder.availableScopeSet {
+		req.AvailableScope = &builder.availableScope
+	}
+	if builder.departmentIdsSet {
+		req.DepartmentIds = builder.departmentIds
+	}
+	if builder.userIdsSet {
+		req.UserIds = builder.userIds
+	}
+	return req
+}
+
+type OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder struct {
+	availableScope    string
+	availableScopeSet bool
+	departmentIds     []string
+	departmentIdsSet  bool
+	userIds           []string
+	userIdsSet        bool
+}
+
+func NewOpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder() *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder {
+	builder := &OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder{}
+	return builder
+}
+
+// 使用权限范围类型
+//
+// 示例值：ALLOW_PART
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder) AvailableScope(availableScope string) *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder {
+	builder.availableScope = availableScope
+	builder.availableScopeSet = true
+	return builder
+}
+
+// 部门 ID 列表（仅 ALLOW_PART / DENY_PART 时生效）
+//
+// 示例值：
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder) DepartmentIds(departmentIds []string) *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder {
+	builder.departmentIds = departmentIds
+	builder.departmentIdsSet = true
+	return builder
+}
+
+// 用户 ID 列表（仅 ALLOW_PART / DENY_PART 时生效）
+//
+// 示例值：
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder) UserIds(userIds []string) *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder {
+	builder.userIds = userIds
+	builder.userIdsSet = true
+	return builder
+}
+
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopePathReqBodyBuilder) Build() (*OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBody, error) {
+	req := &OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBody{}
+	if builder.availableScopeSet {
+		req.AvailableScope = &builder.availableScope
+	}
+	if builder.departmentIdsSet {
+		req.DepartmentIds = builder.departmentIds
+	}
+	if builder.userIdsSet {
+		req.UserIds = builder.userIds
+	}
+	return req, nil
+}
+
+type OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBody
+}
+
+func NewOpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBuilder() *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBuilder {
+	builder := &OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 修改妙搭产品的使用权限，即配置哪些部门 / 成员被允许 (或禁止) 使用妙搭产品
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBuilder) Body(body *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBody) *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBuilder) Build() *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReq {
+	req := &OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBody struct {
+	AvailableScope *string `json:"available_scope,omitempty"` // 使用权限范围类型
+
+	DepartmentIds []string `json:"department_ids,omitempty"` // 部门 ID 列表（仅 ALLOW_PART / DENY_PART 时生效）
+
+	UserIds []string `json:"user_ids,omitempty"` // 用户 ID 列表（仅 ALLOW_PART / DENY_PART 时生效）
+}
+
+type OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReqBody `body:""`
+}
+
+type OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+}
+
+func (resp *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeResp) Success() bool {
 	return resp.Code == 0
 }
 
@@ -8319,6 +12572,199 @@ type GetEnumListAppEnumResp struct {
 }
 
 func (resp *GetEnumListAppEnumResp) Success() bool {
+	return resp.Code == 0
+}
+
+type UpdateAppReleaseReqBodyBuilder struct {
+	nodeTaskId    string // 目标节点任务 ID，取自 webhook 请求 payload 中的 `data.node_task_id`（即请求头 `X-Aily-Event-Id` 的值）。用于精确定位本次发布中待裁决的节点实例，重试或重跑场景下不会误操作其他实例。
+	nodeTaskIdSet bool
+
+	action    string // 裁决动作。不传则不改变节点状态，仅回写 `result`；传入其他值会返回参数错误。;;**可选值有**：;- `approve`：通过，放行该节点，流水线继续执行;- `reject`：拒绝，终止本次发布;- `cancel`：撤回，主动终止本次发布
+	actionSet bool
+
+	result    *OpenApiReleaseNodeResult // 回写结果，可与 `action` 同时传入，也可单独传入。多次调用以最后一次为准，覆盖已有值。
+	resultSet bool
+}
+
+func NewUpdateAppReleaseReqBodyBuilder() *UpdateAppReleaseReqBodyBuilder {
+	builder := &UpdateAppReleaseReqBodyBuilder{}
+	return builder
+}
+
+// 目标节点任务 ID，取自 webhook 请求 payload 中的 `data.node_task_id`（即请求头 `X-Aily-Event-Id` 的值）。用于精确定位本次发布中待裁决的节点实例，重试或重跑场景下不会误操作其他实例。
+//
+// 示例值：evt_7683140375070395931
+func (builder *UpdateAppReleaseReqBodyBuilder) NodeTaskId(nodeTaskId string) *UpdateAppReleaseReqBodyBuilder {
+	builder.nodeTaskId = nodeTaskId
+	builder.nodeTaskIdSet = true
+	return builder
+}
+
+// 裁决动作。不传则不改变节点状态，仅回写 `result`；传入其他值会返回参数错误。;;**可选值有**：;- `approve`：通过，放行该节点，流水线继续执行;- `reject`：拒绝，终止本次发布;- `cancel`：撤回，主动终止本次发布
+//
+// 示例值：approve
+func (builder *UpdateAppReleaseReqBodyBuilder) Action(action string) *UpdateAppReleaseReqBodyBuilder {
+	builder.action = action
+	builder.actionSet = true
+	return builder
+}
+
+// 回写结果，可与 `action` 同时传入，也可单独传入。多次调用以最后一次为准，覆盖已有值。
+//
+// 示例值：
+func (builder *UpdateAppReleaseReqBodyBuilder) Result(result *OpenApiReleaseNodeResult) *UpdateAppReleaseReqBodyBuilder {
+	builder.result = result
+	builder.resultSet = true
+	return builder
+}
+
+func (builder *UpdateAppReleaseReqBodyBuilder) Build() *UpdateAppReleaseReqBody {
+	req := &UpdateAppReleaseReqBody{}
+	if builder.nodeTaskIdSet {
+		req.NodeTaskId = &builder.nodeTaskId
+	}
+	if builder.actionSet {
+		req.Action = &builder.action
+	}
+	if builder.resultSet {
+		req.Result = builder.result
+	}
+	return req
+}
+
+type UpdateAppReleasePathReqBodyBuilder struct {
+	nodeTaskId    string
+	nodeTaskIdSet bool
+	action        string
+	actionSet     bool
+	result        *OpenApiReleaseNodeResult
+	resultSet     bool
+}
+
+func NewUpdateAppReleasePathReqBodyBuilder() *UpdateAppReleasePathReqBodyBuilder {
+	builder := &UpdateAppReleasePathReqBodyBuilder{}
+	return builder
+}
+
+// 目标节点任务 ID，取自 webhook 请求 payload 中的 `data.node_task_id`（即请求头 `X-Aily-Event-Id` 的值）。用于精确定位本次发布中待裁决的节点实例，重试或重跑场景下不会误操作其他实例。
+//
+// 示例值：evt_7683140375070395931
+func (builder *UpdateAppReleasePathReqBodyBuilder) NodeTaskId(nodeTaskId string) *UpdateAppReleasePathReqBodyBuilder {
+	builder.nodeTaskId = nodeTaskId
+	builder.nodeTaskIdSet = true
+	return builder
+}
+
+// 裁决动作。不传则不改变节点状态，仅回写 `result`；传入其他值会返回参数错误。;;**可选值有**：;- `approve`：通过，放行该节点，流水线继续执行;- `reject`：拒绝，终止本次发布;- `cancel`：撤回，主动终止本次发布
+//
+// 示例值：approve
+func (builder *UpdateAppReleasePathReqBodyBuilder) Action(action string) *UpdateAppReleasePathReqBodyBuilder {
+	builder.action = action
+	builder.actionSet = true
+	return builder
+}
+
+// 回写结果，可与 `action` 同时传入，也可单独传入。多次调用以最后一次为准，覆盖已有值。
+//
+// 示例值：
+func (builder *UpdateAppReleasePathReqBodyBuilder) Result(result *OpenApiReleaseNodeResult) *UpdateAppReleasePathReqBodyBuilder {
+	builder.result = result
+	builder.resultSet = true
+	return builder
+}
+
+func (builder *UpdateAppReleasePathReqBodyBuilder) Build() (*UpdateAppReleaseReqBody, error) {
+	req := &UpdateAppReleaseReqBody{}
+	if builder.nodeTaskIdSet {
+		req.NodeTaskId = &builder.nodeTaskId
+	}
+	if builder.actionSet {
+		req.Action = &builder.action
+	}
+	if builder.resultSet {
+		req.Result = builder.result
+	}
+	return req, nil
+}
+
+type UpdateAppReleaseReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *UpdateAppReleaseReqBody
+}
+
+func NewUpdateAppReleaseReqBuilder() *UpdateAppReleaseReqBuilder {
+	builder := &UpdateAppReleaseReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 妙搭应用的唯一标识，可从 webhook 请求 payload 或妙搭应用详情页获取。
+//
+// 示例值：app_4ka4egt4j2y6p
+func (builder *UpdateAppReleaseReqBuilder) AppId(appId string) *UpdateAppReleaseReqBuilder {
+	builder.apiReq.PathParams.Set("app_id", fmt.Sprint(appId))
+	return builder
+}
+
+// 发布记录 ID，取自 webhook 请求 payload 中的 `data.release_id`。
+//
+// 示例值：7683140375070166555
+func (builder *UpdateAppReleaseReqBuilder) ReleaseId(releaseId string) *UpdateAppReleaseReqBuilder {
+	builder.apiReq.PathParams.Set("release_id", fmt.Sprint(releaseId))
+	return builder
+}
+
+// 外部审核系统收到妙搭发布流水线的 webhook 通知后，调用本接口对处于等待态（`PENDING`）的发布节点做出裁决（通过 / 拒绝 / 撤回），或仅回填审核单链接、操作人与审批意见，供开发者在妙搭发布详情页查看审核进度。;;一次调用只操作一个节点，节点允许的状态流转如下：;;| 当前状态 | 动作 | 流转后状态 | 说明 |;| --- | --- | --- | --- |;| PENDING | approve | APPROVED | 审核通过，流水线继续执行 |;| PENDING | reject | REJECTED | 审核拒绝，本次发布终止 |;| PENDING | cancel | CANCELED | 外部撤回，本次发布终止（等价于开发者在妙搭内手动撤回） |;| PENDING | 不传 | PENDING | 不改变节点状态，仅回写 result（例如先回填审核单链接） |
+func (builder *UpdateAppReleaseReqBuilder) Body(body *UpdateAppReleaseReqBody) *UpdateAppReleaseReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *UpdateAppReleaseReqBuilder) Build() *UpdateAppReleaseReq {
+	req := &UpdateAppReleaseReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type UpdateAppReleaseReqBody struct {
+	NodeTaskId *string `json:"node_task_id,omitempty"` // 目标节点任务 ID，取自 webhook 请求 payload 中的 `data.node_task_id`（即请求头 `X-Aily-Event-Id` 的值）。用于精确定位本次发布中待裁决的节点实例，重试或重跑场景下不会误操作其他实例。
+
+	Action *string `json:"action,omitempty"` // 裁决动作。不传则不改变节点状态，仅回写 `result`；传入其他值会返回参数错误。;;**可选值有**：;- `approve`：通过，放行该节点，流水线继续执行;- `reject`：拒绝，终止本次发布;- `cancel`：撤回，主动终止本次发布
+
+	Result *OpenApiReleaseNodeResult `json:"result,omitempty"` // 回写结果，可与 `action` 同时传入，也可单独传入。多次调用以最后一次为准，覆盖已有值。
+}
+
+type UpdateAppReleaseReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *UpdateAppReleaseReqBody `body:""`
+}
+
+type UpdateAppReleaseRespData struct {
+	AppId *string `json:"app_id,omitempty"` // 妙搭应用 ID
+
+	ReleaseId *string `json:"release_id,omitempty"` // 发布记录 ID
+
+	NodeTaskId *string `json:"node_task_id,omitempty"` // 被操作的节点任务 ID
+
+	Node *string `json:"node,omitempty"` // 被操作节点的节点名，可能为空。;;**可选值有**：;- `build`：编译构建;- `deploy`：产物部署
+
+	NodeStatus *string `json:"node_status,omitempty"` // 节点当前状态，仅反映本节点，不代表整条流水线的最终状态。;;**可选值有**：;- `PENDING`：等待裁决（仅回写 result、未裁决时返回）;- `APPROVED`：已通过;- `REJECTED`：已拒绝;- `CANCELED`：已撤回
+
+	Result *OpenApiReleaseNodeResult `json:"result,omitempty"` // 回写结果，可与 `action` 同时传入，也可单独传入。多次调用以最后一次为准，覆盖已有值。
+}
+
+type UpdateAppReleaseResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *UpdateAppReleaseRespData `json:"data"` // 业务数据
+}
+
+func (resp *UpdateAppReleaseResp) Success() bool {
 	return resp.Code == 0
 }
 
@@ -9990,10 +14436,10 @@ func (resp *GetViewRecordListAppViewResp) Success() bool {
 }
 
 type IdConvertDirectoryUserReqBodyBuilder struct {
-	idConvertType    int // ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br>
+	idConvertType    int // ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
 	idConvertTypeSet bool
 
-	ids    []string // 默认为空，为空时不返回
+	ids    []string // 默认为空，为空时不返回，数组的元素个数不超过100，传入的 ID 类型需与 id_convert_type 保持匹配
 	idsSet bool
 }
 
@@ -10002,7 +14448,7 @@ func NewIdConvertDirectoryUserReqBodyBuilder() *IdConvertDirectoryUserReqBodyBui
 	return builder
 }
 
-// ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br>
+// ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
 //
 // 示例值：10
 func (builder *IdConvertDirectoryUserReqBodyBuilder) IdConvertType(idConvertType int) *IdConvertDirectoryUserReqBodyBuilder {
@@ -10011,7 +14457,7 @@ func (builder *IdConvertDirectoryUserReqBodyBuilder) IdConvertType(idConvertType
 	return builder
 }
 
-// 默认为空，为空时不返回
+// 默认为空，为空时不返回，数组的元素个数不超过100，传入的 ID 类型需与 id_convert_type 保持匹配
 //
 // 示例值：
 func (builder *IdConvertDirectoryUserReqBodyBuilder) Ids(ids []string) *IdConvertDirectoryUserReqBodyBuilder {
@@ -10043,7 +14489,7 @@ func NewIdConvertDirectoryUserPathReqBodyBuilder() *IdConvertDirectoryUserPathRe
 	return builder
 }
 
-// ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br>
+// ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
 //
 // 示例值：10
 func (builder *IdConvertDirectoryUserPathReqBodyBuilder) IdConvertType(idConvertType int) *IdConvertDirectoryUserPathReqBodyBuilder {
@@ -10052,7 +14498,7 @@ func (builder *IdConvertDirectoryUserPathReqBodyBuilder) IdConvertType(idConvert
 	return builder
 }
 
-// 默认为空，为空时不返回
+// 默认为空，为空时不返回，数组的元素个数不超过100，传入的 ID 类型需与 id_convert_type 保持匹配
 //
 // 示例值：
 func (builder *IdConvertDirectoryUserPathReqBodyBuilder) Ids(ids []string) *IdConvertDirectoryUserPathReqBodyBuilder {
@@ -10100,9 +14546,9 @@ func (builder *IdConvertDirectoryUserReqBuilder) Build() *IdConvertDirectoryUser
 }
 
 type IdConvertDirectoryUserReqBody struct {
-	IdConvertType *int `json:"id_convert_type,omitempty"` // ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br>
+	IdConvertType *int `json:"id_convert_type,omitempty"` // ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
 
-	Ids []string `json:"ids,omitempty"` // 默认为空，为空时不返回
+	Ids []string `json:"ids,omitempty"` // 默认为空，为空时不返回，数组的元素个数不超过100，传入的 ID 类型需与 id_convert_type 保持匹配
 }
 
 type IdConvertDirectoryUserReq struct {

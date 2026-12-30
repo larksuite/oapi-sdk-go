@@ -8344,7 +8344,7 @@ func (builder *QueryMetricLibReqBuilder) UserIdType(userIdType string) *QueryMet
 	return builder
 }
 
-// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取
+// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
 //
 // 示例值：
 func (builder *QueryMetricLibReqBuilder) PageToken(pageToken string) *QueryMetricLibReqBuilder {
@@ -8437,7 +8437,7 @@ func (builder *ListMetricTagReqBuilder) PageSize(pageSize int) *ListMetricTagReq
 	return builder
 }
 
-// 分页 Token
+// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
 //
 // 示例值：
 func (builder *ListMetricTagReqBuilder) PageToken(pageToken string) *ListMetricTagReqBuilder {
@@ -8590,7 +8590,7 @@ func (builder *QueryMetricTemplateReqBuilder) UserIdType(userIdType string) *Que
 	return builder
 }
 
-// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取
+// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
 //
 // 示例值：
 func (builder *QueryMetricTemplateReqBuilder) PageToken(pageToken string) *QueryMetricTemplateReqBuilder {
@@ -9379,7 +9379,7 @@ func (builder *QueryRevieweeReqBuilder) UserIdType(userIdType string) *QueryRevi
 	return builder
 }
 
-// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取
+// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
 //
 // 示例值：
 func (builder *QueryRevieweeReqBuilder) PageToken(pageToken string) *QueryRevieweeReqBuilder {

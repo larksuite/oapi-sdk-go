@@ -1067,6 +1067,10 @@ type CalendarEvent struct {
 	SelfRsvpStatus *string `json:"self_rsvp_status,omitempty"` // 当前日历的RSVP状态
 
 	DescriptionRich *string `json:"description_rich,omitempty"` // 日程富文本描述
+
+	IsExternal *bool `json:"is_external,omitempty"` // 是否是外部日程
+
+	IsWebinar *bool `json:"is_webinar,omitempty"` // 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
 }
 
 type CalendarEventBuilder struct {
@@ -1156,6 +1160,12 @@ type CalendarEventBuilder struct {
 
 	descriptionRich    string // 日程富文本描述
 	descriptionRichSet bool
+
+	isExternal    bool // 是否是外部日程
+	isExternalSet bool
+
+	isWebinar    bool // 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+	isWebinarSet bool
 }
 
 func NewCalendarEventBuilder() *CalendarEventBuilder {
@@ -1424,6 +1434,24 @@ func (builder *CalendarEventBuilder) DescriptionRich(descriptionRich string) *Ca
 	return builder
 }
 
+// 是否是外部日程
+//
+// 示例值：false
+func (builder *CalendarEventBuilder) IsExternal(isExternal bool) *CalendarEventBuilder {
+	builder.isExternal = isExternal
+	builder.isExternalSet = true
+	return builder
+}
+
+// 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+//
+// 示例值：false
+func (builder *CalendarEventBuilder) IsWebinar(isWebinar bool) *CalendarEventBuilder {
+	builder.isWebinar = isWebinar
+	builder.isWebinarSet = true
+	return builder
+}
+
 func (builder *CalendarEventBuilder) Build() *CalendarEvent {
 	req := &CalendarEvent{}
 	if builder.eventIdSet {
@@ -1532,6 +1560,14 @@ func (builder *CalendarEventBuilder) Build() *CalendarEvent {
 		req.DescriptionRich = &builder.descriptionRich
 
 	}
+	if builder.isExternalSet {
+		req.IsExternal = &builder.isExternal
+
+	}
+	if builder.isWebinarSet {
+		req.IsWebinar = &builder.isWebinar
+
+	}
 	return req
 }
 
@@ -1565,6 +1601,8 @@ type CalendarEventAttendee struct {
 	ResourceCustomization []*CalendarAttendeeResourceCustomization `json:"resource_customization,omitempty"` // 会议室的个性化配置
 
 	ApprovalReason *string `json:"approval_reason,omitempty"` // 会议室审批原因
+
+	WebinarRole *string `json:"webinar_role,omitempty"` // 网络研讨会参与人角色，仅网络研讨会日程的用户和群参与人返回；speaker 表示嘉宾，audience 表示观众。会议室参与人不返回此字段。
 }
 
 type CalendarEventAttendeeBuilder struct {
@@ -1612,6 +1650,9 @@ type CalendarEventAttendeeBuilder struct {
 
 	approvalReason    string // 会议室审批原因
 	approvalReasonSet bool
+
+	webinarRole    string // 网络研讨会参与人角色，仅网络研讨会日程的用户和群参与人返回；speaker 表示嘉宾，audience 表示观众。会议室参与人不返回此字段。
+	webinarRoleSet bool
 }
 
 func NewCalendarEventAttendeeBuilder() *CalendarEventAttendeeBuilder {
@@ -1754,6 +1795,15 @@ func (builder *CalendarEventAttendeeBuilder) ApprovalReason(approvalReason strin
 	return builder
 }
 
+// 网络研讨会参与人角色，仅网络研讨会日程的用户和群参与人返回；speaker 表示嘉宾，audience 表示观众。会议室参与人不返回此字段。
+//
+// 示例值：speaker
+func (builder *CalendarEventAttendeeBuilder) WebinarRole(webinarRole string) *CalendarEventAttendeeBuilder {
+	builder.webinarRole = webinarRole
+	builder.webinarRoleSet = true
+	return builder
+}
+
 func (builder *CalendarEventAttendeeBuilder) Build() *CalendarEventAttendee {
 	req := &CalendarEventAttendee{}
 	if builder.type_Set {
@@ -1812,6 +1862,10 @@ func (builder *CalendarEventAttendeeBuilder) Build() *CalendarEventAttendee {
 	}
 	if builder.approvalReasonSet {
 		req.ApprovalReason = &builder.approvalReason
+
+	}
+	if builder.webinarRoleSet {
+		req.WebinarRole = &builder.webinarRole
 
 	}
 	return req
@@ -2693,6 +2747,56 @@ func (builder *CalendarEventRespBuilder) Build() *CalendarEventResp {
 	return req
 }
 
+type CalendarEventFilteredUser struct {
+	UserId *string `json:"user_id,omitempty"` // 未加入日程的用户标识，类型与请求的 user_id_type 一致。
+
+	FilterType *string `json:"filter_type,omitempty"` // 过滤类型；collaboration_permission 表示可协作权限过滤。
+}
+
+type CalendarEventFilteredUserBuilder struct {
+	userId    string // 未加入日程的用户标识，类型与请求的 user_id_type 一致。
+	userIdSet bool
+
+	filterType    string // 过滤类型；collaboration_permission 表示可协作权限过滤。
+	filterTypeSet bool
+}
+
+func NewCalendarEventFilteredUserBuilder() *CalendarEventFilteredUserBuilder {
+	builder := &CalendarEventFilteredUserBuilder{}
+	return builder
+}
+
+// 未加入日程的用户标识，类型与请求的 user_id_type 一致。
+//
+// 示例值：ou_00000000000000000000000000000000
+func (builder *CalendarEventFilteredUserBuilder) UserId(userId string) *CalendarEventFilteredUserBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 过滤类型；collaboration_permission 表示可协作权限过滤。
+//
+// 示例值：collaboration_permission
+func (builder *CalendarEventFilteredUserBuilder) FilterType(filterType string) *CalendarEventFilteredUserBuilder {
+	builder.filterType = filterType
+	builder.filterTypeSet = true
+	return builder
+}
+
+func (builder *CalendarEventFilteredUserBuilder) Build() *CalendarEventFilteredUser {
+	req := &CalendarEventFilteredUser{}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.filterTypeSet {
+		req.FilterType = &builder.filterType
+
+	}
+	return req
+}
+
 type CalendarEventSearchFilter struct {
 	CalendarIds []string `json:"calendar_ids,omitempty"` // 日历 ID 列表
 
@@ -2894,6 +2998,8 @@ type CalendarEventSearchMeta struct {
 	IsAllDay *bool `json:"is_all_day,omitempty"` // true表示全天日程，默认是非全天日程
 
 	Summary *string `json:"summary,omitempty"` // 日程标题
+
+	IsWebinar *bool `json:"is_webinar,omitempty"` // 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
 }
 
 type CalendarEventSearchMetaBuilder struct {
@@ -2923,6 +3029,9 @@ type CalendarEventSearchMetaBuilder struct {
 
 	summary    string // 日程标题
 	summarySet bool
+
+	isWebinar    bool // 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+	isWebinarSet bool
 }
 
 func NewCalendarEventSearchMetaBuilder() *CalendarEventSearchMetaBuilder {
@@ -3011,6 +3120,15 @@ func (builder *CalendarEventSearchMetaBuilder) Summary(summary string) *Calendar
 	return builder
 }
 
+// 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+//
+// 示例值：false
+func (builder *CalendarEventSearchMetaBuilder) IsWebinar(isWebinar bool) *CalendarEventSearchMetaBuilder {
+	builder.isWebinar = isWebinar
+	builder.isWebinarSet = true
+	return builder
+}
+
 func (builder *CalendarEventSearchMetaBuilder) Build() *CalendarEventSearchMeta {
 	req := &CalendarEventSearchMeta{}
 	if builder.appLinkSet {
@@ -3045,6 +3163,10 @@ func (builder *CalendarEventSearchMetaBuilder) Build() *CalendarEventSearchMeta 
 	}
 	if builder.summarySet {
 		req.Summary = &builder.summary
+
+	}
+	if builder.isWebinarSet {
+		req.IsWebinar = &builder.isWebinar
 
 	}
 	return req
@@ -4765,6 +4887,12 @@ type Freebusy struct {
 	EndTime *string `json:"end_time,omitempty"` // 忙闲信息结束时间，[RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339) date_time 格式。
 
 	RsvpStatus *string `json:"rsvp_status,omitempty"` // 用户RSVP状态
+
+	IsTimeoff *bool `json:"is_timeoff,omitempty"` // 是否为请假日程。仅在当前调用者有权查看该信息且来源已确定时返回；无权限或未知时省略，不以 false 表示未知。本期用于批量查询主日历忙闲和忙闲推荐。
+
+	Summary *string `json:"summary,omitempty"` // 日程标题
+
+	EventId *string `json:"event_id,omitempty"` // 日程 ID
 }
 
 type FreebusyBuilder struct {
@@ -4776,6 +4904,15 @@ type FreebusyBuilder struct {
 
 	rsvpStatus    string // 用户RSVP状态
 	rsvpStatusSet bool
+
+	isTimeoff    bool // 是否为请假日程。仅在当前调用者有权查看该信息且来源已确定时返回；无权限或未知时省略，不以 false 表示未知。本期用于批量查询主日历忙闲和忙闲推荐。
+	isTimeoffSet bool
+
+	summary    string // 日程标题
+	summarySet bool
+
+	eventId    string // 日程 ID
+	eventIdSet bool
 }
 
 func NewFreebusyBuilder() *FreebusyBuilder {
@@ -4810,6 +4947,33 @@ func (builder *FreebusyBuilder) RsvpStatus(rsvpStatus string) *FreebusyBuilder {
 	return builder
 }
 
+// 是否为请假日程。仅在当前调用者有权查看该信息且来源已确定时返回；无权限或未知时省略，不以 false 表示未知。本期用于批量查询主日历忙闲和忙闲推荐。
+//
+// 示例值：true
+func (builder *FreebusyBuilder) IsTimeoff(isTimeoff bool) *FreebusyBuilder {
+	builder.isTimeoff = isTimeoff
+	builder.isTimeoffSet = true
+	return builder
+}
+
+// 日程标题
+//
+// 示例值：休假中（上午） / 0.5-Days Time off
+func (builder *FreebusyBuilder) Summary(summary string) *FreebusyBuilder {
+	builder.summary = summary
+	builder.summarySet = true
+	return builder
+}
+
+// 日程 ID
+//
+// 示例值：demo_uid_0
+func (builder *FreebusyBuilder) EventId(eventId string) *FreebusyBuilder {
+	builder.eventId = eventId
+	builder.eventIdSet = true
+	return builder
+}
+
 func (builder *FreebusyBuilder) Build() *Freebusy {
 	req := &Freebusy{}
 	if builder.startTimeSet {
@@ -4822,6 +4986,18 @@ func (builder *FreebusyBuilder) Build() *Freebusy {
 	}
 	if builder.rsvpStatusSet {
 		req.RsvpStatus = &builder.rsvpStatus
+
+	}
+	if builder.isTimeoffSet {
+		req.IsTimeoff = &builder.isTimeoff
+
+	}
+	if builder.summarySet {
+		req.Summary = &builder.summary
+
+	}
+	if builder.eventIdSet {
+		req.EventId = &builder.eventId
 
 	}
 	return req
@@ -4917,6 +5093,8 @@ type Instance struct {
 	SelfRsvpStatus *string `json:"self_rsvp_status,omitempty"` // 当前日历的RSVP状态
 
 	DescriptionRich *string `json:"description_rich,omitempty"` // 日程富文本描述
+
+	IsWebinar *bool `json:"is_webinar,omitempty"` // 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
 }
 
 type InstanceBuilder struct {
@@ -4979,6 +5157,9 @@ type InstanceBuilder struct {
 
 	descriptionRich    string // 日程富文本描述
 	descriptionRichSet bool
+
+	isWebinar    bool // 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+	isWebinarSet bool
 }
 
 func NewInstanceBuilder() *InstanceBuilder {
@@ -5166,6 +5347,15 @@ func (builder *InstanceBuilder) DescriptionRich(descriptionRich string) *Instanc
 	return builder
 }
 
+// 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+//
+// 示例值：false
+func (builder *InstanceBuilder) IsWebinar(isWebinar bool) *InstanceBuilder {
+	builder.isWebinar = isWebinar
+	builder.isWebinarSet = true
+	return builder
+}
+
 func (builder *InstanceBuilder) Build() *Instance {
 	req := &Instance{}
 	if builder.eventIdSet {
@@ -5242,6 +5432,10 @@ func (builder *InstanceBuilder) Build() *Instance {
 		req.DescriptionRich = &builder.descriptionRich
 
 	}
+	if builder.isWebinarSet {
+		req.IsWebinar = &builder.isWebinar
+
+	}
 	return req
 }
 
@@ -5253,6 +5447,8 @@ type InstanceRelationInfo struct {
 	MeetingNotes []string `json:"meeting_notes,omitempty"` // 普通会议纪要的文档token
 
 	AiMeetingNotes []string `json:"ai_meeting_notes,omitempty"` // 智能纪要的文档token
+
+	MeetingUrls []string `json:"meeting_urls,omitempty"` // 会议详情页链接
 }
 
 type InstanceRelationInfoBuilder struct {
@@ -5267,6 +5463,9 @@ type InstanceRelationInfoBuilder struct {
 
 	aiMeetingNotes    []string // 智能纪要的文档token
 	aiMeetingNotesSet bool
+
+	meetingUrls    []string // 会议详情页链接
+	meetingUrlsSet bool
 }
 
 func NewInstanceRelationInfoBuilder() *InstanceRelationInfoBuilder {
@@ -5310,6 +5509,15 @@ func (builder *InstanceRelationInfoBuilder) AiMeetingNotes(aiMeetingNotes []stri
 	return builder
 }
 
+// 会议详情页链接
+//
+// 示例值：
+func (builder *InstanceRelationInfoBuilder) MeetingUrls(meetingUrls []string) *InstanceRelationInfoBuilder {
+	builder.meetingUrls = meetingUrls
+	builder.meetingUrlsSet = true
+	return builder
+}
+
 func (builder *InstanceRelationInfoBuilder) Build() *InstanceRelationInfo {
 	req := &InstanceRelationInfo{}
 	if builder.instanceIdSet {
@@ -5324,6 +5532,9 @@ func (builder *InstanceRelationInfoBuilder) Build() *InstanceRelationInfo {
 	}
 	if builder.aiMeetingNotesSet {
 		req.AiMeetingNotes = builder.aiMeetingNotes
+	}
+	if builder.meetingUrlsSet {
+		req.MeetingUrls = builder.meetingUrls
 	}
 	return req
 }
@@ -7455,6 +7666,159 @@ func (builder *SearchUserResultAiBuilder) Build() *SearchUserResultAi {
 	req := &SearchUserResultAi{}
 	if builder.searchResultsSet {
 		req.SearchResults = builder.searchResults
+	}
+	return req
+}
+
+type SubscriptionEvent struct {
+	CalendarEventId *string `json:"calendar_event_id,omitempty"` // 发生变更的日程 ID
+
+	CalendarId *string `json:"calendar_id,omitempty"` // 日程所在日历 ID（open_calendar_id）
+
+	Summary *string `json:"summary,omitempty"` // 日程标题
+}
+
+type SubscriptionEventBuilder struct {
+	calendarEventId    string // 发生变更的日程 ID
+	calendarEventIdSet bool
+
+	calendarId    string // 日程所在日历 ID（open_calendar_id）
+	calendarIdSet bool
+
+	summary    string // 日程标题
+	summarySet bool
+}
+
+func NewSubscriptionEventBuilder() *SubscriptionEventBuilder {
+	builder := &SubscriptionEventBuilder{}
+	return builder
+}
+
+// 发生变更的日程 ID
+//
+// 示例值：efa67a98-06a8-4df5-8559-746c8f4477ef_0
+func (builder *SubscriptionEventBuilder) CalendarEventId(calendarEventId string) *SubscriptionEventBuilder {
+	builder.calendarEventId = calendarEventId
+	builder.calendarEventIdSet = true
+	return builder
+}
+
+// 日程所在日历 ID（open_calendar_id）
+//
+// 示例值：feishu.cn_xxxxxxxxx@group.calendar.feishu.cn
+func (builder *SubscriptionEventBuilder) CalendarId(calendarId string) *SubscriptionEventBuilder {
+	builder.calendarId = calendarId
+	builder.calendarIdSet = true
+	return builder
+}
+
+// 日程标题
+//
+// 示例值：周会
+func (builder *SubscriptionEventBuilder) Summary(summary string) *SubscriptionEventBuilder {
+	builder.summary = summary
+	builder.summarySet = true
+	return builder
+}
+
+func (builder *SubscriptionEventBuilder) Build() *SubscriptionEvent {
+	req := &SubscriptionEvent{}
+	if builder.calendarEventIdSet {
+		req.CalendarEventId = &builder.calendarEventId
+
+	}
+	if builder.calendarIdSet {
+		req.CalendarId = &builder.calendarId
+
+	}
+	if builder.summarySet {
+		req.Summary = &builder.summary
+
+	}
+	return req
+}
+
+type SubscriptionUser struct {
+	Id *UserId `json:"id,omitempty"` // 用户ID
+
+	IsAgent *bool `json:"is_agent,omitempty"` // 是否是Agent
+
+	TenantKey *string `json:"tenant_key,omitempty"` // 租户 Key
+
+	UserName *string `json:"user_name,omitempty"` // 用户名称
+}
+
+type SubscriptionUserBuilder struct {
+	id    *UserId // 用户ID
+	idSet bool
+
+	isAgent    bool // 是否是Agent
+	isAgentSet bool
+
+	tenantKey    string // 租户 Key
+	tenantKeySet bool
+
+	userName    string // 用户名称
+	userNameSet bool
+}
+
+func NewSubscriptionUserBuilder() *SubscriptionUserBuilder {
+	builder := &SubscriptionUserBuilder{}
+	return builder
+}
+
+// 用户ID
+//
+// 示例值：ou_3ec3f6a28a0d08c45d895276e8e5e19b
+func (builder *SubscriptionUserBuilder) Id(id *UserId) *SubscriptionUserBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 是否是Agent
+//
+// 示例值：true
+func (builder *SubscriptionUserBuilder) IsAgent(isAgent bool) *SubscriptionUserBuilder {
+	builder.isAgent = isAgent
+	builder.isAgentSet = true
+	return builder
+}
+
+// 租户 Key
+//
+// 示例值：2ca1d211f64f6438
+func (builder *SubscriptionUserBuilder) TenantKey(tenantKey string) *SubscriptionUserBuilder {
+	builder.tenantKey = tenantKey
+	builder.tenantKeySet = true
+	return builder
+}
+
+// 用户名称
+//
+// 示例值：李四
+func (builder *SubscriptionUserBuilder) UserName(userName string) *SubscriptionUserBuilder {
+	builder.userName = userName
+	builder.userNameSet = true
+	return builder
+}
+
+func (builder *SubscriptionUserBuilder) Build() *SubscriptionUser {
+	req := &SubscriptionUser{}
+	if builder.idSet {
+		req.Id = builder.id
+	}
+	if builder.isAgentSet {
+		req.IsAgent = &builder.isAgent
+
+	}
+	if builder.tenantKeySet {
+		req.TenantKey = &builder.tenantKey
+
+	}
+	if builder.userNameSet {
+		req.UserName = &builder.userName
+
 	}
 	return req
 }
@@ -9709,6 +10073,14 @@ func (builder *DeleteCalendarEventReqBuilder) NeedNotification(needNotification 
 	return builder
 }
 
+// 是否删除例外（true - 删除例外， false/默认 - 取消例外）
+//
+// 示例值：
+func (builder *DeleteCalendarEventReqBuilder) DeleteException(deleteException bool) *DeleteCalendarEventReqBuilder {
+	builder.apiReq.QueryParams.Set("delete_exception", fmt.Sprint(deleteException))
+	return builder
+}
+
 func (builder *DeleteCalendarEventReqBuilder) Build() *DeleteCalendarEventReq {
 	req := &DeleteCalendarEventReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -11080,6 +11452,8 @@ type CreateCalendarEventAttendeeReq struct {
 
 type CreateCalendarEventAttendeeRespData struct {
 	Attendees []*CalendarEventAttendee `json:"attendees,omitempty"` // 添加参与人后，日程参与人列表信息。
+
+	FilteredUsers []*CalendarEventFilteredUser `json:"filtered_users,omitempty"` // 未成功加入日程的用户列表。
 }
 
 type CreateCalendarEventAttendeeResp struct {

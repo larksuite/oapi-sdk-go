@@ -313,6 +313,8 @@ type CompositeTalent struct {
 	TalentPoolRefListV2 []*TalentPool `json:"talent_pool_ref_list_v2,omitempty"` // 人才已经加入的人才库列表
 
 	NoteListV2 []*TalentNote `json:"note_list_v2,omitempty"` // 备注列表
+
+	TopDegreeName *I18n `json:"top_degree_name,omitempty"` // 最高职级建议
 }
 
 type CompositeTalentBuilder struct {
@@ -393,6 +395,9 @@ type CompositeTalentBuilder struct {
 
 	noteListV2    []*TalentNote // 备注列表
 	noteListV2Set bool
+
+	topDegreeName    *I18n // 最高职级建议
+	topDegreeNameSet bool
 }
 
 func NewCompositeTalentBuilder() *CompositeTalentBuilder {
@@ -634,6 +639,15 @@ func (builder *CompositeTalentBuilder) NoteListV2(noteListV2 []*TalentNote) *Com
 	return builder
 }
 
+// 最高职级建议
+//
+// 示例值：
+func (builder *CompositeTalentBuilder) TopDegreeName(topDegreeName *I18n) *CompositeTalentBuilder {
+	builder.topDegreeName = topDegreeName
+	builder.topDegreeNameSet = true
+	return builder
+}
+
 func (builder *CompositeTalentBuilder) Build() *CompositeTalent {
 	req := &CompositeTalent{}
 	if builder.talentIdSet {
@@ -717,6 +731,9 @@ func (builder *CompositeTalentBuilder) Build() *CompositeTalent {
 	}
 	if builder.noteListV2Set {
 		req.NoteListV2 = builder.noteListV2
+	}
+	if builder.topDegreeNameSet {
+		req.TopDegreeName = builder.topDegreeName
 	}
 	return req
 }
@@ -848,6 +865,26 @@ type CompositeTalentBasicInfo struct {
 	CreateTime *string `json:"create_time,omitempty"` // 人才创建时间
 
 	Confidential *int `json:"confidential,omitempty"` // 人才隐藏状态
+
+	CreatorId *string `json:"creator_id,omitempty"` // 创建人 ID，类型由 user_id_type 指定。
+
+	CurrentLocation *TalentDisplayLocation `json:"current_location,omitempty"` // 所在地编码及名称；仅在 current_location_code 可见且名称可解析时返回。
+
+	PreferredLocations []*TalentDisplayLocation `json:"preferred_locations,omitempty"` // 意向地点编码及名称；仅在 preferred_location_code_list 可见且名称可解析时返回。
+
+	Nationality *TalentDisplayLocation `json:"nationality,omitempty"` // 国籍编码及名称；仅在 nationality_code 可见且名称可解析时返回。
+
+	HometownLocation *TalentDisplayLocation `json:"hometown_location,omitempty"` // 家乡编码及名称；仅在 hometown_location_code 可见且名称可解析时返回。
+
+	HukouLocation *TalentDisplayLocation `json:"hukou_location,omitempty"` // 户口所在地详情。仅当原有户口所在地编码可见、开启展示且能匹配名称时返回。缺少编码或查询失败时省略。
+
+	GenderName *I18n `json:"gender_name,omitempty"` // 最高职级建议
+
+	MaritalStatusName *I18n `json:"marital_status_name,omitempty"` // 最高职级建议
+
+	IdentificationTypeName *I18n `json:"identification_type_name,omitempty"` // 最高职级建议
+
+	Creator *IdNameObject `json:"creator,omitempty"` // 创建人标识及姓名；仅在 creator_id 可见且姓名可解析时返回。
 }
 
 type CompositeTalentBasicInfoBuilder struct {
@@ -913,6 +950,36 @@ type CompositeTalentBasicInfoBuilder struct {
 
 	confidential    int // 人才隐藏状态
 	confidentialSet bool
+
+	creatorId    string // 创建人 ID，类型由 user_id_type 指定。
+	creatorIdSet bool
+
+	currentLocation    *TalentDisplayLocation // 所在地编码及名称；仅在 current_location_code 可见且名称可解析时返回。
+	currentLocationSet bool
+
+	preferredLocations    []*TalentDisplayLocation // 意向地点编码及名称；仅在 preferred_location_code_list 可见且名称可解析时返回。
+	preferredLocationsSet bool
+
+	nationality    *TalentDisplayLocation // 国籍编码及名称；仅在 nationality_code 可见且名称可解析时返回。
+	nationalitySet bool
+
+	hometownLocation    *TalentDisplayLocation // 家乡编码及名称；仅在 hometown_location_code 可见且名称可解析时返回。
+	hometownLocationSet bool
+
+	hukouLocation    *TalentDisplayLocation // 户口所在地详情。仅当原有户口所在地编码可见、开启展示且能匹配名称时返回。缺少编码或查询失败时省略。
+	hukouLocationSet bool
+
+	genderName    *I18n // 最高职级建议
+	genderNameSet bool
+
+	maritalStatusName    *I18n // 最高职级建议
+	maritalStatusNameSet bool
+
+	identificationTypeName    *I18n // 最高职级建议
+	identificationTypeNameSet bool
+
+	creator    *IdNameObject // 创建人标识及姓名；仅在 creator_id 可见且姓名可解析时返回。
+	creatorSet bool
 }
 
 func NewCompositeTalentBasicInfoBuilder() *CompositeTalentBasicInfoBuilder {
@@ -1109,6 +1176,96 @@ func (builder *CompositeTalentBasicInfoBuilder) Confidential(confidential int) *
 	return builder
 }
 
+// 创建人 ID，类型由 user_id_type 指定。
+//
+// 示例值：ou_f476cb099ac9227c9bae09ce46112579
+func (builder *CompositeTalentBasicInfoBuilder) CreatorId(creatorId string) *CompositeTalentBasicInfoBuilder {
+	builder.creatorId = creatorId
+	builder.creatorIdSet = true
+	return builder
+}
+
+// 所在地编码及名称；仅在 current_location_code 可见且名称可解析时返回。
+//
+// 示例值：
+func (builder *CompositeTalentBasicInfoBuilder) CurrentLocation(currentLocation *TalentDisplayLocation) *CompositeTalentBasicInfoBuilder {
+	builder.currentLocation = currentLocation
+	builder.currentLocationSet = true
+	return builder
+}
+
+// 意向地点编码及名称；仅在 preferred_location_code_list 可见且名称可解析时返回。
+//
+// 示例值：
+func (builder *CompositeTalentBasicInfoBuilder) PreferredLocations(preferredLocations []*TalentDisplayLocation) *CompositeTalentBasicInfoBuilder {
+	builder.preferredLocations = preferredLocations
+	builder.preferredLocationsSet = true
+	return builder
+}
+
+// 国籍编码及名称；仅在 nationality_code 可见且名称可解析时返回。
+//
+// 示例值：
+func (builder *CompositeTalentBasicInfoBuilder) Nationality(nationality *TalentDisplayLocation) *CompositeTalentBasicInfoBuilder {
+	builder.nationality = nationality
+	builder.nationalitySet = true
+	return builder
+}
+
+// 家乡编码及名称；仅在 hometown_location_code 可见且名称可解析时返回。
+//
+// 示例值：
+func (builder *CompositeTalentBasicInfoBuilder) HometownLocation(hometownLocation *TalentDisplayLocation) *CompositeTalentBasicInfoBuilder {
+	builder.hometownLocation = hometownLocation
+	builder.hometownLocationSet = true
+	return builder
+}
+
+// 户口所在地详情。仅当原有户口所在地编码可见、开启展示且能匹配名称时返回。缺少编码或查询失败时省略。
+//
+// 示例值：
+func (builder *CompositeTalentBasicInfoBuilder) HukouLocation(hukouLocation *TalentDisplayLocation) *CompositeTalentBasicInfoBuilder {
+	builder.hukouLocation = hukouLocation
+	builder.hukouLocationSet = true
+	return builder
+}
+
+// 最高职级建议
+//
+// 示例值：
+func (builder *CompositeTalentBasicInfoBuilder) GenderName(genderName *I18n) *CompositeTalentBasicInfoBuilder {
+	builder.genderName = genderName
+	builder.genderNameSet = true
+	return builder
+}
+
+// 最高职级建议
+//
+// 示例值：
+func (builder *CompositeTalentBasicInfoBuilder) MaritalStatusName(maritalStatusName *I18n) *CompositeTalentBasicInfoBuilder {
+	builder.maritalStatusName = maritalStatusName
+	builder.maritalStatusNameSet = true
+	return builder
+}
+
+// 最高职级建议
+//
+// 示例值：
+func (builder *CompositeTalentBasicInfoBuilder) IdentificationTypeName(identificationTypeName *I18n) *CompositeTalentBasicInfoBuilder {
+	builder.identificationTypeName = identificationTypeName
+	builder.identificationTypeNameSet = true
+	return builder
+}
+
+// 创建人标识及姓名；仅在 creator_id 可见且姓名可解析时返回。
+//
+// 示例值：
+func (builder *CompositeTalentBasicInfoBuilder) Creator(creator *IdNameObject) *CompositeTalentBasicInfoBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
 func (builder *CompositeTalentBasicInfoBuilder) Build() *CompositeTalentBasicInfo {
 	req := &CompositeTalentBasicInfo{}
 	if builder.nameSet {
@@ -1192,6 +1349,37 @@ func (builder *CompositeTalentBasicInfoBuilder) Build() *CompositeTalentBasicInf
 	if builder.confidentialSet {
 		req.Confidential = &builder.confidential
 
+	}
+	if builder.creatorIdSet {
+		req.CreatorId = &builder.creatorId
+
+	}
+	if builder.currentLocationSet {
+		req.CurrentLocation = builder.currentLocation
+	}
+	if builder.preferredLocationsSet {
+		req.PreferredLocations = builder.preferredLocations
+	}
+	if builder.nationalitySet {
+		req.Nationality = builder.nationality
+	}
+	if builder.hometownLocationSet {
+		req.HometownLocation = builder.hometownLocation
+	}
+	if builder.hukouLocationSet {
+		req.HukouLocation = builder.hukouLocation
+	}
+	if builder.genderNameSet {
+		req.GenderName = builder.genderName
+	}
+	if builder.maritalStatusNameSet {
+		req.MaritalStatusName = builder.maritalStatusName
+	}
+	if builder.identificationTypeNameSet {
+		req.IdentificationTypeName = builder.identificationTypeName
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
 	}
 	return req
 }
@@ -1419,6 +1607,12 @@ type CompositeTalentEducationInfo struct {
 	TagList []int `json:"tag_list,omitempty"` // 教育经历标签
 
 	CustomizedDataList []*TalentCustomizedDataChild `json:"customized_data_list,omitempty"` // 自定义字段
+
+	DegreeName *I18n `json:"degree_name,omitempty"` // 最高职级建议
+
+	EducationTypeName *I18n `json:"education_type_name,omitempty"` // 最高职级建议
+
+	AcademicRankingName *I18n `json:"academic_ranking_name,omitempty"` // 最高职级建议
 }
 
 type CompositeTalentEducationInfoBuilder struct {
@@ -1448,6 +1642,15 @@ type CompositeTalentEducationInfoBuilder struct {
 
 	customizedDataList    []*TalentCustomizedDataChild // 自定义字段
 	customizedDataListSet bool
+
+	degreeName    *I18n // 最高职级建议
+	degreeNameSet bool
+
+	educationTypeName    *I18n // 最高职级建议
+	educationTypeNameSet bool
+
+	academicRankingName    *I18n // 最高职级建议
+	academicRankingNameSet bool
 }
 
 func NewCompositeTalentEducationInfoBuilder() *CompositeTalentEducationInfoBuilder {
@@ -1536,6 +1739,33 @@ func (builder *CompositeTalentEducationInfoBuilder) CustomizedDataList(customize
 	return builder
 }
 
+// 最高职级建议
+//
+// 示例值：
+func (builder *CompositeTalentEducationInfoBuilder) DegreeName(degreeName *I18n) *CompositeTalentEducationInfoBuilder {
+	builder.degreeName = degreeName
+	builder.degreeNameSet = true
+	return builder
+}
+
+// 最高职级建议
+//
+// 示例值：
+func (builder *CompositeTalentEducationInfoBuilder) EducationTypeName(educationTypeName *I18n) *CompositeTalentEducationInfoBuilder {
+	builder.educationTypeName = educationTypeName
+	builder.educationTypeNameSet = true
+	return builder
+}
+
+// 最高职级建议
+//
+// 示例值：
+func (builder *CompositeTalentEducationInfoBuilder) AcademicRankingName(academicRankingName *I18n) *CompositeTalentEducationInfoBuilder {
+	builder.academicRankingName = academicRankingName
+	builder.academicRankingNameSet = true
+	return builder
+}
+
 func (builder *CompositeTalentEducationInfoBuilder) Build() *CompositeTalentEducationInfo {
 	req := &CompositeTalentEducationInfo{}
 	if builder.degreeSet {
@@ -1571,6 +1801,15 @@ func (builder *CompositeTalentEducationInfoBuilder) Build() *CompositeTalentEduc
 	}
 	if builder.customizedDataListSet {
 		req.CustomizedDataList = builder.customizedDataList
+	}
+	if builder.degreeNameSet {
+		req.DegreeName = builder.degreeName
+	}
+	if builder.educationTypeNameSet {
+		req.EducationTypeName = builder.educationTypeName
+	}
+	if builder.academicRankingNameSet {
+		req.AcademicRankingName = builder.academicRankingName
 	}
 	return req
 }
@@ -2026,6 +2265,8 @@ type CompositeTalentWorksInfo struct {
 	Description *string `json:"description,omitempty"` // 描述
 
 	CustomizedDataList []*TalentCustomizedDataChild `json:"customized_data_list,omitempty"` // 自定义字段
+
+	Attachments []*Attachment `json:"attachments,omitempty"` // 当前作品的附件列表，包含文件标识、名称、类型、大小和创建时间。
 }
 
 type CompositeTalentWorksInfoBuilder struct {
@@ -2040,6 +2281,9 @@ type CompositeTalentWorksInfoBuilder struct {
 
 	customizedDataList    []*TalentCustomizedDataChild // 自定义字段
 	customizedDataListSet bool
+
+	attachments    []*Attachment // 当前作品的附件列表，包含文件标识、名称、类型、大小和创建时间。
+	attachmentsSet bool
 }
 
 func NewCompositeTalentWorksInfoBuilder() *CompositeTalentWorksInfoBuilder {
@@ -2083,6 +2327,15 @@ func (builder *CompositeTalentWorksInfoBuilder) CustomizedDataList(customizedDat
 	return builder
 }
 
+// 当前作品的附件列表，包含文件标识、名称、类型、大小和创建时间。
+//
+// 示例值：
+func (builder *CompositeTalentWorksInfoBuilder) Attachments(attachments []*Attachment) *CompositeTalentWorksInfoBuilder {
+	builder.attachments = attachments
+	builder.attachmentsSet = true
+	return builder
+}
+
 func (builder *CompositeTalentWorksInfoBuilder) Build() *CompositeTalentWorksInfo {
 	req := &CompositeTalentWorksInfo{}
 	if builder.idSet {
@@ -2099,6 +2352,9 @@ func (builder *CompositeTalentWorksInfoBuilder) Build() *CompositeTalentWorksInf
 	}
 	if builder.customizedDataListSet {
 		req.CustomizedDataList = builder.customizedDataList
+	}
+	if builder.attachmentsSet {
+		req.Attachments = builder.attachments
 	}
 	return req
 }
@@ -3570,6 +3826,55 @@ func (builder *TalentCustomizedValueBuilder) Build() *TalentCustomizedValue {
 	return req
 }
 
+type TalentDisplayLocation struct {
+	Code *string `json:"code,omitempty"` // 原地点或国籍代码。
+
+	Name *I18n `json:"name,omitempty"` // 最高职级建议
+}
+
+type TalentDisplayLocationBuilder struct {
+	code    string // 原地点或国籍代码。
+	codeSet bool
+
+	name    *I18n // 最高职级建议
+	nameSet bool
+}
+
+func NewTalentDisplayLocationBuilder() *TalentDisplayLocationBuilder {
+	builder := &TalentDisplayLocationBuilder{}
+	return builder
+}
+
+// 原地点或国籍代码。
+//
+// 示例值：示例编码
+func (builder *TalentDisplayLocationBuilder) Code(code string) *TalentDisplayLocationBuilder {
+	builder.code = code
+	builder.codeSet = true
+	return builder
+}
+
+// 最高职级建议
+//
+// 示例值：
+func (builder *TalentDisplayLocationBuilder) Name(name *I18n) *TalentDisplayLocationBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+func (builder *TalentDisplayLocationBuilder) Build() *TalentDisplayLocation {
+	req := &TalentDisplayLocation{}
+	if builder.codeSet {
+		req.Code = &builder.code
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
+	}
+	return req
+}
+
 type TalentFolder struct {
 	Name *string `json:"name,omitempty"` // 名称
 
@@ -3740,6 +4045,8 @@ type TalentNote struct {
 	Content *string `json:"content,omitempty"` // 备注内容
 
 	Privacy *int `json:"privacy,omitempty"` // 备注私密属性
+
+	Creator *IdNameObject `json:"creator,omitempty"` // 备注创建人标识及姓名；仅在本条备注的 creator_id 可见且姓名可解析时返回。
 }
 
 type TalentNoteBuilder struct {
@@ -3766,6 +4073,9 @@ type TalentNoteBuilder struct {
 
 	privacy    int // 备注私密属性
 	privacySet bool
+
+	creator    *IdNameObject // 备注创建人标识及姓名；仅在本条备注的 creator_id 可见且姓名可解析时返回。
+	creatorSet bool
 }
 
 func NewTalentNoteBuilder() *TalentNoteBuilder {
@@ -3845,6 +4155,15 @@ func (builder *TalentNoteBuilder) Privacy(privacy int) *TalentNoteBuilder {
 	return builder
 }
 
+// 备注创建人标识及姓名；仅在本条备注的 creator_id 可见且姓名可解析时返回。
+//
+// 示例值：
+func (builder *TalentNoteBuilder) Creator(creator *IdNameObject) *TalentNoteBuilder {
+	builder.creator = creator
+	builder.creatorSet = true
+	return builder
+}
+
 func (builder *TalentNoteBuilder) Build() *TalentNote {
 	req := &TalentNote{}
 	if builder.idSet {
@@ -3878,6 +4197,9 @@ func (builder *TalentNoteBuilder) Build() *TalentNote {
 	if builder.privacySet {
 		req.Privacy = &builder.privacy
 
+	}
+	if builder.creatorSet {
+		req.Creator = builder.creator
 	}
 	return req
 }
@@ -4487,6 +4809,8 @@ type GetTalentRespData struct {
 	TalentPoolRefListV2 []*TalentPool `json:"talent_pool_ref_list_v2,omitempty"` // 人才已经加入的人才库列表
 
 	NoteListV2 []*TalentNote `json:"note_list_v2,omitempty"` // 备注列表
+
+	TopDegreeName *I18n `json:"top_degree_name,omitempty"` // 最高职级建议
 }
 
 type GetTalentResp struct {

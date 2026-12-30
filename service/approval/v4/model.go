@@ -1671,6 +1671,10 @@ type ApprovalNode struct {
 	ApproverChosenRange []*ApproverRange `json:"approver_chosen_range,omitempty"` // 发起人自选审批人时，可选择的范围。
 
 	StarterAssignee *string `json:"starter_assignee,omitempty"` // 审批人为提交人本人时的操作
+
+	EmptyAutoPass *bool `json:"empty_auto_pass,omitempty"` // 审批人为空时的处理方式。默认值为 true；true 时自动通过且 empty_assignee_list 必须为空，false 时 empty_assignee_list 必须非空并使用其中配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+
+	EmptyAssigneeList []*EmptyAssignee `json:"empty_assignee_list,omitempty"` // 审批人为空时的兜底审批人列表。仅在 empty_auto_pass=false 时生效，empty_auto_pass=true 时不得同时传；未传 empty_auto_pass 且列表非空时按 false 处理。列表内每项 type 和 user_id 均必填，同一节点内 type 必须一致；type=1 表示审批管理员，user_id 必须包含在顶层 process_manager_ids；type=2 表示指定人员。
 }
 
 type ApprovalNodeBuilder struct {
@@ -1700,6 +1704,12 @@ type ApprovalNodeBuilder struct {
 
 	starterAssignee    string // 审批人为提交人本人时的操作
 	starterAssigneeSet bool
+
+	emptyAutoPass    bool // 审批人为空时的处理方式。默认值为 true；true 时自动通过且 empty_assignee_list 必须为空，false 时 empty_assignee_list 必须非空并使用其中配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+	emptyAutoPassSet bool
+
+	emptyAssigneeList    []*EmptyAssignee // 审批人为空时的兜底审批人列表。仅在 empty_auto_pass=false 时生效，empty_auto_pass=true 时不得同时传；未传 empty_auto_pass 且列表非空时按 false 处理。列表内每项 type 和 user_id 均必填，同一节点内 type 必须一致；type=1 表示审批管理员，user_id 必须包含在顶层 process_manager_ids；type=2 表示指定人员。
+	emptyAssigneeListSet bool
 }
 
 func NewApprovalNodeBuilder() *ApprovalNodeBuilder {
@@ -1788,6 +1798,24 @@ func (builder *ApprovalNodeBuilder) StarterAssignee(starterAssignee string) *App
 	return builder
 }
 
+// 审批人为空时的处理方式。默认值为 true；true 时自动通过且 empty_assignee_list 必须为空，false 时 empty_assignee_list 必须非空并使用其中配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+//
+// 示例值：
+func (builder *ApprovalNodeBuilder) EmptyAutoPass(emptyAutoPass bool) *ApprovalNodeBuilder {
+	builder.emptyAutoPass = emptyAutoPass
+	builder.emptyAutoPassSet = true
+	return builder
+}
+
+// 审批人为空时的兜底审批人列表。仅在 empty_auto_pass=false 时生效，empty_auto_pass=true 时不得同时传；未传 empty_auto_pass 且列表非空时按 false 处理。列表内每项 type 和 user_id 均必填，同一节点内 type 必须一致；type=1 表示审批管理员，user_id 必须包含在顶层 process_manager_ids；type=2 表示指定人员。
+//
+// 示例值：
+func (builder *ApprovalNodeBuilder) EmptyAssigneeList(emptyAssigneeList []*EmptyAssignee) *ApprovalNodeBuilder {
+	builder.emptyAssigneeList = emptyAssigneeList
+	builder.emptyAssigneeListSet = true
+	return builder
+}
+
 func (builder *ApprovalNodeBuilder) Build() *ApprovalNode {
 	req := &ApprovalNode{}
 	if builder.idSet {
@@ -1822,6 +1850,13 @@ func (builder *ApprovalNodeBuilder) Build() *ApprovalNode {
 		req.StarterAssignee = &builder.starterAssignee
 
 	}
+	if builder.emptyAutoPassSet {
+		req.EmptyAutoPass = &builder.emptyAutoPass
+
+	}
+	if builder.emptyAssigneeListSet {
+		req.EmptyAssigneeList = builder.emptyAssigneeList
+	}
 	return req
 }
 
@@ -1841,6 +1876,10 @@ type ApprovalNodeInfo struct {
 	ApproverChosenRange []*ApproverChosenRange `json:"approver_chosen_range,omitempty"` // 提交人自选审批人的范围
 
 	RequireSignature *bool `json:"require_signature,omitempty"` // 审批同意时是否需要手写签名。
+
+	EmptyAutoPass *bool `json:"empty_auto_pass,omitempty"` // 审批人为空时的处理方式。默认值：true。true 时自动通过，empty_assignee_list 不生效；false 时使用 empty_assignee_list 配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+
+	EmptyAssigneeList []*EmptyAssignee `json:"empty_assignee_list,omitempty"` // 审批人为空时的兜底审批人列表，仅在 empty_auto_pass=false 时生效；empty_auto_pass=true 时不生效。未传 empty_auto_pass 且本列表非空时，按 false 处理。type=1 表示审批管理员，type=2 表示指定人员。
 }
 
 type ApprovalNodeInfoBuilder struct {
@@ -1867,6 +1906,12 @@ type ApprovalNodeInfoBuilder struct {
 
 	requireSignature    bool // 审批同意时是否需要手写签名。
 	requireSignatureSet bool
+
+	emptyAutoPass    bool // 审批人为空时的处理方式。默认值：true。true 时自动通过，empty_assignee_list 不生效；false 时使用 empty_assignee_list 配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+	emptyAutoPassSet bool
+
+	emptyAssigneeList    []*EmptyAssignee // 审批人为空时的兜底审批人列表，仅在 empty_auto_pass=false 时生效；empty_auto_pass=true 时不生效。未传 empty_auto_pass 且本列表非空时，按 false 处理。type=1 表示审批管理员，type=2 表示指定人员。
+	emptyAssigneeListSet bool
 }
 
 func NewApprovalNodeInfoBuilder() *ApprovalNodeInfoBuilder {
@@ -1946,6 +1991,24 @@ func (builder *ApprovalNodeInfoBuilder) RequireSignature(requireSignature bool) 
 	return builder
 }
 
+// 审批人为空时的处理方式。默认值：true。true 时自动通过，empty_assignee_list 不生效；false 时使用 empty_assignee_list 配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+//
+// 示例值：
+func (builder *ApprovalNodeInfoBuilder) EmptyAutoPass(emptyAutoPass bool) *ApprovalNodeInfoBuilder {
+	builder.emptyAutoPass = emptyAutoPass
+	builder.emptyAutoPassSet = true
+	return builder
+}
+
+// 审批人为空时的兜底审批人列表，仅在 empty_auto_pass=false 时生效；empty_auto_pass=true 时不生效。未传 empty_auto_pass 且本列表非空时，按 false 处理。type=1 表示审批管理员，type=2 表示指定人员。
+//
+// 示例值：
+func (builder *ApprovalNodeInfoBuilder) EmptyAssigneeList(emptyAssigneeList []*EmptyAssignee) *ApprovalNodeInfoBuilder {
+	builder.emptyAssigneeList = emptyAssigneeList
+	builder.emptyAssigneeListSet = true
+	return builder
+}
+
 func (builder *ApprovalNodeInfoBuilder) Build() *ApprovalNodeInfo {
 	req := &ApprovalNodeInfo{}
 	if builder.nameSet {
@@ -1978,6 +2041,13 @@ func (builder *ApprovalNodeInfoBuilder) Build() *ApprovalNodeInfo {
 	if builder.requireSignatureSet {
 		req.RequireSignature = &builder.requireSignature
 
+	}
+	if builder.emptyAutoPassSet {
+		req.EmptyAutoPass = &builder.emptyAutoPass
+
+	}
+	if builder.emptyAssigneeListSet {
+		req.EmptyAssigneeList = builder.emptyAssigneeList
 	}
 	return req
 }
@@ -4213,6 +4283,56 @@ func (builder *DistrictBaseInfoBuilder) Build() *DistrictBaseInfo {
 	}
 	if builder.levelSet {
 		req.Level = &builder.level
+
+	}
+	return req
+}
+
+type EmptyAssignee struct {
+	Type *int `json:"type,omitempty"` // 兜底审批人类型，1 表示审批管理员，2 表示指定人员；同一节点 empty_assignee_list 内的 type 必须一致
+
+	UserId *string `json:"user_id,omitempty"` // 兜底审批人用户 ID，根据 user_id_type 填写；type 为 1 或 2 时均必填。传 open_id 时使用 ou_ 开头的 OpenID，OGW 通过 x_user_id 转换为内部用户 ID；type 为 1 时，该用户还必须包含在请求顶层 process_manager_ids 中
+}
+
+type EmptyAssigneeBuilder struct {
+	type_    int // 兜底审批人类型，1 表示审批管理员，2 表示指定人员；同一节点 empty_assignee_list 内的 type 必须一致
+	type_Set bool
+
+	userId    string // 兜底审批人用户 ID，根据 user_id_type 填写；type 为 1 或 2 时均必填。传 open_id 时使用 ou_ 开头的 OpenID，OGW 通过 x_user_id 转换为内部用户 ID；type 为 1 时，该用户还必须包含在请求顶层 process_manager_ids 中
+	userIdSet bool
+}
+
+func NewEmptyAssigneeBuilder() *EmptyAssigneeBuilder {
+	builder := &EmptyAssigneeBuilder{}
+	return builder
+}
+
+// 兜底审批人类型，1 表示审批管理员，2 表示指定人员；同一节点 empty_assignee_list 内的 type 必须一致
+//
+// 示例值：1
+func (builder *EmptyAssigneeBuilder) Type(type_ int) *EmptyAssigneeBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 兜底审批人用户 ID，根据 user_id_type 填写；type 为 1 或 2 时均必填。传 open_id 时使用 ou_ 开头的 OpenID，OGW 通过 x_user_id 转换为内部用户 ID；type 为 1 时，该用户还必须包含在请求顶层 process_manager_ids 中
+//
+// 示例值：ou_xxx
+func (builder *EmptyAssigneeBuilder) UserId(userId string) *EmptyAssigneeBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+func (builder *EmptyAssigneeBuilder) Build() *EmptyAssignee {
+	req := &EmptyAssignee{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
 
 	}
 	return req
@@ -7710,6 +7830,181 @@ func (builder *InstanceSearchNodeBuilder) Build() *InstanceSearchNode {
 	return req
 }
 
+type InstanceStatusEvent struct {
+	InstanceCode *string `json:"instance_code,omitempty"` // 审批实例编码
+
+	ExternalId *string `json:"external_id,omitempty"` // 审批实例三方id（仅为三方审批时有值）
+
+	Title *string `json:"title,omitempty"` // 单据标题
+
+	SerialNumber *string `json:"serial_number,omitempty"` // 单据编号，三方单据没有
+
+	Status *string `json:"status,omitempty"` // 单据状态
+
+	ApprovalCode *string `json:"approval_code,omitempty"` // 审批定义编码
+
+	Sequence *int `json:"sequence,omitempty"` // 单据状态时序，可用此状态判断单据状态前后关系
+
+	StartUser *UserId `json:"start_user,omitempty"` // 审批实例发起人
+
+	FormContent *string `json:"form_content,omitempty"` // 单据内容
+}
+
+type InstanceStatusEventBuilder struct {
+	instanceCode    string // 审批实例编码
+	instanceCodeSet bool
+
+	externalId    string // 审批实例三方id（仅为三方审批时有值）
+	externalIdSet bool
+
+	title    string // 单据标题
+	titleSet bool
+
+	serialNumber    string // 单据编号，三方单据没有
+	serialNumberSet bool
+
+	status    string // 单据状态
+	statusSet bool
+
+	approvalCode    string // 审批定义编码
+	approvalCodeSet bool
+
+	sequence    int // 单据状态时序，可用此状态判断单据状态前后关系
+	sequenceSet bool
+
+	startUser    *UserId // 审批实例发起人
+	startUserSet bool
+
+	formContent    string // 单据内容
+	formContentSet bool
+}
+
+func NewInstanceStatusEventBuilder() *InstanceStatusEventBuilder {
+	builder := &InstanceStatusEventBuilder{}
+	return builder
+}
+
+// 审批实例编码
+//
+// 示例值：81D31358-93AF-92D6-7425-01A5D67C4E71
+func (builder *InstanceStatusEventBuilder) InstanceCode(instanceCode string) *InstanceStatusEventBuilder {
+	builder.instanceCode = instanceCode
+	builder.instanceCodeSet = true
+	return builder
+}
+
+// 审批实例三方id（仅为三方审批时有值）
+//
+// 示例值：2f719dfd-bbdf-440b-9947-e79665a18c20
+func (builder *InstanceStatusEventBuilder) ExternalId(externalId string) *InstanceStatusEventBuilder {
+	builder.externalId = externalId
+	builder.externalIdSet = true
+	return builder
+}
+
+// 单据标题
+//
+// 示例值：报销审批
+func (builder *InstanceStatusEventBuilder) Title(title string) *InstanceStatusEventBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+// 单据编号，三方单据没有
+//
+// 示例值：20260817104136
+func (builder *InstanceStatusEventBuilder) SerialNumber(serialNumber string) *InstanceStatusEventBuilder {
+	builder.serialNumber = serialNumber
+	builder.serialNumberSet = true
+	return builder
+}
+
+// 单据状态
+//
+// 示例值：APPROVED
+func (builder *InstanceStatusEventBuilder) Status(status string) *InstanceStatusEventBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 审批定义编码
+//
+// 示例值：7C468A54-8745-2245-9675-08B7C63E7A85
+func (builder *InstanceStatusEventBuilder) ApprovalCode(approvalCode string) *InstanceStatusEventBuilder {
+	builder.approvalCode = approvalCode
+	builder.approvalCodeSet = true
+	return builder
+}
+
+// 单据状态时序，可用此状态判断单据状态前后关系
+//
+// 示例值：1
+func (builder *InstanceStatusEventBuilder) Sequence(sequence int) *InstanceStatusEventBuilder {
+	builder.sequence = sequence
+	builder.sequenceSet = true
+	return builder
+}
+
+// 审批实例发起人
+//
+// 示例值：
+func (builder *InstanceStatusEventBuilder) StartUser(startUser *UserId) *InstanceStatusEventBuilder {
+	builder.startUser = startUser
+	builder.startUserSet = true
+	return builder
+}
+
+// 单据内容
+//
+// 示例值：[{"id":"w_idid","custom_id":"xxxx","name":"金额","type":"amount","value":"111.23"},{"id":"w_idid22","custom_id":"xxxx22","name":"文本输入框","type":"input","value":"报销单费用"}]
+func (builder *InstanceStatusEventBuilder) FormContent(formContent string) *InstanceStatusEventBuilder {
+	builder.formContent = formContent
+	builder.formContentSet = true
+	return builder
+}
+
+func (builder *InstanceStatusEventBuilder) Build() *InstanceStatusEvent {
+	req := &InstanceStatusEvent{}
+	if builder.instanceCodeSet {
+		req.InstanceCode = &builder.instanceCode
+
+	}
+	if builder.externalIdSet {
+		req.ExternalId = &builder.externalId
+
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+
+	}
+	if builder.serialNumberSet {
+		req.SerialNumber = &builder.serialNumber
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.approvalCodeSet {
+		req.ApprovalCode = &builder.approvalCode
+
+	}
+	if builder.sequenceSet {
+		req.Sequence = &builder.sequence
+
+	}
+	if builder.startUserSet {
+		req.StartUser = builder.startUser
+	}
+	if builder.formContentSet {
+		req.FormContent = &builder.formContent
+
+	}
+	return req
+}
+
 type InstanceTask struct {
 	Id *string `json:"id,omitempty"` // 审批任务 ID
 
@@ -8193,7 +8488,7 @@ func (builder *LaunchableApprovalBuilder) Description(description string) *Launc
 
 // 是否三方定义。false 表示原生审批定义，true 表示三方审批定义。
 //
-// 示例值：
+// 示例值：false
 func (builder *LaunchableApprovalBuilder) IsExternal(isExternal bool) *LaunchableApprovalBuilder {
 	builder.isExternal = isExternal
 	builder.isExternalSet = true
@@ -14264,6 +14559,110 @@ func (builder *WidgetInstanceBuilder) Build() *WidgetInstance {
 	return req
 }
 
+type WidgetValue struct {
+	Id *string `json:"id,omitempty"` // 控件id（自动生成）
+
+	CustomId *string `json:"custom_id,omitempty"` // 控件自定义id
+
+	Name *string `json:"name,omitempty"` // 字段名称
+
+	Type *string `json:"type,omitempty"` // 控件类型
+
+	Value *string `json:"value,omitempty"` // 控件值
+}
+
+type WidgetValueBuilder struct {
+	id    string // 控件id（自动生成）
+	idSet bool
+
+	customId    string // 控件自定义id
+	customIdSet bool
+
+	name    string // 字段名称
+	nameSet bool
+
+	type_    string // 控件类型
+	type_Set bool
+
+	value    string // 控件值
+	valueSet bool
+}
+
+func NewWidgetValueBuilder() *WidgetValueBuilder {
+	builder := &WidgetValueBuilder{}
+	return builder
+}
+
+// 控件id（自动生成）
+//
+// 示例值：widget_0001
+func (builder *WidgetValueBuilder) Id(id string) *WidgetValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 控件自定义id
+//
+// 示例值：custom_abcdef
+func (builder *WidgetValueBuilder) CustomId(customId string) *WidgetValueBuilder {
+	builder.customId = customId
+	builder.customIdSet = true
+	return builder
+}
+
+// 字段名称
+//
+// 示例值：请假说明
+func (builder *WidgetValueBuilder) Name(name string) *WidgetValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 控件类型
+//
+// 示例值：input
+func (builder *WidgetValueBuilder) Type(type_ string) *WidgetValueBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 控件值
+//
+// 示例值：生病请假一天
+func (builder *WidgetValueBuilder) Value(value string) *WidgetValueBuilder {
+	builder.value = value
+	builder.valueSet = true
+	return builder
+}
+
+func (builder *WidgetValueBuilder) Build() *WidgetValue {
+	req := &WidgetValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.customIdSet {
+		req.CustomId = &builder.customId
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.valueSet {
+		req.Value = &builder.value
+
+	}
+	return req
+}
+
 type CreateApprovalReqBuilder struct {
 	apiReq         *larkcore.ApiReq
 	approvalCreate *ApprovalCreate
@@ -14433,6 +14832,207 @@ type GetApprovalResp struct {
 }
 
 func (resp *GetApprovalResp) Success() bool {
+	return resp.Code == 0
+}
+
+type SearchLaunchableApprovalReqBodyBuilder struct {
+	keyword    string // 关键词，用于搜索审批定义
+	keywordSet bool
+
+	locale    string // 语言类型
+	localeSet bool
+
+	pageSize    int // 分页大小
+	pageSizeSet bool
+
+	pageToken    string // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
+	pageTokenSet bool
+}
+
+func NewSearchLaunchableApprovalReqBodyBuilder() *SearchLaunchableApprovalReqBodyBuilder {
+	builder := &SearchLaunchableApprovalReqBodyBuilder{}
+	return builder
+}
+
+// 关键词，用于搜索审批定义
+//
+// 示例值：请假
+func (builder *SearchLaunchableApprovalReqBodyBuilder) Keyword(keyword string) *SearchLaunchableApprovalReqBodyBuilder {
+	builder.keyword = keyword
+	builder.keywordSet = true
+	return builder
+}
+
+// 语言类型
+//
+// 示例值：zh-CN: 中文 en-US: 英文 ja-JP: 日文
+func (builder *SearchLaunchableApprovalReqBodyBuilder) Locale(locale string) *SearchLaunchableApprovalReqBodyBuilder {
+	builder.locale = locale
+	builder.localeSet = true
+	return builder
+}
+
+// 分页大小
+//
+// 示例值：20
+func (builder *SearchLaunchableApprovalReqBodyBuilder) PageSize(pageSize int) *SearchLaunchableApprovalReqBodyBuilder {
+	builder.pageSize = pageSize
+	builder.pageSizeSet = true
+	return builder
+}
+
+// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
+//
+// 示例值：ASDJHA1323_sda1JSASDFD
+func (builder *SearchLaunchableApprovalReqBodyBuilder) PageToken(pageToken string) *SearchLaunchableApprovalReqBodyBuilder {
+	builder.pageToken = pageToken
+	builder.pageTokenSet = true
+	return builder
+}
+
+func (builder *SearchLaunchableApprovalReqBodyBuilder) Build() *SearchLaunchableApprovalReqBody {
+	req := &SearchLaunchableApprovalReqBody{}
+	if builder.keywordSet {
+		req.Keyword = &builder.keyword
+	}
+	if builder.localeSet {
+		req.Locale = &builder.locale
+	}
+	if builder.pageSizeSet {
+		req.PageSize = &builder.pageSize
+	}
+	if builder.pageTokenSet {
+		req.PageToken = &builder.pageToken
+	}
+	return req
+}
+
+type SearchLaunchableApprovalPathReqBodyBuilder struct {
+	keyword      string
+	keywordSet   bool
+	locale       string
+	localeSet    bool
+	pageSize     int
+	pageSizeSet  bool
+	pageToken    string
+	pageTokenSet bool
+}
+
+func NewSearchLaunchableApprovalPathReqBodyBuilder() *SearchLaunchableApprovalPathReqBodyBuilder {
+	builder := &SearchLaunchableApprovalPathReqBodyBuilder{}
+	return builder
+}
+
+// 关键词，用于搜索审批定义
+//
+// 示例值：请假
+func (builder *SearchLaunchableApprovalPathReqBodyBuilder) Keyword(keyword string) *SearchLaunchableApprovalPathReqBodyBuilder {
+	builder.keyword = keyword
+	builder.keywordSet = true
+	return builder
+}
+
+// 语言类型
+//
+// 示例值：zh-CN: 中文 en-US: 英文 ja-JP: 日文
+func (builder *SearchLaunchableApprovalPathReqBodyBuilder) Locale(locale string) *SearchLaunchableApprovalPathReqBodyBuilder {
+	builder.locale = locale
+	builder.localeSet = true
+	return builder
+}
+
+// 分页大小
+//
+// 示例值：20
+func (builder *SearchLaunchableApprovalPathReqBodyBuilder) PageSize(pageSize int) *SearchLaunchableApprovalPathReqBodyBuilder {
+	builder.pageSize = pageSize
+	builder.pageSizeSet = true
+	return builder
+}
+
+// 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
+//
+// 示例值：ASDJHA1323_sda1JSASDFD
+func (builder *SearchLaunchableApprovalPathReqBodyBuilder) PageToken(pageToken string) *SearchLaunchableApprovalPathReqBodyBuilder {
+	builder.pageToken = pageToken
+	builder.pageTokenSet = true
+	return builder
+}
+
+func (builder *SearchLaunchableApprovalPathReqBodyBuilder) Build() (*SearchLaunchableApprovalReqBody, error) {
+	req := &SearchLaunchableApprovalReqBody{}
+	if builder.keywordSet {
+		req.Keyword = &builder.keyword
+	}
+	if builder.localeSet {
+		req.Locale = &builder.locale
+	}
+	if builder.pageSizeSet {
+		req.PageSize = &builder.pageSize
+	}
+	if builder.pageTokenSet {
+		req.PageToken = &builder.pageToken
+	}
+	return req, nil
+}
+
+type SearchLaunchableApprovalReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *SearchLaunchableApprovalReqBody
+}
+
+func NewSearchLaunchableApprovalReqBuilder() *SearchLaunchableApprovalReqBuilder {
+	builder := &SearchLaunchableApprovalReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 搜索当前用户身份可发起的审批定义。该接口适合在用户只提供审批关键词、还没有 approval_code 时调用，用于定位可发起的原生审批定义或三方审批发起链接。
+func (builder *SearchLaunchableApprovalReqBuilder) Body(body *SearchLaunchableApprovalReqBody) *SearchLaunchableApprovalReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *SearchLaunchableApprovalReqBuilder) Build() *SearchLaunchableApprovalReq {
+	req := &SearchLaunchableApprovalReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type SearchLaunchableApprovalReqBody struct {
+	Keyword *string `json:"keyword,omitempty"` // 关键词，用于搜索审批定义
+
+	Locale *string `json:"locale,omitempty"` // 语言类型
+
+	PageSize *int `json:"page_size,omitempty"` // 分页大小
+
+	PageToken *string `json:"page_token,omitempty"` // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
+}
+
+type SearchLaunchableApprovalReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *SearchLaunchableApprovalReqBody `body:""`
+}
+
+type SearchLaunchableApprovalRespData struct {
+	Approvals []*LaunchableApproval `json:"approvals,omitempty"` // 可发起审批定义列表。
+
+	PageToken *string `json:"page_token,omitempty"` // 分页标记
+
+	HasMore *bool `json:"has_more,omitempty"` // 还有更多数据
+}
+
+type SearchLaunchableApprovalResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *SearchLaunchableApprovalRespData `json:"data"` // 业务数据
+}
+
+func (resp *SearchLaunchableApprovalResp) Success() bool {
 	return resp.Code == 0
 }
 
@@ -16202,6 +16802,14 @@ func (builder *InitiatedInstanceReqBuilder) EndTimestamp(endTimestamp string) *I
 	return builder
 }
 
+// 搜索关键词
+//
+// 示例值：
+func (builder *InitiatedInstanceReqBuilder) Keyword(keyword string) *InitiatedInstanceReqBuilder {
+	builder.apiReq.QueryParams.Set("keyword", fmt.Sprint(keyword))
+	return builder
+}
+
 // 此次调用中使用的用户ID的类型
 //
 // 示例值：
@@ -17393,6 +18001,7 @@ func (resp *DeleteInstanceCommentResp) Success() bool {
 
 type ListInstanceCommentReqBuilder struct {
 	apiReq *larkcore.ApiReq
+	limit  int // 最大返回多少记录，当使用迭代器访问时才有效
 }
 
 func NewListInstanceCommentReqBuilder() *ListInstanceCommentReqBuilder {
@@ -17401,6 +18010,12 @@ func NewListInstanceCommentReqBuilder() *ListInstanceCommentReqBuilder {
 		PathParams:  larkcore.PathParams{},
 		QueryParams: larkcore.QueryParams{},
 	}
+	return builder
+}
+
+// 最大返回多少记录，当使用迭代器访问时才有效
+func (builder *ListInstanceCommentReqBuilder) Limit(limit int) *ListInstanceCommentReqBuilder {
+	builder.limit = limit
 	return builder
 }
 
@@ -17447,6 +18062,7 @@ func (builder *ListInstanceCommentReqBuilder) PageSize(pageSize int) *ListInstan
 func (builder *ListInstanceCommentReqBuilder) Build() *ListInstanceCommentReq {
 	req := &ListInstanceCommentReq{}
 	req.apiReq = &larkcore.ApiReq{}
+	req.Limit = builder.limit
 	req.apiReq.PathParams = builder.apiReq.PathParams
 	req.apiReq.QueryParams = builder.apiReq.QueryParams
 	return req
@@ -17454,10 +18070,16 @@ func (builder *ListInstanceCommentReqBuilder) Build() *ListInstanceCommentReq {
 
 type ListInstanceCommentReq struct {
 	apiReq *larkcore.ApiReq
+	Limit  int // 最多返回多少记录，只有在使用迭代器访问时，才有效
+
 }
 
 type ListInstanceCommentRespData struct {
 	Comments []*Comment `json:"comments,omitempty"` // 评论数据列表
+
+	HasMore *bool `json:"has_more,omitempty"` // 当前查询是否还有下一页
+
+	PageToken *string `json:"page_token,omitempty"` // 下一页游标；末页为空字符串
 }
 
 type ListInstanceCommentResp struct {
@@ -18122,6 +18744,14 @@ func (builder *ListTaskReqBuilder) StartTimestamp(startTimestamp string) *ListTa
 // 示例值：1783528081
 func (builder *ListTaskReqBuilder) EndTimestamp(endTimestamp string) *ListTaskReqBuilder {
 	builder.apiReq.QueryParams.Set("end_timestamp", fmt.Sprint(endTimestamp))
+	return builder
+}
+
+// 搜索关键词
+//
+// 示例值：
+func (builder *ListTaskReqBuilder) Keyword(keyword string) *ListTaskReqBuilder {
+	builder.apiReq.QueryParams.Set("keyword", fmt.Sprint(keyword))
 	return builder
 }
 
@@ -19562,6 +20192,60 @@ func (iterator *QueryInstanceIterator) Next() (bool, *InstanceSearchItem, error)
 }
 
 func (iterator *QueryInstanceIterator) NextPageToken() *string {
+	return iterator.nextPageToken
+}
+
+type ListInstanceCommentIterator struct {
+	nextPageToken *string
+	items         []*Comment
+	index         int
+	limit         int
+	ctx           context.Context
+	req           *ListInstanceCommentReq
+	listFunc      func(ctx context.Context, req *ListInstanceCommentReq, options ...larkcore.RequestOptionFunc) (*ListInstanceCommentResp, error)
+	options       []larkcore.RequestOptionFunc
+	curlNum       int
+}
+
+func (iterator *ListInstanceCommentIterator) Next() (bool, *Comment, error) {
+	// 达到最大量，则返回
+	if iterator.limit > 0 && iterator.curlNum >= iterator.limit {
+		return false, nil, nil
+	}
+
+	// 为0则拉取数据
+	if iterator.index == 0 || iterator.index >= len(iterator.items) {
+		if iterator.index != 0 && iterator.nextPageToken == nil {
+			return false, nil, nil
+		}
+		if iterator.nextPageToken != nil {
+			iterator.req.apiReq.QueryParams.Set("page_token", *iterator.nextPageToken)
+		}
+		resp, err := iterator.listFunc(iterator.ctx, iterator.req, iterator.options...)
+		if err != nil {
+			return false, nil, err
+		}
+
+		if resp.Code != 0 {
+			return false, nil, errors.New(fmt.Sprintf("Code:%d,Msg:%s", resp.Code, resp.Msg))
+		}
+
+		if len(resp.Data.Comments) == 0 {
+			return false, nil, nil
+		}
+
+		iterator.nextPageToken = resp.Data.PageToken
+		iterator.items = resp.Data.Comments
+		iterator.index = 0
+	}
+
+	block := iterator.items[iterator.index]
+	iterator.index++
+	iterator.curlNum++
+	return true, block, nil
+}
+
+func (iterator *ListInstanceCommentIterator) NextPageToken() *string {
 	return iterator.nextPageToken
 }
 

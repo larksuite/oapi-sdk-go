@@ -292,6 +292,10 @@ type ArchiveDetail struct {
 	ArchiveItems []*ArchiveItem `json:"archive_items,omitempty"` // 档案关联的薪资项
 
 	ArchiveIndicators []*ArchiveIndicator `json:"archive_indicators,omitempty"` // 档案关联的薪资指标
+
+	CurrencyCode *string `json:"currency_code,omitempty"` // 币种code
+
+	CurrencyName *I18n `json:"currency_name,omitempty"` // 薪级类型名称
 }
 
 type ArchiveDetailBuilder struct {
@@ -339,6 +343,12 @@ type ArchiveDetailBuilder struct {
 
 	archiveIndicators    []*ArchiveIndicator // 档案关联的薪资指标
 	archiveIndicatorsSet bool
+
+	currencyCode    string // 币种code
+	currencyCodeSet bool
+
+	currencyName    *I18n // 薪级类型名称
+	currencyNameSet bool
 }
 
 func NewArchiveDetailBuilder() *ArchiveDetailBuilder {
@@ -481,6 +491,24 @@ func (builder *ArchiveDetailBuilder) ArchiveIndicators(archiveIndicators []*Arch
 	return builder
 }
 
+// 币种code
+//
+// 示例值：CNY
+func (builder *ArchiveDetailBuilder) CurrencyCode(currencyCode string) *ArchiveDetailBuilder {
+	builder.currencyCode = currencyCode
+	builder.currencyCodeSet = true
+	return builder
+}
+
+// 薪级类型名称
+//
+// 示例值：
+func (builder *ArchiveDetailBuilder) CurrencyName(currencyName *I18n) *ArchiveDetailBuilder {
+	builder.currencyName = currencyName
+	builder.currencyNameSet = true
+	return builder
+}
+
 func (builder *ArchiveDetailBuilder) Build() *ArchiveDetail {
 	req := &ArchiveDetail{}
 	if builder.userIdSet {
@@ -540,6 +568,13 @@ func (builder *ArchiveDetailBuilder) Build() *ArchiveDetail {
 	}
 	if builder.archiveIndicatorsSet {
 		req.ArchiveIndicators = builder.archiveIndicators
+	}
+	if builder.currencyCodeSet {
+		req.CurrencyCode = &builder.currencyCode
+
+	}
+	if builder.currencyNameSet {
+		req.CurrencyName = builder.currencyName
 	}
 	return req
 }
@@ -939,7 +974,7 @@ func NewDataKeyBuilder() *DataKeyBuilder {
 
 // 密钥的具体内容，用于数据加密或解密操作
 //
-// 示例值：ABCdef123!@#
+// 示例值：ABCDEFGHIJabcdefghij0123456789!@
 func (builder *DataKeyBuilder) KeyContent(keyContent string) *DataKeyBuilder {
 	builder.keyContent = keyContent
 	builder.keyContentSet = true
@@ -3771,6 +3806,10 @@ type PlanCondition struct {
 	Operator *int `json:"operator,omitempty"` // 适用范围操作
 
 	RightValue []string `json:"right_value,omitempty"` // - 适用范围左值为：部门、部门（包含下级部门），返回：部门ID，详细信息可以通过[批量查询部门](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/department/batch_get)接口查询获得;;- 适用范围左值为：工作地点、工作地点（包含下级工作地点），返回：工作地点ID，详细信息可以通过[批量查询地点](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/location/list)接口查询获得;;- 适用范围左值为：公司、公司（包含下级公司），返回：公司ID，详细信息可以通过[通过公司 ID 批量获取公司信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/company/batch_get)接口查询获得;;- 适用范围左值为：序列、序列（包含子序列），返回：序列ID，详细信息可以通过[通过序列 ID 批量获取序列信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_family/batch_get)接口查询获得;;- 适用范围左值为：职务，返回：职务ID，详细信息可以通过[批量查询职务](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job/list)接口查询获得;;- 适用范围左值为：职级，返回：职级ID，详细信息可以通过[通过职级 ID 批量获取职级信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_level/batch_get)接口查询获得;;- 适用范围左值为：人员类型，返回：人员类型ID，详细信息可以通过[批量查询人员类型](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/employee_type/list)接口查询获得;;- 适用范围左值为：招聘类型，返回：招聘类型;;- 适用范围左值为：国家/地区，返回：国家/地区;;- 适用范围左值为：职等，返回：职等ID，详细信息可以通过[查询职等](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_grade/query)接口查询获得
+
+	LeftTypeName *I18n `json:"left_type_name,omitempty"` // 薪级类型名称
+
+	RightValueDetails []*PlanScopeValue `json:"right_value_details,omitempty"` // 适用范围右值详情
 }
 
 type PlanConditionBuilder struct {
@@ -3782,6 +3821,12 @@ type PlanConditionBuilder struct {
 
 	rightValue    []string // - 适用范围左值为：部门、部门（包含下级部门），返回：部门ID，详细信息可以通过[批量查询部门](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/department/batch_get)接口查询获得;;- 适用范围左值为：工作地点、工作地点（包含下级工作地点），返回：工作地点ID，详细信息可以通过[批量查询地点](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/location/list)接口查询获得;;- 适用范围左值为：公司、公司（包含下级公司），返回：公司ID，详细信息可以通过[通过公司 ID 批量获取公司信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/company/batch_get)接口查询获得;;- 适用范围左值为：序列、序列（包含子序列），返回：序列ID，详细信息可以通过[通过序列 ID 批量获取序列信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_family/batch_get)接口查询获得;;- 适用范围左值为：职务，返回：职务ID，详细信息可以通过[批量查询职务](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job/list)接口查询获得;;- 适用范围左值为：职级，返回：职级ID，详细信息可以通过[通过职级 ID 批量获取职级信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_level/batch_get)接口查询获得;;- 适用范围左值为：人员类型，返回：人员类型ID，详细信息可以通过[批量查询人员类型](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/employee_type/list)接口查询获得;;- 适用范围左值为：招聘类型，返回：招聘类型;;- 适用范围左值为：国家/地区，返回：国家/地区;;- 适用范围左值为：职等，返回：职等ID，详细信息可以通过[查询职等](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/job_grade/query)接口查询获得
 	rightValueSet bool
+
+	leftTypeName    *I18n // 薪级类型名称
+	leftTypeNameSet bool
+
+	rightValueDetails    []*PlanScopeValue // 适用范围右值详情
+	rightValueDetailsSet bool
 }
 
 func NewPlanConditionBuilder() *PlanConditionBuilder {
@@ -3816,6 +3861,24 @@ func (builder *PlanConditionBuilder) RightValue(rightValue []string) *PlanCondit
 	return builder
 }
 
+// 薪级类型名称
+//
+// 示例值：
+func (builder *PlanConditionBuilder) LeftTypeName(leftTypeName *I18n) *PlanConditionBuilder {
+	builder.leftTypeName = leftTypeName
+	builder.leftTypeNameSet = true
+	return builder
+}
+
+// 适用范围右值详情
+//
+// 示例值：
+func (builder *PlanConditionBuilder) RightValueDetails(rightValueDetails []*PlanScopeValue) *PlanConditionBuilder {
+	builder.rightValueDetails = rightValueDetails
+	builder.rightValueDetailsSet = true
+	return builder
+}
+
 func (builder *PlanConditionBuilder) Build() *PlanCondition {
 	req := &PlanCondition{}
 	if builder.leftTypeSet {
@@ -3828,6 +3891,12 @@ func (builder *PlanConditionBuilder) Build() *PlanCondition {
 	}
 	if builder.rightValueSet {
 		req.RightValue = builder.rightValue
+	}
+	if builder.leftTypeNameSet {
+		req.LeftTypeName = builder.leftTypeName
+	}
+	if builder.rightValueDetailsSet {
+		req.RightValueDetails = builder.rightValueDetails
 	}
 	return req
 }
@@ -3856,6 +3925,12 @@ type PlanDetail struct {
 	I18nNames []*I18nContent `json:"i18n_names,omitempty"` // 多语言名称
 
 	I18nDescriptions []*I18nContent `json:"i18n_descriptions,omitempty"` // 多语言描述
+
+	ExpirationDate *string `json:"expiration_date,omitempty"` // 薪资方案失效时间
+
+	CurrencyCode *string `json:"currency_code,omitempty"` // 币种code
+
+	CurrencyName *I18n `json:"currency_name,omitempty"` // 薪级类型名称
 }
 
 type PlanDetailBuilder struct {
@@ -3894,6 +3969,15 @@ type PlanDetailBuilder struct {
 
 	i18nDescriptions    []*I18nContent // 多语言描述
 	i18nDescriptionsSet bool
+
+	expirationDate    string // 薪资方案失效时间
+	expirationDateSet bool
+
+	currencyCode    string // 币种code
+	currencyCodeSet bool
+
+	currencyName    *I18n // 薪级类型名称
+	currencyNameSet bool
 }
 
 func NewPlanDetailBuilder() *PlanDetailBuilder {
@@ -4009,6 +4093,33 @@ func (builder *PlanDetailBuilder) I18nDescriptions(i18nDescriptions []*I18nConte
 	return builder
 }
 
+// 薪资方案失效时间
+//
+// 示例值：2026-01-01
+func (builder *PlanDetailBuilder) ExpirationDate(expirationDate string) *PlanDetailBuilder {
+	builder.expirationDate = expirationDate
+	builder.expirationDateSet = true
+	return builder
+}
+
+// 币种code
+//
+// 示例值：CNY
+func (builder *PlanDetailBuilder) CurrencyCode(currencyCode string) *PlanDetailBuilder {
+	builder.currencyCode = currencyCode
+	builder.currencyCodeSet = true
+	return builder
+}
+
+// 薪级类型名称
+//
+// 示例值：
+func (builder *PlanDetailBuilder) CurrencyName(currencyName *I18n) *PlanDetailBuilder {
+	builder.currencyName = currencyName
+	builder.currencyNameSet = true
+	return builder
+}
+
 func (builder *PlanDetailBuilder) Build() *PlanDetail {
 	req := &PlanDetail{}
 	if builder.idSet {
@@ -4053,6 +4164,17 @@ func (builder *PlanDetailBuilder) Build() *PlanDetail {
 	}
 	if builder.i18nDescriptionsSet {
 		req.I18nDescriptions = builder.i18nDescriptions
+	}
+	if builder.expirationDateSet {
+		req.ExpirationDate = &builder.expirationDate
+
+	}
+	if builder.currencyCodeSet {
+		req.CurrencyCode = &builder.currencyCode
+
+	}
+	if builder.currencyNameSet {
+		req.CurrencyName = builder.currencyName
 	}
 	return req
 }
@@ -4213,6 +4335,8 @@ type PlanScope struct {
 	IsAll *bool `json:"is_all,omitempty"` // 是否全部范围
 
 	PlanConditions []*PlanCondition `json:"plan_conditions,omitempty"` // 方案适用范围条件组
+
+	RuleLogic *string `json:"rule_logic,omitempty"` // 条件组合规则
 }
 
 type PlanScopeBuilder struct {
@@ -4221,6 +4345,9 @@ type PlanScopeBuilder struct {
 
 	planConditions    []*PlanCondition // 方案适用范围条件组
 	planConditionsSet bool
+
+	ruleLogic    string // 条件组合规则
+	ruleLogicSet bool
 }
 
 func NewPlanScopeBuilder() *PlanScopeBuilder {
@@ -4246,6 +4373,15 @@ func (builder *PlanScopeBuilder) PlanConditions(planConditions []*PlanCondition)
 	return builder
 }
 
+// 条件组合规则
+//
+// 示例值：1 OR 2
+func (builder *PlanScopeBuilder) RuleLogic(ruleLogic string) *PlanScopeBuilder {
+	builder.ruleLogic = ruleLogic
+	builder.ruleLogicSet = true
+	return builder
+}
+
 func (builder *PlanScopeBuilder) Build() *PlanScope {
 	req := &PlanScope{}
 	if builder.isAllSet {
@@ -4254,6 +4390,59 @@ func (builder *PlanScopeBuilder) Build() *PlanScope {
 	}
 	if builder.planConditionsSet {
 		req.PlanConditions = builder.planConditions
+	}
+	if builder.ruleLogicSet {
+		req.RuleLogic = &builder.ruleLogic
+
+	}
+	return req
+}
+
+type PlanScopeValue struct {
+	Id *string `json:"id,omitempty"` // 适用范围id
+
+	Name *I18n `json:"name,omitempty"` // 薪级类型名称
+}
+
+type PlanScopeValueBuilder struct {
+	id    string // 适用范围id
+	idSet bool
+
+	name    *I18n // 薪级类型名称
+	nameSet bool
+}
+
+func NewPlanScopeValueBuilder() *PlanScopeValueBuilder {
+	builder := &PlanScopeValueBuilder{}
+	return builder
+}
+
+// 适用范围id
+//
+// 示例值：0
+func (builder *PlanScopeValueBuilder) Id(id string) *PlanScopeValueBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 薪级类型名称
+//
+// 示例值：
+func (builder *PlanScopeValueBuilder) Name(name *I18n) *PlanScopeValueBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+func (builder *PlanScopeValueBuilder) Build() *PlanScopeValue {
+	req := &PlanScopeValue{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.nameSet {
+		req.Name = builder.name
 	}
 	return req
 }
@@ -4282,6 +4471,10 @@ type RecurringPayment struct {
 	Remark *string `json:"remark,omitempty"` // 备注
 
 	IssuanceCountryRegionId *string `json:"issuance_country_region_id,omitempty"` // 发放国家id（可通过 https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search进行查询）
+
+	ActualSuspensionDate *string `json:"actual_suspension_date,omitempty"` // 实际停发日期
+
+	ModifyTime *string `json:"modify_time,omitempty"` // 更正时间（东八区时间，使用 Asia/Shanghai（UTC+08:00）解析）
 }
 
 type RecurringPaymentBuilder struct {
@@ -4320,6 +4513,12 @@ type RecurringPaymentBuilder struct {
 
 	issuanceCountryRegionId    string // 发放国家id（可通过 https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search进行查询）
 	issuanceCountryRegionIdSet bool
+
+	actualSuspensionDate    string // 实际停发日期
+	actualSuspensionDateSet bool
+
+	modifyTime    string // 更正时间（东八区时间，使用 Asia/Shanghai（UTC+08:00）解析）
+	modifyTimeSet bool
 }
 
 func NewRecurringPaymentBuilder() *RecurringPaymentBuilder {
@@ -4383,7 +4582,7 @@ func (builder *RecurringPaymentBuilder) EachAmount(eachAmount string) *Recurring
 
 // 发放开始日期
 //
-// 示例值：2024-01-10
+// 示例值：1722441600000
 func (builder *RecurringPaymentBuilder) StartDate(startDate string) *RecurringPaymentBuilder {
 	builder.startDate = startDate
 	builder.startDateSet = true
@@ -4392,7 +4591,7 @@ func (builder *RecurringPaymentBuilder) StartDate(startDate string) *RecurringPa
 
 // 发放结束日期
 //
-// 示例值：2025-01-20
+// 示例值：1742400000000
 func (builder *RecurringPaymentBuilder) EndDate(endDate string) *RecurringPaymentBuilder {
 	builder.endDate = endDate
 	builder.endDateSet = true
@@ -4432,6 +4631,24 @@ func (builder *RecurringPaymentBuilder) Remark(remark string) *RecurringPaymentB
 func (builder *RecurringPaymentBuilder) IssuanceCountryRegionId(issuanceCountryRegionId string) *RecurringPaymentBuilder {
 	builder.issuanceCountryRegionId = issuanceCountryRegionId
 	builder.issuanceCountryRegionIdSet = true
+	return builder
+}
+
+// 实际停发日期
+//
+// 示例值：2024-01-10
+func (builder *RecurringPaymentBuilder) ActualSuspensionDate(actualSuspensionDate string) *RecurringPaymentBuilder {
+	builder.actualSuspensionDate = actualSuspensionDate
+	builder.actualSuspensionDateSet = true
+	return builder
+}
+
+// 更正时间（东八区时间，使用 Asia/Shanghai（UTC+08:00）解析）
+//
+// 示例值：2024-01-01 00:00:00
+func (builder *RecurringPaymentBuilder) ModifyTime(modifyTime string) *RecurringPaymentBuilder {
+	builder.modifyTime = modifyTime
+	builder.modifyTimeSet = true
 	return builder
 }
 
@@ -4485,6 +4702,14 @@ func (builder *RecurringPaymentBuilder) Build() *RecurringPayment {
 		req.IssuanceCountryRegionId = &builder.issuanceCountryRegionId
 
 	}
+	if builder.actualSuspensionDateSet {
+		req.ActualSuspensionDate = &builder.actualSuspensionDate
+
+	}
+	if builder.modifyTimeSet {
+		req.ModifyTime = &builder.modifyTime
+
+	}
 	return req
 }
 
@@ -4510,6 +4735,8 @@ type RecurringPaymentForCreate struct {
 	Remark *string `json:"remark,omitempty"` // 备注
 
 	IssuanceCountryRegionId *string `json:"issuance_country_region_id,omitempty"` // 发放国家id（可通过 https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search进行查询）
+
+	ActualSuspensionDate *string `json:"actual_suspension_date,omitempty"` // 实际停发日期
 }
 
 type RecurringPaymentForCreateBuilder struct {
@@ -4545,6 +4772,9 @@ type RecurringPaymentForCreateBuilder struct {
 
 	issuanceCountryRegionId    string // 发放国家id（可通过 https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search进行查询）
 	issuanceCountryRegionIdSet bool
+
+	actualSuspensionDate    string // 实际停发日期
+	actualSuspensionDateSet bool
 }
 
 func NewRecurringPaymentForCreateBuilder() *RecurringPaymentForCreateBuilder {
@@ -4651,6 +4881,15 @@ func (builder *RecurringPaymentForCreateBuilder) IssuanceCountryRegionId(issuanc
 	return builder
 }
 
+// 实际停发日期
+//
+// 示例值：2025-03-20
+func (builder *RecurringPaymentForCreateBuilder) ActualSuspensionDate(actualSuspensionDate string) *RecurringPaymentForCreateBuilder {
+	builder.actualSuspensionDate = actualSuspensionDate
+	builder.actualSuspensionDateSet = true
+	return builder
+}
+
 func (builder *RecurringPaymentForCreateBuilder) Build() *RecurringPaymentForCreate {
 	req := &RecurringPaymentForCreate{}
 	if builder.uniqueIdSet {
@@ -4697,6 +4936,10 @@ func (builder *RecurringPaymentForCreateBuilder) Build() *RecurringPaymentForCre
 		req.IssuanceCountryRegionId = &builder.issuanceCountryRegionId
 
 	}
+	if builder.actualSuspensionDateSet {
+		req.ActualSuspensionDate = &builder.actualSuspensionDate
+
+	}
 	return req
 }
 
@@ -4716,6 +4959,8 @@ type RecurringPaymentForUpdate struct {
 	Remark *string `json:"remark,omitempty"` // 原因
 
 	IssuanceCountryRegionId *string `json:"issuance_country_region_id,omitempty"` // 发放国家id（可通过 https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search进行查询）
+
+	ActualSuspensionDate *string `json:"actual_suspension_date,omitempty"` // 实际停发日期
 }
 
 type RecurringPaymentForUpdateBuilder struct {
@@ -4742,6 +4987,9 @@ type RecurringPaymentForUpdateBuilder struct {
 
 	issuanceCountryRegionId    string // 发放国家id（可通过 https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search进行查询）
 	issuanceCountryRegionIdSet bool
+
+	actualSuspensionDate    string // 实际停发日期
+	actualSuspensionDateSet bool
 }
 
 func NewRecurringPaymentForUpdateBuilder() *RecurringPaymentForUpdateBuilder {
@@ -4821,6 +5069,15 @@ func (builder *RecurringPaymentForUpdateBuilder) IssuanceCountryRegionId(issuanc
 	return builder
 }
 
+// 实际停发日期
+//
+// 示例值：2025-03-20
+func (builder *RecurringPaymentForUpdateBuilder) ActualSuspensionDate(actualSuspensionDate string) *RecurringPaymentForUpdateBuilder {
+	builder.actualSuspensionDate = actualSuspensionDate
+	builder.actualSuspensionDateSet = true
+	return builder
+}
+
 func (builder *RecurringPaymentForUpdateBuilder) Build() *RecurringPaymentForUpdate {
 	req := &RecurringPaymentForUpdate{}
 	if builder.idSet {
@@ -4853,6 +5110,10 @@ func (builder *RecurringPaymentForUpdateBuilder) Build() *RecurringPaymentForUpd
 	}
 	if builder.issuanceCountryRegionIdSet {
 		req.IssuanceCountryRegionId = &builder.issuanceCountryRegionId
+
+	}
+	if builder.actualSuspensionDateSet {
+		req.ActualSuspensionDate = &builder.actualSuspensionDate
 
 	}
 	return req
@@ -10392,6 +10653,15 @@ type QueryRecurringPaymentReqBodyBuilder struct {
 
 	offboardDateLte    string // 离职日期小于等于
 	offboardDateLteSet bool
+
+	actualSuspensionDateGte    string // 实际停发日期大于等于
+	actualSuspensionDateGteSet bool
+
+	actualSuspensionDateLte    string // 实际停发日期小于等于
+	actualSuspensionDateLteSet bool
+
+	issuanceCountryRegionIds    []string // 发放国家id属于（可通过 /open-apis/corehr/v2/basic_info/country_regions/search 接口查询）
+	issuanceCountryRegionIdsSet bool
 }
 
 func NewQueryRecurringPaymentReqBodyBuilder() *QueryRecurringPaymentReqBodyBuilder {
@@ -10606,6 +10876,33 @@ func (builder *QueryRecurringPaymentReqBodyBuilder) OffboardDateLte(offboardDate
 	return builder
 }
 
+// 实际停发日期大于等于
+//
+// 示例值：2023-04-01
+func (builder *QueryRecurringPaymentReqBodyBuilder) ActualSuspensionDateGte(actualSuspensionDateGte string) *QueryRecurringPaymentReqBodyBuilder {
+	builder.actualSuspensionDateGte = actualSuspensionDateGte
+	builder.actualSuspensionDateGteSet = true
+	return builder
+}
+
+// 实际停发日期小于等于
+//
+// 示例值：2023-04-01
+func (builder *QueryRecurringPaymentReqBodyBuilder) ActualSuspensionDateLte(actualSuspensionDateLte string) *QueryRecurringPaymentReqBodyBuilder {
+	builder.actualSuspensionDateLte = actualSuspensionDateLte
+	builder.actualSuspensionDateLteSet = true
+	return builder
+}
+
+// 发放国家id属于（可通过 /open-apis/corehr/v2/basic_info/country_regions/search 接口查询）
+//
+// 示例值：
+func (builder *QueryRecurringPaymentReqBodyBuilder) IssuanceCountryRegionIds(issuanceCountryRegionIds []string) *QueryRecurringPaymentReqBodyBuilder {
+	builder.issuanceCountryRegionIds = issuanceCountryRegionIds
+	builder.issuanceCountryRegionIdsSet = true
+	return builder
+}
+
 func (builder *QueryRecurringPaymentReqBodyBuilder) Build() *QueryRecurringPaymentReqBody {
 	req := &QueryRecurringPaymentReqBody{}
 	if builder.idsSet {
@@ -10677,56 +10974,71 @@ func (builder *QueryRecurringPaymentReqBodyBuilder) Build() *QueryRecurringPayme
 	if builder.offboardDateLteSet {
 		req.OffboardDateLte = &builder.offboardDateLte
 	}
+	if builder.actualSuspensionDateGteSet {
+		req.ActualSuspensionDateGte = &builder.actualSuspensionDateGte
+	}
+	if builder.actualSuspensionDateLteSet {
+		req.ActualSuspensionDateLte = &builder.actualSuspensionDateLte
+	}
+	if builder.issuanceCountryRegionIdsSet {
+		req.IssuanceCountryRegionIds = builder.issuanceCountryRegionIds
+	}
 	return req
 }
 
 type QueryRecurringPaymentPathReqBodyBuilder struct {
-	ids                  []string
-	idsSet               bool
-	uniqueIds            []string
-	uniqueIdsSet         bool
-	userIds              []string
-	userIdsSet           bool
-	itemIds              []string
-	itemIdsSet           bool
-	startDateGte         string
-	startDateGteSet      bool
-	startDateLte         string
-	startDateLteSet      bool
-	endDateGte           string
-	endDateGteSet        bool
-	endDateLte           string
-	endDateLteSet        bool
-	createTimeGte        string
-	createTimeGteSet     bool
-	createTimeLte        string
-	createTimeLteSet     bool
-	modifyTimeGte        string
-	modifyTimeGteSet     bool
-	modifyTimeLte        string
-	modifyTimeLteSet     bool
-	companyIds           []string
-	companyIdsSet        bool
-	serviceCompanyIds    []string
-	serviceCompanyIdsSet bool
-	departmentIds        []string
-	departmentIdsSet     bool
-	jobFamilyIds         []string
-	jobFamilyIdsSet      bool
-	jobLevelIds          []string
-	jobLevelIdsSet       bool
-	workLocationIds      []string
-	workLocationIdsSet   bool
-	employeeTypeIds      []string
-	employeeTypeIdsSet   bool
-	onboardDateGte       string
-	onboardDateGteSet    bool
-	onboardDateLte       string
-	onboardDateLteSet    bool
-	offboardDateGte      string
-	offboardDateGteSet   bool
-	offboardDateLte      string
-	offboardDateLteSet   bool
+	ids                         []string
+	idsSet                      bool
+	uniqueIds                   []string
+	uniqueIdsSet                bool
+	userIds                     []string
+	userIdsSet                  bool
+	itemIds                     []string
+	itemIdsSet                  bool
+	startDateGte                string
+	startDateGteSet             bool
+	startDateLte                string
+	startDateLteSet             bool
+	endDateGte                  string
+	endDateGteSet               bool
+	endDateLte                  string
+	endDateLteSet               bool
+	createTimeGte               string
+	createTimeGteSet            bool
+	createTimeLte               string
+	createTimeLteSet            bool
+	modifyTimeGte               string
+	modifyTimeGteSet            bool
+	modifyTimeLte               string
+	modifyTimeLteSet            bool
+	companyIds                  []string
+	companyIdsSet               bool
+	serviceCompanyIds           []string
+	serviceCompanyIdsSet        bool
+	departmentIds               []string
+	departmentIdsSet            bool
+	jobFamilyIds                []string
+	jobFamilyIdsSet             bool
+	jobLevelIds                 []string
+	jobLevelIdsSet              bool
+	workLocationIds             []string
+	workLocationIdsSet          bool
+	employeeTypeIds             []string
+	employeeTypeIdsSet          bool
+	onboardDateGte              string
+	onboardDateGteSet           bool
+	onboardDateLte              string
+	onboardDateLteSet           bool
+	offboardDateGte             string
+	offboardDateGteSet          bool
+	offboardDateLte             string
+	offboardDateLteSet          bool
+	actualSuspensionDateGte     string
+	actualSuspensionDateGteSet  bool
+	actualSuspensionDateLte     string
+	actualSuspensionDateLteSet  bool
+	issuanceCountryRegionIds    []string
+	issuanceCountryRegionIdsSet bool
 }
 
 func NewQueryRecurringPaymentPathReqBodyBuilder() *QueryRecurringPaymentPathReqBodyBuilder {
@@ -10941,6 +11253,33 @@ func (builder *QueryRecurringPaymentPathReqBodyBuilder) OffboardDateLte(offboard
 	return builder
 }
 
+// 实际停发日期大于等于
+//
+// 示例值：2023-04-01
+func (builder *QueryRecurringPaymentPathReqBodyBuilder) ActualSuspensionDateGte(actualSuspensionDateGte string) *QueryRecurringPaymentPathReqBodyBuilder {
+	builder.actualSuspensionDateGte = actualSuspensionDateGte
+	builder.actualSuspensionDateGteSet = true
+	return builder
+}
+
+// 实际停发日期小于等于
+//
+// 示例值：2023-04-01
+func (builder *QueryRecurringPaymentPathReqBodyBuilder) ActualSuspensionDateLte(actualSuspensionDateLte string) *QueryRecurringPaymentPathReqBodyBuilder {
+	builder.actualSuspensionDateLte = actualSuspensionDateLte
+	builder.actualSuspensionDateLteSet = true
+	return builder
+}
+
+// 发放国家id属于（可通过 /open-apis/corehr/v2/basic_info/country_regions/search 接口查询）
+//
+// 示例值：
+func (builder *QueryRecurringPaymentPathReqBodyBuilder) IssuanceCountryRegionIds(issuanceCountryRegionIds []string) *QueryRecurringPaymentPathReqBodyBuilder {
+	builder.issuanceCountryRegionIds = issuanceCountryRegionIds
+	builder.issuanceCountryRegionIdsSet = true
+	return builder
+}
+
 func (builder *QueryRecurringPaymentPathReqBodyBuilder) Build() (*QueryRecurringPaymentReqBody, error) {
 	req := &QueryRecurringPaymentReqBody{}
 	if builder.idsSet {
@@ -11011,6 +11350,15 @@ func (builder *QueryRecurringPaymentPathReqBodyBuilder) Build() (*QueryRecurring
 	}
 	if builder.offboardDateLteSet {
 		req.OffboardDateLte = &builder.offboardDateLte
+	}
+	if builder.actualSuspensionDateGteSet {
+		req.ActualSuspensionDateGte = &builder.actualSuspensionDateGte
+	}
+	if builder.actualSuspensionDateLteSet {
+		req.ActualSuspensionDateLte = &builder.actualSuspensionDateLte
+	}
+	if builder.issuanceCountryRegionIdsSet {
+		req.IssuanceCountryRegionIds = builder.issuanceCountryRegionIds
 	}
 	return req, nil
 }
@@ -11117,6 +11465,12 @@ type QueryRecurringPaymentReqBody struct {
 	OffboardDateGte *string `json:"offboard_date_gte,omitempty"` // 离职日期大于等于
 
 	OffboardDateLte *string `json:"offboard_date_lte,omitempty"` // 离职日期小于等于
+
+	ActualSuspensionDateGte *string `json:"actual_suspension_date_gte,omitempty"` // 实际停发日期大于等于
+
+	ActualSuspensionDateLte *string `json:"actual_suspension_date_lte,omitempty"` // 实际停发日期小于等于
+
+	IssuanceCountryRegionIds []string `json:"issuance_country_region_ids,omitempty"` // 发放国家id属于（可通过 /open-apis/corehr/v2/basic_info/country_regions/search 接口查询）
 }
 
 type QueryRecurringPaymentReq struct {

@@ -292,6 +292,8 @@ type Alignment struct {
 	ToEntityType *int `json:"to_entity_type,omitempty"` // 被对齐的实体类型
 
 	ToEntityId *string `json:"to_entity_id,omitempty"` // 被对齐的实体 ID
+
+	IsDraft *bool `json:"is_draft,omitempty"` // 对齐是否来自草稿目标
 }
 
 type AlignmentBuilder struct {
@@ -321,6 +323,9 @@ type AlignmentBuilder struct {
 
 	toEntityId    string // 被对齐的实体 ID
 	toEntityIdSet bool
+
+	isDraft    bool // 对齐是否来自草稿目标
+	isDraftSet bool
 }
 
 func NewAlignmentBuilder() *AlignmentBuilder {
@@ -409,6 +414,15 @@ func (builder *AlignmentBuilder) ToEntityId(toEntityId string) *AlignmentBuilder
 	return builder
 }
 
+// 对齐是否来自草稿目标
+//
+// 示例值：
+func (builder *AlignmentBuilder) IsDraft(isDraft bool) *AlignmentBuilder {
+	builder.isDraft = isDraft
+	builder.isDraftSet = true
+	return builder
+}
+
 func (builder *AlignmentBuilder) Build() *Alignment {
 	req := &Alignment{}
 	if builder.idSet {
@@ -443,6 +457,10 @@ func (builder *AlignmentBuilder) Build() *Alignment {
 	}
 	if builder.toEntityIdSet {
 		req.ToEntityId = &builder.toEntityId
+
+	}
+	if builder.isDraftSet {
+		req.IsDraft = &builder.isDraft
 
 	}
 	return req
@@ -650,6 +668,315 @@ func (builder *CategoryNameBuilder) Build() *CategoryName {
 	}
 	if builder.jaSet {
 		req.Ja = &builder.ja
+
+	}
+	return req
+}
+
+type Comment struct {
+	Id *string `json:"id,omitempty"` // 评论 ID
+
+	Target *CommentTarget `json:"target,omitempty"` // 评论对象
+
+	CommentatorId *string `json:"commentator_id,omitempty"` // 评论者 ID
+
+	Status *string `json:"status,omitempty"` // 评论状态
+
+	CreateTime *string `json:"create_time,omitempty"` // 创建时间，时间戳
+
+	UpdateTime *string `json:"update_time,omitempty"` // 最后修改时间，时间戳
+
+	Content *ContentBlock `json:"content,omitempty"` // 评论内容
+
+	SolverId *string `json:"solver_id,omitempty"` // 解决人 ID
+
+	SolvedTime *string `json:"solved_time,omitempty"` // 解决时间，时间戳
+
+	RefCommentId *string `json:"ref_comment_id,omitempty"` // 引用的评论 ID。progress 普通评论若创建时通过 ref_comment_id 引用/回复了另一条评论，这里回填被引用评论的 ID；objective/key_result 划词评论不建立引用关系（创建时传入的 ref_comment_id 仅用于定位挂入的划词），此字段为空
+
+	Selection *CommentSelection `json:"selection,omitempty"` // 划词信息。划词评论返回该对象，对象级评论为空
+}
+
+type CommentBuilder struct {
+	id    string // 评论 ID
+	idSet bool
+
+	target    *CommentTarget // 评论对象
+	targetSet bool
+
+	commentatorId    string // 评论者 ID
+	commentatorIdSet bool
+
+	status    string // 评论状态
+	statusSet bool
+
+	createTime    string // 创建时间，时间戳
+	createTimeSet bool
+
+	updateTime    string // 最后修改时间，时间戳
+	updateTimeSet bool
+
+	content    *ContentBlock // 评论内容
+	contentSet bool
+
+	solverId    string // 解决人 ID
+	solverIdSet bool
+
+	solvedTime    string // 解决时间，时间戳
+	solvedTimeSet bool
+
+	refCommentId    string // 引用的评论 ID。progress 普通评论若创建时通过 ref_comment_id 引用/回复了另一条评论，这里回填被引用评论的 ID；objective/key_result 划词评论不建立引用关系（创建时传入的 ref_comment_id 仅用于定位挂入的划词），此字段为空
+	refCommentIdSet bool
+
+	selection    *CommentSelection // 划词信息。划词评论返回该对象，对象级评论为空
+	selectionSet bool
+}
+
+func NewCommentBuilder() *CommentBuilder {
+	builder := &CommentBuilder{}
+	return builder
+}
+
+// 评论 ID
+//
+// 示例值：7000000000000000000
+func (builder *CommentBuilder) Id(id string) *CommentBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 评论对象
+//
+// 示例值：
+func (builder *CommentBuilder) Target(target *CommentTarget) *CommentBuilder {
+	builder.target = target
+	builder.targetSet = true
+	return builder
+}
+
+// 评论者 ID
+//
+// 示例值：ou_3bbe8a09c20e89cce9bff989ed840674
+func (builder *CommentBuilder) CommentatorId(commentatorId string) *CommentBuilder {
+	builder.commentatorId = commentatorId
+	builder.commentatorIdSet = true
+	return builder
+}
+
+// 评论状态
+//
+// 示例值：open
+func (builder *CommentBuilder) Status(status string) *CommentBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 创建时间，时间戳
+//
+// 示例值：1767196800000
+func (builder *CommentBuilder) CreateTime(createTime string) *CommentBuilder {
+	builder.createTime = createTime
+	builder.createTimeSet = true
+	return builder
+}
+
+// 最后修改时间，时间戳
+//
+// 示例值：1767196800000
+func (builder *CommentBuilder) UpdateTime(updateTime string) *CommentBuilder {
+	builder.updateTime = updateTime
+	builder.updateTimeSet = true
+	return builder
+}
+
+// 评论内容
+//
+// 示例值：
+func (builder *CommentBuilder) Content(content *ContentBlock) *CommentBuilder {
+	builder.content = content
+	builder.contentSet = true
+	return builder
+}
+
+// 解决人 ID
+//
+// 示例值：ou_3bbe8a09c20e89cce9bff989ed840674
+func (builder *CommentBuilder) SolverId(solverId string) *CommentBuilder {
+	builder.solverId = solverId
+	builder.solverIdSet = true
+	return builder
+}
+
+// 解决时间，时间戳
+//
+// 示例值：1767196800000
+func (builder *CommentBuilder) SolvedTime(solvedTime string) *CommentBuilder {
+	builder.solvedTime = solvedTime
+	builder.solvedTimeSet = true
+	return builder
+}
+
+// 引用的评论 ID。progress 普通评论若创建时通过 ref_comment_id 引用/回复了另一条评论，这里回填被引用评论的 ID；objective/key_result 划词评论不建立引用关系（创建时传入的 ref_comment_id 仅用于定位挂入的划词），此字段为空
+//
+// 示例值：7000000000000000001
+func (builder *CommentBuilder) RefCommentId(refCommentId string) *CommentBuilder {
+	builder.refCommentId = refCommentId
+	builder.refCommentIdSet = true
+	return builder
+}
+
+// 划词信息。划词评论返回该对象，对象级评论为空
+//
+// 示例值：
+func (builder *CommentBuilder) Selection(selection *CommentSelection) *CommentBuilder {
+	builder.selection = selection
+	builder.selectionSet = true
+	return builder
+}
+
+func (builder *CommentBuilder) Build() *Comment {
+	req := &Comment{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.targetSet {
+		req.Target = builder.target
+	}
+	if builder.commentatorIdSet {
+		req.CommentatorId = &builder.commentatorId
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.createTimeSet {
+		req.CreateTime = &builder.createTime
+
+	}
+	if builder.updateTimeSet {
+		req.UpdateTime = &builder.updateTime
+
+	}
+	if builder.contentSet {
+		req.Content = builder.content
+	}
+	if builder.solverIdSet {
+		req.SolverId = &builder.solverId
+
+	}
+	if builder.solvedTimeSet {
+		req.SolvedTime = &builder.solvedTime
+
+	}
+	if builder.refCommentIdSet {
+		req.RefCommentId = &builder.refCommentId
+
+	}
+	if builder.selectionSet {
+		req.Selection = builder.selection
+	}
+	return req
+}
+
+type CommentSelection struct {
+	Id *string `json:"id,omitempty"` // 划词 ID，同一划词下的评论属于同一条讨论串
+
+	SelectedText *string `json:"selected_text,omitempty"` // 划词锚定的正文文字
+}
+
+type CommentSelectionBuilder struct {
+	id    string // 划词 ID，同一划词下的评论属于同一条讨论串
+	idSet bool
+
+	selectedText    string // 划词锚定的正文文字
+	selectedTextSet bool
+}
+
+func NewCommentSelectionBuilder() *CommentSelectionBuilder {
+	builder := &CommentSelectionBuilder{}
+	return builder
+}
+
+// 划词 ID，同一划词下的评论属于同一条讨论串
+//
+// 示例值：7000000000000000002
+func (builder *CommentSelectionBuilder) Id(id string) *CommentSelectionBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 划词锚定的正文文字
+//
+// 示例值：提升核心接口的稳定性
+func (builder *CommentSelectionBuilder) SelectedText(selectedText string) *CommentSelectionBuilder {
+	builder.selectedText = selectedText
+	builder.selectedTextSet = true
+	return builder
+}
+
+func (builder *CommentSelectionBuilder) Build() *CommentSelection {
+	req := &CommentSelection{}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	if builder.selectedTextSet {
+		req.SelectedText = &builder.selectedText
+
+	}
+	return req
+}
+
+type CommentTarget struct {
+	TargetType *string `json:"target_type,omitempty"` // 评论对象类型
+
+	TargetId *string `json:"target_id,omitempty"` // 评论对象 ID
+}
+
+type CommentTargetBuilder struct {
+	targetType    string // 评论对象类型
+	targetTypeSet bool
+
+	targetId    string // 评论对象 ID
+	targetIdSet bool
+}
+
+func NewCommentTargetBuilder() *CommentTargetBuilder {
+	builder := &CommentTargetBuilder{}
+	return builder
+}
+
+// 评论对象类型
+//
+// 示例值：
+func (builder *CommentTargetBuilder) TargetType(targetType string) *CommentTargetBuilder {
+	builder.targetType = targetType
+	builder.targetTypeSet = true
+	return builder
+}
+
+// 评论对象 ID
+//
+// 示例值：1
+func (builder *CommentTargetBuilder) TargetId(targetId string) *CommentTargetBuilder {
+	builder.targetId = targetId
+	builder.targetIdSet = true
+	return builder
+}
+
+func (builder *CommentTargetBuilder) Build() *CommentTarget {
+	req := &CommentTarget{}
+	if builder.targetTypeSet {
+		req.TargetType = &builder.targetType
+
+	}
+	if builder.targetIdSet {
+		req.TargetId = &builder.targetId
 
 	}
 	return req
@@ -2004,6 +2331,8 @@ type Indicator struct {
 	CurrentValueCalculateType *int `json:"current_value_calculate_type,omitempty"` // 指标的当前值的计算方
 
 	Unit *IndicatorUnit `json:"unit,omitempty"` // 指标的单位，不支持目标修改；不支持有承接记录的关键结果修改
+
+	IsDraft *bool `json:"is_draft,omitempty"` // 指标是否来自草稿态
 }
 
 type IndicatorBuilder struct {
@@ -2045,6 +2374,9 @@ type IndicatorBuilder struct {
 
 	unit    *IndicatorUnit // 指标的单位，不支持目标修改；不支持有承接记录的关键结果修改
 	unitSet bool
+
+	isDraft    bool // 指标是否来自草稿态
+	isDraftSet bool
 }
 
 func NewIndicatorBuilder() *IndicatorBuilder {
@@ -2169,6 +2501,15 @@ func (builder *IndicatorBuilder) Unit(unit *IndicatorUnit) *IndicatorBuilder {
 	return builder
 }
 
+// 指标是否来自草稿态
+//
+// 示例值：
+func (builder *IndicatorBuilder) IsDraft(isDraft bool) *IndicatorBuilder {
+	builder.isDraft = isDraft
+	builder.isDraftSet = true
+	return builder
+}
+
 func (builder *IndicatorBuilder) Build() *Indicator {
 	req := &Indicator{}
 	if builder.idSet {
@@ -2220,6 +2561,10 @@ func (builder *IndicatorBuilder) Build() *Indicator {
 	}
 	if builder.unitSet {
 		req.Unit = builder.unit
+	}
+	if builder.isDraftSet {
+		req.IsDraft = &builder.isDraft
+
 	}
 	return req
 }
@@ -2294,6 +2639,8 @@ type KeyResult struct {
 	Weight *float64 `json:"weight,omitempty"` // 目标的权重：[0,1]，支持三位小数
 
 	Deadline *string `json:"deadline,omitempty"` // 目标的截止时间，时间戳
+
+	IsDraft *bool `json:"is_draft,omitempty"` // 关键结果是否为草稿态
 }
 
 type KeyResultBuilder struct {
@@ -2326,6 +2673,9 @@ type KeyResultBuilder struct {
 
 	deadline    string // 目标的截止时间，时间戳
 	deadlineSet bool
+
+	isDraft    bool // 关键结果是否为草稿态
+	isDraftSet bool
 }
 
 func NewKeyResultBuilder() *KeyResultBuilder {
@@ -2423,6 +2773,15 @@ func (builder *KeyResultBuilder) Deadline(deadline string) *KeyResultBuilder {
 	return builder
 }
 
+// 关键结果是否为草稿态
+//
+// 示例值：
+func (builder *KeyResultBuilder) IsDraft(isDraft bool) *KeyResultBuilder {
+	builder.isDraft = isDraft
+	builder.isDraftSet = true
+	return builder
+}
+
 func (builder *KeyResultBuilder) Build() *KeyResult {
 	req := &KeyResult{}
 	if builder.idSet {
@@ -2461,6 +2820,10 @@ func (builder *KeyResultBuilder) Build() *KeyResult {
 	}
 	if builder.deadlineSet {
 		req.Deadline = &builder.deadline
+
+	}
+	if builder.isDraftSet {
+		req.IsDraft = &builder.isDraft
 
 	}
 	return req
@@ -2540,6 +2903,8 @@ type Objective struct {
 	Deadline *string `json:"deadline,omitempty"` // 目标的截止时间，毫秒级时间戳
 
 	CategoryId *string `json:"category_id,omitempty"` // 目标的分类 ID
+
+	IsDraft *bool `json:"is_draft,omitempty"` // 目标是否为草稿态
 }
 
 type ObjectiveBuilder struct {
@@ -2578,6 +2943,9 @@ type ObjectiveBuilder struct {
 
 	categoryId    string // 目标的分类 ID
 	categoryIdSet bool
+
+	isDraft    bool // 目标是否为草稿态
+	isDraftSet bool
 }
 
 func NewObjectiveBuilder() *ObjectiveBuilder {
@@ -2693,6 +3061,15 @@ func (builder *ObjectiveBuilder) CategoryId(categoryId string) *ObjectiveBuilder
 	return builder
 }
 
+// 目标是否为草稿态
+//
+// 示例值：
+func (builder *ObjectiveBuilder) IsDraft(isDraft bool) *ObjectiveBuilder {
+	builder.isDraft = isDraft
+	builder.isDraftSet = true
+	return builder
+}
+
 func (builder *ObjectiveBuilder) Build() *Objective {
 	req := &Objective{}
 	if builder.idSet {
@@ -2738,6 +3115,10 @@ func (builder *ObjectiveBuilder) Build() *Objective {
 	}
 	if builder.categoryIdSet {
 		req.CategoryId = &builder.categoryId
+
+	}
+	if builder.isDraftSet {
+		req.IsDraft = &builder.isDraft
 
 	}
 	return req
@@ -3131,10 +3512,19 @@ func (builder *DeleteOkrAlignmentReqBuilder) AlignmentId(alignmentId string) *De
 	return builder
 }
 
+// 是否删除草稿目标上的对齐
+//
+// 示例值：
+func (builder *DeleteOkrAlignmentReqBuilder) ApplyToDraft(applyToDraft bool) *DeleteOkrAlignmentReqBuilder {
+	builder.apiReq.QueryParams.Set("apply_to_draft", fmt.Sprint(applyToDraft))
+	return builder
+}
+
 func (builder *DeleteOkrAlignmentReqBuilder) Build() *DeleteOkrAlignmentReq {
 	req := &DeleteOkrAlignmentReq{}
 	req.apiReq = &larkcore.ApiReq{}
 	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
 	return req
 }
 
@@ -3190,6 +3580,14 @@ func (builder *GetOkrAlignmentReqBuilder) UserIdType(userIdType string) *GetOkrA
 // 示例值：open_department_id
 func (builder *GetOkrAlignmentReqBuilder) DepartmentIdType(departmentIdType string) *GetOkrAlignmentReqBuilder {
 	builder.apiReq.QueryParams.Set("department_id_type", fmt.Sprint(departmentIdType))
+	return builder
+}
+
+// 是否优先返回草稿态
+//
+// 示例值：
+func (builder *GetOkrAlignmentReqBuilder) PreferDraft(preferDraft bool) *GetOkrAlignmentReqBuilder {
+	builder.apiReq.QueryParams.Set("prefer_draft", fmt.Sprint(preferDraft))
 	return builder
 }
 
@@ -3657,6 +4055,9 @@ type CreateOkrCycleObjectiveReqBodyBuilder struct {
 
 	score    float64 // 目标的分数：[0,1]，支持一位小数
 	scoreSet bool
+
+	applyToDraft    bool // 是否为创建草稿目标
+	applyToDraftSet bool
 }
 
 func NewCreateOkrCycleObjectiveReqBodyBuilder() *CreateOkrCycleObjectiveReqBodyBuilder {
@@ -3718,6 +4119,15 @@ func (builder *CreateOkrCycleObjectiveReqBodyBuilder) Score(score float64) *Crea
 	return builder
 }
 
+// 是否为创建草稿目标
+//
+// 示例值：
+func (builder *CreateOkrCycleObjectiveReqBodyBuilder) ApplyToDraft(applyToDraft bool) *CreateOkrCycleObjectiveReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *CreateOkrCycleObjectiveReqBodyBuilder) Build() *CreateOkrCycleObjectiveReqBody {
 	req := &CreateOkrCycleObjectiveReqBody{}
 	if builder.contentSet {
@@ -3738,22 +4148,27 @@ func (builder *CreateOkrCycleObjectiveReqBodyBuilder) Build() *CreateOkrCycleObj
 	if builder.scoreSet {
 		req.Score = &builder.score
 	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
+	}
 	return req
 }
 
 type CreateOkrCycleObjectivePathReqBodyBuilder struct {
-	content       *ContentBlock
-	contentSet    bool
-	notes         *ContentBlock
-	notesSet      bool
-	deadline      string
-	deadlineSet   bool
-	weight        float64
-	weightSet     bool
-	categoryId    string
-	categoryIdSet bool
-	score         float64
-	scoreSet      bool
+	content         *ContentBlock
+	contentSet      bool
+	notes           *ContentBlock
+	notesSet        bool
+	deadline        string
+	deadlineSet     bool
+	weight          float64
+	weightSet       bool
+	categoryId      string
+	categoryIdSet   bool
+	score           float64
+	scoreSet        bool
+	applyToDraft    bool
+	applyToDraftSet bool
 }
 
 func NewCreateOkrCycleObjectivePathReqBodyBuilder() *CreateOkrCycleObjectivePathReqBodyBuilder {
@@ -3815,6 +4230,15 @@ func (builder *CreateOkrCycleObjectivePathReqBodyBuilder) Score(score float64) *
 	return builder
 }
 
+// 是否为创建草稿目标
+//
+// 示例值：
+func (builder *CreateOkrCycleObjectivePathReqBodyBuilder) ApplyToDraft(applyToDraft bool) *CreateOkrCycleObjectivePathReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *CreateOkrCycleObjectivePathReqBodyBuilder) Build() (*CreateOkrCycleObjectiveReqBody, error) {
 	req := &CreateOkrCycleObjectiveReqBody{}
 	if builder.contentSet {
@@ -3834,6 +4258,9 @@ func (builder *CreateOkrCycleObjectivePathReqBodyBuilder) Build() (*CreateOkrCyc
 	}
 	if builder.scoreSet {
 		req.Score = &builder.score
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req, nil
 }
@@ -3903,6 +4330,8 @@ type CreateOkrCycleObjectiveReqBody struct {
 	CategoryId *string `json:"category_id,omitempty"` // 目标的分类 ID，可通过[获取所有 OKR 分类]接口获取
 
 	Score *float64 `json:"score,omitempty"` // 目标的分数：[0,1]，支持一位小数
+
+	ApplyToDraft *bool `json:"apply_to_draft,omitempty"` // 是否为创建草稿目标
 }
 
 type CreateOkrCycleObjectiveReq struct {
@@ -3984,6 +4413,14 @@ func (builder *ListOkrCycleObjectiveReqBuilder) DepartmentIdType(departmentIdTyp
 	return builder
 }
 
+// 是否优先获取草稿态数据
+//
+// 示例值：
+func (builder *ListOkrCycleObjectiveReqBuilder) PreferDraft(preferDraft bool) *ListOkrCycleObjectiveReqBuilder {
+	builder.apiReq.QueryParams.Set("prefer_draft", fmt.Sprint(preferDraft))
+	return builder
+}
+
 func (builder *ListOkrCycleObjectiveReqBuilder) Build() *ListOkrCycleObjectiveReq {
 	req := &ListOkrCycleObjectiveReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -4038,6 +4475,9 @@ type PatchOkrIndicatorReqBodyBuilder struct {
 
 	indicatorStatus    int // 指标的状态，只支持指标的状态的计算方式为手动更新时修改
 	indicatorStatusSet bool
+
+	applyToDraft    bool // 是否修改草稿指标
+	applyToDraftSet bool
 }
 
 func NewPatchOkrIndicatorReqBodyBuilder() *PatchOkrIndicatorReqBodyBuilder {
@@ -4108,6 +4548,15 @@ func (builder *PatchOkrIndicatorReqBodyBuilder) IndicatorStatus(indicatorStatus 
 	return builder
 }
 
+// 是否修改草稿指标
+//
+// 示例值：
+func (builder *PatchOkrIndicatorReqBodyBuilder) ApplyToDraft(applyToDraft bool) *PatchOkrIndicatorReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *PatchOkrIndicatorReqBodyBuilder) Build() *PatchOkrIndicatorReqBody {
 	req := &PatchOkrIndicatorReqBody{}
 	if builder.currentValueCalculateTypeSet {
@@ -4131,6 +4580,9 @@ func (builder *PatchOkrIndicatorReqBodyBuilder) Build() *PatchOkrIndicatorReqBod
 	if builder.indicatorStatusSet {
 		req.IndicatorStatus = &builder.indicatorStatus
 	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
+	}
 	return req
 }
 
@@ -4149,6 +4601,8 @@ type PatchOkrIndicatorPathReqBodyBuilder struct {
 	unitSet                      bool
 	indicatorStatus              int
 	indicatorStatusSet           bool
+	applyToDraft                 bool
+	applyToDraftSet              bool
 }
 
 func NewPatchOkrIndicatorPathReqBodyBuilder() *PatchOkrIndicatorPathReqBodyBuilder {
@@ -4219,6 +4673,15 @@ func (builder *PatchOkrIndicatorPathReqBodyBuilder) IndicatorStatus(indicatorSta
 	return builder
 }
 
+// 是否修改草稿指标
+//
+// 示例值：
+func (builder *PatchOkrIndicatorPathReqBodyBuilder) ApplyToDraft(applyToDraft bool) *PatchOkrIndicatorPathReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *PatchOkrIndicatorPathReqBodyBuilder) Build() (*PatchOkrIndicatorReqBody, error) {
 	req := &PatchOkrIndicatorReqBody{}
 	if builder.currentValueCalculateTypeSet {
@@ -4241,6 +4704,9 @@ func (builder *PatchOkrIndicatorPathReqBodyBuilder) Build() (*PatchOkrIndicatorR
 	}
 	if builder.indicatorStatusSet {
 		req.IndicatorStatus = &builder.indicatorStatus
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req, nil
 }
@@ -4312,6 +4778,8 @@ type PatchOkrIndicatorReqBody struct {
 	Unit *IndicatorUnit `json:"unit,omitempty"` // 指标的单位，不支持目标修改；不支持有承接记录的关键结果修改
 
 	IndicatorStatus *int `json:"indicator_status,omitempty"` // 指标的状态，只支持指标的状态的计算方式为手动更新时修改
+
+	ApplyToDraft *bool `json:"apply_to_draft,omitempty"` // 是否修改草稿指标
 }
 
 type PatchOkrIndicatorReq struct {
@@ -4354,10 +4822,19 @@ func (builder *DeleteOkrKeyResultReqBuilder) KeyResultId(keyResultId string) *De
 	return builder
 }
 
+// 是否为删除草稿态关键结果
+//
+// 示例值：
+func (builder *DeleteOkrKeyResultReqBuilder) ApplyToDraft(applyToDraft bool) *DeleteOkrKeyResultReqBuilder {
+	builder.apiReq.QueryParams.Set("apply_to_draft", fmt.Sprint(applyToDraft))
+	return builder
+}
+
 func (builder *DeleteOkrKeyResultReqBuilder) Build() *DeleteOkrKeyResultReq {
 	req := &DeleteOkrKeyResultReq{}
 	req.apiReq = &larkcore.ApiReq{}
 	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
 	return req
 }
 
@@ -4416,6 +4893,14 @@ func (builder *GetOkrKeyResultReqBuilder) DepartmentIdType(departmentIdType stri
 	return builder
 }
 
+// 是否优先获取草稿态数据
+//
+// 示例值：
+func (builder *GetOkrKeyResultReqBuilder) PreferDraft(preferDraft bool) *GetOkrKeyResultReqBuilder {
+	builder.apiReq.QueryParams.Set("prefer_draft", fmt.Sprint(preferDraft))
+	return builder
+}
+
 func (builder *GetOkrKeyResultReqBuilder) Build() *GetOkrKeyResultReq {
 	req := &GetOkrKeyResultReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -4451,6 +4936,9 @@ type PatchOkrKeyResultReqBodyBuilder struct {
 
 	deadline    string // 关键结果的截止时间，毫秒级时间戳
 	deadlineSet bool
+
+	applyToDraft    bool // 是否为操作草稿关键结果
+	applyToDraftSet bool
 }
 
 func NewPatchOkrKeyResultReqBodyBuilder() *PatchOkrKeyResultReqBodyBuilder {
@@ -4485,6 +4973,15 @@ func (builder *PatchOkrKeyResultReqBodyBuilder) Deadline(deadline string) *Patch
 	return builder
 }
 
+// 是否为操作草稿关键结果
+//
+// 示例值：
+func (builder *PatchOkrKeyResultReqBodyBuilder) ApplyToDraft(applyToDraft bool) *PatchOkrKeyResultReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *PatchOkrKeyResultReqBodyBuilder) Build() *PatchOkrKeyResultReqBody {
 	req := &PatchOkrKeyResultReqBody{}
 	if builder.contentSet {
@@ -4496,16 +4993,21 @@ func (builder *PatchOkrKeyResultReqBodyBuilder) Build() *PatchOkrKeyResultReqBod
 	if builder.deadlineSet {
 		req.Deadline = &builder.deadline
 	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
+	}
 	return req
 }
 
 type PatchOkrKeyResultPathReqBodyBuilder struct {
-	content     *ContentBlock
-	contentSet  bool
-	score       float64
-	scoreSet    bool
-	deadline    string
-	deadlineSet bool
+	content         *ContentBlock
+	contentSet      bool
+	score           float64
+	scoreSet        bool
+	deadline        string
+	deadlineSet     bool
+	applyToDraft    bool
+	applyToDraftSet bool
 }
 
 func NewPatchOkrKeyResultPathReqBodyBuilder() *PatchOkrKeyResultPathReqBodyBuilder {
@@ -4540,6 +5042,15 @@ func (builder *PatchOkrKeyResultPathReqBodyBuilder) Deadline(deadline string) *P
 	return builder
 }
 
+// 是否为操作草稿关键结果
+//
+// 示例值：
+func (builder *PatchOkrKeyResultPathReqBodyBuilder) ApplyToDraft(applyToDraft bool) *PatchOkrKeyResultPathReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *PatchOkrKeyResultPathReqBodyBuilder) Build() (*PatchOkrKeyResultReqBody, error) {
 	req := &PatchOkrKeyResultReqBody{}
 	if builder.contentSet {
@@ -4550,6 +5061,9 @@ func (builder *PatchOkrKeyResultPathReqBodyBuilder) Build() (*PatchOkrKeyResultR
 	}
 	if builder.deadlineSet {
 		req.Deadline = &builder.deadline
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req, nil
 }
@@ -4613,6 +5127,8 @@ type PatchOkrKeyResultReqBody struct {
 	Score *float64 `json:"score,omitempty"` // 关键结果的分数：[0,1]，支持一位小数
 
 	Deadline *string `json:"deadline,omitempty"` // 关键结果的截止时间，毫秒级时间戳
+
+	ApplyToDraft *bool `json:"apply_to_draft,omitempty"` // 是否为操作草稿关键结果
 }
 
 type PatchOkrKeyResultReq struct {
@@ -4668,6 +5184,14 @@ func (builder *ListOkrKeyResultIndicatorReqBuilder) UserIdType(userIdType string
 // 示例值：open_department_id
 func (builder *ListOkrKeyResultIndicatorReqBuilder) DepartmentIdType(departmentIdType string) *ListOkrKeyResultIndicatorReqBuilder {
 	builder.apiReq.QueryParams.Set("department_id_type", fmt.Sprint(departmentIdType))
+	return builder
+}
+
+// 是否优先获取草稿数据
+//
+// 示例值：
+func (builder *ListOkrKeyResultIndicatorReqBuilder) PreferDraft(preferDraft bool) *ListOkrKeyResultIndicatorReqBuilder {
+	builder.apiReq.QueryParams.Set("prefer_draft", fmt.Sprint(preferDraft))
 	return builder
 }
 
@@ -4873,6 +5397,14 @@ func (builder *GetOkrObjectiveReqBuilder) DepartmentIdType(departmentIdType stri
 	return builder
 }
 
+// 是否优先获取草稿态目标
+//
+// 示例值：true
+func (builder *GetOkrObjectiveReqBuilder) PreferDraft(preferDraft bool) *GetOkrObjectiveReqBuilder {
+	builder.apiReq.QueryParams.Set("prefer_draft", fmt.Sprint(preferDraft))
+	return builder
+}
+
 func (builder *GetOkrObjectiveReqBuilder) Build() *GetOkrObjectiveReq {
 	req := &GetOkrObjectiveReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -4902,6 +5434,9 @@ func (resp *GetOkrObjectiveResp) Success() bool {
 type KeyResultsPositionOkrObjectiveReqBodyBuilder struct {
 	keyResultIds    []string // 关键结果 ID 列表，按照序号顺序。可通过 [获取目标下的所有关键结果] 接口获取。
 	keyResultIdsSet bool
+
+	applyToDraft    bool // 是否为排序草稿态的关键结果
+	applyToDraftSet bool
 }
 
 func NewKeyResultsPositionOkrObjectiveReqBodyBuilder() *KeyResultsPositionOkrObjectiveReqBodyBuilder {
@@ -4918,10 +5453,22 @@ func (builder *KeyResultsPositionOkrObjectiveReqBodyBuilder) KeyResultIds(keyRes
 	return builder
 }
 
+// 是否为排序草稿态的关键结果
+//
+// 示例值：
+func (builder *KeyResultsPositionOkrObjectiveReqBodyBuilder) ApplyToDraft(applyToDraft bool) *KeyResultsPositionOkrObjectiveReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *KeyResultsPositionOkrObjectiveReqBodyBuilder) Build() *KeyResultsPositionOkrObjectiveReqBody {
 	req := &KeyResultsPositionOkrObjectiveReqBody{}
 	if builder.keyResultIdsSet {
 		req.KeyResultIds = builder.keyResultIds
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req
 }
@@ -4929,6 +5476,8 @@ func (builder *KeyResultsPositionOkrObjectiveReqBodyBuilder) Build() *KeyResults
 type KeyResultsPositionOkrObjectivePathReqBodyBuilder struct {
 	keyResultIds    []string
 	keyResultIdsSet bool
+	applyToDraft    bool
+	applyToDraftSet bool
 }
 
 func NewKeyResultsPositionOkrObjectivePathReqBodyBuilder() *KeyResultsPositionOkrObjectivePathReqBodyBuilder {
@@ -4945,10 +5494,22 @@ func (builder *KeyResultsPositionOkrObjectivePathReqBodyBuilder) KeyResultIds(ke
 	return builder
 }
 
+// 是否为排序草稿态的关键结果
+//
+// 示例值：
+func (builder *KeyResultsPositionOkrObjectivePathReqBodyBuilder) ApplyToDraft(applyToDraft bool) *KeyResultsPositionOkrObjectivePathReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *KeyResultsPositionOkrObjectivePathReqBodyBuilder) Build() (*KeyResultsPositionOkrObjectiveReqBody, error) {
 	req := &KeyResultsPositionOkrObjectiveReqBody{}
 	if builder.keyResultIdsSet {
 		req.KeyResultIds = builder.keyResultIds
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req, nil
 }
@@ -5008,6 +5569,8 @@ func (builder *KeyResultsPositionOkrObjectiveReqBuilder) Build() *KeyResultsPosi
 
 type KeyResultsPositionOkrObjectiveReqBody struct {
 	KeyResultIds []string `json:"key_result_ids,omitempty"` // 关键结果 ID 列表，按照序号顺序。可通过 [获取目标下的所有关键结果] 接口获取。
+
+	ApplyToDraft *bool `json:"apply_to_draft,omitempty"` // 是否为排序草稿态的关键结果
 }
 
 type KeyResultsPositionOkrObjectiveReq struct {
@@ -5032,6 +5595,9 @@ func (resp *KeyResultsPositionOkrObjectiveResp) Success() bool {
 type KeyResultsWeightOkrObjectiveReqBodyBuilder struct {
 	keyResultWeights    []*KeyResultWeight // 关键结果权重列表
 	keyResultWeightsSet bool
+
+	applyToDraft    bool // 是否操作草稿态 KR 的权重。
+	applyToDraftSet bool
 }
 
 func NewKeyResultsWeightOkrObjectiveReqBodyBuilder() *KeyResultsWeightOkrObjectiveReqBodyBuilder {
@@ -5048,10 +5614,22 @@ func (builder *KeyResultsWeightOkrObjectiveReqBodyBuilder) KeyResultWeights(keyR
 	return builder
 }
 
+// 是否操作草稿态 KR 的权重。
+//
+// 示例值：
+func (builder *KeyResultsWeightOkrObjectiveReqBodyBuilder) ApplyToDraft(applyToDraft bool) *KeyResultsWeightOkrObjectiveReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *KeyResultsWeightOkrObjectiveReqBodyBuilder) Build() *KeyResultsWeightOkrObjectiveReqBody {
 	req := &KeyResultsWeightOkrObjectiveReqBody{}
 	if builder.keyResultWeightsSet {
 		req.KeyResultWeights = builder.keyResultWeights
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req
 }
@@ -5059,6 +5637,8 @@ func (builder *KeyResultsWeightOkrObjectiveReqBodyBuilder) Build() *KeyResultsWe
 type KeyResultsWeightOkrObjectivePathReqBodyBuilder struct {
 	keyResultWeights    []*KeyResultWeight
 	keyResultWeightsSet bool
+	applyToDraft        bool
+	applyToDraftSet     bool
 }
 
 func NewKeyResultsWeightOkrObjectivePathReqBodyBuilder() *KeyResultsWeightOkrObjectivePathReqBodyBuilder {
@@ -5075,10 +5655,22 @@ func (builder *KeyResultsWeightOkrObjectivePathReqBodyBuilder) KeyResultWeights(
 	return builder
 }
 
+// 是否操作草稿态 KR 的权重。
+//
+// 示例值：
+func (builder *KeyResultsWeightOkrObjectivePathReqBodyBuilder) ApplyToDraft(applyToDraft bool) *KeyResultsWeightOkrObjectivePathReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *KeyResultsWeightOkrObjectivePathReqBodyBuilder) Build() (*KeyResultsWeightOkrObjectiveReqBody, error) {
 	req := &KeyResultsWeightOkrObjectiveReqBody{}
 	if builder.keyResultWeightsSet {
 		req.KeyResultWeights = builder.keyResultWeights
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req, nil
 }
@@ -5138,6 +5730,8 @@ func (builder *KeyResultsWeightOkrObjectiveReqBuilder) Build() *KeyResultsWeight
 
 type KeyResultsWeightOkrObjectiveReqBody struct {
 	KeyResultWeights []*KeyResultWeight `json:"key_result_weights,omitempty"` // 关键结果权重列表
+
+	ApplyToDraft *bool `json:"apply_to_draft,omitempty"` // 是否操作草稿态 KR 的权重。
 }
 
 type KeyResultsWeightOkrObjectiveReq struct {
@@ -5174,6 +5768,9 @@ type PatchOkrObjectiveReqBodyBuilder struct {
 
 	categoryId    string // 目标的分类 ID，可通过[获取所有 OKR 分类]接口获取
 	categoryIdSet bool
+
+	applyToDraft    bool // 是否为修改草稿态目标
+	applyToDraftSet bool
 }
 
 func NewPatchOkrObjectiveReqBodyBuilder() *PatchOkrObjectiveReqBodyBuilder {
@@ -5226,6 +5823,15 @@ func (builder *PatchOkrObjectiveReqBodyBuilder) CategoryId(categoryId string) *P
 	return builder
 }
 
+// 是否为修改草稿态目标
+//
+// 示例值：
+func (builder *PatchOkrObjectiveReqBodyBuilder) ApplyToDraft(applyToDraft bool) *PatchOkrObjectiveReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *PatchOkrObjectiveReqBodyBuilder) Build() *PatchOkrObjectiveReqBody {
 	req := &PatchOkrObjectiveReqBody{}
 	if builder.contentSet {
@@ -5243,20 +5849,25 @@ func (builder *PatchOkrObjectiveReqBodyBuilder) Build() *PatchOkrObjectiveReqBod
 	if builder.categoryIdSet {
 		req.CategoryId = &builder.categoryId
 	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
+	}
 	return req
 }
 
 type PatchOkrObjectivePathReqBodyBuilder struct {
-	content       *ContentBlock
-	contentSet    bool
-	score         float64
-	scoreSet      bool
-	notes         *ContentBlock
-	notesSet      bool
-	deadline      string
-	deadlineSet   bool
-	categoryId    string
-	categoryIdSet bool
+	content         *ContentBlock
+	contentSet      bool
+	score           float64
+	scoreSet        bool
+	notes           *ContentBlock
+	notesSet        bool
+	deadline        string
+	deadlineSet     bool
+	categoryId      string
+	categoryIdSet   bool
+	applyToDraft    bool
+	applyToDraftSet bool
 }
 
 func NewPatchOkrObjectivePathReqBodyBuilder() *PatchOkrObjectivePathReqBodyBuilder {
@@ -5309,6 +5920,15 @@ func (builder *PatchOkrObjectivePathReqBodyBuilder) CategoryId(categoryId string
 	return builder
 }
 
+// 是否为修改草稿态目标
+//
+// 示例值：
+func (builder *PatchOkrObjectivePathReqBodyBuilder) ApplyToDraft(applyToDraft bool) *PatchOkrObjectivePathReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *PatchOkrObjectivePathReqBodyBuilder) Build() (*PatchOkrObjectiveReqBody, error) {
 	req := &PatchOkrObjectiveReqBody{}
 	if builder.contentSet {
@@ -5325,6 +5945,9 @@ func (builder *PatchOkrObjectivePathReqBodyBuilder) Build() (*PatchOkrObjectiveR
 	}
 	if builder.categoryIdSet {
 		req.CategoryId = &builder.categoryId
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req, nil
 }
@@ -5392,6 +6015,8 @@ type PatchOkrObjectiveReqBody struct {
 	Deadline *string `json:"deadline,omitempty"` // 目标的截止时间，毫秒级时间戳
 
 	CategoryId *string `json:"category_id,omitempty"` // 目标的分类 ID，可通过[获取所有 OKR 分类]接口获取
+
+	ApplyToDraft *bool `json:"apply_to_draft,omitempty"` // 是否为修改草稿态目标
 }
 
 type PatchOkrObjectiveReq struct {
@@ -5419,6 +6044,9 @@ type CreateOkrObjectiveAlignmentReqBodyBuilder struct {
 
 	toEntityId    string // 被对齐实体(目标) ID，可通过“获取用户 OKR 周期内的目标”接口获取。
 	toEntityIdSet bool
+
+	applyToDraft    bool // 是否为草稿目标创建对齐
+	applyToDraftSet bool
 }
 
 func NewCreateOkrObjectiveAlignmentReqBodyBuilder() *CreateOkrObjectiveAlignmentReqBodyBuilder {
@@ -5444,6 +6072,15 @@ func (builder *CreateOkrObjectiveAlignmentReqBodyBuilder) ToEntityId(toEntityId 
 	return builder
 }
 
+// 是否为草稿目标创建对齐
+//
+// 示例值：
+func (builder *CreateOkrObjectiveAlignmentReqBodyBuilder) ApplyToDraft(applyToDraft bool) *CreateOkrObjectiveAlignmentReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *CreateOkrObjectiveAlignmentReqBodyBuilder) Build() *CreateOkrObjectiveAlignmentReqBody {
 	req := &CreateOkrObjectiveAlignmentReqBody{}
 	if builder.toEntityTypeSet {
@@ -5451,6 +6088,9 @@ func (builder *CreateOkrObjectiveAlignmentReqBodyBuilder) Build() *CreateOkrObje
 	}
 	if builder.toEntityIdSet {
 		req.ToEntityId = &builder.toEntityId
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req
 }
@@ -5460,6 +6100,8 @@ type CreateOkrObjectiveAlignmentPathReqBodyBuilder struct {
 	toEntityTypeSet bool
 	toEntityId      string
 	toEntityIdSet   bool
+	applyToDraft    bool
+	applyToDraftSet bool
 }
 
 func NewCreateOkrObjectiveAlignmentPathReqBodyBuilder() *CreateOkrObjectiveAlignmentPathReqBodyBuilder {
@@ -5485,6 +6127,15 @@ func (builder *CreateOkrObjectiveAlignmentPathReqBodyBuilder) ToEntityId(toEntit
 	return builder
 }
 
+// 是否为草稿目标创建对齐
+//
+// 示例值：
+func (builder *CreateOkrObjectiveAlignmentPathReqBodyBuilder) ApplyToDraft(applyToDraft bool) *CreateOkrObjectiveAlignmentPathReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *CreateOkrObjectiveAlignmentPathReqBodyBuilder) Build() (*CreateOkrObjectiveAlignmentReqBody, error) {
 	req := &CreateOkrObjectiveAlignmentReqBody{}
 	if builder.toEntityTypeSet {
@@ -5492,6 +6143,9 @@ func (builder *CreateOkrObjectiveAlignmentPathReqBodyBuilder) Build() (*CreateOk
 	}
 	if builder.toEntityIdSet {
 		req.ToEntityId = &builder.toEntityId
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req, nil
 }
@@ -5536,6 +6190,8 @@ type CreateOkrObjectiveAlignmentReqBody struct {
 	ToEntityType *int `json:"to_entity_type,omitempty"` // 被对齐实体类型
 
 	ToEntityId *string `json:"to_entity_id,omitempty"` // 被对齐实体(目标) ID，可通过“获取用户 OKR 周期内的目标”接口获取。
+
+	ApplyToDraft *bool `json:"apply_to_draft,omitempty"` // 是否为草稿目标创建对齐
 }
 
 type CreateOkrObjectiveAlignmentReq struct {
@@ -5625,6 +6281,14 @@ func (builder *ListOkrObjectiveAlignmentReqBuilder) DepartmentIdType(departmentI
 	return builder
 }
 
+// 是否优先返回草稿对齐
+//
+// 示例值：
+func (builder *ListOkrObjectiveAlignmentReqBuilder) PreferDraft(preferDraft bool) *ListOkrObjectiveAlignmentReqBuilder {
+	builder.apiReq.QueryParams.Set("prefer_draft", fmt.Sprint(preferDraft))
+	return builder
+}
+
 func (builder *ListOkrObjectiveAlignmentReqBuilder) Build() *ListOkrObjectiveAlignmentReq {
 	req := &ListOkrObjectiveAlignmentReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -5695,6 +6359,14 @@ func (builder *ListOkrObjectiveIndicatorReqBuilder) DepartmentIdType(departmentI
 	return builder
 }
 
+// 是否优先获取草稿数据
+//
+// 示例值：
+func (builder *ListOkrObjectiveIndicatorReqBuilder) PreferDraft(preferDraft bool) *ListOkrObjectiveIndicatorReqBuilder {
+	builder.apiReq.QueryParams.Set("prefer_draft", fmt.Sprint(preferDraft))
+	return builder
+}
+
 func (builder *ListOkrObjectiveIndicatorReqBuilder) Build() *ListOkrObjectiveIndicatorReq {
 	req := &ListOkrObjectiveIndicatorReq{}
 	req.apiReq = &larkcore.ApiReq{}
@@ -5730,6 +6402,9 @@ type CreateOkrObjectiveKeyResultReqBodyBuilder struct {
 
 	score    float64 // 目标的分数：[0,1]，支持一位小数
 	scoreSet bool
+
+	applyToDraft    bool // 是否为创建草稿关键结果
+	applyToDraftSet bool
 }
 
 func NewCreateOkrObjectiveKeyResultReqBodyBuilder() *CreateOkrObjectiveKeyResultReqBodyBuilder {
@@ -5764,6 +6439,15 @@ func (builder *CreateOkrObjectiveKeyResultReqBodyBuilder) Score(score float64) *
 	return builder
 }
 
+// 是否为创建草稿关键结果
+//
+// 示例值：
+func (builder *CreateOkrObjectiveKeyResultReqBodyBuilder) ApplyToDraft(applyToDraft bool) *CreateOkrObjectiveKeyResultReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *CreateOkrObjectiveKeyResultReqBodyBuilder) Build() *CreateOkrObjectiveKeyResultReqBody {
 	req := &CreateOkrObjectiveKeyResultReqBody{}
 	if builder.contentSet {
@@ -5775,16 +6459,21 @@ func (builder *CreateOkrObjectiveKeyResultReqBodyBuilder) Build() *CreateOkrObje
 	if builder.scoreSet {
 		req.Score = &builder.score
 	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
+	}
 	return req
 }
 
 type CreateOkrObjectiveKeyResultPathReqBodyBuilder struct {
-	content     *ContentBlock
-	contentSet  bool
-	deadline    string
-	deadlineSet bool
-	score       float64
-	scoreSet    bool
+	content         *ContentBlock
+	contentSet      bool
+	deadline        string
+	deadlineSet     bool
+	score           float64
+	scoreSet        bool
+	applyToDraft    bool
+	applyToDraftSet bool
 }
 
 func NewCreateOkrObjectiveKeyResultPathReqBodyBuilder() *CreateOkrObjectiveKeyResultPathReqBodyBuilder {
@@ -5819,6 +6508,15 @@ func (builder *CreateOkrObjectiveKeyResultPathReqBodyBuilder) Score(score float6
 	return builder
 }
 
+// 是否为创建草稿关键结果
+//
+// 示例值：
+func (builder *CreateOkrObjectiveKeyResultPathReqBodyBuilder) ApplyToDraft(applyToDraft bool) *CreateOkrObjectiveKeyResultPathReqBodyBuilder {
+	builder.applyToDraft = applyToDraft
+	builder.applyToDraftSet = true
+	return builder
+}
+
 func (builder *CreateOkrObjectiveKeyResultPathReqBodyBuilder) Build() (*CreateOkrObjectiveKeyResultReqBody, error) {
 	req := &CreateOkrObjectiveKeyResultReqBody{}
 	if builder.contentSet {
@@ -5829,6 +6527,9 @@ func (builder *CreateOkrObjectiveKeyResultPathReqBodyBuilder) Build() (*CreateOk
 	}
 	if builder.scoreSet {
 		req.Score = &builder.score
+	}
+	if builder.applyToDraftSet {
+		req.ApplyToDraft = &builder.applyToDraft
 	}
 	return req, nil
 }
@@ -5892,6 +6593,8 @@ type CreateOkrObjectiveKeyResultReqBody struct {
 	Deadline *string `json:"deadline,omitempty"` // 关键结果的截止时间，毫秒级时间戳
 
 	Score *float64 `json:"score,omitempty"` // 目标的分数：[0,1]，支持一位小数
+
+	ApplyToDraft *bool `json:"apply_to_draft,omitempty"` // 是否为创建草稿关键结果
 }
 
 type CreateOkrObjectiveKeyResultReq struct {
@@ -5970,6 +6673,14 @@ func (builder *ListOkrObjectiveKeyResultReqBuilder) UserIdType(userIdType string
 // 示例值：open_department_id
 func (builder *ListOkrObjectiveKeyResultReqBuilder) DepartmentIdType(departmentIdType string) *ListOkrObjectiveKeyResultReqBuilder {
 	builder.apiReq.QueryParams.Set("department_id_type", fmt.Sprint(departmentIdType))
+	return builder
+}
+
+// 是否优先获取草稿态关键结果内容
+//
+// 示例值：
+func (builder *ListOkrObjectiveKeyResultReqBuilder) PreferDraft(preferDraft bool) *ListOkrObjectiveKeyResultReqBuilder {
+	builder.apiReq.QueryParams.Set("prefer_draft", fmt.Sprint(preferDraft))
 	return builder
 }
 

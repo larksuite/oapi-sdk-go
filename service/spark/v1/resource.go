@@ -10,29 +10,39 @@ import (
 )
 
 type V1 struct {
-	App           *app           // app
-	AppEnum       *appEnum       // app.enum
-	AppStorage    *appStorage    // app.storage
-	AppTable      *appTable      // app.table
-	AppView       *appView       // app.view
-	DirectoryUser *directoryUser // directory.user
+	App               *app               // app
+	AppAvailableScope *appAvailableScope // app.available_scope
+	AppEnum           *appEnum           // app.enum
+	AppRelease        *appRelease        // app.release
+	AppStorage        *appStorage        // app.storage
+	AppTable          *appTable          // app.table
+	AppView           *appView           // app.view
+	DirectoryUser     *directoryUser     // directory.user
 }
 
 func New(config *larkcore.Config) *V1 {
 	return &V1{
-		App:           &app{config: config},
-		AppEnum:       &appEnum{config: config},
-		AppStorage:    &appStorage{config: config},
-		AppTable:      &appTable{config: config},
-		AppView:       &appView{config: config},
-		DirectoryUser: &directoryUser{config: config},
+		App:               &app{config: config},
+		AppAvailableScope: &appAvailableScope{config: config},
+		AppEnum:           &appEnum{config: config},
+		AppRelease:        &appRelease{config: config},
+		AppStorage:        &appStorage{config: config},
+		AppTable:          &appTable{config: config},
+		AppView:           &appView{config: config},
+		DirectoryUser:     &directoryUser{config: config},
 	}
 }
 
 type app struct {
 	config *larkcore.Config
 }
+type appAvailableScope struct {
+	config *larkcore.Config
+}
 type appEnum struct {
+	config *larkcore.Config
+}
+type appRelease struct {
 	config *larkcore.Config
 }
 type appStorage struct {
@@ -67,6 +77,40 @@ func (a *app) Create(ctx context.Context, req *CreateAppReq, options ...larkcore
 	}
 	// 反序列响应结果
 	resp := &CreateAppResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// Export 导出妙搭应用代码包
+//
+// - 导出妙搭应用的代码快照，以 zip 压缩包的二进制流形式直接返回，调用方可直接落盘为 `.zip` 文件。;;按应用类型，导出内容有所不同：;;| 应用类型 | 导出内容 |;| --- | --- |;| 全栈应用、前端应用等（代码托管在妙搭代码仓库） | 代码仓库中某次提交的快照。定位优先级：`release_id` > `checkpoint_id` > 默认分支最新提交。**不包含**沙箱中尚未保存为检查点的改动 |;| 静态 HTML 应用、豆包网页应用（仅托管构建产物） | 最近一次发布成功版本的构建产物（非原始源码），忽略 `checkpoint_id` 与 `release_id`。应用从未发布成功时无法导出 |
+//
+// - - 本接口成功时返回 zip 二进制流，**不是** JSON 结构；失败时返回对应的 HTTP 状态码与纯文本错误信息，详见下方「响应」与「错误码」。;- 导出的压缩包大小上限为 50 MB，超出时返回 HTTP 413。;;- `app_id` 与 `meta_token` 必须且只能传一个；`checkpoint_id` 与 `release_id` 最多传一个。;- 使用 `user_access_token` 调用时，当前用户需为应用协作者且拥有下载权限（可在妙搭应用详情页设置）；使用 `tenant_access_token` 调用时，仅校验应用归属于当前租户。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=export&project=spark&resource=app&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/sparkv1/export_app.go
+func (a *app) Export(ctx context.Context, req *ExportAppReq, options ...larkcore.RequestOptionFunc) (*ExportAppResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/spark/v1/apps/export"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &ExportAppResp{ApiResp: apiResp}
+	// 如果是下载，则设置响应结果
+	if apiResp.StatusCode == http.StatusOK {
+		resp.File = bytes.NewBuffer(apiResp.RawBody)
+		resp.FileName = larkcore.FileNameByHeader(apiResp.Header)
+		return resp, err
+	}
 	err = apiResp.JSONUnmarshalBody(resp, a.config)
 	if err != nil {
 		return nil, err
@@ -139,13 +183,65 @@ func (a *app) List(ctx context.Context, req *ListAppReq, options ...larkcore.Req
 	apiReq := req.apiReq
 	apiReq.ApiPath = "/open-apis/spark/v1/apps"
 	apiReq.HttpMethod = http.MethodGet
-	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
 	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
 	if err != nil {
 		return nil, err
 	}
 	// 反序列响应结果
 	resp := &ListAppResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// OpenApiAnalyticsOverview 获取妙搭应用运营数据总览
+//
+// - 获取妙搭应用运营数据总览
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_analytics_overview&project=spark&resource=app&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/sparkv1/openApiAnalyticsOverview_app.go
+func (a *app) OpenApiAnalyticsOverview(ctx context.Context, req *OpenApiAnalyticsOverviewAppReq, options ...larkcore.RequestOptionFunc) (*OpenApiAnalyticsOverviewAppResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/spark/v1/apps/:app_id/analytics/overview"
+	apiReq.HttpMethod = http.MethodGet
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &OpenApiAnalyticsOverviewAppResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// OpenApiCreditUsage 获取妙搭应用消耗 AI 额度
+//
+// - 获取妙搭应用消耗 AI 额度
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_credit_usage&project=spark&resource=app&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/sparkv1/openApiCreditUsage_app.go
+func (a *app) OpenApiCreditUsage(ctx context.Context, req *OpenApiCreditUsageAppReq, options ...larkcore.RequestOptionFunc) (*OpenApiCreditUsageAppResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/spark/v1/apps/:app_id/credit_usage"
+	apiReq.HttpMethod = http.MethodGet
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &OpenApiCreditUsageAppResp{ApiResp: apiResp}
 	err = apiResp.JSONUnmarshalBody(resp, a.config)
 	if err != nil {
 		return nil, err
@@ -172,6 +268,58 @@ func (a *app) Patch(ctx context.Context, req *PatchAppReq, options ...larkcore.R
 	}
 	// 反序列响应结果
 	resp := &PatchAppResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// QueryAnalyticsData 获取妙搭应用运营数据趋势;
+//
+// - 获取妙搭应用运营数据趋势;
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query_analytics_data&project=spark&resource=app&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/sparkv1/queryAnalyticsData_app.go
+func (a *app) QueryAnalyticsData(ctx context.Context, req *QueryAnalyticsDataAppReq, options ...larkcore.RequestOptionFunc) (*QueryAnalyticsDataAppResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/spark/v1/apps/:app_id/query_analytics_data"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser, larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &QueryAnalyticsDataAppResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// SearchLogs 查询应用日志
+//
+// - 查询指定应用的日志，支持按环境、时间范围、日志级别和关键词筛选。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search_logs&project=spark&resource=app&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/sparkv1/searchLogs_app.go
+func (a *app) SearchLogs(ctx context.Context, req *SearchLogsAppReq, options ...larkcore.RequestOptionFunc) (*SearchLogsAppResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/spark/v1/apps/:app_id/search_logs"
+	apiReq.HttpMethod = http.MethodPost
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &SearchLogsAppResp{ApiResp: apiResp}
 	err = apiResp.JSONUnmarshalBody(resp, a.config)
 	if err != nil {
 		return nil, err
@@ -258,6 +406,61 @@ func (a *app) UploadHtmlCodeAndRelease(ctx context.Context, req *UploadHtmlCodeA
 	return resp, err
 }
 
+// OpenApiGetMiaodaAvailableScope 获取妙搭产品使用权限
+//
+// - 获取妙搭产品当前生效的使用权限配置 (可用范围模式 + 允许 / 禁用名单)
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_get_miaoda_available_scope&project=spark&resource=app.available_scope&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/sparkv1/openApiGetMiaodaAvailableScope_appAvailableScope.go
+func (a *appAvailableScope) OpenApiGetMiaodaAvailableScope(ctx context.Context, options ...larkcore.RequestOptionFunc) (*OpenApiGetMiaodaAvailableScopeAppAvailableScopeResp, error) {
+	// 发起请求
+	apiReq := &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	apiReq.ApiPath = "/open-apis/spark/v1/available_scope"
+	apiReq.HttpMethod = http.MethodGet
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &OpenApiGetMiaodaAvailableScopeAppAvailableScopeResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// OpenApiUpdateMiaodaAvailableScope 修改妙搭产品使用权限
+//
+// - 修改妙搭产品的使用权限，即配置哪些部门 / 成员被允许 (或禁止) 使用妙搭产品
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_update_miaoda_available_scope&project=spark&resource=app.available_scope&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/sparkv1/openApiUpdateMiaodaAvailableScope_appAvailableScope.go
+func (a *appAvailableScope) OpenApiUpdateMiaodaAvailableScope(ctx context.Context, req *OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeReq, options ...larkcore.RequestOptionFunc) (*OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/spark/v1/available_scope"
+	apiReq.HttpMethod = http.MethodPut
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeUser}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &OpenApiUpdateMiaodaAvailableScopeAppAvailableScopeResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
 // GetEnumDetail 获取自定义枚举详细信息
 //
 // - 获取应用下的自定义枚举详细信息，包括枚举名称、描述、枚举值列表等字段信息。
@@ -303,6 +506,34 @@ func (a *appEnum) GetEnumList(ctx context.Context, req *GetEnumListAppEnumReq, o
 	}
 	// 反序列响应结果
 	resp := &GetEnumListAppEnumResp{ApiResp: apiResp}
+	err = apiResp.JSONUnmarshalBody(resp, a.config)
+	if err != nil {
+		return nil, err
+	}
+	return resp, err
+}
+
+// Update 回写发布节点状态
+//
+// - 外部审核系统收到妙搭发布流水线的 webhook 通知后，调用本接口对处于等待态（`PENDING`）的发布节点做出裁决（通过 / 拒绝 / 撤回），或仅回填审核单链接、操作人与审批意见，供开发者在妙搭发布详情页查看审核进度。;;一次调用只操作一个节点，节点允许的状态流转如下：;;| 当前状态 | 动作 | 流转后状态 | 说明 |;| --- | --- | --- | --- |;| PENDING | approve | APPROVED | 审核通过，流水线继续执行 |;| PENDING | reject | REJECTED | 审核拒绝，本次发布终止 |;| PENDING | cancel | CANCELED | 外部撤回，本次发布终止（等价于开发者在妙搭内手动撤回） |;| PENDING | 不传 | PENDING | 不改变节点状态，仅回写 result（例如先回填审核单链接） |
+//
+// - - 仅 `PENDING` 状态的节点可以被裁决；节点进入终态（APPROVED / REJECTED / CANCELED）后不可改为其他结论，提交相反结论会返回参数错误。;- 节点进入终态后，再次回写的 `approval_url` 不会生效，响应中返回的是已保存的值。;- `action` 与 `result.approval_url` 至少传一个；仅传 `operator` 或 `message` 视为空请求。;;- 路径参数 `release_id` 与请求体参数 `node_task_id` 均取自妙搭发出的 webhook 请求，分别对应 payload 中的 `data.release_id` 与 `data.node_task_id`（`node_task_id` 同时也是请求头 `X-Aily-Event-Id` 的值，可作为幂等键）。;- 接口幂等：对已裁决的节点重复提交相同结论，返回该节点当前状态，不会报错。;- 以应用身份调用时妙搭无法识别具体审批人，建议通过 `result.operator` 传入审批人标识，便于留痕追溯。
+//
+// - 官网API文档链接:https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update&project=spark&resource=app.release&version=v1
+//
+// - 使用Demo链接:https://github.com/larksuite/oapi-sdk-go/tree/v3_main/sample/apiall/sparkv1/update_appRelease.go
+func (a *appRelease) Update(ctx context.Context, req *UpdateAppReleaseReq, options ...larkcore.RequestOptionFunc) (*UpdateAppReleaseResp, error) {
+	// 发起请求
+	apiReq := req.apiReq
+	apiReq.ApiPath = "/open-apis/spark/v1/apps/:app_id/releases/:release_id"
+	apiReq.HttpMethod = http.MethodPut
+	apiReq.SupportedAccessTokenTypes = []larkcore.AccessTokenType{larkcore.AccessTokenTypeTenant}
+	apiResp, err := larkcore.Request(ctx, apiReq, a.config, options...)
+	if err != nil {
+		return nil, err
+	}
+	// 反序列响应结果
+	resp := &UpdateAppReleaseResp{ApiResp: apiResp}
 	err = apiResp.JSONUnmarshalBody(resp, a.config)
 	if err != nil {
 		return nil, err

@@ -43,6 +43,12 @@ const (
 )
 
 const (
+	AiUsageLocaleZhCN = "zh-CN" // 简体中文
+	AiUsageLocaleEnUS = "en-US" // 美式英语
+	AiUsageLocaleJaJP = "ja-JP" // 日语
+)
+
+const (
 	GetAuditInfoListUserIDTypeUserId  = "user_id"  // 以user_id来识别用户
 	GetAuditInfoListUserIDTypeUnionId = "union_id" // 以union_id来识别用户
 	GetAuditInfoListUserIDTypeOpenId  = "open_id"  // 以open_id来识别用户
@@ -1834,6 +1840,731 @@ func (builder *AdministratorBuilder) Build() *Administrator {
 	return req
 }
 
+type AiAilyAgent struct {
+	AgentId *string `json:"agent_id,omitempty"` // AI 智能代理的唯一标识 ID，用于区分不同的智能代理实例。
+
+	AgentName *string `json:"agent_name,omitempty"` // AI 智能代理的名称，用于直观标识该智能代理的功能或用途。
+
+	UsageCount *int `json:"usage_count,omitempty"` // AI 智能代理的累计使用次数，统计该代理被调用或使用的总频次。
+}
+
+type AiAilyAgentBuilder struct {
+	agentId    string // AI 智能代理的唯一标识 ID，用于区分不同的智能代理实例。
+	agentIdSet bool
+
+	agentName    string // AI 智能代理的名称，用于直观标识该智能代理的功能或用途。
+	agentNameSet bool
+
+	usageCount    int // AI 智能代理的累计使用次数，统计该代理被调用或使用的总频次。
+	usageCountSet bool
+}
+
+func NewAiAilyAgentBuilder() *AiAilyAgentBuilder {
+	builder := &AiAilyAgentBuilder{}
+	return builder
+}
+
+// AI 智能代理的唯一标识 ID，用于区分不同的智能代理实例。
+//
+// 示例值：agt_1234567890abcdef
+func (builder *AiAilyAgentBuilder) AgentId(agentId string) *AiAilyAgentBuilder {
+	builder.agentId = agentId
+	builder.agentIdSet = true
+	return builder
+}
+
+// AI 智能代理的名称，用于直观标识该智能代理的功能或用途。
+//
+// 示例值：客户咨询智能代理
+func (builder *AiAilyAgentBuilder) AgentName(agentName string) *AiAilyAgentBuilder {
+	builder.agentName = agentName
+	builder.agentNameSet = true
+	return builder
+}
+
+// AI 智能代理的累计使用次数，统计该代理被调用或使用的总频次。
+//
+// 示例值：156
+func (builder *AiAilyAgentBuilder) UsageCount(usageCount int) *AiAilyAgentBuilder {
+	builder.usageCount = usageCount
+	builder.usageCountSet = true
+	return builder
+}
+
+func (builder *AiAilyAgentBuilder) Build() *AiAilyAgent {
+	req := &AiAilyAgent{}
+	if builder.agentIdSet {
+		req.AgentId = &builder.agentId
+
+	}
+	if builder.agentNameSet {
+		req.AgentName = &builder.agentName
+
+	}
+	if builder.usageCountSet {
+		req.UsageCount = &builder.usageCount
+
+	}
+	return req
+}
+
+type AiAilyApp struct {
+	AppId *string `json:"app_id,omitempty"` // AI应用的唯一标识，可通过应用创建接口获取
+
+	AppName *string `json:"app_name,omitempty"` // AI应用的名称，用于展示和区分不同应用
+
+	UsageCount *int `json:"usage_count,omitempty"` // AI应用的累计使用次数，统计范围为该应用上线后的总调用量
+}
+
+type AiAilyAppBuilder struct {
+	appId    string // AI应用的唯一标识，可通过应用创建接口获取
+	appIdSet bool
+
+	appName    string // AI应用的名称，用于展示和区分不同应用
+	appNameSet bool
+
+	usageCount    int // AI应用的累计使用次数，统计范围为该应用上线后的总调用量
+	usageCountSet bool
+}
+
+func NewAiAilyAppBuilder() *AiAilyAppBuilder {
+	builder := &AiAilyAppBuilder{}
+	return builder
+}
+
+// AI应用的唯一标识，可通过应用创建接口获取
+//
+// 示例值：ai_app_20240501_001
+func (builder *AiAilyAppBuilder) AppId(appId string) *AiAilyAppBuilder {
+	builder.appId = appId
+	builder.appIdSet = true
+	return builder
+}
+
+// AI应用的名称，用于展示和区分不同应用
+//
+// 示例值：智能客服助手
+func (builder *AiAilyAppBuilder) AppName(appName string) *AiAilyAppBuilder {
+	builder.appName = appName
+	builder.appNameSet = true
+	return builder
+}
+
+// AI应用的累计使用次数，统计范围为该应用上线后的总调用量
+//
+// 示例值：12580
+func (builder *AiAilyAppBuilder) UsageCount(usageCount int) *AiAilyAppBuilder {
+	builder.usageCount = usageCount
+	builder.usageCountSet = true
+	return builder
+}
+
+func (builder *AiAilyAppBuilder) Build() *AiAilyApp {
+	req := &AiAilyApp{}
+	if builder.appIdSet {
+		req.AppId = &builder.appId
+
+	}
+	if builder.appNameSet {
+		req.AppName = &builder.appName
+
+	}
+	if builder.usageCountSet {
+		req.UsageCount = &builder.usageCount
+
+	}
+	return req
+}
+
+type AiDashboard struct {
+	Name *string `json:"name,omitempty"` // AI 仪表盘的名称，用于标识仪表盘的业务用途或所属场景。
+}
+
+type AiDashboardBuilder struct {
+	name    string // AI 仪表盘的名称，用于标识仪表盘的业务用途或所属场景。
+	nameSet bool
+}
+
+func NewAiDashboardBuilder() *AiDashboardBuilder {
+	builder := &AiDashboardBuilder{}
+	return builder
+}
+
+// AI 仪表盘的名称，用于标识仪表盘的业务用途或所属场景。
+//
+// 示例值：0
+func (builder *AiDashboardBuilder) Name(name string) *AiDashboardBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+func (builder *AiDashboardBuilder) Build() *AiDashboard {
+	req := &AiDashboard{}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	return req
+}
+
+type AiDepartmentUsage struct {
+	DepartmentId *string `json:"department_id,omitempty"` // 部门的唯一标识，用于关联企业组织架构中的对应部门资源，可通过组织架构相关接口获取部门ID。
+
+	Date *int `json:"date,omitempty"` // 统计AI服务使用情况的日期，为秒级时间戳，对应自然日的零点时间，例如2024年5月1日对应的时间戳为1714521600。
+
+	Metrics *AiUsageMetric `json:"metrics,omitempty"` // 对应日期内该主体的AI服务使用指标集合，包含调用次数、文件关联数据等核心统计项。
+}
+
+type AiDepartmentUsageBuilder struct {
+	departmentId    string // 部门的唯一标识，用于关联企业组织架构中的对应部门资源，可通过组织架构相关接口获取部门ID。
+	departmentIdSet bool
+
+	date    int // 统计AI服务使用情况的日期，为秒级时间戳，对应自然日的零点时间，例如2024年5月1日对应的时间戳为1714521600。
+	dateSet bool
+
+	metrics    *AiUsageMetric // 对应日期内该主体的AI服务使用指标集合，包含调用次数、文件关联数据等核心统计项。
+	metricsSet bool
+}
+
+func NewAiDepartmentUsageBuilder() *AiDepartmentUsageBuilder {
+	builder := &AiDepartmentUsageBuilder{}
+	return builder
+}
+
+// 部门的唯一标识，用于关联企业组织架构中的对应部门资源，可通过组织架构相关接口获取部门ID。
+//
+// 示例值：dept_20240101_001
+func (builder *AiDepartmentUsageBuilder) DepartmentId(departmentId string) *AiDepartmentUsageBuilder {
+	builder.departmentId = departmentId
+	builder.departmentIdSet = true
+	return builder
+}
+
+// 统计AI服务使用情况的日期，为秒级时间戳，对应自然日的零点时间，例如2024年5月1日对应的时间戳为1714521600。
+//
+// 示例值：1714521600
+func (builder *AiDepartmentUsageBuilder) Date(date int) *AiDepartmentUsageBuilder {
+	builder.date = date
+	builder.dateSet = true
+	return builder
+}
+
+// 对应日期内该主体的AI服务使用指标集合，包含调用次数、文件关联数据等核心统计项。
+//
+// 示例值：
+func (builder *AiDepartmentUsageBuilder) Metrics(metrics *AiUsageMetric) *AiDepartmentUsageBuilder {
+	builder.metrics = metrics
+	builder.metricsSet = true
+	return builder
+}
+
+func (builder *AiDepartmentUsageBuilder) Build() *AiDepartmentUsage {
+	req := &AiDepartmentUsage{}
+	if builder.departmentIdSet {
+		req.DepartmentId = &builder.departmentId
+
+	}
+	if builder.dateSet {
+		req.Date = &builder.date
+
+	}
+	if builder.metricsSet {
+		req.Metrics = builder.metrics
+	}
+	return req
+}
+
+type AiEmployeeUsage struct {
+	UserId *string `json:"user_id,omitempty"` // 使用AI服务的用户唯一标识。
+
+	DepartmentId *string `json:"department_id,omitempty"` // 使用AI服务的部门唯一标识，若主体为用户时需填写。
+
+	Date *int `json:"date,omitempty"` // 统计AI服务使用情况的日期，为秒级时间戳，对应自然日的零点时间，例如2024年5月1日对应的时间戳为1714521600。
+
+	Metrics *AiUsageMetric `json:"metrics,omitempty"` // 对应日期内该主体的AI服务使用指标集合，包含调用次数、文件关联数据等核心统计项。
+}
+
+type AiEmployeeUsageBuilder struct {
+	userId    string // 使用AI服务的用户唯一标识。
+	userIdSet bool
+
+	departmentId    string // 使用AI服务的部门唯一标识，若主体为用户时需填写。
+	departmentIdSet bool
+
+	date    int // 统计AI服务使用情况的日期，为秒级时间戳，对应自然日的零点时间，例如2024年5月1日对应的时间戳为1714521600。
+	dateSet bool
+
+	metrics    *AiUsageMetric // 对应日期内该主体的AI服务使用指标集合，包含调用次数、文件关联数据等核心统计项。
+	metricsSet bool
+}
+
+func NewAiEmployeeUsageBuilder() *AiEmployeeUsageBuilder {
+	builder := &AiEmployeeUsageBuilder{}
+	return builder
+}
+
+// 使用AI服务的用户唯一标识。
+//
+// 示例值：dept_20240101_001
+func (builder *AiEmployeeUsageBuilder) UserId(userId string) *AiEmployeeUsageBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 使用AI服务的部门唯一标识，若主体为用户时需填写。
+//
+// 示例值：dept_20240101_001
+func (builder *AiEmployeeUsageBuilder) DepartmentId(departmentId string) *AiEmployeeUsageBuilder {
+	builder.departmentId = departmentId
+	builder.departmentIdSet = true
+	return builder
+}
+
+// 统计AI服务使用情况的日期，为秒级时间戳，对应自然日的零点时间，例如2024年5月1日对应的时间戳为1714521600。
+//
+// 示例值：1714521600
+func (builder *AiEmployeeUsageBuilder) Date(date int) *AiEmployeeUsageBuilder {
+	builder.date = date
+	builder.dateSet = true
+	return builder
+}
+
+// 对应日期内该主体的AI服务使用指标集合，包含调用次数、文件关联数据等核心统计项。
+//
+// 示例值：
+func (builder *AiEmployeeUsageBuilder) Metrics(metrics *AiUsageMetric) *AiEmployeeUsageBuilder {
+	builder.metrics = metrics
+	builder.metricsSet = true
+	return builder
+}
+
+func (builder *AiEmployeeUsageBuilder) Build() *AiEmployeeUsage {
+	req := &AiEmployeeUsage{}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.departmentIdSet {
+		req.DepartmentId = &builder.departmentId
+
+	}
+	if builder.dateSet {
+		req.Date = &builder.date
+
+	}
+	if builder.metricsSet {
+		req.Metrics = builder.metrics
+	}
+	return req
+}
+
+type AiReferenceDoc struct {
+	DocId *string `json:"doc_id,omitempty"` // 参考文档的唯一标识，用于关联知识库中的对应文档资源。
+
+	DocUrl *string `json:"doc_url,omitempty"` // 参考文档的可访问地址，需为合法的网络链接格式。
+
+	ReferenceCount *int `json:"reference_count,omitempty"` // 该参考文档在当前场景下被引用的次数，取值范围为0至99999999999的非负整数。
+}
+
+type AiReferenceDocBuilder struct {
+	docId    string // 参考文档的唯一标识，用于关联知识库中的对应文档资源。
+	docIdSet bool
+
+	docUrl    string // 参考文档的可访问地址，需为合法的网络链接格式。
+	docUrlSet bool
+
+	referenceCount    int // 该参考文档在当前场景下被引用的次数，取值范围为0至99999999999的非负整数。
+	referenceCountSet bool
+}
+
+func NewAiReferenceDocBuilder() *AiReferenceDocBuilder {
+	builder := &AiReferenceDocBuilder{}
+	return builder
+}
+
+// 参考文档的唯一标识，用于关联知识库中的对应文档资源。
+//
+// 示例值：doc_123456789
+func (builder *AiReferenceDocBuilder) DocId(docId string) *AiReferenceDocBuilder {
+	builder.docId = docId
+	builder.docIdSet = true
+	return builder
+}
+
+// 参考文档的可访问地址，需为合法的网络链接格式。
+//
+// 示例值：https://example.com/knowledge/doc_123456789.pdf
+func (builder *AiReferenceDocBuilder) DocUrl(docUrl string) *AiReferenceDocBuilder {
+	builder.docUrl = docUrl
+	builder.docUrlSet = true
+	return builder
+}
+
+// 该参考文档在当前场景下被引用的次数，取值范围为0至99999999999的非负整数。
+//
+// 示例值：125
+func (builder *AiReferenceDocBuilder) ReferenceCount(referenceCount int) *AiReferenceDocBuilder {
+	builder.referenceCount = referenceCount
+	builder.referenceCountSet = true
+	return builder
+}
+
+func (builder *AiReferenceDocBuilder) Build() *AiReferenceDoc {
+	req := &AiReferenceDoc{}
+	if builder.docIdSet {
+		req.DocId = &builder.docId
+
+	}
+	if builder.docUrlSet {
+		req.DocUrl = &builder.docUrl
+
+	}
+	if builder.referenceCountSet {
+		req.ReferenceCount = &builder.referenceCount
+
+	}
+	return req
+}
+
+type AiReferenceNote struct {
+	NoteId *string `json:"note_id,omitempty"` // AI参考笔记的唯一标识，用于区分不同的参考笔记资源。
+
+	NoteUrl *string `json:"note_url,omitempty"` // AI参考笔记的在线访问地址，可直接跳转查看笔记的完整内容。
+
+	ReferenceCount *int `json:"reference_count,omitempty"` // 该AI参考笔记被其他内容引用的总次数，用于衡量笔记的参考价值。
+}
+
+type AiReferenceNoteBuilder struct {
+	noteId    string // AI参考笔记的唯一标识，用于区分不同的参考笔记资源。
+	noteIdSet bool
+
+	noteUrl    string // AI参考笔记的在线访问地址，可直接跳转查看笔记的完整内容。
+	noteUrlSet bool
+
+	referenceCount    int // 该AI参考笔记被其他内容引用的总次数，用于衡量笔记的参考价值。
+	referenceCountSet bool
+}
+
+func NewAiReferenceNoteBuilder() *AiReferenceNoteBuilder {
+	builder := &AiReferenceNoteBuilder{}
+	return builder
+}
+
+// AI参考笔记的唯一标识，用于区分不同的参考笔记资源。
+//
+// 示例值：note_20240515_001
+func (builder *AiReferenceNoteBuilder) NoteId(noteId string) *AiReferenceNoteBuilder {
+	builder.noteId = noteId
+	builder.noteIdSet = true
+	return builder
+}
+
+// AI参考笔记的在线访问地址，可直接跳转查看笔记的完整内容。
+//
+// 示例值：https://admin.example.com/ai-notes/note_20240515_001
+func (builder *AiReferenceNoteBuilder) NoteUrl(noteUrl string) *AiReferenceNoteBuilder {
+	builder.noteUrl = noteUrl
+	builder.noteUrlSet = true
+	return builder
+}
+
+// 该AI参考笔记被其他内容引用的总次数，用于衡量笔记的参考价值。
+//
+// 示例值：128
+func (builder *AiReferenceNoteBuilder) ReferenceCount(referenceCount int) *AiReferenceNoteBuilder {
+	builder.referenceCount = referenceCount
+	builder.referenceCountSet = true
+	return builder
+}
+
+func (builder *AiReferenceNoteBuilder) Build() *AiReferenceNote {
+	req := &AiReferenceNote{}
+	if builder.noteIdSet {
+		req.NoteId = &builder.noteId
+
+	}
+	if builder.noteUrlSet {
+		req.NoteUrl = &builder.noteUrl
+
+	}
+	if builder.referenceCountSet {
+		req.ReferenceCount = &builder.referenceCount
+
+	}
+	return req
+}
+
+type AiSecureMark struct {
+	SecureMarkId *string `json:"secure_mark_id,omitempty"` // 安全标识的唯一标识符，用于在系统中定位和关联该安全标识配置。
+
+	SecureMarkName *string `json:"secure_mark_name,omitempty"` // 安全标识的名称，用于直观标识该安全标识的业务含义，如“敏感数据水印”。
+
+	SecureRatio *float64 `json:"secure_ratio,omitempty"` // 安全标识的生效比例，取值范围为0到100，代表该安全标识在对应场景中的应用覆盖比例。
+}
+
+type AiSecureMarkBuilder struct {
+	secureMarkId    string // 安全标识的唯一标识符，用于在系统中定位和关联该安全标识配置。
+	secureMarkIdSet bool
+
+	secureMarkName    string // 安全标识的名称，用于直观标识该安全标识的业务含义，如“敏感数据水印”。
+	secureMarkNameSet bool
+
+	secureRatio    float64 // 安全标识的生效比例，取值范围为0到100，代表该安全标识在对应场景中的应用覆盖比例。
+	secureRatioSet bool
+}
+
+func NewAiSecureMarkBuilder() *AiSecureMarkBuilder {
+	builder := &AiSecureMarkBuilder{}
+	return builder
+}
+
+// 安全标识的唯一标识符，用于在系统中定位和关联该安全标识配置。
+//
+// 示例值：sm_001_admin_001
+func (builder *AiSecureMarkBuilder) SecureMarkId(secureMarkId string) *AiSecureMarkBuilder {
+	builder.secureMarkId = secureMarkId
+	builder.secureMarkIdSet = true
+	return builder
+}
+
+// 安全标识的名称，用于直观标识该安全标识的业务含义，如“敏感数据水印”。
+//
+// 示例值：核心数据水印标识
+func (builder *AiSecureMarkBuilder) SecureMarkName(secureMarkName string) *AiSecureMarkBuilder {
+	builder.secureMarkName = secureMarkName
+	builder.secureMarkNameSet = true
+	return builder
+}
+
+// 安全标识的生效比例，取值范围为0到100，代表该安全标识在对应场景中的应用覆盖比例。
+//
+// 示例值：3.2
+func (builder *AiSecureMarkBuilder) SecureRatio(secureRatio float64) *AiSecureMarkBuilder {
+	builder.secureRatio = secureRatio
+	builder.secureRatioSet = true
+	return builder
+}
+
+func (builder *AiSecureMarkBuilder) Build() *AiSecureMark {
+	req := &AiSecureMark{}
+	if builder.secureMarkIdSet {
+		req.SecureMarkId = &builder.secureMarkId
+
+	}
+	if builder.secureMarkNameSet {
+		req.SecureMarkName = &builder.secureMarkName
+
+	}
+	if builder.secureRatioSet {
+		req.SecureRatio = &builder.secureRatio
+
+	}
+	return req
+}
+
+type AiTopReference struct {
+	EntityId *string `json:"entity_id,omitempty"` // 关联资源的唯一标识，用于定位具体的关联主体，可通过对应资源的创建接口或查询接口获取
+
+	DepartmentId *string `json:"department_id,omitempty"` // 关联部门的唯一标识，用于标识关联主体所属的部门，可通过部门管理接口获取
+
+	TopAiKnowledgeReferenceDocs []*AiReferenceDoc `json:"top_ai_knowledge_reference_docs,omitempty"` // 关联的AI知识库参考文档ID列表，用于记录关联的知识库参考文档资源，可通过知识库文档相关接口获取
+
+	TopAiKnowledgeReferenceNotes []*AiReferenceNote `json:"top_ai_knowledge_reference_notes,omitempty"` // 关联的AI知识库参考笔记ID列表，用于记录关联的知识库参考笔记资源，可通过知识库笔记相关接口获取
+
+	TopAilyApps []*AiAilyApp `json:"top_aily_apps,omitempty"` // 关联的AI应用ID列表，用于记录关联的AI应用资源，可通过AI应用管理接口获取
+
+	TopAilyAgents []*AiAilyAgent `json:"top_aily_agents,omitempty"` // 关联的AI智能体ID列表，用于记录关联的AI智能体资源，可通过AI智能体管理接口获取
+}
+
+type AiTopReferenceBuilder struct {
+	entityId    string // 关联资源的唯一标识，用于定位具体的关联主体，可通过对应资源的创建接口或查询接口获取
+	entityIdSet bool
+
+	departmentId    string // 关联部门的唯一标识，用于标识关联主体所属的部门，可通过部门管理接口获取
+	departmentIdSet bool
+
+	topAiKnowledgeReferenceDocs    []*AiReferenceDoc // 关联的AI知识库参考文档ID列表，用于记录关联的知识库参考文档资源，可通过知识库文档相关接口获取
+	topAiKnowledgeReferenceDocsSet bool
+
+	topAiKnowledgeReferenceNotes    []*AiReferenceNote // 关联的AI知识库参考笔记ID列表，用于记录关联的知识库参考笔记资源，可通过知识库笔记相关接口获取
+	topAiKnowledgeReferenceNotesSet bool
+
+	topAilyApps    []*AiAilyApp // 关联的AI应用ID列表，用于记录关联的AI应用资源，可通过AI应用管理接口获取
+	topAilyAppsSet bool
+
+	topAilyAgents    []*AiAilyAgent // 关联的AI智能体ID列表，用于记录关联的AI智能体资源，可通过AI智能体管理接口获取
+	topAilyAgentsSet bool
+}
+
+func NewAiTopReferenceBuilder() *AiTopReferenceBuilder {
+	builder := &AiTopReferenceBuilder{}
+	return builder
+}
+
+// 关联资源的唯一标识，用于定位具体的关联主体，可通过对应资源的创建接口或查询接口获取
+//
+// 示例值：0
+func (builder *AiTopReferenceBuilder) EntityId(entityId string) *AiTopReferenceBuilder {
+	builder.entityId = entityId
+	builder.entityIdSet = true
+	return builder
+}
+
+// 关联部门的唯一标识，用于标识关联主体所属的部门，可通过部门管理接口获取
+//
+// 示例值：dept_123456
+func (builder *AiTopReferenceBuilder) DepartmentId(departmentId string) *AiTopReferenceBuilder {
+	builder.departmentId = departmentId
+	builder.departmentIdSet = true
+	return builder
+}
+
+// 关联的AI知识库参考文档ID列表，用于记录关联的知识库参考文档资源，可通过知识库文档相关接口获取
+//
+// 示例值：
+func (builder *AiTopReferenceBuilder) TopAiKnowledgeReferenceDocs(topAiKnowledgeReferenceDocs []*AiReferenceDoc) *AiTopReferenceBuilder {
+	builder.topAiKnowledgeReferenceDocs = topAiKnowledgeReferenceDocs
+	builder.topAiKnowledgeReferenceDocsSet = true
+	return builder
+}
+
+// 关联的AI知识库参考笔记ID列表，用于记录关联的知识库参考笔记资源，可通过知识库笔记相关接口获取
+//
+// 示例值：
+func (builder *AiTopReferenceBuilder) TopAiKnowledgeReferenceNotes(topAiKnowledgeReferenceNotes []*AiReferenceNote) *AiTopReferenceBuilder {
+	builder.topAiKnowledgeReferenceNotes = topAiKnowledgeReferenceNotes
+	builder.topAiKnowledgeReferenceNotesSet = true
+	return builder
+}
+
+// 关联的AI应用ID列表，用于记录关联的AI应用资源，可通过AI应用管理接口获取
+//
+// 示例值：
+func (builder *AiTopReferenceBuilder) TopAilyApps(topAilyApps []*AiAilyApp) *AiTopReferenceBuilder {
+	builder.topAilyApps = topAilyApps
+	builder.topAilyAppsSet = true
+	return builder
+}
+
+// 关联的AI智能体ID列表，用于记录关联的AI智能体资源，可通过AI智能体管理接口获取
+//
+// 示例值：
+func (builder *AiTopReferenceBuilder) TopAilyAgents(topAilyAgents []*AiAilyAgent) *AiTopReferenceBuilder {
+	builder.topAilyAgents = topAilyAgents
+	builder.topAilyAgentsSet = true
+	return builder
+}
+
+func (builder *AiTopReferenceBuilder) Build() *AiTopReference {
+	req := &AiTopReference{}
+	if builder.entityIdSet {
+		req.EntityId = &builder.entityId
+
+	}
+	if builder.departmentIdSet {
+		req.DepartmentId = &builder.departmentId
+
+	}
+	if builder.topAiKnowledgeReferenceDocsSet {
+		req.TopAiKnowledgeReferenceDocs = builder.topAiKnowledgeReferenceDocs
+	}
+	if builder.topAiKnowledgeReferenceNotesSet {
+		req.TopAiKnowledgeReferenceNotes = builder.topAiKnowledgeReferenceNotes
+	}
+	if builder.topAilyAppsSet {
+		req.TopAilyApps = builder.topAilyApps
+	}
+	if builder.topAilyAgentsSet {
+		req.TopAilyAgents = builder.topAilyAgents
+	}
+	return req
+}
+
+type AiUsageDat struct {
+	UserId *string `json:"user_id,omitempty"` //
+
+	DepartmentId *string `json:"department_id,omitempty"` // 使用AI服务的部门唯一标识，若主体为用户时需填写。
+
+	Date *int `json:"date,omitempty"` // 统计AI服务使用情况的日期，为秒级时间戳，对应自然日的零点时间，例如2024年5月1日对应的时间戳为1714521600。
+
+	Metrics *AiUsageMetric `json:"metrics,omitempty"` // 对应日期内该主体的AI服务使用指标集合，包含调用次数、文件关联数据等核心统计项。
+}
+
+type AiUsageDatBuilder struct {
+	userId    string //
+	userIdSet bool
+
+	departmentId    string // 使用AI服务的部门唯一标识，若主体为用户时需填写。
+	departmentIdSet bool
+
+	date    int // 统计AI服务使用情况的日期，为秒级时间戳，对应自然日的零点时间，例如2024年5月1日对应的时间戳为1714521600。
+	dateSet bool
+
+	metrics    *AiUsageMetric // 对应日期内该主体的AI服务使用指标集合，包含调用次数、文件关联数据等核心统计项。
+	metricsSet bool
+}
+
+func NewAiUsageDatBuilder() *AiUsageDatBuilder {
+	builder := &AiUsageDatBuilder{}
+	return builder
+}
+
+// 示例值：
+func (builder *AiUsageDatBuilder) UserId(userId string) *AiUsageDatBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 使用AI服务的部门唯一标识，若主体为用户时需填写。
+//
+// 示例值：dept_20240101_001
+func (builder *AiUsageDatBuilder) DepartmentId(departmentId string) *AiUsageDatBuilder {
+	builder.departmentId = departmentId
+	builder.departmentIdSet = true
+	return builder
+}
+
+// 统计AI服务使用情况的日期，为秒级时间戳，对应自然日的零点时间，例如2024年5月1日对应的时间戳为1714521600。
+//
+// 示例值：1714521600
+func (builder *AiUsageDatBuilder) Date(date int) *AiUsageDatBuilder {
+	builder.date = date
+	builder.dateSet = true
+	return builder
+}
+
+// 对应日期内该主体的AI服务使用指标集合，包含调用次数、文件关联数据等核心统计项。
+//
+// 示例值：
+func (builder *AiUsageDatBuilder) Metrics(metrics *AiUsageMetric) *AiUsageDatBuilder {
+	builder.metrics = metrics
+	builder.metricsSet = true
+	return builder
+}
+
+func (builder *AiUsageDatBuilder) Build() *AiUsageDat {
+	req := &AiUsageDat{}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.departmentIdSet {
+		req.DepartmentId = &builder.departmentId
+
+	}
+	if builder.dateSet {
+		req.Date = &builder.date
+
+	}
+	if builder.metricsSet {
+		req.Metrics = builder.metrics
+	}
+	return req
+}
+
 type AiUsageDetail struct {
 	EntityType *int `json:"entity_type,omitempty"` // 实体类型
 
@@ -1844,6 +2575,16 @@ type AiUsageDetail struct {
 	UsageValueAiNotesQuota *float64 `json:"usage_value_ai_notes_quota,omitempty"` // AI Notes 专用额度消耗量
 
 	UsageValueFeishuAilyQuota *float64 `json:"usage_value_feishu_aily_quota,omitempty"` // Feishu aily 专用额度消耗量
+
+	UsageValueGeneralAiPlanQuota *float64 `json:"usage_value_general_ai_plan_quota,omitempty"` // AI 月度额度消耗量
+
+	UsageValueDoubaoTeamSubscriptionQuota *float64 `json:"usage_value_doubao_team_subscription_quota,omitempty"` // 豆包团队版付费额度消耗量
+
+	UsageValueDoubaoTeamGiftQuota *float64 `json:"usage_value_doubao_team_gift_quota,omitempty"` // 豆包团队版赠送额度消耗量
+
+	UsageValueDoubaoTeamUpgradeQuota *float64 `json:"usage_value_doubao_team_upgrade_quota,omitempty"` // 豆包团队版专属扩容包消耗量
+
+	UsageValueDoubaoAiTrialQuota *float64 `json:"usage_value_doubao_ai_trial_quota,omitempty"` // 豆包通用额度
 }
 
 type AiUsageDetailBuilder struct {
@@ -1861,6 +2602,21 @@ type AiUsageDetailBuilder struct {
 
 	usageValueFeishuAilyQuota    float64 // Feishu aily 专用额度消耗量
 	usageValueFeishuAilyQuotaSet bool
+
+	usageValueGeneralAiPlanQuota    float64 // AI 月度额度消耗量
+	usageValueGeneralAiPlanQuotaSet bool
+
+	usageValueDoubaoTeamSubscriptionQuota    float64 // 豆包团队版付费额度消耗量
+	usageValueDoubaoTeamSubscriptionQuotaSet bool
+
+	usageValueDoubaoTeamGiftQuota    float64 // 豆包团队版赠送额度消耗量
+	usageValueDoubaoTeamGiftQuotaSet bool
+
+	usageValueDoubaoTeamUpgradeQuota    float64 // 豆包团队版专属扩容包消耗量
+	usageValueDoubaoTeamUpgradeQuotaSet bool
+
+	usageValueDoubaoAiTrialQuota    float64 // 豆包通用额度
+	usageValueDoubaoAiTrialQuotaSet bool
 }
 
 func NewAiUsageDetailBuilder() *AiUsageDetailBuilder {
@@ -1870,7 +2626,7 @@ func NewAiUsageDetailBuilder() *AiUsageDetailBuilder {
 
 // 实体类型
 //
-// 示例值：
+// 示例值：2
 func (builder *AiUsageDetailBuilder) EntityType(entityType int) *AiUsageDetailBuilder {
 	builder.entityType = entityType
 	builder.entityTypeSet = true
@@ -1913,6 +2669,51 @@ func (builder *AiUsageDetailBuilder) UsageValueFeishuAilyQuota(usageValueFeishuA
 	return builder
 }
 
+// AI 月度额度消耗量
+//
+// 示例值：1
+func (builder *AiUsageDetailBuilder) UsageValueGeneralAiPlanQuota(usageValueGeneralAiPlanQuota float64) *AiUsageDetailBuilder {
+	builder.usageValueGeneralAiPlanQuota = usageValueGeneralAiPlanQuota
+	builder.usageValueGeneralAiPlanQuotaSet = true
+	return builder
+}
+
+// 豆包团队版付费额度消耗量
+//
+// 示例值：1
+func (builder *AiUsageDetailBuilder) UsageValueDoubaoTeamSubscriptionQuota(usageValueDoubaoTeamSubscriptionQuota float64) *AiUsageDetailBuilder {
+	builder.usageValueDoubaoTeamSubscriptionQuota = usageValueDoubaoTeamSubscriptionQuota
+	builder.usageValueDoubaoTeamSubscriptionQuotaSet = true
+	return builder
+}
+
+// 豆包团队版赠送额度消耗量
+//
+// 示例值：1
+func (builder *AiUsageDetailBuilder) UsageValueDoubaoTeamGiftQuota(usageValueDoubaoTeamGiftQuota float64) *AiUsageDetailBuilder {
+	builder.usageValueDoubaoTeamGiftQuota = usageValueDoubaoTeamGiftQuota
+	builder.usageValueDoubaoTeamGiftQuotaSet = true
+	return builder
+}
+
+// 豆包团队版专属扩容包消耗量
+//
+// 示例值：1
+func (builder *AiUsageDetailBuilder) UsageValueDoubaoTeamUpgradeQuota(usageValueDoubaoTeamUpgradeQuota float64) *AiUsageDetailBuilder {
+	builder.usageValueDoubaoTeamUpgradeQuota = usageValueDoubaoTeamUpgradeQuota
+	builder.usageValueDoubaoTeamUpgradeQuotaSet = true
+	return builder
+}
+
+// 豆包通用额度
+//
+// 示例值：1
+func (builder *AiUsageDetailBuilder) UsageValueDoubaoAiTrialQuota(usageValueDoubaoAiTrialQuota float64) *AiUsageDetailBuilder {
+	builder.usageValueDoubaoAiTrialQuota = usageValueDoubaoAiTrialQuota
+	builder.usageValueDoubaoAiTrialQuotaSet = true
+	return builder
+}
+
 func (builder *AiUsageDetailBuilder) Build() *AiUsageDetail {
 	req := &AiUsageDetail{}
 	if builder.entityTypeSet {
@@ -1933,6 +2734,26 @@ func (builder *AiUsageDetailBuilder) Build() *AiUsageDetail {
 	}
 	if builder.usageValueFeishuAilyQuotaSet {
 		req.UsageValueFeishuAilyQuota = &builder.usageValueFeishuAilyQuota
+
+	}
+	if builder.usageValueGeneralAiPlanQuotaSet {
+		req.UsageValueGeneralAiPlanQuota = &builder.usageValueGeneralAiPlanQuota
+
+	}
+	if builder.usageValueDoubaoTeamSubscriptionQuotaSet {
+		req.UsageValueDoubaoTeamSubscriptionQuota = &builder.usageValueDoubaoTeamSubscriptionQuota
+
+	}
+	if builder.usageValueDoubaoTeamGiftQuotaSet {
+		req.UsageValueDoubaoTeamGiftQuota = &builder.usageValueDoubaoTeamGiftQuota
+
+	}
+	if builder.usageValueDoubaoTeamUpgradeQuotaSet {
+		req.UsageValueDoubaoTeamUpgradeQuota = &builder.usageValueDoubaoTeamUpgradeQuota
+
+	}
+	if builder.usageValueDoubaoAiTrialQuotaSet {
+		req.UsageValueDoubaoAiTrialQuota = &builder.usageValueDoubaoAiTrialQuota
 
 	}
 	return req
@@ -1973,7 +2794,7 @@ func (builder *AiUsageFilterBuilder) FeatureKeys(featureKeys []int) *AiUsageFilt
 
 // 用量类型筛选；1 -> [Business_Paid]，2 -> [Platform_Trial, Platform_Unlimited]
 //
-// 示例值：
+// 示例值：1
 func (builder *AiUsageFilterBuilder) UsageType(usageType int) *AiUsageFilterBuilder {
 	builder.usageType = usageType
 	builder.usageTypeSet = true
@@ -2009,7 +2830,7 @@ type AiUsageLog struct {
 
 	EntityId *string `json:"entity_id,omitempty"` // 实体id
 
-	DepartmentId *string `json:"department_id,omitempty"` //
+	DepartmentId *string `json:"department_id,omitempty"` // 用量记录关联的部门 ID。
 
 	Time *int `json:"time,omitempty"` // 消耗时间，毫秒
 
@@ -2017,15 +2838,17 @@ type AiUsageLog struct {
 
 	Scenarios []*BizTypeGroup `json:"scenarios,omitempty"` // 场景id
 
-	FeatureKey *int `json:"feature_key,omitempty"` //
+	FeatureKey *int `json:"feature_key,omitempty"` // 本条用量记录消耗的额度类型。
 
-	UsageType *int `json:"usage_type,omitempty"` //
+	UsageType *int `json:"usage_type,omitempty"` // 本条记录的用量类型，例如企业付费或免费试用。
 
 	UsedQuota *float64 `json:"used_quota,omitempty"` // 使用量
 
 	Notes *AiUsageNote `json:"notes,omitempty"` // 用量记录备注
 
 	Descriptions []*AiUsageNote `json:"descriptions,omitempty"` // 备注列表
+
+	Id *string `json:"id,omitempty"` // 日志id
 }
 
 type AiUsageLogBuilder struct {
@@ -2035,7 +2858,7 @@ type AiUsageLogBuilder struct {
 	entityId    string // 实体id
 	entityIdSet bool
 
-	departmentId    string //
+	departmentId    string // 用量记录关联的部门 ID。
 	departmentIdSet bool
 
 	time    int // 消耗时间，毫秒
@@ -2047,10 +2870,10 @@ type AiUsageLogBuilder struct {
 	scenarios    []*BizTypeGroup // 场景id
 	scenariosSet bool
 
-	featureKey    int //
+	featureKey    int // 本条用量记录消耗的额度类型。
 	featureKeySet bool
 
-	usageType    int //
+	usageType    int // 本条记录的用量类型，例如企业付费或免费试用。
 	usageTypeSet bool
 
 	usedQuota    float64 // 使用量
@@ -2061,6 +2884,9 @@ type AiUsageLogBuilder struct {
 
 	descriptions    []*AiUsageNote // 备注列表
 	descriptionsSet bool
+
+	id    string // 日志id
+	idSet bool
 }
 
 func NewAiUsageLogBuilder() *AiUsageLogBuilder {
@@ -2070,7 +2896,7 @@ func NewAiUsageLogBuilder() *AiUsageLogBuilder {
 
 // 实体类型
 //
-// 示例值：
+// 示例值：2
 func (builder *AiUsageLogBuilder) EntityType(entityType int) *AiUsageLogBuilder {
 	builder.entityType = entityType
 	builder.entityTypeSet = true
@@ -2086,7 +2912,9 @@ func (builder *AiUsageLogBuilder) EntityId(entityId string) *AiUsageLogBuilder {
 	return builder
 }
 
-// 示例值：
+// 用量记录关联的部门 ID。
+//
+// 示例值：1
 func (builder *AiUsageLogBuilder) DepartmentId(departmentId string) *AiUsageLogBuilder {
 	builder.departmentId = departmentId
 	builder.departmentIdSet = true
@@ -2120,14 +2948,18 @@ func (builder *AiUsageLogBuilder) Scenarios(scenarios []*BizTypeGroup) *AiUsageL
 	return builder
 }
 
-// 示例值：
+// 本条用量记录消耗的额度类型。
+//
+// 示例值：1
 func (builder *AiUsageLogBuilder) FeatureKey(featureKey int) *AiUsageLogBuilder {
 	builder.featureKey = featureKey
 	builder.featureKeySet = true
 	return builder
 }
 
-// 示例值：
+// 本条记录的用量类型，例如企业付费或免费试用。
+//
+// 示例值：1
 func (builder *AiUsageLogBuilder) UsageType(usageType int) *AiUsageLogBuilder {
 	builder.usageType = usageType
 	builder.usageTypeSet = true
@@ -2158,6 +2990,15 @@ func (builder *AiUsageLogBuilder) Notes(notes *AiUsageNote) *AiUsageLogBuilder {
 func (builder *AiUsageLogBuilder) Descriptions(descriptions []*AiUsageNote) *AiUsageLogBuilder {
 	builder.descriptions = descriptions
 	builder.descriptionsSet = true
+	return builder
+}
+
+// 日志id
+//
+// 示例值：123
+func (builder *AiUsageLogBuilder) Id(id string) *AiUsageLogBuilder {
+	builder.id = id
+	builder.idSet = true
 	return builder
 }
 
@@ -2204,6 +3045,271 @@ func (builder *AiUsageLogBuilder) Build() *AiUsageLog {
 	if builder.descriptionsSet {
 		req.Descriptions = builder.descriptions
 	}
+	if builder.idSet {
+		req.Id = &builder.id
+
+	}
+	return req
+}
+
+type AiUsageMetric struct {
+	UsageCount *int `json:"usage_count,omitempty"` // AI 功能的累计使用次数，统计周期内该 AI 功能被调用的总频次。
+
+	UsageUserCount *int `json:"usage_user_count,omitempty"` // 统计周期内该 AI 功能被调用的总频次，反映 AI 功能的整体使用热度。
+
+	UsagePenetrationRate *float64 `json:"usage_penetration_rate,omitempty"` // 统计周期内使用过该 AI 功能的独立用户数量，体现 AI 功能的用户覆盖规模。
+
+	AvgUsageCount *float64 `json:"avg_usage_count,omitempty"` // 统计周期内使用过该 AI 功能的用户占对应业务场景总用户的比例，取值范围为 0 到 100，反映 AI 功能的用户渗透程度。
+
+	AvgCansearchFiles *float64 `json:"avg_cansearch_files,omitempty"` // 统计周期内，AI 功能可检索到的有效文件的平均数量，反映 AI 检索资源的丰富程度。
+
+	TotalFiles *int `json:"total_files,omitempty"` // 统计周期内，AI 功能可检索到的文件总数量，包含有效及无效文件。
+
+	SecureMarkRate *float64 `json:"secure_mark_rate,omitempty"` // 统计周期内，安全标识的平均生效比例，取值范围为 0 到 100，反映安全管控的覆盖程度。
+
+	SecureMarkDistributions []*AiSecureMark `json:"secure_mark_distributions,omitempty"` // 统计周期内，各安全标识的分布明细，包含安全标识 ID、名称及对应生效比例，可通过关联 ai_secure_mark 类型获取具体标识信息。
+
+	TopAiKnowledgeReferenceDoc *AiReferenceDoc `json:"top_ai_knowledge_reference_doc,omitempty"` // 统计周期内，被引用次数最多的 AI 参考文档，包含文档唯一标识、访问地址及引用次数，可通过关联 ai_reference_doc 类型获取详细信息。
+
+	TopAiKnowledgeReferenceNote *AiReferenceNote `json:"top_ai_knowledge_reference_note,omitempty"` // 统计周期内，被引用次数最多的 AI 参考笔记，包含笔记唯一标识、访问地址及引用次数，可通过关联 ai_reference_note 类型获取详细信息。
+
+	MeetingCount *int `json:"meeting_count,omitempty"` // 统计周期内，AI 会议功能的累计使用次数，反映 AI 会议相关功能的调用频次。
+
+	MeetingAiSummaryRatio *float64 `json:"meeting_ai_summary_ratio,omitempty"` // 统计周期内，AI 会议摘要功能的生效比例，取值范围为 0 到 100，反映 AI 会议摘要的覆盖程度。
+
+	TopAilyApp *AiAilyApp `json:"top_aily_app,omitempty"` // 统计周期内，使用次数最多的 AI 应用，包含应用唯一标识、名称及使用次数，可通过关联 ai_aily_app 类型获取详细信息。
+
+	TopAilyAgent *AiAilyAgent `json:"top_aily_agent,omitempty"` // 统计周期内，使用次数最多的 AI 智能代理，包含代理唯一标识、名称及使用次数，可通过关联 ai_aily_agent 类型获取详细信息。
+}
+
+type AiUsageMetricBuilder struct {
+	usageCount    int // AI 功能的累计使用次数，统计周期内该 AI 功能被调用的总频次。
+	usageCountSet bool
+
+	usageUserCount    int // 统计周期内该 AI 功能被调用的总频次，反映 AI 功能的整体使用热度。
+	usageUserCountSet bool
+
+	usagePenetrationRate    float64 // 统计周期内使用过该 AI 功能的独立用户数量，体现 AI 功能的用户覆盖规模。
+	usagePenetrationRateSet bool
+
+	avgUsageCount    float64 // 统计周期内使用过该 AI 功能的用户占对应业务场景总用户的比例，取值范围为 0 到 100，反映 AI 功能的用户渗透程度。
+	avgUsageCountSet bool
+
+	avgCansearchFiles    float64 // 统计周期内，AI 功能可检索到的有效文件的平均数量，反映 AI 检索资源的丰富程度。
+	avgCansearchFilesSet bool
+
+	totalFiles    int // 统计周期内，AI 功能可检索到的文件总数量，包含有效及无效文件。
+	totalFilesSet bool
+
+	secureMarkRate    float64 // 统计周期内，安全标识的平均生效比例，取值范围为 0 到 100，反映安全管控的覆盖程度。
+	secureMarkRateSet bool
+
+	secureMarkDistributions    []*AiSecureMark // 统计周期内，各安全标识的分布明细，包含安全标识 ID、名称及对应生效比例，可通过关联 ai_secure_mark 类型获取具体标识信息。
+	secureMarkDistributionsSet bool
+
+	topAiKnowledgeReferenceDoc    *AiReferenceDoc // 统计周期内，被引用次数最多的 AI 参考文档，包含文档唯一标识、访问地址及引用次数，可通过关联 ai_reference_doc 类型获取详细信息。
+	topAiKnowledgeReferenceDocSet bool
+
+	topAiKnowledgeReferenceNote    *AiReferenceNote // 统计周期内，被引用次数最多的 AI 参考笔记，包含笔记唯一标识、访问地址及引用次数，可通过关联 ai_reference_note 类型获取详细信息。
+	topAiKnowledgeReferenceNoteSet bool
+
+	meetingCount    int // 统计周期内，AI 会议功能的累计使用次数，反映 AI 会议相关功能的调用频次。
+	meetingCountSet bool
+
+	meetingAiSummaryRatio    float64 // 统计周期内，AI 会议摘要功能的生效比例，取值范围为 0 到 100，反映 AI 会议摘要的覆盖程度。
+	meetingAiSummaryRatioSet bool
+
+	topAilyApp    *AiAilyApp // 统计周期内，使用次数最多的 AI 应用，包含应用唯一标识、名称及使用次数，可通过关联 ai_aily_app 类型获取详细信息。
+	topAilyAppSet bool
+
+	topAilyAgent    *AiAilyAgent // 统计周期内，使用次数最多的 AI 智能代理，包含代理唯一标识、名称及使用次数，可通过关联 ai_aily_agent 类型获取详细信息。
+	topAilyAgentSet bool
+}
+
+func NewAiUsageMetricBuilder() *AiUsageMetricBuilder {
+	builder := &AiUsageMetricBuilder{}
+	return builder
+}
+
+// AI 功能的累计使用次数，统计周期内该 AI 功能被调用的总频次。
+//
+// 示例值：12580
+func (builder *AiUsageMetricBuilder) UsageCount(usageCount int) *AiUsageMetricBuilder {
+	builder.usageCount = usageCount
+	builder.usageCountSet = true
+	return builder
+}
+
+// 统计周期内该 AI 功能被调用的总频次，反映 AI 功能的整体使用热度。
+//
+// 示例值：12580
+func (builder *AiUsageMetricBuilder) UsageUserCount(usageUserCount int) *AiUsageMetricBuilder {
+	builder.usageUserCount = usageUserCount
+	builder.usageUserCountSet = true
+	return builder
+}
+
+// 统计周期内使用过该 AI 功能的独立用户数量，体现 AI 功能的用户覆盖规模。
+//
+// 示例值：368
+func (builder *AiUsageMetricBuilder) UsagePenetrationRate(usagePenetrationRate float64) *AiUsageMetricBuilder {
+	builder.usagePenetrationRate = usagePenetrationRate
+	builder.usagePenetrationRateSet = true
+	return builder
+}
+
+// 统计周期内使用过该 AI 功能的用户占对应业务场景总用户的比例，取值范围为 0 到 100，反映 AI 功能的用户渗透程度。
+//
+// 示例值：1.1
+func (builder *AiUsageMetricBuilder) AvgUsageCount(avgUsageCount float64) *AiUsageMetricBuilder {
+	builder.avgUsageCount = avgUsageCount
+	builder.avgUsageCountSet = true
+	return builder
+}
+
+// 统计周期内，AI 功能可检索到的有效文件的平均数量，反映 AI 检索资源的丰富程度。
+//
+// 示例值：1.1
+func (builder *AiUsageMetricBuilder) AvgCansearchFiles(avgCansearchFiles float64) *AiUsageMetricBuilder {
+	builder.avgCansearchFiles = avgCansearchFiles
+	builder.avgCansearchFilesSet = true
+	return builder
+}
+
+// 统计周期内，AI 功能可检索到的文件总数量，包含有效及无效文件。
+//
+// 示例值：368
+func (builder *AiUsageMetricBuilder) TotalFiles(totalFiles int) *AiUsageMetricBuilder {
+	builder.totalFiles = totalFiles
+	builder.totalFilesSet = true
+	return builder
+}
+
+// 统计周期内，安全标识的平均生效比例，取值范围为 0 到 100，反映安全管控的覆盖程度。
+//
+// 示例值：3.2
+func (builder *AiUsageMetricBuilder) SecureMarkRate(secureMarkRate float64) *AiUsageMetricBuilder {
+	builder.secureMarkRate = secureMarkRate
+	builder.secureMarkRateSet = true
+	return builder
+}
+
+// 统计周期内，各安全标识的分布明细，包含安全标识 ID、名称及对应生效比例，可通过关联 ai_secure_mark 类型获取具体标识信息。
+//
+// 示例值：
+func (builder *AiUsageMetricBuilder) SecureMarkDistributions(secureMarkDistributions []*AiSecureMark) *AiUsageMetricBuilder {
+	builder.secureMarkDistributions = secureMarkDistributions
+	builder.secureMarkDistributionsSet = true
+	return builder
+}
+
+// 统计周期内，被引用次数最多的 AI 参考文档，包含文档唯一标识、访问地址及引用次数，可通过关联 ai_reference_doc 类型获取详细信息。
+//
+// 示例值：
+func (builder *AiUsageMetricBuilder) TopAiKnowledgeReferenceDoc(topAiKnowledgeReferenceDoc *AiReferenceDoc) *AiUsageMetricBuilder {
+	builder.topAiKnowledgeReferenceDoc = topAiKnowledgeReferenceDoc
+	builder.topAiKnowledgeReferenceDocSet = true
+	return builder
+}
+
+// 统计周期内，被引用次数最多的 AI 参考笔记，包含笔记唯一标识、访问地址及引用次数，可通过关联 ai_reference_note 类型获取详细信息。
+//
+// 示例值：
+func (builder *AiUsageMetricBuilder) TopAiKnowledgeReferenceNote(topAiKnowledgeReferenceNote *AiReferenceNote) *AiUsageMetricBuilder {
+	builder.topAiKnowledgeReferenceNote = topAiKnowledgeReferenceNote
+	builder.topAiKnowledgeReferenceNoteSet = true
+	return builder
+}
+
+// 统计周期内，AI 会议功能的累计使用次数，反映 AI 会议相关功能的调用频次。
+//
+// 示例值：420
+func (builder *AiUsageMetricBuilder) MeetingCount(meetingCount int) *AiUsageMetricBuilder {
+	builder.meetingCount = meetingCount
+	builder.meetingCountSet = true
+	return builder
+}
+
+// 统计周期内，AI 会议摘要功能的生效比例，取值范围为 0 到 100，反映 AI 会议摘要的覆盖程度。
+//
+// 示例值：85.5
+func (builder *AiUsageMetricBuilder) MeetingAiSummaryRatio(meetingAiSummaryRatio float64) *AiUsageMetricBuilder {
+	builder.meetingAiSummaryRatio = meetingAiSummaryRatio
+	builder.meetingAiSummaryRatioSet = true
+	return builder
+}
+
+// 统计周期内，使用次数最多的 AI 应用，包含应用唯一标识、名称及使用次数，可通过关联 ai_aily_app 类型获取详细信息。
+//
+// 示例值：
+func (builder *AiUsageMetricBuilder) TopAilyApp(topAilyApp *AiAilyApp) *AiUsageMetricBuilder {
+	builder.topAilyApp = topAilyApp
+	builder.topAilyAppSet = true
+	return builder
+}
+
+// 统计周期内，使用次数最多的 AI 智能代理，包含代理唯一标识、名称及使用次数，可通过关联 ai_aily_agent 类型获取详细信息。
+//
+// 示例值：
+func (builder *AiUsageMetricBuilder) TopAilyAgent(topAilyAgent *AiAilyAgent) *AiUsageMetricBuilder {
+	builder.topAilyAgent = topAilyAgent
+	builder.topAilyAgentSet = true
+	return builder
+}
+
+func (builder *AiUsageMetricBuilder) Build() *AiUsageMetric {
+	req := &AiUsageMetric{}
+	if builder.usageCountSet {
+		req.UsageCount = &builder.usageCount
+
+	}
+	if builder.usageUserCountSet {
+		req.UsageUserCount = &builder.usageUserCount
+
+	}
+	if builder.usagePenetrationRateSet {
+		req.UsagePenetrationRate = &builder.usagePenetrationRate
+
+	}
+	if builder.avgUsageCountSet {
+		req.AvgUsageCount = &builder.avgUsageCount
+
+	}
+	if builder.avgCansearchFilesSet {
+		req.AvgCansearchFiles = &builder.avgCansearchFiles
+
+	}
+	if builder.totalFilesSet {
+		req.TotalFiles = &builder.totalFiles
+
+	}
+	if builder.secureMarkRateSet {
+		req.SecureMarkRate = &builder.secureMarkRate
+
+	}
+	if builder.secureMarkDistributionsSet {
+		req.SecureMarkDistributions = builder.secureMarkDistributions
+	}
+	if builder.topAiKnowledgeReferenceDocSet {
+		req.TopAiKnowledgeReferenceDoc = builder.topAiKnowledgeReferenceDoc
+	}
+	if builder.topAiKnowledgeReferenceNoteSet {
+		req.TopAiKnowledgeReferenceNote = builder.topAiKnowledgeReferenceNote
+	}
+	if builder.meetingCountSet {
+		req.MeetingCount = &builder.meetingCount
+
+	}
+	if builder.meetingAiSummaryRatioSet {
+		req.MeetingAiSummaryRatio = &builder.meetingAiSummaryRatio
+
+	}
+	if builder.topAilyAppSet {
+		req.TopAilyApp = builder.topAilyApp
+	}
+	if builder.topAilyAgentSet {
+		req.TopAilyAgent = builder.topAilyAgent
+	}
 	return req
 }
 
@@ -2242,7 +3348,7 @@ func (builder *AiUsageNoteBuilder) KeyName(keyName string) *AiUsageNoteBuilder {
 
 // 备注值类型
 //
-// 示例值：
+// 示例值：1
 func (builder *AiUsageNoteBuilder) KeyType(keyType int) *AiUsageNoteBuilder {
 	builder.keyType = keyType
 	builder.keyTypeSet = true
@@ -2296,7 +3402,7 @@ func NewAiUsageSubjectBuilder() *AiUsageSubjectBuilder {
 
 // 复用 EntityType；开放层仅接受 PRD 允许的子集
 //
-// 示例值：
+// 示例值：2
 func (builder *AiUsageSubjectBuilder) EntityType(entityType int) *AiUsageSubjectBuilder {
 	builder.entityType = entityType
 	builder.entityTypeSet = true
@@ -6118,6 +7224,8 @@ type UserAnnualReport struct {
 	Year2024 *UserReport2024 `json:"year_2024,omitempty"` // 2024用户年度报告
 
 	Year2025 *UserReport2025 `json:"year_2025,omitempty"` // 2025用户年度报告
+
+	Year2026 *UserReport2026 `json:"year_2026,omitempty"` // 2026用户年度报告
 }
 
 type UserAnnualReportBuilder struct {
@@ -6135,6 +7243,9 @@ type UserAnnualReportBuilder struct {
 
 	year2025    *UserReport2025 // 2025用户年度报告
 	year2025Set bool
+
+	year2026    *UserReport2026 // 2026用户年度报告
+	year2026Set bool
 }
 
 func NewUserAnnualReportBuilder() *UserAnnualReportBuilder {
@@ -6187,6 +7298,15 @@ func (builder *UserAnnualReportBuilder) Year2025(year2025 *UserReport2025) *User
 	return builder
 }
 
+// 2026用户年度报告
+//
+// 示例值：
+func (builder *UserAnnualReportBuilder) Year2026(year2026 *UserReport2026) *UserAnnualReportBuilder {
+	builder.year2026 = year2026
+	builder.year2026Set = true
+	return builder
+}
+
 func (builder *UserAnnualReportBuilder) Build() *UserAnnualReport {
 	req := &UserAnnualReport{}
 	if builder.year2021Set {
@@ -6203,6 +7323,9 @@ func (builder *UserAnnualReportBuilder) Build() *UserAnnualReport {
 	}
 	if builder.year2025Set {
 		req.Year2025 = builder.year2025
+	}
+	if builder.year2026Set {
+		req.Year2026 = builder.year2026
 	}
 	return req
 }
@@ -9003,7 +10126,7 @@ type UserReport2025 struct {
 
 	FeishuActiveDays *string `json:"feishu_active_days,omitempty"` // 用户2025年有飞书活跃的天数
 
-	FeishuDurationBusyMonth *string `json:"feishu_duration_busy_month,omitempty"` // 用户2025年飞书在线时长最长的那个月（字符串，取值'01'~'12'）
+	FeishuDurationBusyMonth *string `json:"feishu_duration_busy_month,omitempty"` // 用户2025年飞书在线时长最长的那个月（字符串，取值'202501'~'202512'）
 
 	FeishuDurationBusyMonthHours *float64 `json:"feishu_duration_busy_month_hours,omitempty"` // 用户2025年上述在线时长最长的那个月的在线时长（小时，保留2位小数）
 
@@ -9031,7 +10154,7 @@ type UserReport2025 struct {
 
 	ImEmojiTop2Cnt *string `json:"im_emoji_top2_cnt,omitempty"` // 用户2025年使用第二多表情使用总次数（排除自定义）
 
-	ImEmojiTop3 *string `json:"im_emoji_top3,omitempty"` // 用户2025年使用最第三多的表情（排除自定义）
+	ImEmojiTop3 *string `json:"im_emoji_top3,omitempty"` // 用户2025年使用第三多的表情（排除自定义）
 
 	ImEmojiTop3Cnt *string `json:"im_emoji_top3_cnt,omitempty"` // 用户2025年使用第三多表情使用总次数（排除自定义）
 
@@ -9129,7 +10252,7 @@ type UserReport2025Builder struct {
 	feishuActiveDays    string // 用户2025年有飞书活跃的天数
 	feishuActiveDaysSet bool
 
-	feishuDurationBusyMonth    string // 用户2025年飞书在线时长最长的那个月（字符串，取值'01'~'12'）
+	feishuDurationBusyMonth    string // 用户2025年飞书在线时长最长的那个月（字符串，取值'202501'~'202512'）
 	feishuDurationBusyMonthSet bool
 
 	feishuDurationBusyMonthHours    float64 // 用户2025年上述在线时长最长的那个月的在线时长（小时，保留2位小数）
@@ -9171,7 +10294,7 @@ type UserReport2025Builder struct {
 	imEmojiTop2Cnt    string // 用户2025年使用第二多表情使用总次数（排除自定义）
 	imEmojiTop2CntSet bool
 
-	imEmojiTop3    string // 用户2025年使用最第三多的表情（排除自定义）
+	imEmojiTop3    string // 用户2025年使用第三多的表情（排除自定义）
 	imEmojiTop3Set bool
 
 	imEmojiTop3Cnt    string // 用户2025年使用第三多表情使用总次数（排除自定义）
@@ -9339,9 +10462,9 @@ func (builder *UserReport2025Builder) FeishuActiveDays(feishuActiveDays string) 
 	return builder
 }
 
-// 用户2025年飞书在线时长最长的那个月（字符串，取值'01'~'12'）
+// 用户2025年飞书在线时长最长的那个月（字符串，取值'202501'~'202512'）
 //
-// 示例值：12
+// 示例值：202512
 func (builder *UserReport2025Builder) FeishuDurationBusyMonth(feishuDurationBusyMonth string) *UserReport2025Builder {
 	builder.feishuDurationBusyMonth = feishuDurationBusyMonth
 	builder.feishuDurationBusyMonthSet = true
@@ -9465,7 +10588,7 @@ func (builder *UserReport2025Builder) ImEmojiTop2Cnt(imEmojiTop2Cnt string) *Use
 	return builder
 }
 
-// 用户2025年使用最第三多的表情（排除自定义）
+// 用户2025年使用第三多的表情（排除自定义）
 //
 // 示例值：lightthumbsup
 func (builder *UserReport2025Builder) ImEmojiTop3(imEmojiTop3 string) *UserReport2025Builder {
@@ -10086,6 +11209,1005 @@ func (builder *UserReport2025Builder) Build() *UserReport2025 {
 	return req
 }
 
+type UserReport2026 struct {
+	UserId *string `json:"user_id,omitempty"` // 用户ID
+
+	TenantAllCnt *int `json:"tenant_all_cnt,omitempty"` // 租户当前飞书激活未离职账号总数
+
+	UserRegisterDate *string `json:"user_register_date,omitempty"` // 用户飞书账号激活日期(yyyyMMdd)
+
+	FeishuActiveDays *int `json:"feishu_active_days,omitempty"` // 用户2026年有飞书活跃的天数
+
+	FeishuDurationBusyMonth *string `json:"feishu_duration_busy_month,omitempty"` // 用户2026年飞书在线时长最长的那个月（字符串，取值'202601'~'202612'）
+
+	FeishuDurationBusyMonthHours *float64 `json:"feishu_duration_busy_month_hours,omitempty"` // 用户2026年上述在线时长最长的那个月的在线时长（小时，保留2位小数）
+
+	BusyMonthSendMsgCnt *int `json:"busy_month_send_msg_cnt,omitempty"` // 用户2026年上述在线时长最长的那个月，用户发消息数
+
+	BusyMonthEditDocCnt *int `json:"busy_month_edit_doc_cnt,omitempty"` // 用户2026年上述在线时长最长的那个月，用户编辑文档数量
+
+	BusyMonthReadDocCnt *int `json:"busy_month_read_doc_cnt,omitempty"` // 用户2026年上述在线时长最长的那个月，用户阅读文档数
+
+	BusyMonthJoinMeetingCnt *int `json:"busy_month_join_meeting_cnt,omitempty"` // 用户2026年上述在线时长最长的那个月，用户参会数量
+
+	BusyMonthMeetingDuration *float64 `json:"busy_month_meeting_duration,omitempty"` // 用户2026年上述在线时长最长的那个月，用户参会时长（小时，保留2位小数）
+
+	ImTalkedChatCnt *int `json:"im_talked_chat_cnt,omitempty"` // 用户2026年发过消息的飞书群聊数量（包含已解散群；不包含仅发过表情的群）
+
+	ImPrivateChatCnt *int `json:"im_private_chat_cnt,omitempty"` // 用户2026年发消息私聊过的单聊对象数量（不考虑对方是否本租户人员；不考虑对方是否已离职；不含跟自己聊、不含跟bot聊）
+
+	ImSendMsgCnt *int `json:"im_send_msg_cnt,omitempty"` // 用户2026年在上述群聊、单聊两种场景下，发出的消息总数
+
+	ImEmojiTop1 *string `json:"im_emoji_top1,omitempty"` // 用户2026年使用最多的表情（排除自定义）
+
+	ImEmojiTop1Cnt *int `json:"im_emoji_top1_cnt,omitempty"` // 用户2026年使用最多表情使用总次数（排除自定义）
+
+	ImEmojiTop2 *string `json:"im_emoji_top2,omitempty"` // 用户2026年使用第二多的表情（排除自定义）
+
+	ImEmojiTop2Cnt *int `json:"im_emoji_top2_cnt,omitempty"` // 用户2026年使用第二多表情使用总次数（排除自定义）
+
+	ImEmojiTop3 *string `json:"im_emoji_top3,omitempty"` // 用户2026年使用第三多的表情（排除自定义）
+
+	ImEmojiTop3Cnt *int `json:"im_emoji_top3_cnt,omitempty"` // 用户2026年使用第三多表情使用总次数（排除自定义）
+
+	CcmCreateFcnt *int `json:"ccm_create_fcnt,omitempty"` // 用户2026年创建的云文档数量（仅算docx/doc；未删除的文档；排除群公告；独立文档）
+
+	CcmCreateRank *int `json:"ccm_create_rank,omitempty"` // 用户2026年创建云文档数在租户内的排名（仅算docx/doc；未删除的文档；排除群公告；独立文档）
+
+	CcmCreateRankUcnt *int `json:"ccm_create_rank_ucnt,omitempty"` // 租户2026年创建云文档数量 > 0 的总人数（去重，仅算docx/doc；未删除的文档；排除群公告；独立文档）
+
+	CcmCreateViewedUcnt *int `json:"ccm_create_viewed_ucnt,omitempty"` // 用户2026年创建的文档被浏览的人数（去重，仅算docx/doc；排除群公告；独立文档；不限文档创建时间；不限访客是否已离职）
+
+	CcmCreateLikedCnt *int `json:"ccm_create_liked_cnt,omitempty"` // 用户2026年创建的文档被点赞次数（仅算docx/doc；排除群公告；独立文档；不限文档创建时间；不限访客是否已离职）
+
+	CcmCreateViewedMostUcnt *int `json:"ccm_create_viewed_most_ucnt,omitempty"` // 用户2026年创建的文档，在本年度内浏览人数最多的那篇的浏览人数（去重，仅算docx/doc；排除群公告；独立文档；不限文档创建时间，未删除的文档）
+
+	VcJoinMeetingCnt *int `json:"vc_join_meeting_cnt,omitempty"` // 用户2026年参与会议总数（包含用户发起、非用户发起）
+
+	VcJoinMeetingDuration *float64 `json:"vc_join_meeting_duration,omitempty"` // 用户2026年的参会总时长（小时，保留2位小数）
+
+	VcOrgMeetingCntMaps []*VcOrgCnt `json:"vc_org_meeting_cnt_maps,omitempty"` // 用户2026年全年组织的会议数量（含用户作为发起人的即时会议、本人作为创建人的日程会议，且要求本人也参会了），共三个键值对，表示用户组织全部会议数、本人组织日程会议数、本人组织即时会议数；举例：[{"organized_meeting_cnt":39, "organized_cal_meeting_cnt":20, "organized_instant_meeting_cnt":19}]
+
+	AiNotesCreateCnt *int `json:"ai_notes_create_cnt,omitempty"` // 用户2026作为纪要创建人生成的智能纪要数量
+
+	AiNotesReadCnt *int `json:"ai_notes_read_cnt,omitempty"` // 用户2026阅读智能纪要的篇数（去重）
+
+	KnowledgeAiUseCnt *int `json:"knowledge_ai_use_cnt,omitempty"` // 用户2026使用知识问答的次数
+
+	KnowledgeAiUseBusyDay *string `json:"knowledge_ai_use_busy_day,omitempty"` // 用户2026使用知识问答次数最多的那一天（有并列多天时，取后一个日期，yyyyMMdd）
+
+	KnowledgeAiUseBusyDayCnt *int `json:"knowledge_ai_use_busy_day_cnt,omitempty"` // 用户2026使用知识问答次数最多的那一天的使用次数
+
+	BaseCreateFcnt *int `json:"base_create_fcnt,omitempty"` // 用户2026创建的多维表格数量
+
+	BaseCreateViewUcnt *int `json:"base_create_view_ucnt,omitempty"` // 用户所创建的多维表格2026年内一共有多少人消费过（去重，仅文档阅读，不计算表单等外部形态）
+
+	BaseMostRowsCnt *int `json:"base_most_rows_cnt,omitempty"` // 用户2026年创建的多维表格中单表行数最大的那篇的行数
+
+	BaseCreateDashboardCnt *int `json:"base_create_dashboard_cnt,omitempty"` // 用户2026年在多维表格中创建的仪表盘数量
+
+	BaseWorkflowCreateCnt *int `json:"base_workflow_create_cnt,omitempty"` // 用户2026年创建的多维表格自动化流程数量
+
+	BaseWorkflowInsCnt *int `json:"base_workflow_ins_cnt,omitempty"` // 用户创建的多维表格自动化流程在2026年内总运行次数，不限制流程创建时间
+
+	MiaodaReleaseAppCnt *int `json:"miaoda_release_app_cnt,omitempty"` // 用户2026年发布的妙搭应用数量
+
+	MiaodaReleaseAppViewCnt *int `json:"miaoda_release_app_view_cnt,omitempty"` // 用户发布的妙搭应用在2026年内被访问的总次数
+
+	DoubaoWorkFirstUseDate *string `json:"doubao_work_first_use_date,omitempty"` // 用户2026年第一次使用豆包工作的日期（不区分端；自2026年6月1日起统计；格式yyyyMMdd）
+
+	DoubaoWorkActiveDays *int `json:"doubao_work_active_days,omitempty"` // 用户2026年在豆包工作中有发送消息行为的天数（按日期去重）
+
+	DoubaoWorkSendMsgCnt *int `json:"doubao_work_send_msg_cnt,omitempty"` // 用户2026年在豆包工作中发送的消息总数
+
+	DoubaoWorkChatBusyDay *string `json:"doubao_work_chat_busy_day,omitempty"` // 用户2026年在豆包工作中对话消息数最多的那一天（有并列多天时，取后一个日期，yyyyMMdd）
+
+	DoubaoWorkChatBusyDayMsgCnt *int `json:"doubao_work_chat_busy_day_msg_cnt,omitempty"` // 用户2026年在豆包工作中对话消息数最多的那一天的对话消息数
+
+	DoubaoWorkAiColleagueJoinChatCnt *int `json:"doubao_work_ai_colleague_join_chat_cnt,omitempty"` // 用户创建的豆包工作AI同事在2026年加入的群聊数量（自2026年10月1日起统计）
+
+	DoubaoWorkAiColleagueActiveUcnt *int `json:"doubao_work_ai_colleague_active_ucnt,omitempty"` // 用户创建的豆包工作AI同事在2026年的活跃用户数（与 AI 同事发消息并得到回应的用户数，去重）
+
+	DoubaoWorkAiColleagueMsgCnt *int `json:"doubao_work_ai_colleague_msg_cnt,omitempty"` // 用户创建的豆包工作AI同事在2026年内收到的消息总数
+
+	DoubaoWorkChatAiColleagueCnt *int `json:"doubao_work_chat_ai_colleague_cnt,omitempty"` // 用户2026年发过消息的豆包工作AI同事数量（按AI同事去重）
+}
+
+type UserReport2026Builder struct {
+	userId    string // 用户ID
+	userIdSet bool
+
+	tenantAllCnt    int // 租户当前飞书激活未离职账号总数
+	tenantAllCntSet bool
+
+	userRegisterDate    string // 用户飞书账号激活日期(yyyyMMdd)
+	userRegisterDateSet bool
+
+	feishuActiveDays    int // 用户2026年有飞书活跃的天数
+	feishuActiveDaysSet bool
+
+	feishuDurationBusyMonth    string // 用户2026年飞书在线时长最长的那个月（字符串，取值'202601'~'202612'）
+	feishuDurationBusyMonthSet bool
+
+	feishuDurationBusyMonthHours    float64 // 用户2026年上述在线时长最长的那个月的在线时长（小时，保留2位小数）
+	feishuDurationBusyMonthHoursSet bool
+
+	busyMonthSendMsgCnt    int // 用户2026年上述在线时长最长的那个月，用户发消息数
+	busyMonthSendMsgCntSet bool
+
+	busyMonthEditDocCnt    int // 用户2026年上述在线时长最长的那个月，用户编辑文档数量
+	busyMonthEditDocCntSet bool
+
+	busyMonthReadDocCnt    int // 用户2026年上述在线时长最长的那个月，用户阅读文档数
+	busyMonthReadDocCntSet bool
+
+	busyMonthJoinMeetingCnt    int // 用户2026年上述在线时长最长的那个月，用户参会数量
+	busyMonthJoinMeetingCntSet bool
+
+	busyMonthMeetingDuration    float64 // 用户2026年上述在线时长最长的那个月，用户参会时长（小时，保留2位小数）
+	busyMonthMeetingDurationSet bool
+
+	imTalkedChatCnt    int // 用户2026年发过消息的飞书群聊数量（包含已解散群；不包含仅发过表情的群）
+	imTalkedChatCntSet bool
+
+	imPrivateChatCnt    int // 用户2026年发消息私聊过的单聊对象数量（不考虑对方是否本租户人员；不考虑对方是否已离职；不含跟自己聊、不含跟bot聊）
+	imPrivateChatCntSet bool
+
+	imSendMsgCnt    int // 用户2026年在上述群聊、单聊两种场景下，发出的消息总数
+	imSendMsgCntSet bool
+
+	imEmojiTop1    string // 用户2026年使用最多的表情（排除自定义）
+	imEmojiTop1Set bool
+
+	imEmojiTop1Cnt    int // 用户2026年使用最多表情使用总次数（排除自定义）
+	imEmojiTop1CntSet bool
+
+	imEmojiTop2    string // 用户2026年使用第二多的表情（排除自定义）
+	imEmojiTop2Set bool
+
+	imEmojiTop2Cnt    int // 用户2026年使用第二多表情使用总次数（排除自定义）
+	imEmojiTop2CntSet bool
+
+	imEmojiTop3    string // 用户2026年使用第三多的表情（排除自定义）
+	imEmojiTop3Set bool
+
+	imEmojiTop3Cnt    int // 用户2026年使用第三多表情使用总次数（排除自定义）
+	imEmojiTop3CntSet bool
+
+	ccmCreateFcnt    int // 用户2026年创建的云文档数量（仅算docx/doc；未删除的文档；排除群公告；独立文档）
+	ccmCreateFcntSet bool
+
+	ccmCreateRank    int // 用户2026年创建云文档数在租户内的排名（仅算docx/doc；未删除的文档；排除群公告；独立文档）
+	ccmCreateRankSet bool
+
+	ccmCreateRankUcnt    int // 租户2026年创建云文档数量 > 0 的总人数（去重，仅算docx/doc；未删除的文档；排除群公告；独立文档）
+	ccmCreateRankUcntSet bool
+
+	ccmCreateViewedUcnt    int // 用户2026年创建的文档被浏览的人数（去重，仅算docx/doc；排除群公告；独立文档；不限文档创建时间；不限访客是否已离职）
+	ccmCreateViewedUcntSet bool
+
+	ccmCreateLikedCnt    int // 用户2026年创建的文档被点赞次数（仅算docx/doc；排除群公告；独立文档；不限文档创建时间；不限访客是否已离职）
+	ccmCreateLikedCntSet bool
+
+	ccmCreateViewedMostUcnt    int // 用户2026年创建的文档，在本年度内浏览人数最多的那篇的浏览人数（去重，仅算docx/doc；排除群公告；独立文档；不限文档创建时间，未删除的文档）
+	ccmCreateViewedMostUcntSet bool
+
+	vcJoinMeetingCnt    int // 用户2026年参与会议总数（包含用户发起、非用户发起）
+	vcJoinMeetingCntSet bool
+
+	vcJoinMeetingDuration    float64 // 用户2026年的参会总时长（小时，保留2位小数）
+	vcJoinMeetingDurationSet bool
+
+	vcOrgMeetingCntMaps    []*VcOrgCnt // 用户2026年全年组织的会议数量（含用户作为发起人的即时会议、本人作为创建人的日程会议，且要求本人也参会了），共三个键值对，表示用户组织全部会议数、本人组织日程会议数、本人组织即时会议数；举例：[{"organized_meeting_cnt":39, "organized_cal_meeting_cnt":20, "organized_instant_meeting_cnt":19}]
+	vcOrgMeetingCntMapsSet bool
+
+	aiNotesCreateCnt    int // 用户2026作为纪要创建人生成的智能纪要数量
+	aiNotesCreateCntSet bool
+
+	aiNotesReadCnt    int // 用户2026阅读智能纪要的篇数（去重）
+	aiNotesReadCntSet bool
+
+	knowledgeAiUseCnt    int // 用户2026使用知识问答的次数
+	knowledgeAiUseCntSet bool
+
+	knowledgeAiUseBusyDay    string // 用户2026使用知识问答次数最多的那一天（有并列多天时，取后一个日期，yyyyMMdd）
+	knowledgeAiUseBusyDaySet bool
+
+	knowledgeAiUseBusyDayCnt    int // 用户2026使用知识问答次数最多的那一天的使用次数
+	knowledgeAiUseBusyDayCntSet bool
+
+	baseCreateFcnt    int // 用户2026创建的多维表格数量
+	baseCreateFcntSet bool
+
+	baseCreateViewUcnt    int // 用户所创建的多维表格2026年内一共有多少人消费过（去重，仅文档阅读，不计算表单等外部形态）
+	baseCreateViewUcntSet bool
+
+	baseMostRowsCnt    int // 用户2026年创建的多维表格中单表行数最大的那篇的行数
+	baseMostRowsCntSet bool
+
+	baseCreateDashboardCnt    int // 用户2026年在多维表格中创建的仪表盘数量
+	baseCreateDashboardCntSet bool
+
+	baseWorkflowCreateCnt    int // 用户2026年创建的多维表格自动化流程数量
+	baseWorkflowCreateCntSet bool
+
+	baseWorkflowInsCnt    int // 用户创建的多维表格自动化流程在2026年内总运行次数，不限制流程创建时间
+	baseWorkflowInsCntSet bool
+
+	miaodaReleaseAppCnt    int // 用户2026年发布的妙搭应用数量
+	miaodaReleaseAppCntSet bool
+
+	miaodaReleaseAppViewCnt    int // 用户发布的妙搭应用在2026年内被访问的总次数
+	miaodaReleaseAppViewCntSet bool
+
+	doubaoWorkFirstUseDate    string // 用户2026年第一次使用豆包工作的日期（不区分端；自2026年6月1日起统计；格式yyyyMMdd）
+	doubaoWorkFirstUseDateSet bool
+
+	doubaoWorkActiveDays    int // 用户2026年在豆包工作中有发送消息行为的天数（按日期去重）
+	doubaoWorkActiveDaysSet bool
+
+	doubaoWorkSendMsgCnt    int // 用户2026年在豆包工作中发送的消息总数
+	doubaoWorkSendMsgCntSet bool
+
+	doubaoWorkChatBusyDay    string // 用户2026年在豆包工作中对话消息数最多的那一天（有并列多天时，取后一个日期，yyyyMMdd）
+	doubaoWorkChatBusyDaySet bool
+
+	doubaoWorkChatBusyDayMsgCnt    int // 用户2026年在豆包工作中对话消息数最多的那一天的对话消息数
+	doubaoWorkChatBusyDayMsgCntSet bool
+
+	doubaoWorkAiColleagueJoinChatCnt    int // 用户创建的豆包工作AI同事在2026年加入的群聊数量（自2026年10月1日起统计）
+	doubaoWorkAiColleagueJoinChatCntSet bool
+
+	doubaoWorkAiColleagueActiveUcnt    int // 用户创建的豆包工作AI同事在2026年的活跃用户数（与 AI 同事发消息并得到回应的用户数，去重）
+	doubaoWorkAiColleagueActiveUcntSet bool
+
+	doubaoWorkAiColleagueMsgCnt    int // 用户创建的豆包工作AI同事在2026年内收到的消息总数
+	doubaoWorkAiColleagueMsgCntSet bool
+
+	doubaoWorkChatAiColleagueCnt    int // 用户2026年发过消息的豆包工作AI同事数量（按AI同事去重）
+	doubaoWorkChatAiColleagueCntSet bool
+}
+
+func NewUserReport2026Builder() *UserReport2026Builder {
+	builder := &UserReport2026Builder{}
+	return builder
+}
+
+// 用户ID
+//
+// 示例值：ou_7dab8a3d3cdcc9da365777c7ad535d62
+func (builder *UserReport2026Builder) UserId(userId string) *UserReport2026Builder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 租户当前飞书激活未离职账号总数
+//
+// 示例值：1000
+func (builder *UserReport2026Builder) TenantAllCnt(tenantAllCnt int) *UserReport2026Builder {
+	builder.tenantAllCnt = tenantAllCnt
+	builder.tenantAllCntSet = true
+	return builder
+}
+
+// 用户飞书账号激活日期(yyyyMMdd)
+//
+// 示例值：20260115
+func (builder *UserReport2026Builder) UserRegisterDate(userRegisterDate string) *UserReport2026Builder {
+	builder.userRegisterDate = userRegisterDate
+	builder.userRegisterDateSet = true
+	return builder
+}
+
+// 用户2026年有飞书活跃的天数
+//
+// 示例值：260
+func (builder *UserReport2026Builder) FeishuActiveDays(feishuActiveDays int) *UserReport2026Builder {
+	builder.feishuActiveDays = feishuActiveDays
+	builder.feishuActiveDaysSet = true
+	return builder
+}
+
+// 用户2026年飞书在线时长最长的那个月（字符串，取值'202601'~'202612'）
+//
+// 示例值：202609
+func (builder *UserReport2026Builder) FeishuDurationBusyMonth(feishuDurationBusyMonth string) *UserReport2026Builder {
+	builder.feishuDurationBusyMonth = feishuDurationBusyMonth
+	builder.feishuDurationBusyMonthSet = true
+	return builder
+}
+
+// 用户2026年上述在线时长最长的那个月的在线时长（小时，保留2位小数）
+//
+// 示例值：168.50
+func (builder *UserReport2026Builder) FeishuDurationBusyMonthHours(feishuDurationBusyMonthHours float64) *UserReport2026Builder {
+	builder.feishuDurationBusyMonthHours = feishuDurationBusyMonthHours
+	builder.feishuDurationBusyMonthHoursSet = true
+	return builder
+}
+
+// 用户2026年上述在线时长最长的那个月，用户发消息数
+//
+// 示例值：320
+func (builder *UserReport2026Builder) BusyMonthSendMsgCnt(busyMonthSendMsgCnt int) *UserReport2026Builder {
+	builder.busyMonthSendMsgCnt = busyMonthSendMsgCnt
+	builder.busyMonthSendMsgCntSet = true
+	return builder
+}
+
+// 用户2026年上述在线时长最长的那个月，用户编辑文档数量
+//
+// 示例值：18
+func (builder *UserReport2026Builder) BusyMonthEditDocCnt(busyMonthEditDocCnt int) *UserReport2026Builder {
+	builder.busyMonthEditDocCnt = busyMonthEditDocCnt
+	builder.busyMonthEditDocCntSet = true
+	return builder
+}
+
+// 用户2026年上述在线时长最长的那个月，用户阅读文档数
+//
+// 示例值：45
+func (builder *UserReport2026Builder) BusyMonthReadDocCnt(busyMonthReadDocCnt int) *UserReport2026Builder {
+	builder.busyMonthReadDocCnt = busyMonthReadDocCnt
+	builder.busyMonthReadDocCntSet = true
+	return builder
+}
+
+// 用户2026年上述在线时长最长的那个月，用户参会数量
+//
+// 示例值：20
+func (builder *UserReport2026Builder) BusyMonthJoinMeetingCnt(busyMonthJoinMeetingCnt int) *UserReport2026Builder {
+	builder.busyMonthJoinMeetingCnt = busyMonthJoinMeetingCnt
+	builder.busyMonthJoinMeetingCntSet = true
+	return builder
+}
+
+// 用户2026年上述在线时长最长的那个月，用户参会时长（小时，保留2位小数）
+//
+// 示例值：12.75
+func (builder *UserReport2026Builder) BusyMonthMeetingDuration(busyMonthMeetingDuration float64) *UserReport2026Builder {
+	builder.busyMonthMeetingDuration = busyMonthMeetingDuration
+	builder.busyMonthMeetingDurationSet = true
+	return builder
+}
+
+// 用户2026年发过消息的飞书群聊数量（包含已解散群；不包含仅发过表情的群）
+//
+// 示例值：35
+func (builder *UserReport2026Builder) ImTalkedChatCnt(imTalkedChatCnt int) *UserReport2026Builder {
+	builder.imTalkedChatCnt = imTalkedChatCnt
+	builder.imTalkedChatCntSet = true
+	return builder
+}
+
+// 用户2026年发消息私聊过的单聊对象数量（不考虑对方是否本租户人员；不考虑对方是否已离职；不含跟自己聊、不含跟bot聊）
+//
+// 示例值：80
+func (builder *UserReport2026Builder) ImPrivateChatCnt(imPrivateChatCnt int) *UserReport2026Builder {
+	builder.imPrivateChatCnt = imPrivateChatCnt
+	builder.imPrivateChatCntSet = true
+	return builder
+}
+
+// 用户2026年在上述群聊、单聊两种场景下，发出的消息总数
+//
+// 示例值：3600
+func (builder *UserReport2026Builder) ImSendMsgCnt(imSendMsgCnt int) *UserReport2026Builder {
+	builder.imSendMsgCnt = imSendMsgCnt
+	builder.imSendMsgCntSet = true
+	return builder
+}
+
+// 用户2026年使用最多的表情（排除自定义）
+//
+// 示例值：OK
+func (builder *UserReport2026Builder) ImEmojiTop1(imEmojiTop1 string) *UserReport2026Builder {
+	builder.imEmojiTop1 = imEmojiTop1
+	builder.imEmojiTop1Set = true
+	return builder
+}
+
+// 用户2026年使用最多表情使用总次数（排除自定义）
+//
+// 示例值：120
+func (builder *UserReport2026Builder) ImEmojiTop1Cnt(imEmojiTop1Cnt int) *UserReport2026Builder {
+	builder.imEmojiTop1Cnt = imEmojiTop1Cnt
+	builder.imEmojiTop1CntSet = true
+	return builder
+}
+
+// 用户2026年使用第二多的表情（排除自定义）
+//
+// 示例值：THUMBSUP
+func (builder *UserReport2026Builder) ImEmojiTop2(imEmojiTop2 string) *UserReport2026Builder {
+	builder.imEmojiTop2 = imEmojiTop2
+	builder.imEmojiTop2Set = true
+	return builder
+}
+
+// 用户2026年使用第二多表情使用总次数（排除自定义）
+//
+// 示例值：80
+func (builder *UserReport2026Builder) ImEmojiTop2Cnt(imEmojiTop2Cnt int) *UserReport2026Builder {
+	builder.imEmojiTop2Cnt = imEmojiTop2Cnt
+	builder.imEmojiTop2CntSet = true
+	return builder
+}
+
+// 用户2026年使用第三多的表情（排除自定义）
+//
+// 示例值：DONE
+func (builder *UserReport2026Builder) ImEmojiTop3(imEmojiTop3 string) *UserReport2026Builder {
+	builder.imEmojiTop3 = imEmojiTop3
+	builder.imEmojiTop3Set = true
+	return builder
+}
+
+// 用户2026年使用第三多表情使用总次数（排除自定义）
+//
+// 示例值：50
+func (builder *UserReport2026Builder) ImEmojiTop3Cnt(imEmojiTop3Cnt int) *UserReport2026Builder {
+	builder.imEmojiTop3Cnt = imEmojiTop3Cnt
+	builder.imEmojiTop3CntSet = true
+	return builder
+}
+
+// 用户2026年创建的云文档数量（仅算docx/doc；未删除的文档；排除群公告；独立文档）
+//
+// 示例值：36
+func (builder *UserReport2026Builder) CcmCreateFcnt(ccmCreateFcnt int) *UserReport2026Builder {
+	builder.ccmCreateFcnt = ccmCreateFcnt
+	builder.ccmCreateFcntSet = true
+	return builder
+}
+
+// 用户2026年创建云文档数在租户内的排名（仅算docx/doc；未删除的文档；排除群公告；独立文档）
+//
+// 示例值：12
+func (builder *UserReport2026Builder) CcmCreateRank(ccmCreateRank int) *UserReport2026Builder {
+	builder.ccmCreateRank = ccmCreateRank
+	builder.ccmCreateRankSet = true
+	return builder
+}
+
+// 租户2026年创建云文档数量 > 0 的总人数（去重，仅算docx/doc；未删除的文档；排除群公告；独立文档）
+//
+// 示例值：500
+func (builder *UserReport2026Builder) CcmCreateRankUcnt(ccmCreateRankUcnt int) *UserReport2026Builder {
+	builder.ccmCreateRankUcnt = ccmCreateRankUcnt
+	builder.ccmCreateRankUcntSet = true
+	return builder
+}
+
+// 用户2026年创建的文档被浏览的人数（去重，仅算docx/doc；排除群公告；独立文档；不限文档创建时间；不限访客是否已离职）
+//
+// 示例值：180
+func (builder *UserReport2026Builder) CcmCreateViewedUcnt(ccmCreateViewedUcnt int) *UserReport2026Builder {
+	builder.ccmCreateViewedUcnt = ccmCreateViewedUcnt
+	builder.ccmCreateViewedUcntSet = true
+	return builder
+}
+
+// 用户2026年创建的文档被点赞次数（仅算docx/doc；排除群公告；独立文档；不限文档创建时间；不限访客是否已离职）
+//
+// 示例值：90
+func (builder *UserReport2026Builder) CcmCreateLikedCnt(ccmCreateLikedCnt int) *UserReport2026Builder {
+	builder.ccmCreateLikedCnt = ccmCreateLikedCnt
+	builder.ccmCreateLikedCntSet = true
+	return builder
+}
+
+// 用户2026年创建的文档，在本年度内浏览人数最多的那篇的浏览人数（去重，仅算docx/doc；排除群公告；独立文档；不限文档创建时间，未删除的文档）
+//
+// 示例值：60
+func (builder *UserReport2026Builder) CcmCreateViewedMostUcnt(ccmCreateViewedMostUcnt int) *UserReport2026Builder {
+	builder.ccmCreateViewedMostUcnt = ccmCreateViewedMostUcnt
+	builder.ccmCreateViewedMostUcntSet = true
+	return builder
+}
+
+// 用户2026年参与会议总数（包含用户发起、非用户发起）
+//
+// 示例值：80
+func (builder *UserReport2026Builder) VcJoinMeetingCnt(vcJoinMeetingCnt int) *UserReport2026Builder {
+	builder.vcJoinMeetingCnt = vcJoinMeetingCnt
+	builder.vcJoinMeetingCntSet = true
+	return builder
+}
+
+// 用户2026年的参会总时长（小时，保留2位小数）
+//
+// 示例值：240.25
+func (builder *UserReport2026Builder) VcJoinMeetingDuration(vcJoinMeetingDuration float64) *UserReport2026Builder {
+	builder.vcJoinMeetingDuration = vcJoinMeetingDuration
+	builder.vcJoinMeetingDurationSet = true
+	return builder
+}
+
+// 用户2026年全年组织的会议数量（含用户作为发起人的即时会议、本人作为创建人的日程会议，且要求本人也参会了），共三个键值对，表示用户组织全部会议数、本人组织日程会议数、本人组织即时会议数；举例：[{"organized_meeting_cnt":39, "organized_cal_meeting_cnt":20, "organized_instant_meeting_cnt":19}]
+//
+// 示例值：[{"organized_meeting_cnt":39,"organized_cal_meeting_cnt":20,"organized_instant_meeting_cnt":19}]
+func (builder *UserReport2026Builder) VcOrgMeetingCntMaps(vcOrgMeetingCntMaps []*VcOrgCnt) *UserReport2026Builder {
+	builder.vcOrgMeetingCntMaps = vcOrgMeetingCntMaps
+	builder.vcOrgMeetingCntMapsSet = true
+	return builder
+}
+
+// 用户2026作为纪要创建人生成的智能纪要数量
+//
+// 示例值：25
+func (builder *UserReport2026Builder) AiNotesCreateCnt(aiNotesCreateCnt int) *UserReport2026Builder {
+	builder.aiNotesCreateCnt = aiNotesCreateCnt
+	builder.aiNotesCreateCntSet = true
+	return builder
+}
+
+// 用户2026阅读智能纪要的篇数（去重）
+//
+// 示例值：40
+func (builder *UserReport2026Builder) AiNotesReadCnt(aiNotesReadCnt int) *UserReport2026Builder {
+	builder.aiNotesReadCnt = aiNotesReadCnt
+	builder.aiNotesReadCntSet = true
+	return builder
+}
+
+// 用户2026使用知识问答的次数
+//
+// 示例值：120
+func (builder *UserReport2026Builder) KnowledgeAiUseCnt(knowledgeAiUseCnt int) *UserReport2026Builder {
+	builder.knowledgeAiUseCnt = knowledgeAiUseCnt
+	builder.knowledgeAiUseCntSet = true
+	return builder
+}
+
+// 用户2026使用知识问答次数最多的那一天（有并列多天时，取后一个日期，yyyyMMdd）
+//
+// 示例值：20260818
+func (builder *UserReport2026Builder) KnowledgeAiUseBusyDay(knowledgeAiUseBusyDay string) *UserReport2026Builder {
+	builder.knowledgeAiUseBusyDay = knowledgeAiUseBusyDay
+	builder.knowledgeAiUseBusyDaySet = true
+	return builder
+}
+
+// 用户2026使用知识问答次数最多的那一天的使用次数
+//
+// 示例值：15
+func (builder *UserReport2026Builder) KnowledgeAiUseBusyDayCnt(knowledgeAiUseBusyDayCnt int) *UserReport2026Builder {
+	builder.knowledgeAiUseBusyDayCnt = knowledgeAiUseBusyDayCnt
+	builder.knowledgeAiUseBusyDayCntSet = true
+	return builder
+}
+
+// 用户2026创建的多维表格数量
+//
+// 示例值：12
+func (builder *UserReport2026Builder) BaseCreateFcnt(baseCreateFcnt int) *UserReport2026Builder {
+	builder.baseCreateFcnt = baseCreateFcnt
+	builder.baseCreateFcntSet = true
+	return builder
+}
+
+// 用户所创建的多维表格2026年内一共有多少人消费过（去重，仅文档阅读，不计算表单等外部形态）
+//
+// 示例值：85
+func (builder *UserReport2026Builder) BaseCreateViewUcnt(baseCreateViewUcnt int) *UserReport2026Builder {
+	builder.baseCreateViewUcnt = baseCreateViewUcnt
+	builder.baseCreateViewUcntSet = true
+	return builder
+}
+
+// 用户2026年创建的多维表格中单表行数最大的那篇的行数
+//
+// 示例值：5000
+func (builder *UserReport2026Builder) BaseMostRowsCnt(baseMostRowsCnt int) *UserReport2026Builder {
+	builder.baseMostRowsCnt = baseMostRowsCnt
+	builder.baseMostRowsCntSet = true
+	return builder
+}
+
+// 用户2026年在多维表格中创建的仪表盘数量
+//
+// 示例值：8
+func (builder *UserReport2026Builder) BaseCreateDashboardCnt(baseCreateDashboardCnt int) *UserReport2026Builder {
+	builder.baseCreateDashboardCnt = baseCreateDashboardCnt
+	builder.baseCreateDashboardCntSet = true
+	return builder
+}
+
+// 用户2026年创建的多维表格自动化流程数量
+//
+// 示例值：15
+func (builder *UserReport2026Builder) BaseWorkflowCreateCnt(baseWorkflowCreateCnt int) *UserReport2026Builder {
+	builder.baseWorkflowCreateCnt = baseWorkflowCreateCnt
+	builder.baseWorkflowCreateCntSet = true
+	return builder
+}
+
+// 用户创建的多维表格自动化流程在2026年内总运行次数，不限制流程创建时间
+//
+// 示例值：1200
+func (builder *UserReport2026Builder) BaseWorkflowInsCnt(baseWorkflowInsCnt int) *UserReport2026Builder {
+	builder.baseWorkflowInsCnt = baseWorkflowInsCnt
+	builder.baseWorkflowInsCntSet = true
+	return builder
+}
+
+// 用户2026年发布的妙搭应用数量
+//
+// 示例值：3
+func (builder *UserReport2026Builder) MiaodaReleaseAppCnt(miaodaReleaseAppCnt int) *UserReport2026Builder {
+	builder.miaodaReleaseAppCnt = miaodaReleaseAppCnt
+	builder.miaodaReleaseAppCntSet = true
+	return builder
+}
+
+// 用户发布的妙搭应用在2026年内被访问的总次数
+//
+// 示例值：600
+func (builder *UserReport2026Builder) MiaodaReleaseAppViewCnt(miaodaReleaseAppViewCnt int) *UserReport2026Builder {
+	builder.miaodaReleaseAppViewCnt = miaodaReleaseAppViewCnt
+	builder.miaodaReleaseAppViewCntSet = true
+	return builder
+}
+
+// 用户2026年第一次使用豆包工作的日期（不区分端；自2026年6月1日起统计；格式yyyyMMdd）
+//
+// 示例值：20260615
+func (builder *UserReport2026Builder) DoubaoWorkFirstUseDate(doubaoWorkFirstUseDate string) *UserReport2026Builder {
+	builder.doubaoWorkFirstUseDate = doubaoWorkFirstUseDate
+	builder.doubaoWorkFirstUseDateSet = true
+	return builder
+}
+
+// 用户2026年在豆包工作中有发送消息行为的天数（按日期去重）
+//
+// 示例值：120
+func (builder *UserReport2026Builder) DoubaoWorkActiveDays(doubaoWorkActiveDays int) *UserReport2026Builder {
+	builder.doubaoWorkActiveDays = doubaoWorkActiveDays
+	builder.doubaoWorkActiveDaysSet = true
+	return builder
+}
+
+// 用户2026年在豆包工作中发送的消息总数
+//
+// 示例值：1500
+func (builder *UserReport2026Builder) DoubaoWorkSendMsgCnt(doubaoWorkSendMsgCnt int) *UserReport2026Builder {
+	builder.doubaoWorkSendMsgCnt = doubaoWorkSendMsgCnt
+	builder.doubaoWorkSendMsgCntSet = true
+	return builder
+}
+
+// 用户2026年在豆包工作中对话消息数最多的那一天（有并列多天时，取后一个日期，yyyyMMdd）
+//
+// 示例值：20260920
+func (builder *UserReport2026Builder) DoubaoWorkChatBusyDay(doubaoWorkChatBusyDay string) *UserReport2026Builder {
+	builder.doubaoWorkChatBusyDay = doubaoWorkChatBusyDay
+	builder.doubaoWorkChatBusyDaySet = true
+	return builder
+}
+
+// 用户2026年在豆包工作中对话消息数最多的那一天的对话消息数
+//
+// 示例值：45
+func (builder *UserReport2026Builder) DoubaoWorkChatBusyDayMsgCnt(doubaoWorkChatBusyDayMsgCnt int) *UserReport2026Builder {
+	builder.doubaoWorkChatBusyDayMsgCnt = doubaoWorkChatBusyDayMsgCnt
+	builder.doubaoWorkChatBusyDayMsgCntSet = true
+	return builder
+}
+
+// 用户创建的豆包工作AI同事在2026年加入的群聊数量（自2026年10月1日起统计）
+//
+// 示例值：10
+func (builder *UserReport2026Builder) DoubaoWorkAiColleagueJoinChatCnt(doubaoWorkAiColleagueJoinChatCnt int) *UserReport2026Builder {
+	builder.doubaoWorkAiColleagueJoinChatCnt = doubaoWorkAiColleagueJoinChatCnt
+	builder.doubaoWorkAiColleagueJoinChatCntSet = true
+	return builder
+}
+
+// 用户创建的豆包工作AI同事在2026年的活跃用户数（与 AI 同事发消息并得到回应的用户数，去重）
+//
+// 示例值：80
+func (builder *UserReport2026Builder) DoubaoWorkAiColleagueActiveUcnt(doubaoWorkAiColleagueActiveUcnt int) *UserReport2026Builder {
+	builder.doubaoWorkAiColleagueActiveUcnt = doubaoWorkAiColleagueActiveUcnt
+	builder.doubaoWorkAiColleagueActiveUcntSet = true
+	return builder
+}
+
+// 用户创建的豆包工作AI同事在2026年内收到的消息总数
+//
+// 示例值：800
+func (builder *UserReport2026Builder) DoubaoWorkAiColleagueMsgCnt(doubaoWorkAiColleagueMsgCnt int) *UserReport2026Builder {
+	builder.doubaoWorkAiColleagueMsgCnt = doubaoWorkAiColleagueMsgCnt
+	builder.doubaoWorkAiColleagueMsgCntSet = true
+	return builder
+}
+
+// 用户2026年发过消息的豆包工作AI同事数量（按AI同事去重）
+//
+// 示例值：5
+func (builder *UserReport2026Builder) DoubaoWorkChatAiColleagueCnt(doubaoWorkChatAiColleagueCnt int) *UserReport2026Builder {
+	builder.doubaoWorkChatAiColleagueCnt = doubaoWorkChatAiColleagueCnt
+	builder.doubaoWorkChatAiColleagueCntSet = true
+	return builder
+}
+
+func (builder *UserReport2026Builder) Build() *UserReport2026 {
+	req := &UserReport2026{}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.tenantAllCntSet {
+		req.TenantAllCnt = &builder.tenantAllCnt
+
+	}
+	if builder.userRegisterDateSet {
+		req.UserRegisterDate = &builder.userRegisterDate
+
+	}
+	if builder.feishuActiveDaysSet {
+		req.FeishuActiveDays = &builder.feishuActiveDays
+
+	}
+	if builder.feishuDurationBusyMonthSet {
+		req.FeishuDurationBusyMonth = &builder.feishuDurationBusyMonth
+
+	}
+	if builder.feishuDurationBusyMonthHoursSet {
+		req.FeishuDurationBusyMonthHours = &builder.feishuDurationBusyMonthHours
+
+	}
+	if builder.busyMonthSendMsgCntSet {
+		req.BusyMonthSendMsgCnt = &builder.busyMonthSendMsgCnt
+
+	}
+	if builder.busyMonthEditDocCntSet {
+		req.BusyMonthEditDocCnt = &builder.busyMonthEditDocCnt
+
+	}
+	if builder.busyMonthReadDocCntSet {
+		req.BusyMonthReadDocCnt = &builder.busyMonthReadDocCnt
+
+	}
+	if builder.busyMonthJoinMeetingCntSet {
+		req.BusyMonthJoinMeetingCnt = &builder.busyMonthJoinMeetingCnt
+
+	}
+	if builder.busyMonthMeetingDurationSet {
+		req.BusyMonthMeetingDuration = &builder.busyMonthMeetingDuration
+
+	}
+	if builder.imTalkedChatCntSet {
+		req.ImTalkedChatCnt = &builder.imTalkedChatCnt
+
+	}
+	if builder.imPrivateChatCntSet {
+		req.ImPrivateChatCnt = &builder.imPrivateChatCnt
+
+	}
+	if builder.imSendMsgCntSet {
+		req.ImSendMsgCnt = &builder.imSendMsgCnt
+
+	}
+	if builder.imEmojiTop1Set {
+		req.ImEmojiTop1 = &builder.imEmojiTop1
+
+	}
+	if builder.imEmojiTop1CntSet {
+		req.ImEmojiTop1Cnt = &builder.imEmojiTop1Cnt
+
+	}
+	if builder.imEmojiTop2Set {
+		req.ImEmojiTop2 = &builder.imEmojiTop2
+
+	}
+	if builder.imEmojiTop2CntSet {
+		req.ImEmojiTop2Cnt = &builder.imEmojiTop2Cnt
+
+	}
+	if builder.imEmojiTop3Set {
+		req.ImEmojiTop3 = &builder.imEmojiTop3
+
+	}
+	if builder.imEmojiTop3CntSet {
+		req.ImEmojiTop3Cnt = &builder.imEmojiTop3Cnt
+
+	}
+	if builder.ccmCreateFcntSet {
+		req.CcmCreateFcnt = &builder.ccmCreateFcnt
+
+	}
+	if builder.ccmCreateRankSet {
+		req.CcmCreateRank = &builder.ccmCreateRank
+
+	}
+	if builder.ccmCreateRankUcntSet {
+		req.CcmCreateRankUcnt = &builder.ccmCreateRankUcnt
+
+	}
+	if builder.ccmCreateViewedUcntSet {
+		req.CcmCreateViewedUcnt = &builder.ccmCreateViewedUcnt
+
+	}
+	if builder.ccmCreateLikedCntSet {
+		req.CcmCreateLikedCnt = &builder.ccmCreateLikedCnt
+
+	}
+	if builder.ccmCreateViewedMostUcntSet {
+		req.CcmCreateViewedMostUcnt = &builder.ccmCreateViewedMostUcnt
+
+	}
+	if builder.vcJoinMeetingCntSet {
+		req.VcJoinMeetingCnt = &builder.vcJoinMeetingCnt
+
+	}
+	if builder.vcJoinMeetingDurationSet {
+		req.VcJoinMeetingDuration = &builder.vcJoinMeetingDuration
+
+	}
+	if builder.vcOrgMeetingCntMapsSet {
+		req.VcOrgMeetingCntMaps = builder.vcOrgMeetingCntMaps
+	}
+	if builder.aiNotesCreateCntSet {
+		req.AiNotesCreateCnt = &builder.aiNotesCreateCnt
+
+	}
+	if builder.aiNotesReadCntSet {
+		req.AiNotesReadCnt = &builder.aiNotesReadCnt
+
+	}
+	if builder.knowledgeAiUseCntSet {
+		req.KnowledgeAiUseCnt = &builder.knowledgeAiUseCnt
+
+	}
+	if builder.knowledgeAiUseBusyDaySet {
+		req.KnowledgeAiUseBusyDay = &builder.knowledgeAiUseBusyDay
+
+	}
+	if builder.knowledgeAiUseBusyDayCntSet {
+		req.KnowledgeAiUseBusyDayCnt = &builder.knowledgeAiUseBusyDayCnt
+
+	}
+	if builder.baseCreateFcntSet {
+		req.BaseCreateFcnt = &builder.baseCreateFcnt
+
+	}
+	if builder.baseCreateViewUcntSet {
+		req.BaseCreateViewUcnt = &builder.baseCreateViewUcnt
+
+	}
+	if builder.baseMostRowsCntSet {
+		req.BaseMostRowsCnt = &builder.baseMostRowsCnt
+
+	}
+	if builder.baseCreateDashboardCntSet {
+		req.BaseCreateDashboardCnt = &builder.baseCreateDashboardCnt
+
+	}
+	if builder.baseWorkflowCreateCntSet {
+		req.BaseWorkflowCreateCnt = &builder.baseWorkflowCreateCnt
+
+	}
+	if builder.baseWorkflowInsCntSet {
+		req.BaseWorkflowInsCnt = &builder.baseWorkflowInsCnt
+
+	}
+	if builder.miaodaReleaseAppCntSet {
+		req.MiaodaReleaseAppCnt = &builder.miaodaReleaseAppCnt
+
+	}
+	if builder.miaodaReleaseAppViewCntSet {
+		req.MiaodaReleaseAppViewCnt = &builder.miaodaReleaseAppViewCnt
+
+	}
+	if builder.doubaoWorkFirstUseDateSet {
+		req.DoubaoWorkFirstUseDate = &builder.doubaoWorkFirstUseDate
+
+	}
+	if builder.doubaoWorkActiveDaysSet {
+		req.DoubaoWorkActiveDays = &builder.doubaoWorkActiveDays
+
+	}
+	if builder.doubaoWorkSendMsgCntSet {
+		req.DoubaoWorkSendMsgCnt = &builder.doubaoWorkSendMsgCnt
+
+	}
+	if builder.doubaoWorkChatBusyDaySet {
+		req.DoubaoWorkChatBusyDay = &builder.doubaoWorkChatBusyDay
+
+	}
+	if builder.doubaoWorkChatBusyDayMsgCntSet {
+		req.DoubaoWorkChatBusyDayMsgCnt = &builder.doubaoWorkChatBusyDayMsgCnt
+
+	}
+	if builder.doubaoWorkAiColleagueJoinChatCntSet {
+		req.DoubaoWorkAiColleagueJoinChatCnt = &builder.doubaoWorkAiColleagueJoinChatCnt
+
+	}
+	if builder.doubaoWorkAiColleagueActiveUcntSet {
+		req.DoubaoWorkAiColleagueActiveUcnt = &builder.doubaoWorkAiColleagueActiveUcnt
+
+	}
+	if builder.doubaoWorkAiColleagueMsgCntSet {
+		req.DoubaoWorkAiColleagueMsgCnt = &builder.doubaoWorkAiColleagueMsgCnt
+
+	}
+	if builder.doubaoWorkChatAiColleagueCntSet {
+		req.DoubaoWorkChatAiColleagueCnt = &builder.doubaoWorkChatAiColleagueCnt
+
+	}
+	return req
+}
+
+type VcOrgCnt struct {
+	OrganizedMeetingCnt *int `json:"organized_meeting_cnt,omitempty"` // 用户2026年全年组织的会议总数（含本人作为创建人的日程会议和本人作为发起人的即时会议，且要求本人也参会了）
+
+	OrganizedCalMeetingCnt *int `json:"organized_cal_meeting_cnt,omitempty"` // 用户2026年全年组织的日程会议数量（本人作为日程创建人，且要求本人也参会了）
+
+	OrganizedInstantMeetingCnt *int `json:"organized_instant_meeting_cnt,omitempty"` // 用户2026年全年组织的即时会议数量（本人作为会议发起人，且要求本人也参会了）
+}
+
+type VcOrgCntBuilder struct {
+	organizedMeetingCnt    int // 用户2026年全年组织的会议总数（含本人作为创建人的日程会议和本人作为发起人的即时会议，且要求本人也参会了）
+	organizedMeetingCntSet bool
+
+	organizedCalMeetingCnt    int // 用户2026年全年组织的日程会议数量（本人作为日程创建人，且要求本人也参会了）
+	organizedCalMeetingCntSet bool
+
+	organizedInstantMeetingCnt    int // 用户2026年全年组织的即时会议数量（本人作为会议发起人，且要求本人也参会了）
+	organizedInstantMeetingCntSet bool
+}
+
+func NewVcOrgCntBuilder() *VcOrgCntBuilder {
+	builder := &VcOrgCntBuilder{}
+	return builder
+}
+
+// 用户2026年全年组织的会议总数（含本人作为创建人的日程会议和本人作为发起人的即时会议，且要求本人也参会了）
+//
+// 示例值：39
+func (builder *VcOrgCntBuilder) OrganizedMeetingCnt(organizedMeetingCnt int) *VcOrgCntBuilder {
+	builder.organizedMeetingCnt = organizedMeetingCnt
+	builder.organizedMeetingCntSet = true
+	return builder
+}
+
+// 用户2026年全年组织的日程会议数量（本人作为日程创建人，且要求本人也参会了）
+//
+// 示例值：20
+func (builder *VcOrgCntBuilder) OrganizedCalMeetingCnt(organizedCalMeetingCnt int) *VcOrgCntBuilder {
+	builder.organizedCalMeetingCnt = organizedCalMeetingCnt
+	builder.organizedCalMeetingCntSet = true
+	return builder
+}
+
+// 用户2026年全年组织的即时会议数量（本人作为会议发起人，且要求本人也参会了）
+//
+// 示例值：19
+func (builder *VcOrgCntBuilder) OrganizedInstantMeetingCnt(organizedInstantMeetingCnt int) *VcOrgCntBuilder {
+	builder.organizedInstantMeetingCnt = organizedInstantMeetingCnt
+	builder.organizedInstantMeetingCntSet = true
+	return builder
+}
+
+func (builder *VcOrgCntBuilder) Build() *VcOrgCnt {
+	req := &VcOrgCnt{}
+	if builder.organizedMeetingCntSet {
+		req.OrganizedMeetingCnt = &builder.organizedMeetingCnt
+
+	}
+	if builder.organizedCalMeetingCntSet {
+		req.OrganizedCalMeetingCnt = &builder.organizedCalMeetingCnt
+
+	}
+	if builder.organizedInstantMeetingCntSet {
+		req.OrganizedInstantMeetingCnt = &builder.organizedInstantMeetingCnt
+
+	}
+	return req
+}
+
 type ListAdminDeptStatReqBuilder struct {
 	apiReq *larkcore.ApiReq
 }
@@ -10311,6 +12433,238 @@ type ListAdminUserStatResp struct {
 }
 
 func (resp *ListAdminUserStatResp) Success() bool {
+	return resp.Code == 0
+}
+
+type QueryListAiUsageLogReqBodyBuilder struct {
+	dateStart    int // 查询开始时间，Unix 时间戳，单位：秒。开始时间须在当前时间之前的 90 天内。date_start 须小于或等于 date_end；两者相等时，仅查询 date_start 对应时间的数据。
+	dateStartSet bool
+
+	dateEnd    int // 查询结束时间，Unix 时间戳，单位：秒。date_end 须大于或等于 date_start；两者相等时，仅查询 date_start 对应时间的数据。
+	dateEndSet bool
+
+	pageSize    int // 分页查询数量。不传时默认为 100，最大支持 500；超过 500 时接口报错。
+	pageSizeSet bool
+
+	pageToken    string // 分页token
+	pageTokenSet bool
+
+	locale    string // 返回内容的语言标识。不传时默认为 zh-CN（简体中文）。可选值为 zh-CN（简体中文）、en-US（美式英语）、ja-JP（日语）。
+	localeSet bool
+}
+
+func NewQueryListAiUsageLogReqBodyBuilder() *QueryListAiUsageLogReqBodyBuilder {
+	builder := &QueryListAiUsageLogReqBodyBuilder{}
+	return builder
+}
+
+// 查询开始时间，Unix 时间戳，单位：秒。开始时间须在当前时间之前的 90 天内。date_start 须小于或等于 date_end；两者相等时，仅查询 date_start 对应时间的数据。
+//
+// 示例值：1781529947
+func (builder *QueryListAiUsageLogReqBodyBuilder) DateStart(dateStart int) *QueryListAiUsageLogReqBodyBuilder {
+	builder.dateStart = dateStart
+	builder.dateStartSet = true
+	return builder
+}
+
+// 查询结束时间，Unix 时间戳，单位：秒。date_end 须大于或等于 date_start；两者相等时，仅查询 date_start 对应时间的数据。
+//
+// 示例值：1781529947
+func (builder *QueryListAiUsageLogReqBodyBuilder) DateEnd(dateEnd int) *QueryListAiUsageLogReqBodyBuilder {
+	builder.dateEnd = dateEnd
+	builder.dateEndSet = true
+	return builder
+}
+
+// 分页查询数量。不传时默认为 100，最大支持 500；超过 500 时接口报错。
+//
+// 示例值：100
+func (builder *QueryListAiUsageLogReqBodyBuilder) PageSize(pageSize int) *QueryListAiUsageLogReqBodyBuilder {
+	builder.pageSize = pageSize
+	builder.pageSizeSet = true
+	return builder
+}
+
+// 分页token
+//
+// 示例值：
+func (builder *QueryListAiUsageLogReqBodyBuilder) PageToken(pageToken string) *QueryListAiUsageLogReqBodyBuilder {
+	builder.pageToken = pageToken
+	builder.pageTokenSet = true
+	return builder
+}
+
+// 返回内容的语言标识。不传时默认为 zh-CN（简体中文）。可选值为 zh-CN（简体中文）、en-US（美式英语）、ja-JP（日语）。
+//
+// 示例值：zh-CN
+func (builder *QueryListAiUsageLogReqBodyBuilder) Locale(locale string) *QueryListAiUsageLogReqBodyBuilder {
+	builder.locale = locale
+	builder.localeSet = true
+	return builder
+}
+
+func (builder *QueryListAiUsageLogReqBodyBuilder) Build() *QueryListAiUsageLogReqBody {
+	req := &QueryListAiUsageLogReqBody{}
+	if builder.dateStartSet {
+		req.DateStart = &builder.dateStart
+	}
+	if builder.dateEndSet {
+		req.DateEnd = &builder.dateEnd
+	}
+	if builder.pageSizeSet {
+		req.PageSize = &builder.pageSize
+	}
+	if builder.pageTokenSet {
+		req.PageToken = &builder.pageToken
+	}
+	if builder.localeSet {
+		req.Locale = &builder.locale
+	}
+	return req
+}
+
+type QueryListAiUsageLogPathReqBodyBuilder struct {
+	dateStart    int
+	dateStartSet bool
+	dateEnd      int
+	dateEndSet   bool
+	pageSize     int
+	pageSizeSet  bool
+	pageToken    string
+	pageTokenSet bool
+	locale       string
+	localeSet    bool
+}
+
+func NewQueryListAiUsageLogPathReqBodyBuilder() *QueryListAiUsageLogPathReqBodyBuilder {
+	builder := &QueryListAiUsageLogPathReqBodyBuilder{}
+	return builder
+}
+
+// 查询开始时间，Unix 时间戳，单位：秒。开始时间须在当前时间之前的 90 天内。date_start 须小于或等于 date_end；两者相等时，仅查询 date_start 对应时间的数据。
+//
+// 示例值：1781529947
+func (builder *QueryListAiUsageLogPathReqBodyBuilder) DateStart(dateStart int) *QueryListAiUsageLogPathReqBodyBuilder {
+	builder.dateStart = dateStart
+	builder.dateStartSet = true
+	return builder
+}
+
+// 查询结束时间，Unix 时间戳，单位：秒。date_end 须大于或等于 date_start；两者相等时，仅查询 date_start 对应时间的数据。
+//
+// 示例值：1781529947
+func (builder *QueryListAiUsageLogPathReqBodyBuilder) DateEnd(dateEnd int) *QueryListAiUsageLogPathReqBodyBuilder {
+	builder.dateEnd = dateEnd
+	builder.dateEndSet = true
+	return builder
+}
+
+// 分页查询数量。不传时默认为 100，最大支持 500；超过 500 时接口报错。
+//
+// 示例值：100
+func (builder *QueryListAiUsageLogPathReqBodyBuilder) PageSize(pageSize int) *QueryListAiUsageLogPathReqBodyBuilder {
+	builder.pageSize = pageSize
+	builder.pageSizeSet = true
+	return builder
+}
+
+// 分页token
+//
+// 示例值：
+func (builder *QueryListAiUsageLogPathReqBodyBuilder) PageToken(pageToken string) *QueryListAiUsageLogPathReqBodyBuilder {
+	builder.pageToken = pageToken
+	builder.pageTokenSet = true
+	return builder
+}
+
+// 返回内容的语言标识。不传时默认为 zh-CN（简体中文）。可选值为 zh-CN（简体中文）、en-US（美式英语）、ja-JP（日语）。
+//
+// 示例值：zh-CN
+func (builder *QueryListAiUsageLogPathReqBodyBuilder) Locale(locale string) *QueryListAiUsageLogPathReqBodyBuilder {
+	builder.locale = locale
+	builder.localeSet = true
+	return builder
+}
+
+func (builder *QueryListAiUsageLogPathReqBodyBuilder) Build() (*QueryListAiUsageLogReqBody, error) {
+	req := &QueryListAiUsageLogReqBody{}
+	if builder.dateStartSet {
+		req.DateStart = &builder.dateStart
+	}
+	if builder.dateEndSet {
+		req.DateEnd = &builder.dateEnd
+	}
+	if builder.pageSizeSet {
+		req.PageSize = &builder.pageSize
+	}
+	if builder.pageTokenSet {
+		req.PageToken = &builder.pageToken
+	}
+	if builder.localeSet {
+		req.Locale = &builder.locale
+	}
+	return req, nil
+}
+
+type QueryListAiUsageLogReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *QueryListAiUsageLogReqBody
+}
+
+func NewQueryListAiUsageLogReqBuilder() *QueryListAiUsageLogReqBuilder {
+	builder := &QueryListAiUsageLogReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 该接口用于按指定时间范围，分页查询当前租户的 AI 用量日志，帮助你了解 AI 用量的发生时间、使用主体、使用场景、消耗的额度类型及使用量等信息。
+func (builder *QueryListAiUsageLogReqBuilder) Body(body *QueryListAiUsageLogReqBody) *QueryListAiUsageLogReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *QueryListAiUsageLogReqBuilder) Build() *QueryListAiUsageLogReq {
+	req := &QueryListAiUsageLogReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type QueryListAiUsageLogReqBody struct {
+	DateStart *int `json:"date_start,omitempty"` // 查询开始时间，Unix 时间戳，单位：秒。开始时间须在当前时间之前的 90 天内。date_start 须小于或等于 date_end；两者相等时，仅查询 date_start 对应时间的数据。
+
+	DateEnd *int `json:"date_end,omitempty"` // 查询结束时间，Unix 时间戳，单位：秒。date_end 须大于或等于 date_start；两者相等时，仅查询 date_start 对应时间的数据。
+
+	PageSize *int `json:"page_size,omitempty"` // 分页查询数量。不传时默认为 100，最大支持 500；超过 500 时接口报错。
+
+	PageToken *string `json:"page_token,omitempty"` // 分页token
+
+	Locale *string `json:"locale,omitempty"` // 返回内容的语言标识。不传时默认为 zh-CN（简体中文）。可选值为 zh-CN（简体中文）、en-US（美式英语）、ja-JP（日语）。
+}
+
+type QueryListAiUsageLogReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *QueryListAiUsageLogReqBody `body:""`
+}
+
+type QueryListAiUsageLogRespData struct {
+	Items []*AiUsageLog `json:"items,omitempty"` // 用量日志
+
+	HasMore *bool `json:"has_more,omitempty"` //
+
+	PageToken *string `json:"page_token,omitempty"` //
+}
+
+type QueryListAiUsageLogResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *QueryListAiUsageLogRespData `json:"data"` // 业务数据
+}
+
+func (resp *QueryListAiUsageLogResp) Success() bool {
 	return resp.Code == 0
 }
 

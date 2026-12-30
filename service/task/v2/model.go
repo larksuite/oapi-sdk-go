@@ -1433,6 +1433,74 @@ func (builder *DummyBuilder) Build() *Dummy {
 	return req
 }
 
+type EventIdentity struct {
+	Type *string `json:"type,omitempty"` // 事件相关身份类型，可取 user、app、system
+
+	UserId *string `json:"user_id,omitempty"` // 用户身份时携带的标准用户 ID；非用户身份时不携带
+
+	Name *string `json:"name,omitempty"` // 事件相关身份的人类可读名称
+}
+
+type EventIdentityBuilder struct {
+	type_    string // 事件相关身份类型，可取 user、app、system
+	type_Set bool
+
+	userId    string // 用户身份时携带的标准用户 ID；非用户身份时不携带
+	userIdSet bool
+
+	name    string // 事件相关身份的人类可读名称
+	nameSet bool
+}
+
+func NewEventIdentityBuilder() *EventIdentityBuilder {
+	builder := &EventIdentityBuilder{}
+	return builder
+}
+
+// 事件相关身份类型，可取 user、app、system
+//
+// 示例值：user
+func (builder *EventIdentityBuilder) Type(type_ string) *EventIdentityBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 用户身份时携带的标准用户 ID；非用户身份时不携带
+//
+// 示例值：ou_123456789
+func (builder *EventIdentityBuilder) UserId(userId string) *EventIdentityBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 事件相关身份的人类可读名称
+//
+// 示例值：张明德
+func (builder *EventIdentityBuilder) Name(name string) *EventIdentityBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+func (builder *EventIdentityBuilder) Build() *EventIdentity {
+	req := &EventIdentity{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	return req
+}
+
 type Href struct {
 	Url *string `json:"url,omitempty"` // 链接对应的地址
 
@@ -1719,6 +1787,8 @@ type InputAttachment struct {
 	ResourceId *string `json:"resource_id,omitempty"` // 附件要归属资源的id。例如，要给任务添加附件，这里要填入任务GUID。任务GUID可以通过[任务相关接口](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/task-v2/task/overview)获得。
 
 	File io.Reader `json:"file,omitempty"` // 要上传的文件，单请求支持最多5个文件。上传结果的顺序将和请求中文件的顺序保持一致。
+
+	ExecutionId *string `json:"execution_id,omitempty"` // 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
 }
 
 type InputAttachmentBuilder struct {
@@ -1730,6 +1800,9 @@ type InputAttachmentBuilder struct {
 
 	file    io.Reader // 要上传的文件，单请求支持最多5个文件。上传结果的顺序将和请求中文件的顺序保持一致。
 	fileSet bool
+
+	executionId    string // 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+	executionIdSet bool
 }
 
 func NewInputAttachmentBuilder() *InputAttachmentBuilder {
@@ -1762,6 +1835,15 @@ func (builder *InputAttachmentBuilder) File(file io.Reader) *InputAttachmentBuil
 	return builder
 }
 
+// 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+//
+// 示例值：run_123
+func (builder *InputAttachmentBuilder) ExecutionId(executionId string) *InputAttachmentBuilder {
+	builder.executionId = executionId
+	builder.executionIdSet = true
+	return builder
+}
+
 func (builder *InputAttachmentBuilder) Build() *InputAttachment {
 	req := &InputAttachment{}
 	if builder.resourceTypeSet {
@@ -1775,6 +1857,10 @@ func (builder *InputAttachmentBuilder) Build() *InputAttachment {
 	if builder.fileSet {
 		req.File = builder.file
 	}
+	if builder.executionIdSet {
+		req.ExecutionId = &builder.executionId
+
+	}
 	return req
 }
 
@@ -1786,6 +1872,8 @@ type InputComment struct {
 	ResourceType *string `json:"resource_type,omitempty"` // 评论归属的资源类型
 
 	ResourceId *string `json:"resource_id,omitempty"` // 评论归属的资源ID
+
+	ExecutionId *string `json:"execution_id,omitempty"` // 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
 }
 
 type InputCommentBuilder struct {
@@ -1800,6 +1888,9 @@ type InputCommentBuilder struct {
 
 	resourceId    string // 评论归属的资源ID
 	resourceIdSet bool
+
+	executionId    string // 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+	executionIdSet bool
 }
 
 func NewInputCommentBuilder() *InputCommentBuilder {
@@ -1843,6 +1934,15 @@ func (builder *InputCommentBuilder) ResourceId(resourceId string) *InputCommentB
 	return builder
 }
 
+// 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+//
+// 示例值：run_123
+func (builder *InputCommentBuilder) ExecutionId(executionId string) *InputCommentBuilder {
+	builder.executionId = executionId
+	builder.executionIdSet = true
+	return builder
+}
+
 func (builder *InputCommentBuilder) Build() *InputComment {
 	req := &InputComment{}
 	if builder.contentSet {
@@ -1859,6 +1959,10 @@ func (builder *InputCommentBuilder) Build() *InputComment {
 	}
 	if builder.resourceIdSet {
 		req.ResourceId = &builder.resourceId
+
+	}
+	if builder.executionIdSet {
+		req.ExecutionId = &builder.executionId
 
 	}
 	return req
@@ -4501,6 +4605,465 @@ func (builder *TaskDependencyBuilder) Build() *TaskDependency {
 	if builder.taskGuidSet {
 		req.TaskGuid = &builder.taskGuid
 
+	}
+	return req
+}
+
+type TaskEventAssigneeCompletionChange struct {
+	Assignee *EventIdentity `json:"assignee,omitempty"` // 完成状态发生变化的负责人
+
+	Completed *bool `json:"completed,omitempty"` // 该负责人变更后的个人完成状态
+}
+
+type TaskEventAssigneeCompletionChangeBuilder struct {
+	assignee    *EventIdentity // 完成状态发生变化的负责人
+	assigneeSet bool
+
+	completed    bool // 该负责人变更后的个人完成状态
+	completedSet bool
+}
+
+func NewTaskEventAssigneeCompletionChangeBuilder() *TaskEventAssigneeCompletionChangeBuilder {
+	builder := &TaskEventAssigneeCompletionChangeBuilder{}
+	return builder
+}
+
+// 完成状态发生变化的负责人
+//
+// 示例值：
+func (builder *TaskEventAssigneeCompletionChangeBuilder) Assignee(assignee *EventIdentity) *TaskEventAssigneeCompletionChangeBuilder {
+	builder.assignee = assignee
+	builder.assigneeSet = true
+	return builder
+}
+
+// 该负责人变更后的个人完成状态
+//
+// 示例值：true
+func (builder *TaskEventAssigneeCompletionChangeBuilder) Completed(completed bool) *TaskEventAssigneeCompletionChangeBuilder {
+	builder.completed = completed
+	builder.completedSet = true
+	return builder
+}
+
+func (builder *TaskEventAssigneeCompletionChangeBuilder) Build() *TaskEventAssigneeCompletionChange {
+	req := &TaskEventAssigneeCompletionChange{}
+	if builder.assigneeSet {
+		req.Assignee = builder.assignee
+	}
+	if builder.completedSet {
+		req.Completed = &builder.completed
+
+	}
+	return req
+}
+
+type TaskEventChange struct {
+	Type *string `json:"type,omitempty"` // 变化类型，可取 task_assignees_update、task_completed_update、task_desc_update、task_followers_update、task_reminders_update、task_start_due_update、task_summary_update、task_custom_field_update
+
+	AddedAssignees []*EventIdentity `json:"added_assignees,omitempty"` // task_assignees_update 时携带，本次新增的负责人；无新增时不携带
+
+	RemovedAssignees []*EventIdentity `json:"removed_assignees,omitempty"` // task_assignees_update 时携带，本次移除的负责人；无移除时不携带
+
+	Scope *string `json:"scope,omitempty"` // task_completed_update 时携带；task 表示任务整体完成状态变化，assignee 表示一个或多个负责人的个人完成状态变化
+
+	Completed *bool `json:"completed,omitempty"` // scope 为 task 时必带，表示任务变更后的整体完成状态；scope 为 assignee 时不携带
+
+	AssigneeChanges []*TaskEventAssigneeCompletionChange `json:"assignee_changes,omitempty"` // scope 为 assignee 时必带，聚合本次操作中发生个人完成状态变化的负责人；同一负责人仅保留最终状态
+
+	CompletedCount *int `json:"completed_count,omitempty"` // task_completed_update 时必带，表示变更后已完成的负责人数
+
+	TotalCount *int `json:"total_count,omitempty"` // task_completed_update 时必带，表示变更后的负责人总数
+
+	AddedFollowers []*EventIdentity `json:"added_followers,omitempty"` // task_followers_update 时携带，本次新增的关注人；无新增时不携带
+
+	RemovedFollowers []*EventIdentity `json:"removed_followers,omitempty"` // task_followers_update 时携带，本次移除的关注人；无移除时不携带
+
+	FieldChanges []*TaskEventCustomFieldChange `json:"field_changes,omitempty"` // task_custom_field_update 时携带，本次发生变化的自定义字段列表
+}
+
+type TaskEventChangeBuilder struct {
+	type_    string // 变化类型，可取 task_assignees_update、task_completed_update、task_desc_update、task_followers_update、task_reminders_update、task_start_due_update、task_summary_update、task_custom_field_update
+	type_Set bool
+
+	addedAssignees    []*EventIdentity // task_assignees_update 时携带，本次新增的负责人；无新增时不携带
+	addedAssigneesSet bool
+
+	removedAssignees    []*EventIdentity // task_assignees_update 时携带，本次移除的负责人；无移除时不携带
+	removedAssigneesSet bool
+
+	scope    string // task_completed_update 时携带；task 表示任务整体完成状态变化，assignee 表示一个或多个负责人的个人完成状态变化
+	scopeSet bool
+
+	completed    bool // scope 为 task 时必带，表示任务变更后的整体完成状态；scope 为 assignee 时不携带
+	completedSet bool
+
+	assigneeChanges    []*TaskEventAssigneeCompletionChange // scope 为 assignee 时必带，聚合本次操作中发生个人完成状态变化的负责人；同一负责人仅保留最终状态
+	assigneeChangesSet bool
+
+	completedCount    int // task_completed_update 时必带，表示变更后已完成的负责人数
+	completedCountSet bool
+
+	totalCount    int // task_completed_update 时必带，表示变更后的负责人总数
+	totalCountSet bool
+
+	addedFollowers    []*EventIdentity // task_followers_update 时携带，本次新增的关注人；无新增时不携带
+	addedFollowersSet bool
+
+	removedFollowers    []*EventIdentity // task_followers_update 时携带，本次移除的关注人；无移除时不携带
+	removedFollowersSet bool
+
+	fieldChanges    []*TaskEventCustomFieldChange // task_custom_field_update 时携带，本次发生变化的自定义字段列表
+	fieldChangesSet bool
+}
+
+func NewTaskEventChangeBuilder() *TaskEventChangeBuilder {
+	builder := &TaskEventChangeBuilder{}
+	return builder
+}
+
+// 变化类型，可取 task_assignees_update、task_completed_update、task_desc_update、task_followers_update、task_reminders_update、task_start_due_update、task_summary_update、task_custom_field_update
+//
+// 示例值：task_assignees_update
+func (builder *TaskEventChangeBuilder) Type(type_ string) *TaskEventChangeBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// task_assignees_update 时携带，本次新增的负责人；无新增时不携带
+//
+// 示例值：
+func (builder *TaskEventChangeBuilder) AddedAssignees(addedAssignees []*EventIdentity) *TaskEventChangeBuilder {
+	builder.addedAssignees = addedAssignees
+	builder.addedAssigneesSet = true
+	return builder
+}
+
+// task_assignees_update 时携带，本次移除的负责人；无移除时不携带
+//
+// 示例值：
+func (builder *TaskEventChangeBuilder) RemovedAssignees(removedAssignees []*EventIdentity) *TaskEventChangeBuilder {
+	builder.removedAssignees = removedAssignees
+	builder.removedAssigneesSet = true
+	return builder
+}
+
+// task_completed_update 时携带；task 表示任务整体完成状态变化，assignee 表示一个或多个负责人的个人完成状态变化
+//
+// 示例值：task
+func (builder *TaskEventChangeBuilder) Scope(scope string) *TaskEventChangeBuilder {
+	builder.scope = scope
+	builder.scopeSet = true
+	return builder
+}
+
+// scope 为 task 时必带，表示任务变更后的整体完成状态；scope 为 assignee 时不携带
+//
+// 示例值：true
+func (builder *TaskEventChangeBuilder) Completed(completed bool) *TaskEventChangeBuilder {
+	builder.completed = completed
+	builder.completedSet = true
+	return builder
+}
+
+// scope 为 assignee 时必带，聚合本次操作中发生个人完成状态变化的负责人；同一负责人仅保留最终状态
+//
+// 示例值：
+func (builder *TaskEventChangeBuilder) AssigneeChanges(assigneeChanges []*TaskEventAssigneeCompletionChange) *TaskEventChangeBuilder {
+	builder.assigneeChanges = assigneeChanges
+	builder.assigneeChangesSet = true
+	return builder
+}
+
+// task_completed_update 时必带，表示变更后已完成的负责人数
+//
+// 示例值：1
+func (builder *TaskEventChangeBuilder) CompletedCount(completedCount int) *TaskEventChangeBuilder {
+	builder.completedCount = completedCount
+	builder.completedCountSet = true
+	return builder
+}
+
+// task_completed_update 时必带，表示变更后的负责人总数
+//
+// 示例值：2
+func (builder *TaskEventChangeBuilder) TotalCount(totalCount int) *TaskEventChangeBuilder {
+	builder.totalCount = totalCount
+	builder.totalCountSet = true
+	return builder
+}
+
+// task_followers_update 时携带，本次新增的关注人；无新增时不携带
+//
+// 示例值：
+func (builder *TaskEventChangeBuilder) AddedFollowers(addedFollowers []*EventIdentity) *TaskEventChangeBuilder {
+	builder.addedFollowers = addedFollowers
+	builder.addedFollowersSet = true
+	return builder
+}
+
+// task_followers_update 时携带，本次移除的关注人；无移除时不携带
+//
+// 示例值：
+func (builder *TaskEventChangeBuilder) RemovedFollowers(removedFollowers []*EventIdentity) *TaskEventChangeBuilder {
+	builder.removedFollowers = removedFollowers
+	builder.removedFollowersSet = true
+	return builder
+}
+
+// task_custom_field_update 时携带，本次发生变化的自定义字段列表
+//
+// 示例值：
+func (builder *TaskEventChangeBuilder) FieldChanges(fieldChanges []*TaskEventCustomFieldChange) *TaskEventChangeBuilder {
+	builder.fieldChanges = fieldChanges
+	builder.fieldChangesSet = true
+	return builder
+}
+
+func (builder *TaskEventChangeBuilder) Build() *TaskEventChange {
+	req := &TaskEventChange{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.addedAssigneesSet {
+		req.AddedAssignees = builder.addedAssignees
+	}
+	if builder.removedAssigneesSet {
+		req.RemovedAssignees = builder.removedAssignees
+	}
+	if builder.scopeSet {
+		req.Scope = &builder.scope
+
+	}
+	if builder.completedSet {
+		req.Completed = &builder.completed
+
+	}
+	if builder.assigneeChangesSet {
+		req.AssigneeChanges = builder.assigneeChanges
+	}
+	if builder.completedCountSet {
+		req.CompletedCount = &builder.completedCount
+
+	}
+	if builder.totalCountSet {
+		req.TotalCount = &builder.totalCount
+
+	}
+	if builder.addedFollowersSet {
+		req.AddedFollowers = builder.addedFollowers
+	}
+	if builder.removedFollowersSet {
+		req.RemovedFollowers = builder.removedFollowers
+	}
+	if builder.fieldChangesSet {
+		req.FieldChanges = builder.fieldChanges
+	}
+	return req
+}
+
+type TaskEventCustomFieldChange struct {
+	FieldKey *string `json:"field_key,omitempty"` // 自定义字段稳定标识
+
+	FieldName *string `json:"field_name,omitempty"` // 自定义字段名称，便于 Agent 直接理解
+}
+
+type TaskEventCustomFieldChangeBuilder struct {
+	fieldKey    string // 自定义字段稳定标识
+	fieldKeySet bool
+
+	fieldName    string // 自定义字段名称，便于 Agent 直接理解
+	fieldNameSet bool
+}
+
+func NewTaskEventCustomFieldChangeBuilder() *TaskEventCustomFieldChangeBuilder {
+	builder := &TaskEventCustomFieldChangeBuilder{}
+	return builder
+}
+
+// 自定义字段稳定标识
+//
+// 示例值：cf_123456789
+func (builder *TaskEventCustomFieldChangeBuilder) FieldKey(fieldKey string) *TaskEventCustomFieldChangeBuilder {
+	builder.fieldKey = fieldKey
+	builder.fieldKeySet = true
+	return builder
+}
+
+// 自定义字段名称，便于 Agent 直接理解
+//
+// 示例值：交付状态
+func (builder *TaskEventCustomFieldChangeBuilder) FieldName(fieldName string) *TaskEventCustomFieldChangeBuilder {
+	builder.fieldName = fieldName
+	builder.fieldNameSet = true
+	return builder
+}
+
+func (builder *TaskEventCustomFieldChangeBuilder) Build() *TaskEventCustomFieldChange {
+	req := &TaskEventCustomFieldChange{}
+	if builder.fieldKeySet {
+		req.FieldKey = &builder.fieldKey
+
+	}
+	if builder.fieldNameSet {
+		req.FieldName = &builder.fieldName
+
+	}
+	return req
+}
+
+type TaskEventSnapshot struct {
+	Summary *string `json:"summary,omitempty"` // 当前任务标题
+
+	Description *string `json:"description,omitempty"` // 当前任务描述
+
+	Status *string `json:"status,omitempty"` // 当前任务整体状态，例如 todo、done
+
+	Assignees []*EventIdentity `json:"assignees,omitempty"` // 当前负责人列表
+
+	Start *Start `json:"start,omitempty"` // 当前开始时间，未设置时不携带
+
+	Due *Due `json:"due,omitempty"` // 当前截止时间，未设置时不携带
+
+	HasReminder *bool `json:"has_reminder,omitempty"` // 当前任务是否至少配置了一条提醒
+
+	InvolveRoles []string `json:"involve_roles,omitempty"` // 事件接收人在任务中的参与角色，可取 creator、assignee、follower，可多选
+}
+
+type TaskEventSnapshotBuilder struct {
+	summary    string // 当前任务标题
+	summarySet bool
+
+	description    string // 当前任务描述
+	descriptionSet bool
+
+	status    string // 当前任务整体状态，例如 todo、done
+	statusSet bool
+
+	assignees    []*EventIdentity // 当前负责人列表
+	assigneesSet bool
+
+	start    *Start // 当前开始时间，未设置时不携带
+	startSet bool
+
+	due    *Due // 当前截止时间，未设置时不携带
+	dueSet bool
+
+	hasReminder    bool // 当前任务是否至少配置了一条提醒
+	hasReminderSet bool
+
+	involveRoles    []string // 事件接收人在任务中的参与角色，可取 creator、assignee、follower，可多选
+	involveRolesSet bool
+}
+
+func NewTaskEventSnapshotBuilder() *TaskEventSnapshotBuilder {
+	builder := &TaskEventSnapshotBuilder{}
+	return builder
+}
+
+// 当前任务标题
+//
+// 示例值：确认项目交付方案
+func (builder *TaskEventSnapshotBuilder) Summary(summary string) *TaskEventSnapshotBuilder {
+	builder.summary = summary
+	builder.summarySet = true
+	return builder
+}
+
+// 当前任务描述
+//
+// 示例值：请结合项目上下文确认交付范围
+func (builder *TaskEventSnapshotBuilder) Description(description string) *TaskEventSnapshotBuilder {
+	builder.description = description
+	builder.descriptionSet = true
+	return builder
+}
+
+// 当前任务整体状态，例如 todo、done
+//
+// 示例值：todo
+func (builder *TaskEventSnapshotBuilder) Status(status string) *TaskEventSnapshotBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+// 当前负责人列表
+//
+// 示例值：
+func (builder *TaskEventSnapshotBuilder) Assignees(assignees []*EventIdentity) *TaskEventSnapshotBuilder {
+	builder.assignees = assignees
+	builder.assigneesSet = true
+	return builder
+}
+
+// 当前开始时间，未设置时不携带
+//
+// 示例值：
+func (builder *TaskEventSnapshotBuilder) Start(start *Start) *TaskEventSnapshotBuilder {
+	builder.start = start
+	builder.startSet = true
+	return builder
+}
+
+// 当前截止时间，未设置时不携带
+//
+// 示例值：
+func (builder *TaskEventSnapshotBuilder) Due(due *Due) *TaskEventSnapshotBuilder {
+	builder.due = due
+	builder.dueSet = true
+	return builder
+}
+
+// 当前任务是否至少配置了一条提醒
+//
+// 示例值：true
+func (builder *TaskEventSnapshotBuilder) HasReminder(hasReminder bool) *TaskEventSnapshotBuilder {
+	builder.hasReminder = hasReminder
+	builder.hasReminderSet = true
+	return builder
+}
+
+// 事件接收人在任务中的参与角色，可取 creator、assignee、follower，可多选
+//
+// 示例值：
+func (builder *TaskEventSnapshotBuilder) InvolveRoles(involveRoles []string) *TaskEventSnapshotBuilder {
+	builder.involveRoles = involveRoles
+	builder.involveRolesSet = true
+	return builder
+}
+
+func (builder *TaskEventSnapshotBuilder) Build() *TaskEventSnapshot {
+	req := &TaskEventSnapshot{}
+	if builder.summarySet {
+		req.Summary = &builder.summary
+
+	}
+	if builder.descriptionSet {
+		req.Description = &builder.description
+
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	if builder.assigneesSet {
+		req.Assignees = builder.assignees
+	}
+	if builder.startSet {
+		req.Start = builder.start
+	}
+	if builder.dueSet {
+		req.Due = builder.due
+	}
+	if builder.hasReminderSet {
+		req.HasReminder = &builder.hasReminder
+
+	}
+	if builder.involveRolesSet {
+		req.InvolveRoles = builder.involveRoles
 	}
 	return req
 }
@@ -8379,6 +8942,9 @@ type PatchTaskReqBodyBuilder struct {
 
 	updateFields    []string // 设置需要修改的字段;<md-enum>;<md-enum-item key="summary" >任务标题</md-enum-item>;<md-enum-item key="description" >任务描述</md-enum-item>;<md-enum-item key="start" >任务开始时间</md-enum-item>;<md-enum-item key="due" >任务截止时间</md-enum-item>;<md-enum-item key="completed_at" >任务完成时间</md-enum-item>;<md-enum-item key="extra" >任务附属自定义数据</md-enum-item>;<md-enum-item key="custom_complete" >任务自定义完成规则</md-enum-item>;<md-enum-item key="repeat_rule" >任务重复规则</md-enum-item>;<md-enum-item key="mode" >任务完成模式</md-enum-item>;<md-enum-item key="is_milestone" >是否是里程碑任务;</md-enum-item>;<md-enum-item key=custom_fields" >自定义字段值;</md-enum-item>;</md-enum>
 	updateFieldsSet bool
+
+	executionId    string // 受控 Agent 当前执行轮次 ID；普通用户编辑和旧任务可不传
+	executionIdSet bool
 }
 
 func NewPatchTaskReqBodyBuilder() *PatchTaskReqBodyBuilder {
@@ -8404,6 +8970,15 @@ func (builder *PatchTaskReqBodyBuilder) UpdateFields(updateFields []string) *Pat
 	return builder
 }
 
+// 受控 Agent 当前执行轮次 ID；普通用户编辑和旧任务可不传
+//
+// 示例值：run_123
+func (builder *PatchTaskReqBodyBuilder) ExecutionId(executionId string) *PatchTaskReqBodyBuilder {
+	builder.executionId = executionId
+	builder.executionIdSet = true
+	return builder
+}
+
 func (builder *PatchTaskReqBodyBuilder) Build() *PatchTaskReqBody {
 	req := &PatchTaskReqBody{}
 	if builder.taskSet {
@@ -8411,6 +8986,9 @@ func (builder *PatchTaskReqBodyBuilder) Build() *PatchTaskReqBody {
 	}
 	if builder.updateFieldsSet {
 		req.UpdateFields = builder.updateFields
+	}
+	if builder.executionIdSet {
+		req.ExecutionId = &builder.executionId
 	}
 	return req
 }
@@ -8420,6 +8998,8 @@ type PatchTaskPathReqBodyBuilder struct {
 	taskSet         bool
 	updateFields    []string
 	updateFieldsSet bool
+	executionId     string
+	executionIdSet  bool
 }
 
 func NewPatchTaskPathReqBodyBuilder() *PatchTaskPathReqBodyBuilder {
@@ -8445,6 +9025,15 @@ func (builder *PatchTaskPathReqBodyBuilder) UpdateFields(updateFields []string) 
 	return builder
 }
 
+// 受控 Agent 当前执行轮次 ID；普通用户编辑和旧任务可不传
+//
+// 示例值：run_123
+func (builder *PatchTaskPathReqBodyBuilder) ExecutionId(executionId string) *PatchTaskPathReqBodyBuilder {
+	builder.executionId = executionId
+	builder.executionIdSet = true
+	return builder
+}
+
 func (builder *PatchTaskPathReqBodyBuilder) Build() (*PatchTaskReqBody, error) {
 	req := &PatchTaskReqBody{}
 	if builder.taskSet {
@@ -8452,6 +9041,9 @@ func (builder *PatchTaskPathReqBodyBuilder) Build() (*PatchTaskReqBody, error) {
 	}
 	if builder.updateFieldsSet {
 		req.UpdateFields = builder.updateFields
+	}
+	if builder.executionIdSet {
+		req.ExecutionId = &builder.executionId
 	}
 	return req, nil
 }
@@ -8505,6 +9097,8 @@ type PatchTaskReqBody struct {
 	Task *InputTask `json:"task,omitempty"` // 要更新的任务数据，只需要设置出现在`update_fields`中的字段即可。如果`update_fields`设置了要变更一个字段名，但是`task`里没设置新的值，则表示将该字段清空。
 
 	UpdateFields []string `json:"update_fields,omitempty"` // 设置需要修改的字段;<md-enum>;<md-enum-item key="summary" >任务标题</md-enum-item>;<md-enum-item key="description" >任务描述</md-enum-item>;<md-enum-item key="start" >任务开始时间</md-enum-item>;<md-enum-item key="due" >任务截止时间</md-enum-item>;<md-enum-item key="completed_at" >任务完成时间</md-enum-item>;<md-enum-item key="extra" >任务附属自定义数据</md-enum-item>;<md-enum-item key="custom_complete" >任务自定义完成规则</md-enum-item>;<md-enum-item key="repeat_rule" >任务重复规则</md-enum-item>;<md-enum-item key="mode" >任务完成模式</md-enum-item>;<md-enum-item key="is_milestone" >是否是里程碑任务;</md-enum-item>;<md-enum-item key=custom_fields" >自定义字段值;</md-enum-item>;</md-enum>
+
+	ExecutionId *string `json:"execution_id,omitempty"` // 受控 Agent 当前执行轮次 ID；普通用户编辑和旧任务可不传
 }
 
 type PatchTaskReq struct {
@@ -10960,6 +11554,10 @@ type P2TaskUpdateUserAccessV2Data struct {
 	EventTypes []string `json:"event_types,omitempty"` // 事件类型;```text;task_assignees_update // 任务负责人变更;task_completed_update // 任务完整状态变更;task_create // 任务创建;task_deleted // 任务删除;task_desc_update // 任务描述变更;task_followers_update // 任务关注人变更;task_reminders_update // 任务提醒事件变更;task_start_due_update // 任务开始和截止时间变更;task_summary_update // 任务标题变更;```
 
 	TaskGuid *string `json:"task_guid,omitempty"` // 任务GUID
+
+	ExecutionId *string `json:"execution_id,omitempty"` // 本次执行轮次标识；task_agent_start/task_agent_stop 事件提供，普通任务更新事件不提供。
+
+	Action *string `json:"action,omitempty"` // 受控执行命令；START 表示开始，STOP 表示停止；普通任务更新事件不提供。
 }
 
 type P2TaskUpdateUserAccessV2 struct {

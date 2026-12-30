@@ -2615,6 +2615,38 @@ func (builder *ChannelBuilder) Build() *Channel {
 	return req
 }
 
+type ClientRequestInfo struct {
+	ClientRequestId *string `json:"client_request_id,omitempty"` // client request id
+}
+
+type ClientRequestInfoBuilder struct {
+	clientRequestId    string // client request id
+	clientRequestIdSet bool
+}
+
+func NewClientRequestInfoBuilder() *ClientRequestInfoBuilder {
+	builder := &ClientRequestInfoBuilder{}
+	return builder
+}
+
+// client request id
+//
+// 示例值：example
+func (builder *ClientRequestInfoBuilder) ClientRequestId(clientRequestId string) *ClientRequestInfoBuilder {
+	builder.clientRequestId = clientRequestId
+	builder.clientRequestIdSet = true
+	return builder
+}
+
+func (builder *ClientRequestInfoBuilder) Build() *ClientRequestInfo {
+	req := &ClientRequestInfo{}
+	if builder.clientRequestIdSet {
+		req.ClientRequestId = &builder.clientRequestId
+
+	}
+	return req
+}
+
 type DataAsset struct {
 	DataAssetId *string `json:"data_asset_id,omitempty"` // 数据知识ID
 
@@ -5103,6 +5135,362 @@ func (builder *LookupWithAvatarBuilder) Build() *LookupWithAvatar {
 	return req
 }
 
+type ManagedAgentBotSpec struct {
+	Type *int `json:"type,omitempty"` // ============================= External Managed Agent =============================\n外部平台（CIS / 后续火山等）托管的 Agent 注册入口。\n\n与 CreateAgent 的分工：CreateAgent 服务于「用户在 workbench 里挂一个本地 / 云端\nruntime 上的 agent」，身份从 ticket 抽取、agent 元信息落本地表；本组接口服务于\n「外部平台把自己托管的 agent 登记进 Aily」，是 server-to-server 内部 RPC，\n租户 / owner 由调用方显式携带，且**不落本地 agent 表** —— agenthub 是元数据 SoT，\ninvoke 路径对 ManagedAgent runtime 也不查本地 agent。\n\n本服务在这条链路上是无状态编排器：同步完成 agenthub 注册，异步（outbox 重试）\n开通飞书 bot 并回填 bot_app_id。\nManagedAgentBotType —— bot 开通类型。\n团队智能体放在群里给一群人共用；个人智能体只给 owner 自己用。\n本期只实现 TEAM，PERSONAL 保留枚举位、服务端返 ErrNotImplemented。
+
+	BotName *string `json:"bot_name,omitempty"` // 名称
+
+	BotDescription *string `json:"bot_description,omitempty"` // 描述
+
+	BotAvatarUrl *string `json:"bot_avatar_url,omitempty"` // 头像URL
+}
+
+type ManagedAgentBotSpecBuilder struct {
+	type_    int // ============================= External Managed Agent =============================\n外部平台（CIS / 后续火山等）托管的 Agent 注册入口。\n\n与 CreateAgent 的分工：CreateAgent 服务于「用户在 workbench 里挂一个本地 / 云端\nruntime 上的 agent」，身份从 ticket 抽取、agent 元信息落本地表；本组接口服务于\n「外部平台把自己托管的 agent 登记进 Aily」，是 server-to-server 内部 RPC，\n租户 / owner 由调用方显式携带，且**不落本地 agent 表** —— agenthub 是元数据 SoT，\ninvoke 路径对 ManagedAgent runtime 也不查本地 agent。\n\n本服务在这条链路上是无状态编排器：同步完成 agenthub 注册，异步（outbox 重试）\n开通飞书 bot 并回填 bot_app_id。\nManagedAgentBotType —— bot 开通类型。\n团队智能体放在群里给一群人共用；个人智能体只给 owner 自己用。\n本期只实现 TEAM，PERSONAL 保留枚举位、服务端返 ErrNotImplemented。
+	type_Set bool
+
+	botName    string // 名称
+	botNameSet bool
+
+	botDescription    string // 描述
+	botDescriptionSet bool
+
+	botAvatarUrl    string // 头像URL
+	botAvatarUrlSet bool
+}
+
+func NewManagedAgentBotSpecBuilder() *ManagedAgentBotSpecBuilder {
+	builder := &ManagedAgentBotSpecBuilder{}
+	return builder
+}
+
+// ============================= External Managed Agent =============================\n外部平台（CIS / 后续火山等）托管的 Agent 注册入口。\n\n与 CreateAgent 的分工：CreateAgent 服务于「用户在 workbench 里挂一个本地 / 云端\nruntime 上的 agent」，身份从 ticket 抽取、agent 元信息落本地表；本组接口服务于\n「外部平台把自己托管的 agent 登记进 Aily」，是 server-to-server 内部 RPC，\n租户 / owner 由调用方显式携带，且**不落本地 agent 表** —— agenthub 是元数据 SoT，\ninvoke 路径对 ManagedAgent runtime 也不查本地 agent。\n\n本服务在这条链路上是无状态编排器：同步完成 agenthub 注册，异步（outbox 重试）\n开通飞书 bot 并回填 bot_app_id。\nManagedAgentBotType —— bot 开通类型。\n团队智能体放在群里给一群人共用；个人智能体只给 owner 自己用。\n本期只实现 TEAM，PERSONAL 保留枚举位、服务端返 ErrNotImplemented。
+//
+// 示例值：
+func (builder *ManagedAgentBotSpecBuilder) Type(type_ int) *ManagedAgentBotSpecBuilder {
+	builder.type_ = type_
+	builder.type_Set = true
+	return builder
+}
+
+// 名称
+//
+// 示例值：name
+func (builder *ManagedAgentBotSpecBuilder) BotName(botName string) *ManagedAgentBotSpecBuilder {
+	builder.botName = botName
+	builder.botNameSet = true
+	return builder
+}
+
+// 描述
+//
+// 示例值：description
+func (builder *ManagedAgentBotSpecBuilder) BotDescription(botDescription string) *ManagedAgentBotSpecBuilder {
+	builder.botDescription = botDescription
+	builder.botDescriptionSet = true
+	return builder
+}
+
+// 头像URL
+//
+// 示例值：example
+func (builder *ManagedAgentBotSpecBuilder) BotAvatarUrl(botAvatarUrl string) *ManagedAgentBotSpecBuilder {
+	builder.botAvatarUrl = botAvatarUrl
+	builder.botAvatarUrlSet = true
+	return builder
+}
+
+func (builder *ManagedAgentBotSpecBuilder) Build() *ManagedAgentBotSpec {
+	req := &ManagedAgentBotSpec{}
+	if builder.type_Set {
+		req.Type = &builder.type_
+
+	}
+	if builder.botNameSet {
+		req.BotName = &builder.botName
+
+	}
+	if builder.botDescriptionSet {
+		req.BotDescription = &builder.botDescription
+
+	}
+	if builder.botAvatarUrlSet {
+		req.BotAvatarUrl = &builder.botAvatarUrl
+
+	}
+	return req
+}
+
+type ManagedAgentIdContext struct {
+	UserIdType *int `json:"user_id_type,omitempty"` // 请求内用户 ID 的解释类型
+
+	DepartmentIdType *int `json:"department_id_type,omitempty"` // 请求内部门 ID 的解释类型；请求里没有部门 ID 可不传，Visibility.DeptIDs 非空时必填。
+
+	AppId *string `json:"app_id,omitempty"` // 这些 open_id 所属飞书应用的 client_id（cli_xxx）；UserIDType=OPEN_ID 时必填，服务端拿它作 ID 转换的 isolation token。
+}
+
+type ManagedAgentIdContextBuilder struct {
+	userIdType    int // 请求内用户 ID 的解释类型
+	userIdTypeSet bool
+
+	departmentIdType    int // 请求内部门 ID 的解释类型；请求里没有部门 ID 可不传，Visibility.DeptIDs 非空时必填。
+	departmentIdTypeSet bool
+
+	appId    string // 这些 open_id 所属飞书应用的 client_id（cli_xxx）；UserIDType=OPEN_ID 时必填，服务端拿它作 ID 转换的 isolation token。
+	appIdSet bool
+}
+
+func NewManagedAgentIdContextBuilder() *ManagedAgentIdContextBuilder {
+	builder := &ManagedAgentIdContextBuilder{}
+	return builder
+}
+
+// 请求内用户 ID 的解释类型
+//
+// 示例值：
+func (builder *ManagedAgentIdContextBuilder) UserIdType(userIdType int) *ManagedAgentIdContextBuilder {
+	builder.userIdType = userIdType
+	builder.userIdTypeSet = true
+	return builder
+}
+
+// 请求内部门 ID 的解释类型；请求里没有部门 ID 可不传，Visibility.DeptIDs 非空时必填。
+//
+// 示例值：
+func (builder *ManagedAgentIdContextBuilder) DepartmentIdType(departmentIdType int) *ManagedAgentIdContextBuilder {
+	builder.departmentIdType = departmentIdType
+	builder.departmentIdTypeSet = true
+	return builder
+}
+
+// 这些 open_id 所属飞书应用的 client_id（cli_xxx）；UserIDType=OPEN_ID 时必填，服务端拿它作 ID 转换的 isolation token。
+//
+// 示例值：cli_xxx
+func (builder *ManagedAgentIdContextBuilder) AppId(appId string) *ManagedAgentIdContextBuilder {
+	builder.appId = appId
+	builder.appIdSet = true
+	return builder
+}
+
+func (builder *ManagedAgentIdContextBuilder) Build() *ManagedAgentIdContext {
+	req := &ManagedAgentIdContext{}
+	if builder.userIdTypeSet {
+		req.UserIdType = &builder.userIdType
+
+	}
+	if builder.departmentIdTypeSet {
+		req.DepartmentIdType = &builder.departmentIdType
+
+	}
+	if builder.appIdSet {
+		req.AppId = &builder.appId
+
+	}
+	return req
+}
+
+type ManagedAgentInitialUserStat struct {
+	UserId *string `json:"user_id,omitempty"` // 统计归属人的 open_id（ou_xxx），按 IDContext 的 user_id_type 解释；空串服务端返回 40001。
+
+	InitialConversationCount *string `json:"initial_conversation_count,omitempty"` // 历史累计对话数；不传 = 从 0 起算。
+
+	CompanionStartAtMs *string `json:"companion_start_at_ms,omitempty"` // 陪伴起点，epoch 毫秒；不传 = agenthub 取注册时刻。
+
+	InitialTaskCount *string `json:"initial_task_count,omitempty"` // 历史累计任务数；不传 = 从 0 起算。
+}
+
+type ManagedAgentInitialUserStatBuilder struct {
+	userId    string // 统计归属人的 open_id（ou_xxx），按 IDContext 的 user_id_type 解释；空串服务端返回 40001。
+	userIdSet bool
+
+	initialConversationCount    string // 历史累计对话数；不传 = 从 0 起算。
+	initialConversationCountSet bool
+
+	companionStartAtMs    string // 陪伴起点，epoch 毫秒；不传 = agenthub 取注册时刻。
+	companionStartAtMsSet bool
+
+	initialTaskCount    string // 历史累计任务数；不传 = 从 0 起算。
+	initialTaskCountSet bool
+}
+
+func NewManagedAgentInitialUserStatBuilder() *ManagedAgentInitialUserStatBuilder {
+	builder := &ManagedAgentInitialUserStatBuilder{}
+	return builder
+}
+
+// 统计归属人的 open_id（ou_xxx），按 IDContext 的 user_id_type 解释；空串服务端返回 40001。
+//
+// 示例值：ou_xxx
+func (builder *ManagedAgentInitialUserStatBuilder) UserId(userId string) *ManagedAgentInitialUserStatBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 历史累计对话数；不传 = 从 0 起算。
+//
+// 示例值：0
+func (builder *ManagedAgentInitialUserStatBuilder) InitialConversationCount(initialConversationCount string) *ManagedAgentInitialUserStatBuilder {
+	builder.initialConversationCount = initialConversationCount
+	builder.initialConversationCountSet = true
+	return builder
+}
+
+// 陪伴起点，epoch 毫秒；不传 = agenthub 取注册时刻。
+//
+// 示例值：1700000000000
+func (builder *ManagedAgentInitialUserStatBuilder) CompanionStartAtMs(companionStartAtMs string) *ManagedAgentInitialUserStatBuilder {
+	builder.companionStartAtMs = companionStartAtMs
+	builder.companionStartAtMsSet = true
+	return builder
+}
+
+// 历史累计任务数；不传 = 从 0 起算。
+//
+// 示例值：0
+func (builder *ManagedAgentInitialUserStatBuilder) InitialTaskCount(initialTaskCount string) *ManagedAgentInitialUserStatBuilder {
+	builder.initialTaskCount = initialTaskCount
+	builder.initialTaskCountSet = true
+	return builder
+}
+
+func (builder *ManagedAgentInitialUserStatBuilder) Build() *ManagedAgentInitialUserStat {
+	req := &ManagedAgentInitialUserStat{}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.initialConversationCountSet {
+		req.InitialConversationCount = &builder.initialConversationCount
+
+	}
+	if builder.companionStartAtMsSet {
+		req.CompanionStartAtMs = &builder.companionStartAtMs
+
+	}
+	if builder.initialTaskCountSet {
+		req.InitialTaskCount = &builder.initialTaskCount
+
+	}
+	return req
+}
+
+type ManagedAgentSkill struct {
+	Name *string `json:"name,omitempty"` // 名称
+
+	Description *string `json:"description,omitempty"` // 描述
+}
+
+type ManagedAgentSkillBuilder struct {
+	name    string // 名称
+	nameSet bool
+
+	description    string // 描述
+	descriptionSet bool
+}
+
+func NewManagedAgentSkillBuilder() *ManagedAgentSkillBuilder {
+	builder := &ManagedAgentSkillBuilder{}
+	return builder
+}
+
+// 名称
+//
+// 示例值：hello-agent
+func (builder *ManagedAgentSkillBuilder) Name(name string) *ManagedAgentSkillBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// 描述
+//
+// 示例值：This is an example description
+func (builder *ManagedAgentSkillBuilder) Description(description string) *ManagedAgentSkillBuilder {
+	builder.description = description
+	builder.descriptionSet = true
+	return builder
+}
+
+func (builder *ManagedAgentSkillBuilder) Build() *ManagedAgentSkill {
+	req := &ManagedAgentSkill{}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.descriptionSet {
+		req.Description = &builder.description
+
+	}
+	return req
+}
+
+type ManagedAgentVisibility struct {
+	Scope *int `json:"scope,omitempty"` // ManagedAgentVisibleScope —— 可用范围。数值与 lark.aily.agenthub.common.AgentVisibleType\n对齐，本服务不解析语义、原样透传（GW 侧没有 visibility 落地点，读侧直接问 agenthub）。
+
+	UserIds []string `json:"user_ids,omitempty"` // 用户ID列表
+
+	DeptIds []string `json:"dept_ids,omitempty"` // 部门ID列表
+}
+
+type ManagedAgentVisibilityBuilder struct {
+	scope    int // ManagedAgentVisibleScope —— 可用范围。数值与 lark.aily.agenthub.common.AgentVisibleType\n对齐，本服务不解析语义、原样透传（GW 侧没有 visibility 落地点，读侧直接问 agenthub）。
+	scopeSet bool
+
+	userIds    []string // 用户ID列表
+	userIdsSet bool
+
+	deptIds    []string // 部门ID列表
+	deptIdsSet bool
+}
+
+func NewManagedAgentVisibilityBuilder() *ManagedAgentVisibilityBuilder {
+	builder := &ManagedAgentVisibilityBuilder{}
+	return builder
+}
+
+// ManagedAgentVisibleScope —— 可用范围。数值与 lark.aily.agenthub.common.AgentVisibleType\n对齐，本服务不解析语义、原样透传（GW 侧没有 visibility 落地点，读侧直接问 agenthub）。
+//
+// 示例值：
+func (builder *ManagedAgentVisibilityBuilder) Scope(scope int) *ManagedAgentVisibilityBuilder {
+	builder.scope = scope
+	builder.scopeSet = true
+	return builder
+}
+
+// 用户ID列表
+//
+// 示例值：
+func (builder *ManagedAgentVisibilityBuilder) UserIds(userIds []string) *ManagedAgentVisibilityBuilder {
+	builder.userIds = userIds
+	builder.userIdsSet = true
+	return builder
+}
+
+// 部门ID列表
+//
+// 示例值：
+func (builder *ManagedAgentVisibilityBuilder) DeptIds(deptIds []string) *ManagedAgentVisibilityBuilder {
+	builder.deptIds = deptIds
+	builder.deptIdsSet = true
+	return builder
+}
+
+func (builder *ManagedAgentVisibilityBuilder) Build() *ManagedAgentVisibility {
+	req := &ManagedAgentVisibility{}
+	if builder.scopeSet {
+		req.Scope = &builder.scope
+
+	}
+	if builder.userIdsSet {
+		req.UserIds = builder.userIds
+	}
+	if builder.deptIdsSet {
+		req.DeptIds = builder.deptIds
+	}
+	return req
+}
+
 type Message struct {
 	Id *string `json:"id,omitempty"` // 消息 id
 
@@ -6003,6 +6391,226 @@ func (builder *RecordResultBuilder) Build() *RecordResult {
 	if builder.idSet {
 		req.Id = &builder.id
 
+	}
+	return req
+}
+
+type RegisterManagedAgentIdContext struct {
+	UserIdType *int `json:"user_id_type,omitempty"` // 请求内用户 ID 的解释类型
+
+	DepartmentIdType *int `json:"department_id_type,omitempty"` // 请求内部门 ID 的解释类型；请求里没有部门 ID 可不传，Visibility.DeptIDs 非空时必填。
+
+	AppId *string `json:"app_id,omitempty"` // 这些 open_id 所属飞书应用的 client_id（cli_xxx）；UserIDType=OPEN_ID 时必填，服务端拿它作 ID 转换的 isolation token。
+}
+
+type RegisterManagedAgentIdContextBuilder struct {
+	userIdType    int // 请求内用户 ID 的解释类型
+	userIdTypeSet bool
+
+	departmentIdType    int // 请求内部门 ID 的解释类型；请求里没有部门 ID 可不传，Visibility.DeptIDs 非空时必填。
+	departmentIdTypeSet bool
+
+	appId    string // 这些 open_id 所属飞书应用的 client_id（cli_xxx）；UserIDType=OPEN_ID 时必填，服务端拿它作 ID 转换的 isolation token。
+	appIdSet bool
+}
+
+func NewRegisterManagedAgentIdContextBuilder() *RegisterManagedAgentIdContextBuilder {
+	builder := &RegisterManagedAgentIdContextBuilder{}
+	return builder
+}
+
+// 请求内用户 ID 的解释类型
+//
+// 示例值：
+func (builder *RegisterManagedAgentIdContextBuilder) UserIdType(userIdType int) *RegisterManagedAgentIdContextBuilder {
+	builder.userIdType = userIdType
+	builder.userIdTypeSet = true
+	return builder
+}
+
+// 请求内部门 ID 的解释类型；请求里没有部门 ID 可不传，Visibility.DeptIDs 非空时必填。
+//
+// 示例值：
+func (builder *RegisterManagedAgentIdContextBuilder) DepartmentIdType(departmentIdType int) *RegisterManagedAgentIdContextBuilder {
+	builder.departmentIdType = departmentIdType
+	builder.departmentIdTypeSet = true
+	return builder
+}
+
+// 这些 open_id 所属飞书应用的 client_id（cli_xxx）；UserIDType=OPEN_ID 时必填，服务端拿它作 ID 转换的 isolation token。
+//
+// 示例值：cli_xxx
+func (builder *RegisterManagedAgentIdContextBuilder) AppId(appId string) *RegisterManagedAgentIdContextBuilder {
+	builder.appId = appId
+	builder.appIdSet = true
+	return builder
+}
+
+func (builder *RegisterManagedAgentIdContextBuilder) Build() *RegisterManagedAgentIdContext {
+	req := &RegisterManagedAgentIdContext{}
+	if builder.userIdTypeSet {
+		req.UserIdType = &builder.userIdType
+
+	}
+	if builder.departmentIdTypeSet {
+		req.DepartmentIdType = &builder.departmentIdType
+
+	}
+	if builder.appIdSet {
+		req.AppId = &builder.appId
+
+	}
+	return req
+}
+
+type RegisterManagedAgentInitialUserStat struct {
+	UserId *string `json:"user_id,omitempty"` // 统计归属人的 open_id（ou_xxx），按 IDContext 的 user_id_type 解释；空串服务端返回 40001。
+
+	InitialConversationCount *string `json:"initial_conversation_count,omitempty"` // 历史累计对话数；不传 = 从 0 起算。
+
+	CompanionStartAtMs *string `json:"companion_start_at_ms,omitempty"` // 陪伴起点，epoch 毫秒；不传 = agenthub 取注册时刻。
+
+	InitialTaskCount *string `json:"initial_task_count,omitempty"` // 历史累计任务数；不传 = 从 0 起算。
+}
+
+type RegisterManagedAgentInitialUserStatBuilder struct {
+	userId    string // 统计归属人的 open_id（ou_xxx），按 IDContext 的 user_id_type 解释；空串服务端返回 40001。
+	userIdSet bool
+
+	initialConversationCount    string // 历史累计对话数；不传 = 从 0 起算。
+	initialConversationCountSet bool
+
+	companionStartAtMs    string // 陪伴起点，epoch 毫秒；不传 = agenthub 取注册时刻。
+	companionStartAtMsSet bool
+
+	initialTaskCount    string // 历史累计任务数；不传 = 从 0 起算。
+	initialTaskCountSet bool
+}
+
+func NewRegisterManagedAgentInitialUserStatBuilder() *RegisterManagedAgentInitialUserStatBuilder {
+	builder := &RegisterManagedAgentInitialUserStatBuilder{}
+	return builder
+}
+
+// 统计归属人的 open_id（ou_xxx），按 IDContext 的 user_id_type 解释；空串服务端返回 40001。
+//
+// 示例值：ou_xxx
+func (builder *RegisterManagedAgentInitialUserStatBuilder) UserId(userId string) *RegisterManagedAgentInitialUserStatBuilder {
+	builder.userId = userId
+	builder.userIdSet = true
+	return builder
+}
+
+// 历史累计对话数；不传 = 从 0 起算。
+//
+// 示例值：0
+func (builder *RegisterManagedAgentInitialUserStatBuilder) InitialConversationCount(initialConversationCount string) *RegisterManagedAgentInitialUserStatBuilder {
+	builder.initialConversationCount = initialConversationCount
+	builder.initialConversationCountSet = true
+	return builder
+}
+
+// 陪伴起点，epoch 毫秒；不传 = agenthub 取注册时刻。
+//
+// 示例值：1700000000000
+func (builder *RegisterManagedAgentInitialUserStatBuilder) CompanionStartAtMs(companionStartAtMs string) *RegisterManagedAgentInitialUserStatBuilder {
+	builder.companionStartAtMs = companionStartAtMs
+	builder.companionStartAtMsSet = true
+	return builder
+}
+
+// 历史累计任务数；不传 = 从 0 起算。
+//
+// 示例值：0
+func (builder *RegisterManagedAgentInitialUserStatBuilder) InitialTaskCount(initialTaskCount string) *RegisterManagedAgentInitialUserStatBuilder {
+	builder.initialTaskCount = initialTaskCount
+	builder.initialTaskCountSet = true
+	return builder
+}
+
+func (builder *RegisterManagedAgentInitialUserStatBuilder) Build() *RegisterManagedAgentInitialUserStat {
+	req := &RegisterManagedAgentInitialUserStat{}
+	if builder.userIdSet {
+		req.UserId = &builder.userId
+
+	}
+	if builder.initialConversationCountSet {
+		req.InitialConversationCount = &builder.initialConversationCount
+
+	}
+	if builder.companionStartAtMsSet {
+		req.CompanionStartAtMs = &builder.companionStartAtMs
+
+	}
+	if builder.initialTaskCountSet {
+		req.InitialTaskCount = &builder.initialTaskCount
+
+	}
+	return req
+}
+
+type RegisterManagedAgentVisibility struct {
+	Scope *int `json:"scope,omitempty"` // ManagedAgentVisibleScope —— 可用范围。数值与 lark.aily.agenthub.common.AgentVisibleType\n对齐，本服务不解析语义、原样透传（GW 侧没有 visibility 落地点，读侧直接问 agenthub）。
+
+	UserIds []string `json:"user_ids,omitempty"` // 用户 open_id 列表，最多 100 个（重复 ID 计入）
+
+	DeptIds []string `json:"dept_ids,omitempty"` // 部门 open_department_id 列表，最多 100 个（重复 ID 计入）
+}
+
+type RegisterManagedAgentVisibilityBuilder struct {
+	scope    int // ManagedAgentVisibleScope —— 可用范围。数值与 lark.aily.agenthub.common.AgentVisibleType\n对齐，本服务不解析语义、原样透传（GW 侧没有 visibility 落地点，读侧直接问 agenthub）。
+	scopeSet bool
+
+	userIds    []string // 用户 open_id 列表，最多 100 个（重复 ID 计入）
+	userIdsSet bool
+
+	deptIds    []string // 部门 open_department_id 列表，最多 100 个（重复 ID 计入）
+	deptIdsSet bool
+}
+
+func NewRegisterManagedAgentVisibilityBuilder() *RegisterManagedAgentVisibilityBuilder {
+	builder := &RegisterManagedAgentVisibilityBuilder{}
+	return builder
+}
+
+// ManagedAgentVisibleScope —— 可用范围。数值与 lark.aily.agenthub.common.AgentVisibleType\n对齐，本服务不解析语义、原样透传（GW 侧没有 visibility 落地点，读侧直接问 agenthub）。
+//
+// 示例值：
+func (builder *RegisterManagedAgentVisibilityBuilder) Scope(scope int) *RegisterManagedAgentVisibilityBuilder {
+	builder.scope = scope
+	builder.scopeSet = true
+	return builder
+}
+
+// 用户 open_id 列表，最多 100 个（重复 ID 计入）
+//
+// 示例值：
+func (builder *RegisterManagedAgentVisibilityBuilder) UserIds(userIds []string) *RegisterManagedAgentVisibilityBuilder {
+	builder.userIds = userIds
+	builder.userIdsSet = true
+	return builder
+}
+
+// 部门 open_department_id 列表，最多 100 个（重复 ID 计入）
+//
+// 示例值：
+func (builder *RegisterManagedAgentVisibilityBuilder) DeptIds(deptIds []string) *RegisterManagedAgentVisibilityBuilder {
+	builder.deptIds = deptIds
+	builder.deptIdsSet = true
+	return builder
+}
+
+func (builder *RegisterManagedAgentVisibilityBuilder) Build() *RegisterManagedAgentVisibility {
+	req := &RegisterManagedAgentVisibility{}
+	if builder.scopeSet {
+		req.Scope = &builder.scope
+
+	}
+	if builder.userIdsSet {
+		req.UserIds = builder.userIds
+	}
+	if builder.deptIdsSet {
+		req.DeptIds = builder.deptIds
 	}
 	return req
 }
@@ -7347,7 +7955,7 @@ type TenantBuiltinSkillDetail struct {
 
 	ScanFailReason *string `json:"scan_fail_reason,omitempty"` // 扫描失败原因（status=scan_failed 时有值）
 
-	Visibility *VisibilityConfig `json:"visibility,omitempty"` // 可见范围（Tenant/Range/Self，本组新建 struct，entity_id 为 open id）
+	Visibility *VisibilityConfig `json:"visibility,omitempty"` // 可见范围，非空才更新，可见类型必填
 
 	UpdatedAt *string `json:"updated_at,omitempty"` // 更新时间（毫秒时间戳）
 
@@ -7356,6 +7964,10 @@ type TenantBuiltinSkillDetail struct {
 	CategoryInfo *SkillCategoryInfoForOpenApi `json:"category_info,omitempty"` // 技能分类信息
 
 	OperationInfo *TenantBuiltinSkillOperationInfo `json:"operation_info,omitempty"` // 运营属性
+
+	IconUrl *string `json:"icon_url,omitempty"` // 技能头像
+
+	PackageHash *string `json:"package_hash,omitempty"` // 最新版本包cononical hash
 }
 
 type TenantBuiltinSkillDetailBuilder struct {
@@ -7380,7 +7992,7 @@ type TenantBuiltinSkillDetailBuilder struct {
 	scanFailReason    string // 扫描失败原因（status=scan_failed 时有值）
 	scanFailReasonSet bool
 
-	visibility    *VisibilityConfig // 可见范围（Tenant/Range/Self，本组新建 struct，entity_id 为 open id）
+	visibility    *VisibilityConfig // 可见范围，非空才更新，可见类型必填
 	visibilitySet bool
 
 	updatedAt    string // 更新时间（毫秒时间戳）
@@ -7394,6 +8006,12 @@ type TenantBuiltinSkillDetailBuilder struct {
 
 	operationInfo    *TenantBuiltinSkillOperationInfo // 运营属性
 	operationInfoSet bool
+
+	iconUrl    string // 技能头像
+	iconUrlSet bool
+
+	packageHash    string // 最新版本包cononical hash
+	packageHashSet bool
 }
 
 func NewTenantBuiltinSkillDetailBuilder() *TenantBuiltinSkillDetailBuilder {
@@ -7448,7 +8066,7 @@ func (builder *TenantBuiltinSkillDetailBuilder) Version(version string) *TenantB
 
 // 状态：scanning/scan_failed/enabled
 //
-// 示例值：enabled
+// 示例值：scan_failed
 func (builder *TenantBuiltinSkillDetailBuilder) Status(status string) *TenantBuiltinSkillDetailBuilder {
 	builder.status = status
 	builder.statusSet = true
@@ -7457,14 +8075,14 @@ func (builder *TenantBuiltinSkillDetailBuilder) Status(status string) *TenantBui
 
 // 扫描失败原因（status=scan_failed 时有值）
 //
-// 示例值：失败原因
+// 示例值：扫描失败的原因描述
 func (builder *TenantBuiltinSkillDetailBuilder) ScanFailReason(scanFailReason string) *TenantBuiltinSkillDetailBuilder {
 	builder.scanFailReason = scanFailReason
 	builder.scanFailReasonSet = true
 	return builder
 }
 
-// 可见范围（Tenant/Range/Self，本组新建 struct，entity_id 为 open id）
+// 可见范围，非空才更新，可见类型必填
 //
 // 示例值：
 func (builder *TenantBuiltinSkillDetailBuilder) Visibility(visibility *VisibilityConfig) *TenantBuiltinSkillDetailBuilder {
@@ -7506,6 +8124,24 @@ func (builder *TenantBuiltinSkillDetailBuilder) CategoryInfo(categoryInfo *Skill
 func (builder *TenantBuiltinSkillDetailBuilder) OperationInfo(operationInfo *TenantBuiltinSkillOperationInfo) *TenantBuiltinSkillDetailBuilder {
 	builder.operationInfo = operationInfo
 	builder.operationInfoSet = true
+	return builder
+}
+
+// 技能头像
+//
+// 示例值：https://aily-ssec-tos-boe.feishucdn.com/s?X-Tos-Url-Cache-Token=AQAADeD2N_-oG8kqKWqIFVbD4qJ7UCJHkw
+func (builder *TenantBuiltinSkillDetailBuilder) IconUrl(iconUrl string) *TenantBuiltinSkillDetailBuilder {
+	builder.iconUrl = iconUrl
+	builder.iconUrlSet = true
+	return builder
+}
+
+// 最新版本包cononical hash
+//
+// 示例值：3f9a1c0e7b2d4a5f8e6c1b0a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e
+func (builder *TenantBuiltinSkillDetailBuilder) PackageHash(packageHash string) *TenantBuiltinSkillDetailBuilder {
+	builder.packageHash = packageHash
+	builder.packageHashSet = true
 	return builder
 }
 
@@ -7556,6 +8192,14 @@ func (builder *TenantBuiltinSkillDetailBuilder) Build() *TenantBuiltinSkillDetai
 	if builder.operationInfoSet {
 		req.OperationInfo = builder.operationInfo
 	}
+	if builder.iconUrlSet {
+		req.IconUrl = &builder.iconUrl
+
+	}
+	if builder.packageHashSet {
+		req.PackageHash = &builder.packageHash
+
+	}
 	return req
 }
 
@@ -7565,6 +8209,8 @@ type TenantBuiltinSkillOperationInfo struct {
 	IsSpecialRecommended *bool `json:"is_special_recommended,omitempty"` // 是否特别推荐
 
 	ShowSkillMd *bool `json:"show_skill_md,omitempty"` // 是否显示skill.md
+
+	IsBuiltin *bool `json:"is_builtin,omitempty"` // 技能是否内置
 }
 
 type TenantBuiltinSkillOperationInfoBuilder struct {
@@ -7576,6 +8222,9 @@ type TenantBuiltinSkillOperationInfoBuilder struct {
 
 	showSkillMd    bool // 是否显示skill.md
 	showSkillMdSet bool
+
+	isBuiltin    bool // 技能是否内置
+	isBuiltinSet bool
 }
 
 func NewTenantBuiltinSkillOperationInfoBuilder() *TenantBuiltinSkillOperationInfoBuilder {
@@ -7585,7 +8234,7 @@ func NewTenantBuiltinSkillOperationInfoBuilder() *TenantBuiltinSkillOperationInf
 
 // 是否精选
 //
-// 示例值：
+// 示例值：true
 func (builder *TenantBuiltinSkillOperationInfoBuilder) IsFeatured(isFeatured bool) *TenantBuiltinSkillOperationInfoBuilder {
 	builder.isFeatured = isFeatured
 	builder.isFeaturedSet = true
@@ -7594,7 +8243,7 @@ func (builder *TenantBuiltinSkillOperationInfoBuilder) IsFeatured(isFeatured boo
 
 // 是否特别推荐
 //
-// 示例值：
+// 示例值：true
 func (builder *TenantBuiltinSkillOperationInfoBuilder) IsSpecialRecommended(isSpecialRecommended bool) *TenantBuiltinSkillOperationInfoBuilder {
 	builder.isSpecialRecommended = isSpecialRecommended
 	builder.isSpecialRecommendedSet = true
@@ -7603,10 +8252,19 @@ func (builder *TenantBuiltinSkillOperationInfoBuilder) IsSpecialRecommended(isSp
 
 // 是否显示skill.md
 //
-// 示例值：
+// 示例值：true
 func (builder *TenantBuiltinSkillOperationInfoBuilder) ShowSkillMd(showSkillMd bool) *TenantBuiltinSkillOperationInfoBuilder {
 	builder.showSkillMd = showSkillMd
 	builder.showSkillMdSet = true
+	return builder
+}
+
+// 技能是否内置
+//
+// 示例值：true
+func (builder *TenantBuiltinSkillOperationInfoBuilder) IsBuiltin(isBuiltin bool) *TenantBuiltinSkillOperationInfoBuilder {
+	builder.isBuiltin = isBuiltin
+	builder.isBuiltinSet = true
 	return builder
 }
 
@@ -7623,6 +8281,197 @@ func (builder *TenantBuiltinSkillOperationInfoBuilder) Build() *TenantBuiltinSki
 	if builder.showSkillMdSet {
 		req.ShowSkillMd = &builder.showSkillMd
 
+	}
+	if builder.isBuiltinSet {
+		req.IsBuiltin = &builder.isBuiltin
+
+	}
+	return req
+}
+
+type UpdateManagedAgentSummary struct {
+	ExternalAgentUid *string `json:"external_agent_uid,omitempty"` // external_agent_uid
+
+	Name *string `json:"name,omitempty"` // name
+
+	Description *string `json:"description,omitempty"` // description
+
+	AvatarUrl *string `json:"avatar_url,omitempty"` // avatar_url
+
+	Skills []*ManagedAgentSkill `json:"skills,omitempty"` // 技能
+
+	Status *string `json:"status,omitempty"` // Agent 状态
+}
+
+type UpdateManagedAgentSummaryBuilder struct {
+	externalAgentUid    string // external_agent_uid
+	externalAgentUidSet bool
+
+	name    string // name
+	nameSet bool
+
+	description    string // description
+	descriptionSet bool
+
+	avatarUrl    string // avatar_url
+	avatarUrlSet bool
+
+	skills    []*ManagedAgentSkill // 技能
+	skillsSet bool
+
+	status    string // Agent 状态
+	statusSet bool
+}
+
+func NewUpdateManagedAgentSummaryBuilder() *UpdateManagedAgentSummaryBuilder {
+	builder := &UpdateManagedAgentSummaryBuilder{}
+	return builder
+}
+
+// external_agent_uid
+//
+// 示例值：agent_xxx
+func (builder *UpdateManagedAgentSummaryBuilder) ExternalAgentUid(externalAgentUid string) *UpdateManagedAgentSummaryBuilder {
+	builder.externalAgentUid = externalAgentUid
+	builder.externalAgentUidSet = true
+	return builder
+}
+
+// name
+//
+// 示例值：agent_xxx
+func (builder *UpdateManagedAgentSummaryBuilder) Name(name string) *UpdateManagedAgentSummaryBuilder {
+	builder.name = name
+	builder.nameSet = true
+	return builder
+}
+
+// description
+//
+// 示例值：This is an example description
+func (builder *UpdateManagedAgentSummaryBuilder) Description(description string) *UpdateManagedAgentSummaryBuilder {
+	builder.description = description
+	builder.descriptionSet = true
+	return builder
+}
+
+// avatar_url
+//
+// 示例值：url
+func (builder *UpdateManagedAgentSummaryBuilder) AvatarUrl(avatarUrl string) *UpdateManagedAgentSummaryBuilder {
+	builder.avatarUrl = avatarUrl
+	builder.avatarUrlSet = true
+	return builder
+}
+
+// 技能
+//
+// 示例值：
+func (builder *UpdateManagedAgentSummaryBuilder) Skills(skills []*ManagedAgentSkill) *UpdateManagedAgentSummaryBuilder {
+	builder.skills = skills
+	builder.skillsSet = true
+	return builder
+}
+
+// Agent 状态
+//
+// 示例值：enabled
+func (builder *UpdateManagedAgentSummaryBuilder) Status(status string) *UpdateManagedAgentSummaryBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+func (builder *UpdateManagedAgentSummaryBuilder) Build() *UpdateManagedAgentSummary {
+	req := &UpdateManagedAgentSummary{}
+	if builder.externalAgentUidSet {
+		req.ExternalAgentUid = &builder.externalAgentUid
+
+	}
+	if builder.nameSet {
+		req.Name = &builder.name
+
+	}
+	if builder.descriptionSet {
+		req.Description = &builder.description
+
+	}
+	if builder.avatarUrlSet {
+		req.AvatarUrl = &builder.avatarUrl
+
+	}
+	if builder.skillsSet {
+		req.Skills = builder.skills
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	return req
+}
+
+type UpdateManagedAgentVisibility struct {
+	Scope *int `json:"scope,omitempty"` // ManagedAgentVisibleScope —— 可用范围。数值与 lark.aily.agenthub.common.AgentVisibleType\n对齐，本服务不解析语义、原样透传（GW 侧没有 visibility 落地点，读侧直接问 agenthub）。
+
+	UserIds []string `json:"user_ids,omitempty"` // 用户 open_id 列表，最多 100 个（重复 ID 计入）
+
+	DeptIds []string `json:"dept_ids,omitempty"` // 部门 open_department_id 列表，最多 100 个（重复 ID 计入）
+}
+
+type UpdateManagedAgentVisibilityBuilder struct {
+	scope    int // ManagedAgentVisibleScope —— 可用范围。数值与 lark.aily.agenthub.common.AgentVisibleType\n对齐，本服务不解析语义、原样透传（GW 侧没有 visibility 落地点，读侧直接问 agenthub）。
+	scopeSet bool
+
+	userIds    []string // 用户 open_id 列表，最多 100 个（重复 ID 计入）
+	userIdsSet bool
+
+	deptIds    []string // 部门 open_department_id 列表，最多 100 个（重复 ID 计入）
+	deptIdsSet bool
+}
+
+func NewUpdateManagedAgentVisibilityBuilder() *UpdateManagedAgentVisibilityBuilder {
+	builder := &UpdateManagedAgentVisibilityBuilder{}
+	return builder
+}
+
+// ManagedAgentVisibleScope —— 可用范围。数值与 lark.aily.agenthub.common.AgentVisibleType\n对齐，本服务不解析语义、原样透传（GW 侧没有 visibility 落地点，读侧直接问 agenthub）。
+//
+// 示例值：
+func (builder *UpdateManagedAgentVisibilityBuilder) Scope(scope int) *UpdateManagedAgentVisibilityBuilder {
+	builder.scope = scope
+	builder.scopeSet = true
+	return builder
+}
+
+// 用户 open_id 列表，最多 100 个（重复 ID 计入）
+//
+// 示例值：
+func (builder *UpdateManagedAgentVisibilityBuilder) UserIds(userIds []string) *UpdateManagedAgentVisibilityBuilder {
+	builder.userIds = userIds
+	builder.userIdsSet = true
+	return builder
+}
+
+// 部门 open_department_id 列表，最多 100 个（重复 ID 计入）
+//
+// 示例值：
+func (builder *UpdateManagedAgentVisibilityBuilder) DeptIds(deptIds []string) *UpdateManagedAgentVisibilityBuilder {
+	builder.deptIds = deptIds
+	builder.deptIdsSet = true
+	return builder
+}
+
+func (builder *UpdateManagedAgentVisibilityBuilder) Build() *UpdateManagedAgentVisibility {
+	req := &UpdateManagedAgentVisibility{}
+	if builder.scopeSet {
+		req.Scope = &builder.scope
+
+	}
+	if builder.userIdsSet {
+		req.UserIds = builder.userIds
+	}
+	if builder.deptIdsSet {
+		req.DeptIds = builder.deptIds
 	}
 	return req
 }
@@ -7677,14 +8526,14 @@ func (builder *VisibilityConfigBuilder) Build() *VisibilityConfig {
 type VisibilityEntity struct {
 	Type *int `json:"type,omitempty"` // 实体类型
 
-	EntityId *string `json:"entity_id,omitempty"` // 实体id
+	EntityId *string `json:"entity_id,omitempty"` // 用户使用union_id，部门使用open_department_id, 群组使用open_chat_id
 }
 
 type VisibilityEntityBuilder struct {
 	type_    int // 实体类型
 	type_Set bool
 
-	entityId    string // 实体id
+	entityId    string // 用户使用union_id，部门使用open_department_id, 群组使用open_chat_id
 	entityIdSet bool
 }
 
@@ -7702,9 +8551,9 @@ func (builder *VisibilityEntityBuilder) Type(type_ int) *VisibilityEntityBuilder
 	return builder
 }
 
-// 实体id
+// 用户使用union_id，部门使用open_department_id, 群组使用open_chat_id
 //
-// 示例值：1778597714404
+// 示例值：oc_xxx
 func (builder *VisibilityEntityBuilder) EntityId(entityId string) *VisibilityEntityBuilder {
 	builder.entityId = entityId
 	builder.entityIdSet = true

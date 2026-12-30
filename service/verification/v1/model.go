@@ -67,6 +67,10 @@ type Verification struct {
 	Name *string `json:"name,omitempty"` // 企业主体名称
 
 	HasVerification *bool `json:"has_verification,omitempty"` // 企业是否完成认证； true 表示已经完成认证，false 表示未认证
+
+	Usci *string `json:"usci,omitempty"` // 统一信用代码
+
+	VerificationSource *int `json:"verification_source,omitempty"` // 认证来源
 }
 
 type VerificationBuilder struct {
@@ -75,6 +79,12 @@ type VerificationBuilder struct {
 
 	hasVerification    bool // 企业是否完成认证； true 表示已经完成认证，false 表示未认证
 	hasVerificationSet bool
+
+	usci    string // 统一信用代码
+	usciSet bool
+
+	verificationSource    int // 认证来源
+	verificationSourceSet bool
 }
 
 func NewVerificationBuilder() *VerificationBuilder {
@@ -100,6 +110,24 @@ func (builder *VerificationBuilder) HasVerification(hasVerification bool) *Verif
 	return builder
 }
 
+// 统一信用代码
+//
+// 示例值：9*****************
+func (builder *VerificationBuilder) Usci(usci string) *VerificationBuilder {
+	builder.usci = usci
+	builder.usciSet = true
+	return builder
+}
+
+// 认证来源
+//
+// 示例值：
+func (builder *VerificationBuilder) VerificationSource(verificationSource int) *VerificationBuilder {
+	builder.verificationSource = verificationSource
+	builder.verificationSourceSet = true
+	return builder
+}
+
 func (builder *VerificationBuilder) Build() *Verification {
 	req := &Verification{}
 	if builder.nameSet {
@@ -108,6 +136,14 @@ func (builder *VerificationBuilder) Build() *Verification {
 	}
 	if builder.hasVerificationSet {
 		req.HasVerification = &builder.hasVerification
+
+	}
+	if builder.usciSet {
+		req.Usci = &builder.usci
+
+	}
+	if builder.verificationSourceSet {
+		req.VerificationSource = &builder.verificationSource
 
 	}
 	return req

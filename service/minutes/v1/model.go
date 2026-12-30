@@ -50,6 +50,38 @@ const (
 	UserIdTypeGetMinuteStatisticsOpenId  = "open_id"  // 以open_id来识别用户
 )
 
+type ArtifactStatus struct {
+	Status *string `json:"status,omitempty"` // 产物生成状态
+}
+
+type ArtifactStatusBuilder struct {
+	status    string // 产物生成状态
+	statusSet bool
+}
+
+func NewArtifactStatusBuilder() *ArtifactStatusBuilder {
+	builder := &ArtifactStatusBuilder{}
+	return builder
+}
+
+// 产物生成状态
+//
+// 示例值：completed
+func (builder *ArtifactStatusBuilder) Status(status string) *ArtifactStatusBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
+func (builder *ArtifactStatusBuilder) Build() *ArtifactStatus {
+	req := &ArtifactStatus{}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	return req
+}
+
 type DepartmentId struct {
 	DepartmentId *string `json:"department_id,omitempty"` //
 
@@ -162,6 +194,10 @@ type Minute struct {
 	Url *string `json:"url,omitempty"` // 妙记链接
 
 	NoteId *string `json:"note_id,omitempty"` // 纪要ID
+
+	GeneratedSource *GeneratedSource `json:"generated_source,omitempty"` // 妙记来源。目前只有**会议来源**的会返回数据。
+
+	Status *int `json:"status,omitempty"` // 妙记状态
 }
 
 type MinuteBuilder struct {
@@ -188,6 +224,12 @@ type MinuteBuilder struct {
 
 	noteId    string // 纪要ID
 	noteIdSet bool
+
+	generatedSource    *GeneratedSource // 妙记来源。目前只有**会议来源**的会返回数据。
+	generatedSourceSet bool
+
+	status    int // 妙记状态
+	statusSet bool
 }
 
 func NewMinuteBuilder() *MinuteBuilder {
@@ -267,6 +309,24 @@ func (builder *MinuteBuilder) NoteId(noteId string) *MinuteBuilder {
 	return builder
 }
 
+// 妙记来源。目前只有**会议来源**的会返回数据。
+//
+// 示例值：
+func (builder *MinuteBuilder) GeneratedSource(generatedSource *GeneratedSource) *MinuteBuilder {
+	builder.generatedSource = generatedSource
+	builder.generatedSourceSet = true
+	return builder
+}
+
+// 妙记状态
+//
+// 示例值：
+func (builder *MinuteBuilder) Status(status int) *MinuteBuilder {
+	builder.status = status
+	builder.statusSet = true
+	return builder
+}
+
 func (builder *MinuteBuilder) Build() *Minute {
 	req := &Minute{}
 	if builder.tokenSet {
@@ -300,6 +360,112 @@ func (builder *MinuteBuilder) Build() *Minute {
 	if builder.noteIdSet {
 		req.NoteId = &builder.noteId
 
+	}
+	if builder.generatedSourceSet {
+		req.GeneratedSource = builder.generatedSource
+	}
+	if builder.statusSet {
+		req.Status = &builder.status
+
+	}
+	return req
+}
+
+type MinuteArtifactStatuses struct {
+	Summary *ArtifactStatus `json:"summary,omitempty"` // 妙记总结的产物状态
+
+	MinuteChapters *ArtifactStatus `json:"minute_chapters,omitempty"` // 妙记章节的产物状态
+
+	MinuteTodos *ArtifactStatus `json:"minute_todos,omitempty"` // 妙记待办的产物状态
+
+	Keywords *ArtifactStatus `json:"keywords,omitempty"` // 妙记推荐关键词的产物状态
+
+	Transcript *ArtifactStatus `json:"transcript,omitempty"` // 妙记逐字稿的产物状态
+}
+
+type MinuteArtifactStatusesBuilder struct {
+	summary    *ArtifactStatus // 妙记总结的产物状态
+	summarySet bool
+
+	minuteChapters    *ArtifactStatus // 妙记章节的产物状态
+	minuteChaptersSet bool
+
+	minuteTodos    *ArtifactStatus // 妙记待办的产物状态
+	minuteTodosSet bool
+
+	keywords    *ArtifactStatus // 妙记推荐关键词的产物状态
+	keywordsSet bool
+
+	transcript    *ArtifactStatus // 妙记逐字稿的产物状态
+	transcriptSet bool
+}
+
+func NewMinuteArtifactStatusesBuilder() *MinuteArtifactStatusesBuilder {
+	builder := &MinuteArtifactStatusesBuilder{}
+	return builder
+}
+
+// 妙记总结的产物状态
+//
+// 示例值：
+func (builder *MinuteArtifactStatusesBuilder) Summary(summary *ArtifactStatus) *MinuteArtifactStatusesBuilder {
+	builder.summary = summary
+	builder.summarySet = true
+	return builder
+}
+
+// 妙记章节的产物状态
+//
+// 示例值：
+func (builder *MinuteArtifactStatusesBuilder) MinuteChapters(minuteChapters *ArtifactStatus) *MinuteArtifactStatusesBuilder {
+	builder.minuteChapters = minuteChapters
+	builder.minuteChaptersSet = true
+	return builder
+}
+
+// 妙记待办的产物状态
+//
+// 示例值：
+func (builder *MinuteArtifactStatusesBuilder) MinuteTodos(minuteTodos *ArtifactStatus) *MinuteArtifactStatusesBuilder {
+	builder.minuteTodos = minuteTodos
+	builder.minuteTodosSet = true
+	return builder
+}
+
+// 妙记推荐关键词的产物状态
+//
+// 示例值：
+func (builder *MinuteArtifactStatusesBuilder) Keywords(keywords *ArtifactStatus) *MinuteArtifactStatusesBuilder {
+	builder.keywords = keywords
+	builder.keywordsSet = true
+	return builder
+}
+
+// 妙记逐字稿的产物状态
+//
+// 示例值：
+func (builder *MinuteArtifactStatusesBuilder) Transcript(transcript *ArtifactStatus) *MinuteArtifactStatusesBuilder {
+	builder.transcript = transcript
+	builder.transcriptSet = true
+	return builder
+}
+
+func (builder *MinuteArtifactStatusesBuilder) Build() *MinuteArtifactStatuses {
+	req := &MinuteArtifactStatuses{}
+	if builder.summarySet {
+		req.Summary = builder.summary
+	}
+	if builder.minuteChaptersSet {
+		req.MinuteChapters = builder.minuteChapters
+	}
+	if builder.minuteTodosSet {
+		req.MinuteTodos = builder.minuteTodos
+	}
+	if builder.keywordsSet {
+		req.Keywords = builder.keywords
+	}
+	if builder.transcriptSet {
+		req.Transcript = builder.transcript
 	}
 	return req
 }
@@ -743,6 +909,55 @@ func (builder *MinutesSearchItemBuilder) Build() *MinutesSearchItem {
 	return req
 }
 
+type PermissionUser struct {
+	Id *UserId `json:"id,omitempty"` // 用户id
+
+	UserName *string `json:"user_name,omitempty"` // 用户名
+}
+
+type PermissionUserBuilder struct {
+	id    *UserId // 用户id
+	idSet bool
+
+	userName    string // 用户名
+	userNameSet bool
+}
+
+func NewPermissionUserBuilder() *PermissionUserBuilder {
+	builder := &PermissionUserBuilder{}
+	return builder
+}
+
+// 用户id
+//
+// 示例值：
+func (builder *PermissionUserBuilder) Id(id *UserId) *PermissionUserBuilder {
+	builder.id = id
+	builder.idSet = true
+	return builder
+}
+
+// 用户名
+//
+// 示例值：张三
+func (builder *PermissionUserBuilder) UserName(userName string) *PermissionUserBuilder {
+	builder.userName = userName
+	builder.userNameSet = true
+	return builder
+}
+
+func (builder *PermissionUserBuilder) Build() *PermissionUser {
+	req := &PermissionUser{}
+	if builder.idSet {
+		req.Id = builder.id
+	}
+	if builder.userNameSet {
+		req.UserName = &builder.userName
+
+	}
+	return req
+}
+
 type Statictics struct {
 	UserViewCount *string `json:"user_view_count,omitempty"` // 用户浏览数
 
@@ -915,16 +1130,16 @@ func (builder *SubscriptionMeetingBuilder) Build() *SubscriptionMeeting {
 }
 
 type TimeRange struct {
-	StartTime *string `json:"start_time,omitempty"` // 起始时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+	StartTime *string `json:"start_time,omitempty"` // 起始时间（毫秒）
 
-	EndTime *string `json:"end_time,omitempty"` // 结束时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+	EndTime *string `json:"end_time,omitempty"` // 截止时间（毫秒）
 }
 
 type TimeRangeBuilder struct {
-	startTime    string // 起始时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+	startTime    string // 起始时间（毫秒）
 	startTimeSet bool
 
-	endTime    string // 结束时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+	endTime    string // 截止时间（毫秒）
 	endTimeSet bool
 }
 
@@ -933,18 +1148,18 @@ func NewTimeRangeBuilder() *TimeRangeBuilder {
 	return builder
 }
 
-// 起始时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+// 起始时间（毫秒）
 //
-// 示例值：2026-03-21T16:15:30+08:00
+// 示例值：1000
 func (builder *TimeRangeBuilder) StartTime(startTime string) *TimeRangeBuilder {
 	builder.startTime = startTime
 	builder.startTimeSet = true
 	return builder
 }
 
-// 结束时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+// 截止时间（毫秒）
 //
-// 示例值：2026-03-21T16:15:30+08:00
+// 示例值：20000
 func (builder *TimeRangeBuilder) EndTime(endTime string) *TimeRangeBuilder {
 	builder.endTime = endTime
 	builder.endTimeSet = true
@@ -1197,10 +1412,19 @@ func (builder *ArtifactsMinuteReqBuilder) MinuteToken(minuteToken string) *Artif
 	return builder
 }
 
+// 是否返回产物状态。为 true 时，返回 artifact_status 字段
+//
+// 示例值：true
+func (builder *ArtifactsMinuteReqBuilder) NeedArtifactStatus(needArtifactStatus bool) *ArtifactsMinuteReqBuilder {
+	builder.apiReq.QueryParams.Set("need_artifact_status", fmt.Sprint(needArtifactStatus))
+	return builder
+}
+
 func (builder *ArtifactsMinuteReqBuilder) Build() *ArtifactsMinuteReq {
 	req := &ArtifactsMinuteReq{}
 	req.apiReq = &larkcore.ApiReq{}
 	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.QueryParams = builder.apiReq.QueryParams
 	return req
 }
 
@@ -1218,6 +1442,8 @@ type ArtifactsMinuteRespData struct {
 	Keywords []string `json:"keywords,omitempty"` // 妙记推荐关键词
 
 	Transcript *string `json:"transcript,omitempty"` // 妙记逐字稿
+
+	ArtifactStatus *MinuteArtifactStatuses `json:"artifact_status,omitempty"` // 产物状态。仅当请求参数 need_artifact_status=true 时返回
 }
 
 type ArtifactsMinuteResp struct {
@@ -1227,6 +1453,150 @@ type ArtifactsMinuteResp struct {
 }
 
 func (resp *ArtifactsMinuteResp) Success() bool {
+	return resp.Code == 0
+}
+
+type ClipMinuteReqBodyBuilder struct {
+	timeRanges    []*TimeRange // 片段时间区间（可填写多个区间，会拼接成一个妙记片段）
+	timeRangesSet bool
+
+	title    string // 片段标题（不填则生成默认标题）
+	titleSet bool
+}
+
+func NewClipMinuteReqBodyBuilder() *ClipMinuteReqBodyBuilder {
+	builder := &ClipMinuteReqBodyBuilder{}
+	return builder
+}
+
+// 片段时间区间（可填写多个区间，会拼接成一个妙记片段）
+//
+// 示例值：
+func (builder *ClipMinuteReqBodyBuilder) TimeRanges(timeRanges []*TimeRange) *ClipMinuteReqBodyBuilder {
+	builder.timeRanges = timeRanges
+	builder.timeRangesSet = true
+	return builder
+}
+
+// 片段标题（不填则生成默认标题）
+//
+// 示例值：快速上手飞书妙记-片段
+func (builder *ClipMinuteReqBodyBuilder) Title(title string) *ClipMinuteReqBodyBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+func (builder *ClipMinuteReqBodyBuilder) Build() *ClipMinuteReqBody {
+	req := &ClipMinuteReqBody{}
+	if builder.timeRangesSet {
+		req.TimeRanges = builder.timeRanges
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+	}
+	return req
+}
+
+type ClipMinutePathReqBodyBuilder struct {
+	timeRanges    []*TimeRange
+	timeRangesSet bool
+	title         string
+	titleSet      bool
+}
+
+func NewClipMinutePathReqBodyBuilder() *ClipMinutePathReqBodyBuilder {
+	builder := &ClipMinutePathReqBodyBuilder{}
+	return builder
+}
+
+// 片段时间区间（可填写多个区间，会拼接成一个妙记片段）
+//
+// 示例值：
+func (builder *ClipMinutePathReqBodyBuilder) TimeRanges(timeRanges []*TimeRange) *ClipMinutePathReqBodyBuilder {
+	builder.timeRanges = timeRanges
+	builder.timeRangesSet = true
+	return builder
+}
+
+// 片段标题（不填则生成默认标题）
+//
+// 示例值：快速上手飞书妙记-片段
+func (builder *ClipMinutePathReqBodyBuilder) Title(title string) *ClipMinutePathReqBodyBuilder {
+	builder.title = title
+	builder.titleSet = true
+	return builder
+}
+
+func (builder *ClipMinutePathReqBodyBuilder) Build() (*ClipMinuteReqBody, error) {
+	req := &ClipMinuteReqBody{}
+	if builder.timeRangesSet {
+		req.TimeRanges = builder.timeRanges
+	}
+	if builder.titleSet {
+		req.Title = &builder.title
+	}
+	return req, nil
+}
+
+type ClipMinuteReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *ClipMinuteReqBody
+}
+
+func NewClipMinuteReqBuilder() *ClipMinuteReqBuilder {
+	builder := &ClipMinuteReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 妙记唯一标识。可从妙记的 URL 链接中获取，一般为最后一串字符：https://sample.feishu.cn/minutes/obcnq3b9jl72l83w4f14xxxx
+//
+// 示例值：obcnq3b9jl72l83w4f14xxxx
+func (builder *ClipMinuteReqBuilder) MinuteToken(minuteToken string) *ClipMinuteReqBuilder {
+	builder.apiReq.PathParams.Set("minute_token", fmt.Sprint(minuteToken))
+	return builder
+}
+
+// 基于一篇已完成的妙记及指定的时间范围，创建一篇新的妙记片段。接口成功响应表示妙记片段已提交创建，不代表文字记录和媒体文件已生成完成，文字记录和媒体文件将在后台异步生成。
+func (builder *ClipMinuteReqBuilder) Body(body *ClipMinuteReqBody) *ClipMinuteReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *ClipMinuteReqBuilder) Build() *ClipMinuteReq {
+	req := &ClipMinuteReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.PathParams = builder.apiReq.PathParams
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type ClipMinuteReqBody struct {
+	TimeRanges []*TimeRange `json:"time_ranges,omitempty"` // 片段时间区间（可填写多个区间，会拼接成一个妙记片段）
+
+	Title *string `json:"title,omitempty"` // 片段标题（不填则生成默认标题）
+}
+
+type ClipMinuteReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *ClipMinuteReqBody `body:""`
+}
+
+type ClipMinuteRespData struct {
+	MinuteUrl *string `json:"minute_url,omitempty"` // 妙记链接
+}
+
+type ClipMinuteResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *ClipMinuteRespData `json:"data"` // 业务数据
+}
+
+func (resp *ClipMinuteResp) Success() bool {
 	return resp.Code == 0
 }
 
@@ -1685,6 +2055,110 @@ type UnsubscriptionMinuteResp struct {
 }
 
 func (resp *UnsubscriptionMinuteResp) Success() bool {
+	return resp.Code == 0
+}
+
+type UploadMinuteReqBodyBuilder struct {
+	fileToken    string // 云空间文件token。云空间文件token的获取方式请参考[云空间文件概述](https://open.feishu.cn/document/docs/drive-v1/file/file-overview)
+	fileTokenSet bool
+}
+
+func NewUploadMinuteReqBodyBuilder() *UploadMinuteReqBodyBuilder {
+	builder := &UploadMinuteReqBodyBuilder{}
+	return builder
+}
+
+// 云空间文件token。云空间文件token的获取方式请参考[云空间文件概述](https://open.feishu.cn/document/docs/drive-v1/file/file-overview)
+//
+// 示例值：doccnfYZzTlvXqZIGTdAHKabcef
+func (builder *UploadMinuteReqBodyBuilder) FileToken(fileToken string) *UploadMinuteReqBodyBuilder {
+	builder.fileToken = fileToken
+	builder.fileTokenSet = true
+	return builder
+}
+
+func (builder *UploadMinuteReqBodyBuilder) Build() *UploadMinuteReqBody {
+	req := &UploadMinuteReqBody{}
+	if builder.fileTokenSet {
+		req.FileToken = &builder.fileToken
+	}
+	return req
+}
+
+type UploadMinutePathReqBodyBuilder struct {
+	fileToken    string
+	fileTokenSet bool
+}
+
+func NewUploadMinutePathReqBodyBuilder() *UploadMinutePathReqBodyBuilder {
+	builder := &UploadMinutePathReqBodyBuilder{}
+	return builder
+}
+
+// 云空间文件token。云空间文件token的获取方式请参考[云空间文件概述](https://open.feishu.cn/document/docs/drive-v1/file/file-overview)
+//
+// 示例值：doccnfYZzTlvXqZIGTdAHKabcef
+func (builder *UploadMinutePathReqBodyBuilder) FileToken(fileToken string) *UploadMinutePathReqBodyBuilder {
+	builder.fileToken = fileToken
+	builder.fileTokenSet = true
+	return builder
+}
+
+func (builder *UploadMinutePathReqBodyBuilder) Build() (*UploadMinuteReqBody, error) {
+	req := &UploadMinuteReqBody{}
+	if builder.fileTokenSet {
+		req.FileToken = &builder.fileToken
+	}
+	return req, nil
+}
+
+type UploadMinuteReqBuilder struct {
+	apiReq *larkcore.ApiReq
+	body   *UploadMinuteReqBody
+}
+
+func NewUploadMinuteReqBuilder() *UploadMinuteReqBuilder {
+	builder := &UploadMinuteReqBuilder{}
+	builder.apiReq = &larkcore.ApiReq{
+		PathParams:  larkcore.PathParams{},
+		QueryParams: larkcore.QueryParams{},
+	}
+	return builder
+}
+
+// 先获取云空间文件的token，再根据给定的云空间文件token生成妙记。云空间文件token的获取方式请参考[云空间文件概述](https://open.feishu.cn/document/docs/drive-v1/file/file-overview)
+func (builder *UploadMinuteReqBuilder) Body(body *UploadMinuteReqBody) *UploadMinuteReqBuilder {
+	builder.body = body
+	return builder
+}
+
+func (builder *UploadMinuteReqBuilder) Build() *UploadMinuteReq {
+	req := &UploadMinuteReq{}
+	req.apiReq = &larkcore.ApiReq{}
+	req.apiReq.Body = builder.body
+	return req
+}
+
+type UploadMinuteReqBody struct {
+	FileToken *string `json:"file_token,omitempty"` // 云空间文件token。云空间文件token的获取方式请参考[云空间文件概述](https://open.feishu.cn/document/docs/drive-v1/file/file-overview)
+}
+
+type UploadMinuteReq struct {
+	apiReq *larkcore.ApiReq
+	Body   *UploadMinuteReqBody `body:""`
+}
+
+type UploadMinuteRespData struct {
+	MinuteUrl *string `json:"minute_url,omitempty"` // 妙记链接
+}
+
+type UploadMinuteResp struct {
+	*larkcore.ApiResp `json:"-"`
+	larkcore.CodeError
+	Data *UploadMinuteRespData `json:"data"` // 业务数据
+}
+
+func (resp *UploadMinuteResp) Success() bool {
 	return resp.Code == 0
 }
 
